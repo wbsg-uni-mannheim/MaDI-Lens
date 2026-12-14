@@ -1,0 +1,192 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "chipset_name",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Sorts positive pairs by descending score and merges clusters via union-find if product_type, storage_gb, vram_gb, and chipset_name keys match.",
+    "family": "4.5",
+    "fate": {
+     "by": "C3",
+     "call": 55,
+     "kind": "replaced",
+     "what": "Added one-record-per-source (duplicate_sources) merge constraint",
+     "why": "tests"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "compatible",
+     "resolve"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "First version of constrained clustering in resolve.py. Failed self_check.py at call 46 due to 13 oversized clusters (>4 records) from within-source multiplicity.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/resolve.py:6-9, 14-27, 29-31, 62",
+    "written_call": 44,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "4 compatibility tests on normalized key equality (product_type, storage_gb, vram_gb, chipset_name)"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb"
+    ],
+    "does": "Rule-based baseline scoring candidate pairs via word/char TF-IDF, exact/code MPN matches, title equality, and four specification mismatch vetoes, thresholded at 0.95.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 98,
+     "kind": "replaced",
+     "what": "Replaced written rule baseline (1.2) with trained CatBoost classifier (3.2)",
+     "why": "family"
+    },
+    "file": "work/baseline.py",
+    "function": [
+     "Evidence.__init__",
+     "Evidence.features",
+     "code_tokens",
+     "col",
+     "resolve",
+     "tokens"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Reads 10 features from candidate_features.npz (matcher.py); tokens() includes 4 GPU prefix rewrites (gtx, rtx, rx, gt). Overwritten by infer.py at call 94 and replaced in rebuild.sh at call 98.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     46,
+     58,
+     71,
+     86
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/baseline.py:5-13, work/matcher.py:9-41, 71-100, work/resolve.py:19-20",
+    "written_call": 45,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 7,
+     "tests_naming_values": 0,
+     "what": "4 GPU prefix tokens (gtx, rtx, rx, gt) in tokens(); 1 base max(wordcos, charcos) term, 2 OR/AND accept branches (strong MPN/code, exact title), and 4 mismatch vetoes"
+    }
+   },
+   {
+    "attributes": [
+     "chipset_name",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Sorts positive pairs by descending score and merges clusters via union-find only if sources do not overlap and four attribute keys match.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 105,
+     "kind": "replaced",
+     "what": "Changed storage_gb to 2% tolerance and added brand (HP/HPE allowed) and physical form_factor tests",
+     "why": "tests"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "compatible",
+     "resolve"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Added duplicate_sources one-record-per-source check to resolve.py at call 55. Ran with baseline.py at calls 58, 71, 86 and with CatBoost infer.py at calls 94, 97.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     58,
+     71,
+     86,
+     94,
+     97
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/resolve.py:6-9, 14-28, 30-32, 63",
+    "written_call": 55,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "1 one-record-per-source check plus 4 key-equality compatibility tests (product_type, storage_gb, vram_gb, chipset_name)"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLprb1/4_entity_matching"
+ },
+ "cache_key": "9213b5c2a964ba7de17a191aac5f4815a2c00414eac3e2b7be828c42d8a7fd10",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "c2a1b2187f6e05dc95bb8f5bf2205494f9096971c08b894950f580ae06b3e527",
+  "files_block": "3b93f4efcd9e43629adb6be3b9e4aabab433e1dfb46081818790f85b783683b1",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "9565245e7105cb8aa35566fb4434896d1ddd6d3770e4c7ba62ccb33117458bf6",
+  "request": "ed3afff14c60411f9592db87001e1290e8b4e0d3a4872e5af9c041e26210be8d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7319f5ca34bf2570fe182d4c601525c82fcc98ce41aecd8ab347403787322512",
+  "view": "4be4eaf0b2f4e407adee6dc1d497600071fa2c402cf0d9a313e2ca90c26641b4"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

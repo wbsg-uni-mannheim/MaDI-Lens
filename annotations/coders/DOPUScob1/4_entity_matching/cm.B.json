@@ -1,0 +1,293 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Hand-weighted score over name similarity, country/year/city and geo terms; threshold 0.5.",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 24,
+     "kind": "replaced",
+     "what": "Reweighted terms; dropped idf/jw/tsr/tset/partial, added coverage/acronym/ratio.",
+     "why": "tests"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "First hand-score version. one_to_one was introduced here but unchanged, so it is not part of this pair-decision record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 22 match.py lines 7,11-19,22-36,68-74; call 19 features.py lines 9-67; call 15 common.py lines 41,57-65",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 150,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "GEO/legal lists; weighted similarity terms."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Revised hand-weighted score using token coverage, acronym, ratio, geo residual and source-pair context; threshold 0.5.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 30,
+     "kind": "replaced",
+     "what": "Replaced written weighted rule by logistic model fitted on labelled pairs.",
+     "why": "family"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 25 added residual/financial feature columns unused by this hand score; no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     24,
+     25
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 24 match.py lines 7,11-19,22-36,68-74; call 23 features.py lines 9-96; call 25 features.py lines 96-103; call 15 common.py lines 41,57-65",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 197,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "GEO/legal/generic lists; weighted coverage, acronym, ratio, geo terms."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Stage-1 logistic matcher scores pairs from 23 name/attribute features; threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 38,
+     "kind": "replaced",
+     "what": "Added stage-2 rank-context logistic model and context features.",
+     "why": "features"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "design",
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Coefficients fitted on agent labels. The C=1 to C=3 change at call 31 is parameter selection, no separate record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     31,
+     33,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 30 match.py lines 22-40,43-46,68-74; call 31 train_matcher.py line 23; call 30 features.py lines 9-112; call 15 common.py lines 41,57-65",
+    "written_call": 31,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 8,
+     "models_tested": [],
+     "rows": 197,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "GEO/legal/generic lists; 23 model features."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Gradient-boosting classifier tried on labelled pairs using stage-1 design features.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 34,
+     "kind": "dropped",
+     "what": "Alternative classifier evaluated but not used in final pipeline.",
+     "why": "not_adopted"
+    },
+    "file": "",
+    "function": [
+     "HistGradientBoostingClassifier"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Inline evaluation script; included as an alternative tried and dropped.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     34
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 34 lines 1-10",
+    "written_call": 34,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 8,
+     "models_tested": [],
+     "rows": 197,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "GEO/legal/generic lists; 23 model features."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Random forest tried on labelled pairs using stage-1 design features.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 34,
+     "kind": "dropped",
+     "what": "Alternative classifier evaluated but not used in final pipeline.",
+     "why": "not_adopted"
+    },
+    "file": "",
+    "function": [
+     "RandomForestClassifier"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Inline evaluation script; included as an alternative tried and dropped.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     34
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 34 lines 1-10",
+    "written_call": 34,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 8,
+     "models_tested": [],
+     "rows": 197,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "GEO/legal/generic lists; 23 model features."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Counted GEO, LEGAL, GENERIC and acronym stop-word entries as hard-coded rows for entity-matching records.",
+    "problem": "Country names in the GEO list may be parameters, but city/state/regional names are typed terms; the phase file does not settle a precise count for mixed lists.",
+    "where": "R7 typed terms; master lines 837-848"
+   },
+   {
+    "case": "Included call 34 HistGradientBoosting and RandomForest as dropped alternatives because they ran as pair classifiers.",
+    "problem": "The no-record rule for evaluation/selection conflicts with the instruction that alternatives tried and dropped get creation records.",
+    "where": "level 4 entity matching rule 5; level 4 creation paragraph"
+   },
+   {
+    "case": "Folded earlier features.py versions into the corresponding pair-decision records C1-C3 instead of separate records.",
+    "problem": "features.py builds comparison vectors, which alone get no record, but the final M1 cuts features.py and match.py as one pair-decision step.",
+    "where": "level 4 entity matching rule 5; B3"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUScob1/4_entity_matching"
+ },
+ "cache_key": "069aeedd40dd4057ec6f0daf86cd6216fe82aa4353056ddd4535703da52e0a1c",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "ed03a4d3df5804ea5b60c73f7750456d8c189eaf87cc9a22765bbf653025f911",
+  "files_block": "e1b71abc84ebbf21578522700cb1f5c72cfe0c613df7b3f061bf1f72a6f8c889",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "457b5f899b4cd28c6e225151ab55b0d6e800d32ecd978465ad88313c5ca067f2",
+  "request": "f4ef15730c1adb6858df10fd13cdc3f7aaf996fe6370305b546d57e8804e9223",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f663447f2b3bc9b547d76f8c1b88fd4d16d5045e210acc3b829ece8fe512d4d1",
+  "view": "77e9d3295b24854fcef1e2ccb0fcc3cc178154e76bfa8c8127c0ac12582d2526"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,778 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 170,
+      "to": 170
+     }
+    ],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps Discogs category values (split on | or ,) onto taxonomy Genre Name terms via GENRE_MAP and an inline check.",
+    "family": "1.6",
+    "function": [
+     "GENRE_MAP",
+     "norm_genre"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Inline check at line 57 runs per part inside norm_genre when GENRE_MAP.get returns None (since 'non-music' and 'brass & military' return '').",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:24",
+       "why": "R7: row only writes taxonomy term 'R&B / Soul' in the task's spelling"
+      },
+      {
+       "line": "work/scripts/normalize.py:33-37",
+       "why": "R7: 5 rows ('pop', 'rock', 'jazz', 'blues', 'classical') only write taxonomy terms in the task's spelling"
+      },
+      {
+       "line": "work/scripts/normalize.py:52",
+       "why": "level 4: guard checking empty value"
+      },
+      {
+       "line": "work/scripts/normalize.py:54",
+       "why": "R7 & level 4: regex split on separators | and , and empty-string guard"
+      },
+      {
+       "line": "work/scripts/normalize.py:57",
+       "why": "R7: 'world music' matches taxonomy term 'World Music' in the task's spelling"
+      },
+      {
+       "line": "work/scripts/normalize.py:59",
+       "why": "level 4: guard checking non-empty mapping result"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:19-23",
+       "n": 5,
+       "what": "GENRE_MAP entries mapping non-identical genre strings to taxonomy terms"
+      },
+      {
+       "lines": "work/scripts/normalize.py:25-32",
+       "n": 8,
+       "what": "GENRE_MAP entries mapping category strings to taxonomy terms or empty"
+      },
+      {
+       "lines": "work/scripts/normalize.py:57",
+       "n": 1,
+       "what": "typed term 'world / international' checked in inline tuple"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genre"
+       ],
+       "line": "work/scripts/normalize.py:57",
+       "names_values": true,
+       "what": "checks unmapped part against ('world music', 'world / international') and sets 'World Music'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 18,
+      "to": 38
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 50,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 14,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "13 alias rows in GENRE_MAP plus 1 inline rule checking 'world / international'"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 169,
+      "to": 169
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 197,
+      "to": 197
+     }
+    ],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps country abbreviations and variant names onto standard country names via COUNTRY_MAP, leaving unmapped values unchanged.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY_MAP",
+     "norm_country"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Applied to discogs origin_loc and musicbrainz Attribute_5; all 6 COUNTRY_MAP entries map country names or codes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:40-47",
+       "why": "R7: 6 rows of general facts (names and codes of countries)"
+      },
+      {
+       "line": "work/scripts/normalize.py:66",
+       "why": "level 4: guard checking empty value"
+      },
+      {
+       "line": "work/scripts/normalize.py:69",
+       "why": "level 4: default return when lookup finds no match"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 40,
+      "to": 47
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 64,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 169,
+      "to": 169
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 196,
+      "to": 196
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Validates release-date against YYYY-MM-DD and years 1900-2016, returning the trimmed string or empty.",
+    "family": "1.9",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Family 1.9 per family 1.2 rule: tests pattern and year range after stripping and writes back the string tested (or empty).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:75",
+       "why": "R7: only applies target schema's YYYY-MM-DD pattern"
+      },
+      {
+       "line": "work/scripts/normalize.py:77",
+       "why": "R7: only applies target schema's date_range (1900-2016) with numbers as parameters"
+      },
+      {
+       "line": "work/scripts/normalize.py:79",
+       "why": "level 4: default return for failed validation"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 173,
+      "to": 173
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 186,
+      "to": 186
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 201,
+      "to": 201
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parses duration strings via float and int casts, empties unparseable values, and writes integer strings.",
+    "family": "1.2",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Range validation on parsed v (lines 90-93) is split out as M5 per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:84",
+       "why": "level 4: guard checking empty value"
+      },
+      {
+       "line": "work/scripts/normalize.py:88-89",
+       "why": "N3 & level 4: emptying unparseable value belongs to parsing step (1.2)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 82,
+      "to": 89
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 94,
+      "to": 94
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 173,
+      "to": 173
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 186,
+      "to": 186
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 201,
+      "to": 201
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empties parsed durations <= 0 (zero treated as missing) or > 86400 seconds.",
+    "family": "1.9",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Separate 1.9 record per N3: empties values that parse in M4 but break the target schema's range and zero_as_missing rules.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:90-91",
+       "why": "R7: only applies target schema's minimum: 1 and zero_as_missing consistency rule (0 is parameter)"
+      },
+      {
+       "line": "work/scripts/normalize.py:92-93",
+       "why": "R7: only applies target schema's maximum: 86400 constraint (86400 is parameter)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 90,
+      "to": 93
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 171,
+      "to": 172
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 184,
+      "to": 185
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 199,
+      "to": 200
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses Python-literal track lists, trims elements, drops empty strings, and serializes as JSON lists.",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Callers wrap parse_tracks in json.dumps(..., ensure_ascii=False) to write the target JSON array notation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:100-101",
+       "why": "level 4: parse failure fallback returning empty list"
+      },
+      {
+       "line": "work/scripts/normalize.py:102-103",
+       "why": "level 4: parse form wrapping single string into a list"
+      },
+      {
+       "line": "work/scripts/normalize.py:107",
+       "why": "level 4 & R7: guard dropping empty track strings (also schema minLength: 1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 97,
+      "to": 109
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 183,
+      "to": 183
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Collapses whitespace and strips leading '<artist> - ' prefix and leading '-' or ':' from LastFM titles.",
+    "family": "1.1",
+    "function": [
+     "clean_name"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Family 1.1 per section 2.1: cutting an artist prefix from the attribute's own value using another attribute stays 1.1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:114",
+       "why": "level 4: generic whitespace normalization and strip"
+      },
+      {
+       "line": "work/scripts/normalize.py:116",
+       "why": "level 4: guard checking non-empty artist"
+      },
+      {
+       "line": "work/scripts/normalize.py:117-119",
+       "why": "level 4 & R7: form of prefix cut using artist attribute and '-' separator symbol; match guard at 118"
+      },
+      {
+       "line": "work/scripts/normalize.py:120",
+       "why": "R7 & level 4: generic punctuation stripping of symbols '-' and ':'"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 112,
+      "to": 121
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "label",
+     "name"
+    ],
+    "does": "Trims leading and trailing whitespace from name, artist, and label across sources.",
+    "family": "1.1",
+    "function": [],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Inline .strip() calls for discogs name/artist/label, lastfm artist, and musicbrainz name/artist; separated from clean_name (M7), which repairs a distinct prefix defect.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:167-168",
+       "why": "level 4: generic whitespace strip naming no tokens"
+      },
+      {
+       "line": "work/scripts/normalize.py:170",
+       "why": "level 4: generic whitespace strip naming no tokens"
+      },
+      {
+       "line": "work/scripts/normalize.py:181",
+       "why": "level 4: generic whitespace strip naming no tokens"
+      },
+      {
+       "line": "work/scripts/normalize.py:194-195",
+       "why": "level 4: generic whitespace strip naming no tokens"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 167,
+      "to": 168
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 170,
+      "to": 170
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 181,
+      "to": 181
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 194,
+      "to": 195
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 141,
+      "to": 141
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 146,
+      "to": 146
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Repairs Latin-1/UTF-8 mojibake on fused string values and track-list elements.",
+    "family": "1.1",
+    "function": [
+     "fix_mojibake"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Runs in fuse.py on each fused value (D6); separate fix_mojibake in block_match.py feeds only blocking/matching and gets no normalization record (B3, E1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:27",
+       "why": "R7: 'â', 'Ã', 'Â' are single mojibake encoding-marker characters, not words, names, or codes"
+      },
+      {
+       "line": "work/scripts/fuse.py:30",
+       "why": "level 4: guard checking non-empty decoded result"
+      },
+      {
+       "line": "work/scripts/fuse.py:140-141",
+       "why": "R1: json.loads/json.dumps only unpacks and repacks tracks list so fix_mojibake runs per element"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "artist",
+        "genre",
+        "label",
+        "name",
+        "release-country",
+        "release-date",
+        "tracks"
+       ],
+       "line": "work/scripts/fuse.py:27",
+       "names_values": false,
+       "what": "checks whether string contains mojibake indicator characters ('â', 'Ã', or 'Â') before re-decoding"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 26,
+      "to": 34
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test checking for mojibake indicator characters"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Casts non-empty fused duration to an integer string without decimal suffix.",
+    "family": "1.2",
+    "function": [],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Writer in fuse.py ensuring integer string format on fused duration (D6; level 4 section 2 rule 1 and section 5 rule 5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:143",
+       "why": "level 4: branch on attribute name ('duration') and non-empty guard"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 143,
+      "to": 144
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DGLMmub2/2_normalization"
+ },
+ "cache_key": "f9fd5dcc7a8bfaf66b727ebba544358040b349bef79b350cff8583c6e18057c6",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "f1ed824dbe9c5c9cbfc693500178941ca0daf9fab7c9aa43e9f6057bbbb3406e",
+  "request": "785ae1bcee310c01f6bacb783bfe4d7553e5adb68180532f5219ce0a7fb78be6",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "1b2f35d90471ab0353389709c3ed9ab7c5ca6a7e1f5ffc1ae1512ea89672b8b7",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

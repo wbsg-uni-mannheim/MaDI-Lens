@@ -1,0 +1,283 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 27 pair features, combines them in a weighted logistic rule with penalties, and thresholds at 0.80.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 56,
+     "kind": "replaced",
+     "what": "Added artist the/t handling, market overlap, version conflict and title containment features, new branches and veto caps, and raised threshold to 0.82",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_similarity",
+     "artist_tokens",
+     "base_score",
+     "base_title",
+     "feature_matrix",
+     "match",
+     "pair_features"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 19 failed on import ftfy before running matching; calls 22-23 fixed ftfy sys.path and report copy without changing matching. In track_set, 'unknown' is treated as a missing-value word.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     24
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "base_title, artist_tokens, artist_similarity, track_set, pair_features, feature_matrix, base_score, and match threshold (>= 0.80) written in call 16",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 13,
+     "tests_naming_values": 1,
+     "what": "11 typed terms (3 base_title articles, 2 artist_tokens stop words, 3 track_set generic titles, 3 generic artist terms); 13 weighted terms and branches in base_score (1 naming generic artist values)"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Clusters positive pairs in descending score order via union-find, allowing at most one record per source in each cluster.",
+    "family": "4.5",
+    "fate": {
+     "by": "C4",
+     "call": 58,
+     "kind": "replaced",
+     "what": "Allowed multiple Last.fm records per cluster, deferred Last.fm pairs in merge order, and added >= 0.65 anchor compatibility test",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "match"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Initial strict one-record-per-source union-find clustering.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     24
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "union-find constrained clustering loop in match written in call 16",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 31 pair features including market overlap and version conflict, combines them with weighted terms and vetoes, and thresholds at 0.82.",
+    "family": "1.3",
+    "fate": {
+     "by": "C5",
+     "call": 84,
+     "kind": "replaced",
+     "what": "Added single-initial artist rule, credit_similarity, lastfm_pair containment gating, strong-track artist floor, and non-Last.fm conflict penalties",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_similarity",
+     "artist_tokens",
+     "base_score",
+     "base_title",
+     "country_similarity",
+     "feature_matrix",
+     "market_members",
+     "match",
+     "pair_features"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Built across edits in calls 44 and 48-56. Call 59 run was killed at call 63 before completion; calls 64-65 fixed track parsing without changing matching. EUROPE and COUNTRY hold country names (general facts).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     66
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "base_title, artist_tokens, artist_similarity, market_members, country_similarity, track_set, pair_features, feature_matrix, base_score, and match threshold (>= 0.82) after calls 44 and 48-56",
+    "written_call": 56,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 25,
+     "tests": 20,
+     "tests_naming_values": 2,
+     "what": "25 hard-coded values (C1's 11 terms, 2 artist_similarity terms, 4 MARKETS rows, 8 version terms); 20 weighted terms, branches, and veto caps in base_score (2 naming values)"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Merges Discogs-MusicBrainz edges first, allows multiple Last.fm records per cluster, and checks >= 0.65 anchor compatibility before merging.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 85,
+     "kind": "replaced",
+     "what": "Split merge into issue-edge phase followed by Last.fm groups ranked by two-anchor consensus logit sum",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "match"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Built in calls 57-58; call 59 run was killed at call 63 before completion. Source names are parameters under R7.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     66
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "anchor-first and Last.fm-tolerant union-find loop in match after calls 57-58",
+    "written_call": 58,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Anchor compatibility test (< 0.65) in union-find merge, with Last.fm excluded from the one-per-source constraint"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 32 pair features, scores with Last.fm-gated containment and non-Last.fm conflict penalties, and thresholds at 0.82.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 98,
+     "kind": "replaced",
+     "what": "Added duration_ratio < 0.65 veto cap for non-Last.fm pairs with nonidentical tracks or version conflict",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_similarity",
+     "artist_tokens",
+     "base_score",
+     "base_title",
+     "country_similarity",
+     "credit_similarity",
+     "feature_matrix",
+     "market_members",
+     "match",
+     "pair_features"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Calls 70 and 72 updated list sorting and cache signature before edits in calls 77-84; ran at calls 86 and 96.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     86,
+     96
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "base_title, artist_tokens, artist_similarity, credit_similarity, market_members, country_similarity, track_set, pair_features, feature_matrix, base_score, and match threshold (>= 0.82) after calls 70, 72, and 77-84",
+    "written_call": 84,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 25,
+     "tests": 23,
+     "tests_naming_values": 2,
+     "what": "25 hard-coded values (same as C3); 23 weighted terms, branches, and veto caps in base_score (2 naming values)"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DSOLmub3/4_entity_matching"
+ },
+ "cache_key": "8db75144264b61ec5b451c2ad7abcb30a11a5f9f2bfc891df7d30c0f308cb955",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "c8915d4db0ced3e355b93fdc9b57fd2be22ae2a9a8a7ac7fd0ce807bfdfe55fa",
+  "files_block": "95d3e76d2af91335e2b6a51bdc83ba6e1e56070f40944d90386494dd962ae358",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "5643aedeb34230c625e2784bd3929ece15fa94518f1ea52233d6ab348a88c698",
+  "request": "c4a965d0a4bcf05bf004c3d1e695e100ac65b184139ec49c0d2801bcbc525bdc",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "abae0f45a4eb5256f1e36649603fa3573e2162a2c192f71c4d740678ecd208aa",
+  "view": "14870fa6e7b7da76816980519d50ee08ef190176fed0676f95b85f611a0e8f97"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

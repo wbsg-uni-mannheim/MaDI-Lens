@@ -1,0 +1,329 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Applies a weighted linear score over 4 similarity features and a Boolean AND rule on title and artist to score candidates.",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 55,
+     "kind": "replaced",
+     "what": "Replaced ad-hoc smoke-test Boolean rule (1.2) with trained HistGradientBoostingClassifier (3.2) in work/match.py",
+     "why": "family"
+    },
+    "file": "",
+    "function": [
+     "artist_compat",
+     "feats",
+     "toks",
+     "track_set"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Smoke-test matcher run while waiting for ADL labels. Decision uses r[0]>0.85 and r[4]==1.0; score sums 4 weighted terms (3 tests read 5 stop words in toks()).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "inline python in call 43; work/features.py:4-84 (calls 25, 34)",
+    "written_call": 43,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 5,
+     "tests_naming_values": 3,
+     "what": "4 weighted terms (title jaccard, title ratio, artist compat, track jaccard), 1 AND decision branch on title jaccard and artist compat, 5 stop words in work/features.py"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Filters accepted scored pairs and greedily keeps at most one partner per record globally across all sources.",
+    "family": "4.1",
+    "fate": {
+     "by": "M2",
+     "call": 72,
+     "kind": "replaced",
+     "what": "Rewrote one-to-one condition from global (a in used or b in used) to per-source-pair (sb in used[a] or sa in used[b])",
+     "why": "tests"
+    },
+    "file": "work/cluster_fuse.py",
+    "function": [],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Calls 43 and 44 ran this step and printed accepted edge counts before crashing later in fusion; call 45 completed after fusion fix.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     43,
+     44,
+     45,
+     69
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/cluster_fuse.py:4, 17-33 (call 40 version)",
+    "written_call": 40,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Groups accepted pairs into entity clusters via connected components (DFS) and adds singletons for unmatched records.",
+    "family": "4.4",
+    "fate": {
+     "by": "M3",
+     "call": 74,
+     "kind": "replaced",
+     "what": "Replaced connected components (4.4) with constrained union-find with attribute conflict guard (4.5)",
+     "why": "family"
+    },
+    "file": "work/cluster_fuse.py",
+    "function": [
+     "src"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Calls 43 and 44 ran this step and printed cluster counts before crashing in fusion; ran again at call 72 with M2 before being replaced at call 74.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     43,
+     44,
+     45,
+     69,
+     72
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/cluster_fuse.py:14-15, 41-88 (call 40 version)",
+    "written_call": 40,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 14 similarity features and trains a pooled HistGradientBoostingClassifier on ADL labels to score candidate pairs.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 69,
+     "kind": "replaced",
+     "what": "Replaced 14-feature HistGradientBoostingClassifier in work/match.py with 23-feature RandomForestClassifier (9 features added at call 60)",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "HistGradientBoostingClassifier",
+     "artist_compat",
+     "feats",
+     "toks",
+     "track_set"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Written at call 39; call 55 ran with a train_test_split indexing bug (F1=0.0, t=0.3); call 57 fixed the split bug and reran. Features updated to emb2 at call 34.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     55,
+     57
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:4-75 (calls 25, 34); work/match.py:10-48 (calls 39, 57)",
+    "written_call": 39,
+    "written_content": {
+     "features": 14,
+     "features_naming_values": 5,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "14 similarity/indicator features (title/artist Jaccard & ratio, artist compat, duration rel diff/both, tracks Jaccard/containment/eq, year diff/both, country eq, cosine) and 5 stop words"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains and evaluates a pooled HistGradientBoostingClassifier on 23 similarity features over a 25% validation split.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 69,
+     "kind": "dropped",
+     "what": "Pooled HistGradientBoostingClassifier (val F1=0.638) dropped after pooled RandomForestClassifier (M1, F1=0.658) won",
+     "why": ""
+    },
+    "file": "",
+    "function": [
+     "HistGradientBoostingClassifier",
+     "artist_compat",
+     "clean_name",
+     "feats",
+     "toks",
+     "track_set"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Tried inline in calls 60 and 62 and in /tmp/ev.py in calls 66 and 68; 7 features call toks() (5 stop words), 2 of which also call clean_name() (7 prefix terms).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     60,
+     62,
+     66,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "inline python (calls 60, 62); /tmp/ev.py:19-32 (calls 66, 68); work/features.py:4-84 (call 60)",
+    "written_call": 60,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 7,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "23 features (14 base + cleaned title Jaccard/containment, title containment, duration diff/close/missing, track count diff, title len diff, artist containment), 5 stop words, 7 clean_name prefix terms"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains and evaluates separate HistGradientBoostingClassifier models per source pair on 23 features over a 25% validation split.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 69,
+     "kind": "dropped",
+     "what": "Per-source-pair HistGradientBoostingClassifier models (F1=0.693, 0.568, 0.592) dropped in favor of pooled RandomForestClassifier (M1)",
+     "why": ""
+    },
+    "file": "/tmp/ev.py",
+    "function": [
+     "HistGradientBoostingClassifier",
+     "artist_compat",
+     "clean_name",
+     "feats",
+     "toks",
+     "track_set"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Written in /tmp/ev.py at call 66 (failed on loop variable bug in calls 62, 64, 66); fixed and run at call 68 as one record for all three source pairs.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "/tmp/ev.py:19-34 (call 68); work/features.py:4-84 (call 60)",
+    "written_call": 68,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 7,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "23 features from work/features.py (14 base + 9 added at call 60), 5 stop words, 7 clean_name prefix terms"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GGLMmub2/4_entity_matching"
+ },
+ "cache_key": "614c1453be76626723648ee31345a35b55d8a2fd1244bf2a7174e9d4141d0486",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "abb59cd9b58fb57740725e50dee159499440b9d67fb453f2928f37d831bd865f",
+  "files_block": "c683407e24d100f62390f598f5ac4b40dd1c675cf8f63477ecc117de3c4be6fb",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "5d8cd249a353b848c1ef80ff04061de8b4927c8b6e1e5c641f0c38490a806422",
+  "request": "17eb1bef42cd06dc9c4620ab3344a1d500e5c33027a42da133deb22d452c44b0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "96bb38821ddfda64de6a44872de0390d838a256b9dffc2fa2c50f010a173a20c",
+  "view": "b94d4c696dc7435091aef96ab5414893e61bcb0e346c557e48bf5b202c9d1f0f"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

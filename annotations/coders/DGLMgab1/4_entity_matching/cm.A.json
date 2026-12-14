@@ -1,0 +1,234 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores pairs and accepts on platform, title similarity, digit compatibility and year agreement",
+    "family": "1.2",
+    "fate": {
+     "by": "C2",
+     "call": 25,
+     "kind": "replaced",
+     "what": "Year-agreement requirement and second accept branch removed",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "year_score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Initial version run at call 17; score weights unchanged in later versions.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:627-668",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "Stopwords removed from titles; two accept branches and three weighted score terms"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores pairs and accepts on platform, title similarity and digit compatibility only",
+    "family": "1.2",
+    "fate": {
+     "by": "C3",
+     "call": 31,
+     "kind": "replaced",
+     "what": "Single branch replaced by exact-title and corroborated fuzzy branches",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "year_score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Run at call 29 after clustering edit at call 26; sampled false positives motivated tightening.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     29
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:627-668",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "Stopwords removed from titles; one accept branch and three weighted score terms"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores pairs and accepts exact titles or fuzzy titles corroborated by year and developer",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 34,
+     "kind": "replaced",
+     "what": "Stricter digit rule and token-set branches added",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "year_score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 33 norm_title roman-numeral and philosopher's form change is a note on this version, not a separate record; it never ran alone.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:627-668",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "Stopwords removed from titles; three accept branches and three weighted score terms"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Greedy union-find clustering with one record per source and at most three records",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 26,
+     "kind": "replaced",
+     "what": "Same-source dbpedia duplicate pre-merge added; caps changed to four total and two per source",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "find",
+     "member_records"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Calls 27-28 cluster-list loop change touched no merge test and gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:670-730",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Cluster-size and source-overlap merge tests"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Pair function score 0.62*jw+0.20*ys+0.18*dev_sim only orders clustering; counts above include its three weighted terms and seven stopwords consistently across versions.",
+    "problem": "No single answer whether the weighted score terms that only order pairs for clustering count as tests in a 1.2 record, and whether norm_title stopwords in a helper shared with blocking count in this record.",
+    "where": "R7, master lines 837; level 4 section 4 rule 1"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMgab1/4_entity_matching"
+ },
+ "cache_key": "8b470f7303e26083d817b6ddf8409876e395908c0fe50821e539cfaded6c1c93",
+ "coder": "A",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "b7a254107d02029d96c4f42c997a04b482a0879e0ca9fa5f871534a940d4d602",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "6056b64b6c55cfe64cdd5961139a0951606cee288b01d81f3486ca5f1a22d778",
+  "request": "7c91aa51a436d14aaf8eb9d718171e48c2ecc685f086d24b8cd2e84e1ec1e2c4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6b27b25c9ab626d6309f7dd2ef10faf1745c490a4b0002ff0068458920d25b59",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "cm",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

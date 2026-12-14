@@ -1,0 +1,389 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Recorded retrieval.py passes as final blocking steps; resolve.py:120 only exports cached candidates and gets no record",
+    "problem": "rebuild.sh does not run retrieval.build(); it reads cached candidates.npy via resolve.py, so whether retrieval passes count as final pipeline is ambiguous",
+    "where": "final_methods scope / rebuild.sh:6-10 vs work/retrieval.py:25-91"
+   },
+   {
+    "case": "Chose sparse-dot-topn as the search call returning top k (B1); sklearn only builds the matrix",
+    "problem": "TF-IDF pass uses both sklearn TfidfVectorizer and sparse-dot-topn sp_matmul_topn top-k search; source could be either library",
+    "where": "R6/B1, level 4 rule 4 for M4/M5"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Exact folded title key pass",
+    "family": "1.2",
+    "function": [
+     "build",
+     "keypass"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Union of passes has no record; candidates cached in candidates.npy and exported by resolve.py.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:47",
+       "why": "len>=8 is form of the key, a parameter (level 4 key form); maxblock 150 is a written cap (B4)"
+      },
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold regex and casefold are generic character operations naming no token (R7)"
+      },
+      {
+       "line": "work/retrieval.py:47",
+       "why": "attribute name title is a parameter, not a typed term (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 47
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year"
+    ],
+    "does": "Author-name plus adjacent-year composite key pass",
+    "family": "1.2",
+    "function": [
+     "build",
+     "keypass"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Composite key with year alternatives stays in this pass (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:48",
+       "why": "len>=7 and year/year+1 are form of the key, parameters (level 4 key form)"
+      },
+      {
+       "line": "work/retrieval.py:48",
+       "why": "maxblock 80 is a written cap (B4), not a test (R7)"
+      },
+      {
+       "line": "work/retrieval.py:48",
+       "why": "attribute names authors/publication_year are parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 48
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "journal",
+     "volume"
+    ],
+    "does": "Venue-volume-first-page composite key pass",
+    "family": "1.2",
+    "function": [
+     "build",
+     "keypass"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Composite key, no extra group-by record (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:49",
+       "why": "journal/volume/first_page presence and first_page not in ('','1') are form/gate of the key, parameters (level 4 key form); '1' is not a typed term searched in text"
+      },
+      {
+       "line": "work/retrieval.py:49",
+       "why": "maxblock 150 default is a written cap (B4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 49
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Word TF-IDF top-8 retrieval pass",
+    "family": "1.7",
+    "function": [
+     "build"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "One loop over word/char views gives one record per view (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:52",
+       "why": "ngram_range, min_df, max_df, max_features are parameters of the text view (R7)"
+      },
+      {
+       "line": "work/retrieval.py:60",
+       "why": "top_n=8 is k and threshold 0.18 is a similarity threshold, parameters not tests (R7, B4)"
+      },
+      {
+       "line": "work/retrieval.py:54-63",
+       "why": "both directions and all source pairs stay in the pass (B5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "sparse-dot-topn"
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 50,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Character TF-IDF top-8 retrieval pass",
+    "family": "1.7",
+    "function": [
+     "build"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Separate pass from word view due to different scorer/cut (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:52",
+       "why": "char_wb 3-4 grams, min_df, max_df, max_features are parameters of the text view (R7)"
+      },
+      {
+       "line": "work/retrieval.py:60",
+       "why": "top_n=8 is k and threshold 0.27 is a similarity threshold, parameters not tests (R7, B4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "sparse-dot-topn"
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 50,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "journal",
+     "publication_year",
+     "title"
+    ],
+    "does": "Embedding top-12 retrieval pass",
+    "family": "2.3",
+    "function": [
+     "build"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Pre-trained embeddings used as is; torch topk is author's own search over similarity matrix.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:76",
+       "why": "k=12 is k and 0.45 is a minimum similarity, parameters not tests (R7, B4)"
+      },
+      {
+       "line": "work/retrieval.py:67-68",
+       "why": "cached embeddings are inputs, not stored answers; author topk over matrix is author's search (level 4 rule 4)"
+      },
+      {
+       "line": "work/retrieval.py:72-79",
+       "why": "both directions and all source pairs stay in the pass (B5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 66,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GSOLpab1/3_blocking"
+ },
+ "cache_key": "0cf81d05ed1ed0a4b0037cb9de214d2dad07f4cb3b9d8a1bc22a8684bf1aa2ff",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "d4ce4678017dde5654a05e87bde507abb38ec42492aad7baff2cf997c156a61e",
+  "request": "29b29b5a1ad4c05a6b8be27b08ea87ff1baa8e2f3fad7771c83275849e6a7926",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "4cd091517eb966f3a4d5d428223f58e040e3b316b7bf9aaf960a357c3ea851cf",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

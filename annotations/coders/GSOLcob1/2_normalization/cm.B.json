@@ -1,0 +1,232 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips terminal legal forms from company names by repeated regex suffix removal.",
+    "family": "1.1",
+    "fate": {
+     "by": "M3",
+     "call": 70,
+     "kind": "replaced",
+     "what": "Added branch removing listed parenthetical descriptors.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "strip_legal"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Calls 51 and 69 changed pattern form or legal-form rows only, so no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     34,
+     56
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: strip_legal initial legal-suffix loop (call 31/51/69 version before call 70)",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 21,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Legal-form terms in the suffix pattern; no parenthetical descriptor branch."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Cleans city values: null markers, first comma segment, state/country suffix removal, length cap.",
+    "family": "1.1",
+    "fate": {
+     "by": "C3",
+     "call": 53,
+     "kind": "replaced",
+     "what": "Added country-conditioned city handling and an unchanged-value branch.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "city_norm"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "City alias table is separate final M8 and did not change; gazetteer extraction is new final M7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     34
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: normalize.city_norm initial cleaning branch (call 31 version)",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "State/province terms and one city suffix term in the cleaning regex."
+    }
+   },
+   {
+    "attributes": [
+     "city",
+     "country"
+    ],
+    "does": "Cleans city values with null markers, comma handling, state/country suffix removal, and region noise list.",
+    "family": "1.1",
+    "fate": {
+     "by": "C4",
+     "call": 62,
+     "kind": "replaced",
+     "what": "Added administrative-region prefix and suffix stripping branches.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "city_norm"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Calls 60 and 61 changed region terms only; no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     56
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: normalize.city_norm after call 53/54, before call 62 region-stripping branch",
+    "written_call": 53,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 98,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "State/province and administrative-region terms; unchanged-value branch."
+    }
+   },
+   {
+    "attributes": [
+     "city",
+     "country"
+    ],
+    "does": "Cleans city values, stripping district/Province prefixes and administrative region prefixes/suffixes before fallback.",
+    "family": "1.1",
+    "fate": {
+     "by": "M6",
+     "call": 124,
+     "kind": "replaced",
+     "what": "Added country-fragment prefix/suffix stripping and earlier parenthesis removal.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "city_norm"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 123 added region rows; call 124 added the branch that ended this version.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     78,
+     96,
+     103
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: normalize.city_norm after call 62, before call 123/124 country-fragment branch",
+    "written_call": 62,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 146,
+     "tests": 3,
+     "tests_naming_values": 2,
+     "what": "Expanded state/region term lists; region prefix and suffix branches plus unchanged-value branch."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Where fields describe the function/version and call instead of exact final file:line ranges.",
+    "problem": "Historical line numbers for replaced pipeline versions are not preserved in the final files.",
+    "where": "level 4 creation process; C1-C4 where"
+   },
+   {
+    "case": "Counted states/provinces/regions as typed terms and country names as general facts.",
+    "problem": "It is unclear whether administrative region names are general facts or typed terms.",
+    "where": "R7 hard-coded values vs parameters"
+   },
+   {
+    "case": "Treated it as table rows under final M5, so no creation record.",
+    "problem": "Ambiguity whether adding industry_extra.json is a new fallback record or only table-row change.",
+    "where": "level 4 fallback rule; industry_extra"
+   },
+   {
+    "case": "Recorded only earlier versions of existing M6/M3 steps, not the first appearance of M7/M9.",
+    "problem": "The rules do not explicitly say whether newly introduced final steps need creation records.",
+    "where": "level 4 new steps"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "GSOLcob1/2_normalization"
+ },
+ "cache_key": "a60c226efa37ebbcdfd0ee35e40f3419953959095c73fd807764eee5b3d62fcd",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "beeb73a20ce9af9c4b4b0d0e0ced0ff6634de26f4ead368ae3976c33b1eac2f6",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "c0c3ac67b4949947861a491ed0e993b657fe39d799c01af1be809aff23fd97a1",
+  "request": "898712395c31cee671c30449776d66c8ca6ed7a9dde190871f22fca23765041c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "0c4b79686694680b76d929fab1b1008cc5296291783568c4626822ffc0a997df",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

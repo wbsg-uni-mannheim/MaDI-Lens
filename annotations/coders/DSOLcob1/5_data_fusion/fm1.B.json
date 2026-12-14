@@ -1,0 +1,386 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "fusion_rules.json preferred_records; coded as 1.12 as the nearest per-entity override.",
+    "problem": "No single answer for a table keyed by member record id that selects a member's value rather than a typed fused value.",
+    "where": "family 1.12 / artifact 1.2.8 (phase file 5.1, 5.2)"
+   },
+   {
+    "case": "pipeline.py:307; coded 1.1 only for attributes where the override level is constant.",
+    "problem": "Ambiguous whether a record_id level after source order is a separate 1.1 step when source order is itself a tie-break for an override.",
+    "where": "D5 tie-break, level 4 sort_level"
+   },
+   {
+    "case": "priorities table counted as eight attribute rows, excluding id.",
+    "problem": "Unclear whether rows count per attribute order or per source entry when source names are not typed terms.",
+    "where": "R7 rows for source-order table"
+   },
+   {
+    "case": "work/fusion_rules.json rows counted in M1 and M4.",
+    "problem": "Hard-coded values are in an external JSON file read by the final code, not embedded in pipeline.py.",
+    "where": "R7 counted in final code"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 308,
+      "to": 308
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "founded",
+     "keypeople"
+    ],
+    "does": "Put member records listed in preferred_records ahead of other candidates.",
+    "family": "1.12",
+    "function": [
+     "fuse",
+     "preferred_records"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "fusion_rules.json was typed by the agent after reviewing conflicts; the table is applied as written.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:307",
+       "why": "Source-order level is M2; record_id after another tie-break is no step (D5)"
+      },
+      {
+       "line": "work/pipeline.py:308",
+       "why": "Empty-value guard/default return is no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion_rules.json:3-4",
+       "n": 13,
+       "what": "Preferred record ids for founded (12) and keypeople (1)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "founded",
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:307",
+       "names_values": true,
+       "what": "Sort level: record_id not in preferred set"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 288,
+      "to": 289
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 307,
+      "to": 307
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Typed record-id override table with one membership test."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 308,
+      "to": 308
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Sort candidates by written per-attribute source priority.",
+    "family": "1.2",
+    "function": [
+     "fuse",
+     "priorities"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "The priorities table also contains id, but the fused id is excluded from records by level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:292-299",
+       "why": "Source names in the order lists are names of sources, not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "id row excluded: output id gets no record (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:307",
+       "why": "Preferred override is M1; record_id tie-break is M3/no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:292-299",
+       "n": 8,
+       "what": "Source-order lists for eight non-id attributes"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 291,
+      "to": 300
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 307,
+      "to": 307
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Eight written source-order rows; no tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "industry",
+     "name",
+     "revenue"
+    ],
+    "does": "Break source-priority ties by record_id for attributes without a record override.",
+    "family": "1.1",
+    "function": [
+     "fuse",
+     "record_id tie-break"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Record_id is the first tie-break only where the preferred-record level is constant for the attribute; fullcontact duplicates allow source-order ties.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:307",
+       "why": "record_id is not a typed term; it is an arbitrary id order (R7)"
+      },
+      {
+       "line": "work/pipeline.py:307",
+       "why": "For founded/keypeople record_id follows another tie-break, so no step (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 307,
+      "to": 308
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "For listed entities, union founder names across candidate lists, deduped by key.",
+    "family": "1.9",
+    "function": [
+     "fuse",
+     "union_founders_for"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "The union applies only to the entities listed in fusion_rules.json; otherwise keypeople follows M1/M2/M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:310",
+       "why": "attr=='keypeople' is a branch on attribute name, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:314",
+       "why": "if names is an empty-result guard/fallback trigger, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:313",
+       "why": "key(name) form is a parameter (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:317",
+       "why": "provenance writing is no record (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion_rules.json:6",
+       "n": 2,
+       "what": "Record ids for which founder sets are unioned"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:310",
+       "names_values": true,
+       "what": "any member record_id in union_founders"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 290,
+      "to": 290
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 310,
+      "to": 316
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Two entity ids and one membership test for the union resolver."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DSOLcob1/5_data_fusion"
+ },
+ "cache_key": "54b70c42473b8919ac79487481aeab34e8f72e955cf9c04a8e081f917413eec4",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "b8b5e17adf3640477768396b6ad286ec0a71f7ebe5362e18830103bd3a8dad67",
+  "request": "f32bbca728442ae7c4bead9e8fc3def6d78216af65ba69bde5e9dcd8358d5515",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "61ca9b009eb356456228081e02284d1867cd75b9908e555ab32fb18662b900e7",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/fusion_rules.json:3-4' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/fusion_rules.json:6' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

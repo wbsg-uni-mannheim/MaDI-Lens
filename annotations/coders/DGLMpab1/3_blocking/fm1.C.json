@@ -1,0 +1,154 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 211,
+      "to": 211
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Token-based blocking on folded title tokens: indexes sorted full token set and 1-token-deleted keys (if >3 tokens), skipping buckets >120 and same-source pairs.",
+    "family": "1.4",
+    "function": [
+     "BUCKET_CAP",
+     "block_keys",
+     "build_candidates",
+     "fold",
+     "title_tokens"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Single inverted-index pass combining sorted title token set and 1-deletion keys (nearest alternative 1.2; 1.4 fits better as titles >3 tokens expand into 1+len(toks) keys). _ttoks built in step1_normalize.py:71 feeds both blocking and matching (B3), so common.py's title_tokens/fold belong to both. STOP (common.py:101-102) is unused dead code.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step2_match.py:8",
+       "why": "BUCKET_CAP = 120 is a written block-size cap parameter (R7, B4)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:13",
+       "why": "empty-token guard (if not toks), no test (level 4)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:16",
+       "why": "len(toks) > 3 is a condition building the key (form of key function, parameter) comparing length to a number (R7, level 4)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:28",
+       "why": "pair-formation check (len(bucket) < 2) and written cap check (BUCKET_CAP), no test (R7, B4, level 4)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:35",
+       "why": "cross-source pair filter (no record / not a test on attribute values, level 4 section 3 rule 5)"
+      },
+      {
+       "line": "work/scripts/common.py:77-83",
+       "why": "TRANS character-level folding of dashes, ligatures and quotes, generic operation on characters naming no token (level 4)"
+      },
+      {
+       "line": "work/scripts/common.py:85",
+       "why": "TAGS regex (<[^>]+>) strips markup without spelling out letters, digits or words (level 4)"
+      },
+      {
+       "line": "work/scripts/common.py:88",
+       "why": "empty-string guard (if not s), no test (level 4)"
+      },
+      {
+       "line": "work/scripts/common.py:91-97",
+       "why": "NFKD accent stripping, single-character Unicode letter folding, lowercasing and whitespace normalization, generic character operations naming no token (level 4)"
+      },
+      {
+       "line": "work/scripts/common.py:100",
+       "why": "TITLE_STRIP character-class punctuation removal ([^a-z0-9 ]+), names no typed token (level 4)"
+      },
+      {
+       "line": "work/scripts/common.py:101-102",
+       "why": "STOP word list is unused dead code never imported or read by any step (level 4)"
+      },
+      {
+       "line": "work/scripts/common.py:108",
+       "why": "condition stripping leading 'retracted' in key function title_tokens is form of the key (parameter, level 4); only the removed term counts in rows"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/common.py:108-109",
+       "n": 1,
+       "what": "removed leading title token 'retracted'"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 8,
+      "to": 37
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 71,
+      "to": 71
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 77,
+      "to": 110
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "1 typed term ('retracted' stripped as leading title token in title_tokens); 0 tests; 0 features (key form and cap parameters only)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DGLMpab1/3_blocking"
+ },
+ "cache_key": "602f203242003f3a6d747d29636d32672f02d7745912c96587239e952cae0724",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "99945429bae6c3a84e4bfad50ccceddb964f2f1a85320386ad2d272f661bff93",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "ab89c5aa2864971007076af2e4eb60545dcf2d2ca16dd31a4f927ab462f8e1f9",
+  "request": "8f8034376ece0088e50bd4f3591e170c6f68804b721670b88b9cfeb19e4b0703",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d580cb654bfe69d83e3fc1c81b59302446a000146c6c044df512f7620d5b7fc5",
+  "view": "4c3855fcd504d5a338d0913ec707fec5cddd856ea1032b4951c00625a55da199"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

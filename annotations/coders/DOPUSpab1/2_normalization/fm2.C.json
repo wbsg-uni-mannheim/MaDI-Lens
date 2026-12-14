@@ -1,0 +1,563 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 40,
+      "to": 40
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 50,
+      "to": 50
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 58,
+      "to": 58
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 64,
+      "to": 64
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 85,
+      "to": 85
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 94,
+      "to": 94
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Replaces null marker strings with empty string, strips HTML/XML tags, unescapes HTML entities, and collapses whitespace.",
+    "family": "1.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "clean_text"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Shared 1.1 cleaner called directly for journal and as initial cleanup for all other target attributes. Note work/src/normalize.py:6-18,76-83,100-106 are schema matching (Phase 1); blocking.py and features.py normalization helpers serve blocking/matching only (B3, E1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:25",
+       "why": "empty-value guard for None/NaN (level 4: test whether a value is empty)"
+      },
+      {
+       "line": "work/src/normalize.py:28",
+       "why": "'None', 'null', 'nan' are general facts: words for a missing value (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:30",
+       "why": "guard on symbol '<' for tag removal (R7: symbols are no terms; level 4: operations on characters)"
+      },
+      {
+       "line": "work/src/normalize.py:22,32-36",
+       "why": "HTML tag regexes, html.unescape, and whitespace regex/strip are generic character/markup/spacing operations with no typed terms (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "cited_by_count",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "referenced_works_count",
+        "title",
+        "type",
+        "volume"
+       ],
+       "line": "work/src/normalize.py:28",
+       "names_values": false,
+       "what": "check for empty string or null marker words ('None', 'null', 'nan')"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 22,
+      "to": 22
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 24,
+      "to": 37
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "null-marker check ('None', 'null', 'nan'), HTML/XML tag stripping, HTML unescaping, and whitespace collapsing"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 88,
+      "to": 88
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Removes a trailing single period from dblp titles.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "norm_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Calls M1 (clean_text) at line 40 before stripping trailing period for dblp.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:41",
+       "why": "'dblp' is a source name and '.', '..' are symbols (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/normalize.py:41",
+       "names_values": false,
+       "what": "strip trailing single period when source is dblp"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 39,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "strip trailing single period for dblp titles"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 90,
+      "to": 90
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Removes trailing 4-digit dblp homonym numbers from author names and serializes non-empty author lists as JSON.",
+    "family": "1.1",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "norm_authors"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Calls M1 (clean_text) per element at line 50; json.dumps serializes the existing JSONL list for CSV output.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:46",
+       "why": "empty/non-list guard (level 4: test whether a value is empty)"
+      },
+      {
+       "line": "work/src/normalize.py:51",
+       "why": "'dblp' is a source name (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:52",
+       "why": "pattern '\\s+\\d{4}$' uses \\d with no literal letters or digits outside the number (level 4)"
+      },
+      {
+       "line": "work/src/normalize.py:53,55",
+       "why": "empty-value guards for author string and list (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/src/normalize.py:51",
+       "names_values": false,
+       "what": "strip trailing 4-digit homonym suffix when source is dblp"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 45,
+      "to": 55
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "strip trailing 4-digit dblp homonym numbers from author names"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 96,
+      "to": 96
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "Strips trailing '.0' float suffixes from numeric-looking volume, issue, and page strings.",
+    "family": "1.1",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "norm_code"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Calls M1 (clean_text) at line 58. Uses regex string slicing rather than numeric casting because page/volume attributes are target strings that also hold alphanumeric locators.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:59",
+       "why": "pattern '\\d+\\.0' is a number (\\d with point and digit directly next to it) and names no term (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "last_page",
+        "volume"
+       ],
+       "line": "work/src/normalize.py:59",
+       "names_values": false,
+       "what": "check if string matches digits followed by '.0' to remove '.0'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 57,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "regex check for trailing '.0' float noise on string codes"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 92,
+      "to": 92
+     }
+    ],
+    "attributes": [
+     "cited_by_count",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Parses numeric strings via float and int casts into integer strings, emptying unparseable values.",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "norm_int"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Calls M1 (clean_text) at line 64; empties values raising ValueError on float/int conversion (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:65",
+       "why": "empty-value guard (level 4: test whether a value is empty)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 63,
+      "to": 70
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Case-folds publication type strings and empties values not in the target schema's allowed type list.",
+    "family": "1.9",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "TYPES"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Calls M1 (clean_text) at line 85 before case-folding and checking membership in TYPES copied from target_schema.json.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:19-20",
+       "why": "allowed values copied verbatim from target_schema.json type.enum (R7: parameter)"
+      },
+      {
+       "line": "work/src/normalize.py:84",
+       "why": "branch on attribute name (level 4: choice of method, no test)"
+      },
+      {
+       "line": "work/src/normalize.py:85",
+       "why": ".lower() is a generic character case-fold operation (level 4)"
+      },
+      {
+       "line": "work/src/normalize.py:86",
+       "why": "test only applies the target schema's allowed values list (R7: no test)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 19,
+      "to": 20
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 85,
+      "to": 86
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "DOPUSpab1/2_normalization"
+ },
+ "cache_key": "0b44bb7bdf4349d22062c960d77a23208732cdc96b6e13283f85443f2d755de0",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "556605bdbb1146c29da37f6b94f191ac189226a9e65ac9581561bae67311c49e",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "b314ce2a78740e8f81394aa62fb173e67aeefc397ad87d8c1f4b3a3db5f3f81a",
+  "request": "3f7e136d26629d3b1fbb7d220211ba2809dc243fa2bd88dfd97ad1a5cd1bf800",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

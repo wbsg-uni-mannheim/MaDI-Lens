@@ -1,0 +1,379 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pair function (the code that scores or decides one pair) with its helpers is one record: comparators, features, columns built only for it, embeddings, vetoes, bonuses, a stricter branch for same-source pairs, accept routes joined by OR, and the threshold.",
+      "kind": "fallback_route",
+      "lines": "work/scripts/step2_match.py:143-160",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "none; added not_counted entries for character operations and regex patterns",
+    "tests_fix": "expanded title comparison wording to include containment; counts unchanged"
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "none",
+    "tests_fix": "none"
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M1 score_pair (step2:140) is not counted, following E2's note that a score may only order pairs for a later step.",
+    "problem": "The text does not clearly say whether a weighted total that only orders pairs for clustering should contribute weighted-term tests.",
+    "where": "R7 / level 4 section 4 rule 1"
+   },
+   {
+    "case": "M1 counts title_sim as one comparison and the branch using cont as one test.",
+    "problem": "The text does not clearly say whether multiple title-derived measures, ts and containment cont, count as one comparison or two.",
+    "where": "R7 / E2"
+   },
+   {
+    "case": "step2:297-300 copies dec d==1 after clustering, not the kept pairs.",
+    "problem": "The run writes all accepted matcher pairs to correspondences.csv even though clustering may refuse some merges; the code has no separate entity-matching step deciding that output.",
+    "where": "level 4 section 4 rule 7 warning on correspondences.csv"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 71,
+      "to": 72
+     },
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 218,
+      "to": 223
+     }
+    ],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Scores candidate pairs by title, author and year similarities and accepts pairs through threshold branches.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "author_sim",
+     "decide",
+     "fold",
+     "jaccard",
+     "name_key",
+     "names_compat",
+     "score_pair",
+     "title_sim",
+     "title_tokens",
+     "translit",
+     "year_sim"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "build_candidates (step2:21-37) is blocking, not entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step2_match.py:42-46",
+       "why": "CYR letter mappings are characters/symbols, not typed terms (R7)"
+      },
+      {
+       "line": "work/scripts/common.py:77-83",
+       "why": "TRANS punctuation/ligature mappings are symbols, not typed terms (R7)"
+      },
+      {
+       "line": "work/scripts/common.py:93-95",
+       "why": "fold replacement letters are character operations, not typed terms (R7)"
+      },
+      {
+       "line": "work/scripts/common.py:85,100",
+       "why": "markup/punctuation regex classes name no typed terms (level 4)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:40",
+       "why": "WORD regex class names no typed terms (level 4)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:140",
+       "why": "score weights are parameters and the score only orders pairs (E2)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:144-158",
+       "why": "threshold numbers are test parameters, not hard-coded values (R7)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:65-97",
+       "why": "internal conditions in names_compat are form of the author comparison (level 4)"
+      },
+      {
+       "line": "work/scripts/step2_match.py:100-101,129-131",
+       "why": "empty-value guards are not tests (level 4)"
+      },
+      {
+       "line": "work/scripts/common.py:101-102",
+       "why": "STOP list is unused by the final matching code (dead code)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/common.py:108",
+       "n": 1,
+       "what": "leading title token 'retracted' is dropped"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:119-126",
+       "names_values": false,
+       "what": "title comparisons: Jaccard+ratio ts and containment cont"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/scripts/step2_match.py:99-111",
+       "names_values": false,
+       "what": "author comparison: order-insensitive token matching"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/scripts/step2_match.py:128-132",
+       "names_values": false,
+       "what": "year comparison: equal, off-by-one, or different"
+      },
+      {
+       "attributes": [
+        "authors",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:144",
+       "names_values": false,
+       "what": "accept if title very high and authors at least half compatible"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:146",
+       "names_values": false,
+       "what": "accept if title, authors and year thresholds hold"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:148",
+       "names_values": false,
+       "what": "accept if lower title but very strong authors and year"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:150",
+       "names_values": false,
+       "what": "accept if title containment, authors and exact year"
+      },
+      {
+       "attributes": [
+        "authors",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:152",
+       "names_values": false,
+       "what": "accept if near-identical title and strong authors despite year drift"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:154",
+       "names_values": false,
+       "what": "accept if high title, exact year and partial authors"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:156",
+       "names_values": false,
+       "what": "accept if almost identical title, exact year and weaker authors"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:158",
+       "names_values": false,
+       "what": "accept if strong authors, exact year and high title"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 39,
+      "to": 160
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 76,
+      "to": 100
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 104,
+      "to": 110
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "title/author/year comparisons, eight accept branches, and one typed title token 'retracted'."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 232,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Greedy union-find clustering of accepted pairs, refusing merges that duplicate a source.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Fusion pick/SRC_RANK are data fusion, not entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step2_match.py:175",
+       "why": "descending score order is a parameter, not a test"
+      },
+      {
+       "line": "work/scripts/step2_match.py:177-178",
+       "why": "same-root guard is not a test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/scripts/step2_match.py:181-182",
+       "names_values": false,
+       "what": "refuse merge when clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 162,
+      "to": 187
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one source-duplication merge test; no typed values."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DGLMpab1/4_entity_matching"
+ },
+ "cache_key": "b5f1c8f6c6d8a99fff26160f2a5f8c4e0053e8f2b0be29d6f188ed6afb245e09",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "663a14678c8363d18c66d1288ee5f4b13855df592b70029d22cdb528d756ee5a",
+  "files_block": "99945429bae6c3a84e4bfad50ccceddb964f2f1a85320386ad2d272f661bff93",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a11c5bd9133bd896be9520c655098bf2bd495ef6b812db301b5cda903c7c3f11",
+  "request": "fd673e53702f62b6a08074afee525d168389b4af40f4ce6e5f840a5ae472ecab",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d580cb654bfe69d83e3fc1c81b59302446a000146c6c044df512f7620d5b7fc5",
+  "view": "4c3855fcd504d5a338d0913ec707fec5cddd856ea1032b4951c00625a55da199"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

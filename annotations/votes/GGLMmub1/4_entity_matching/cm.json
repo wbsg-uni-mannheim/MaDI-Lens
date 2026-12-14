@@ -1,0 +1,362 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "A+B": 1
+  },
+  "dropped": 3,
+  "final": 1,
+  "items": 1,
+  "outcomes": {
+   "decided": 1
+  },
+  "presence": 0,
+  "unresolved": 0
+ },
+ "dispute": "2 differing items",
+ "document_problems": [
+  {
+   "case": "GBM400, RF and LR variants of M1 evaluated inline, not kept",
+   "from": "A",
+   "problem": "Alternative matchers in evaluation scripts calls 51,52,59,60 differ only in model/parameters within family 3.2; treated as selection with no separate creation record, though developer text says a step in an evaluation script gets a record.",
+   "where": "level 4 section 4 rule 5 / creation paragraph"
+  },
+  {
+   "case": "M2 clustering never changed; I recorded only the earlier changed M1 version.",
+   "from": "B",
+   "problem": "Unclear whether a final unchanged step gets a creation record in addition to final_methods.",
+   "where": "Level 4, creation process paragraph (phase file 4_entity_matching.md)"
+  },
+  {
+   "case": "C1 cites matching.py and features.py ranges approximately.",
+   "from": "B",
+   "problem": "Line ranges of the dropped 18-feature version are not preserved; final files show the 24-feature version.",
+   "where": "Final files / creation record where field"
+  },
+  {
+   "case": "Chose call 55 as the first feature-list change.",
+   "from": "B",
+   "problem": "Feature additions span calls 55-58; the single call ending the version is not explicit.",
+   "where": "Level 4, creation record fate call"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "c_only",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains a RandomForestClassifier on 18 pairwise features using active-learning labels and evaluates P/R/F1 across thresholds on the validation split.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 60,
+     "kind": "replaced",
+     "what": "Added 6 features (year_eq, year_dist, year_missing, track_fuzzy, track_fuzzy_contain, artist_abbrev) in work/features.py",
+     "why": "features"
+    },
+    "file": "",
+    "function": [],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "n_estimators=500 at call 51 and 600 at call 59 (with min_samples_leaf=3) on the 18-feature pair_features.npz (written at call 20, run at call 21). Call 59's features.py edit crashed before overwriting pair_features.npz.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     51,
+     59
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:16-143, call 51 inline script (rf)",
+    "written_call": 51,
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 3,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 stop words (the, a, an, and, of) in toks() and 18 pairwise similarity features for RandomForestClassifier (3 calling toks())"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  },
+  {
+   "group": "CM-L1",
+   "how": "c_only",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains a LogisticRegression classifier on 18 pairwise features using active-learning labels and evaluates P/R/F1 across thresholds on the validation split.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 51,
+     "kind": "dropped",
+     "what": "Not carried forward after validation F1 comparison at call 51 (F1 0.524 vs GBDT 0.586)",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Evaluated on the 18-feature pair_features.npz (written at call 20, run at call 21) alongside GBDT and RF; achieved max val F1 0.524 at threshold 0.2 and was not run again.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     51
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:16-143, call 51 inline script (lr)",
+    "written_call": 51,
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 3,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 stop words (the, a, an, and, of) in toks() and 18 pairwise similarity features for LogisticRegression (3 calling toks())"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  },
+  {
+   "group": "CM-L1",
+   "how": "c_only",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains a RandomForestClassifier on 24 pairwise features using active-learning labels and evaluates P/R/F1 across thresholds on the validation split.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 63,
+     "kind": "dropped",
+     "what": "Dropped after 24-feature validation comparison selected GBDT (F1 0.655 vs RF 0.643)",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Evaluated on the updated 24-feature pair_features.npz written and run at call 60; call 60 background output completed at call 63 with max val F1 0.643 vs 0.655 for GBDT.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     60
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:16-188, call 60 inline script (rf)",
+    "written_call": 60,
+    "written_content": {
+     "features": 24,
+     "features_naming_values": 3,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 stop words (the, a, an, and, of) in toks() and 24 pairwise similarity features for RandomForestClassifier (3 calling toks())"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "artist",
+      "duration",
+      "genre",
+      "label",
+      "name",
+      "release-country",
+      "release-date",
+      "tracks"
+     ],
+     "family": "3.2",
+     "fate": [
+      "replaced",
+      55
+     ],
+     "features": 18,
+     "features_naming_values": 3,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P3",
+     "r7_kind": "rows_and_features",
+     "residual_nearest": null,
+     "rows": 5,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "artist",
+      "duration",
+      "genre",
+      "label",
+      "name",
+      "release-country",
+      "release-date",
+      "tracks"
+     ],
+     "does": "Gradient boosting over 18 pair features trained on harness labels, threshold tuned on validation split",
+     "family": "3.2",
+     "fate": {
+      "by": "M1",
+      "call": 55,
+      "kind": "replaced"
+     },
+     "file": "work/features.py",
+     "function": [
+      "features.main",
+      "matching.main"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Label-parse fix call 36, index fix call 39 and labels_final preference call 49 changed no family/tests/features. Draft matching.py call 29 never ran. Alternative GBM/RF/LR runs calls 51,52,59,60 are selection/parameter variants of same 3.2 step, no separate record.",
+     "paradigm": 3,
+     "paradigm_class": "P3",
+     "residual": null,
+     "run_calls": [
+      21,
+      35,
+      37,
+      40,
+      47,
+      50
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "['work/features.py:16-188', 'work/matching.py:174-237']",
+     "written_call": 30,
+     "written_content": {
+      "features": 18,
+      "features_naming_values": 3,
+      "models_tested": [],
+      "rows": 5,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "18 pair similarities; stop words the/a/an/and/of removed in token features"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C1",
+     "B": "C1",
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C1",
+   "C": "C1",
+   "fid": "CM1",
+   "key": "fate",
+   "list": "creation_methods",
+   "overlap": 0.375,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "4_entity_matching",
+ "run": "GGLMmub1",
+ "schema": "madilens-method-vote",
+ "sided": {},
+ "unit": "GGLMmub1/4_entity_matching",
+ "unresolved": []
+}

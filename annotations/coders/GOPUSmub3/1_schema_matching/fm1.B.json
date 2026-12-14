@@ -1,0 +1,132 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "For MAP, we counted 21 table rows and did not count source/target column names separately.",
+    "problem": "R7 says a column map keeps all its rows, but also says dataset-description column names and target-schema attribute names are parameters; it does not state whether those names should also be counted as typed terms in addition to rows.",
+    "where": "R7 [master 837]; schema-matching family 1.1"
+   },
+   {
+    "case": "We recorded one final schema-matching step for the MAP table applied by sm_mapping.py, with normalize.py use noted as the same decision carried out.",
+    "problem": "Level 4 has no schema-matching section, and R1 does not explicitly say whether a mapping table used both to write sm_mapping.csv and to translate source tables in normalize.py is one final step or two.",
+    "where": "Level 4 for schema matching; R1 [master 825]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 9,
+      "to": 9
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "id",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Applies typed source-column-to-target-attribute map to emit all correspondences.",
+    "family": "1.1",
+    "function": [
+     "MAP"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "The same MAP also drives normalize.py column translation; treated as carrying out the same mapping decision, not a second schema-matching step. COUNTRY and GENRE tables are normalization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/sm_mapping.py:4",
+       "why": "if t != 'record_id' is a branch on attribute names/output formatting; level 4 says branches on attribute names are no tests."
+      },
+      {
+       "line": "work/scripts/normalize.py:6-12",
+       "why": "Target attribute names are copied from the target schema; R7 makes them parameters, while the column map rows are counted."
+      },
+      {
+       "line": "work/scripts/normalize.py:6-12",
+       "why": "Source column names are column names listed in dataset descriptions; R7 makes schema-matching description terms parameters, not separate typed terms here."
+      },
+      {
+       "line": "work/scripts/sm_mapping.py:4-5",
+       "why": "The target label 'target' and score 1.0 are values the code writes; R7 does not count what the code only writes."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:6-12",
+       "n": 21,
+       "what": "MAP rows: 21 source-column to target-attribute correspondences across three sources."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 6,
+      "to": 12
+     },
+     {
+      "file": "work/scripts/sm_mapping.py",
+      "from": 3,
+      "to": 5
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 21,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed column map with 21 rows; no tests or model features."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "1. Schema matching",
+  "unit": "GOPUSmub3/1_schema_matching"
+ },
+ "cache_key": "0a1764bad83a70791f931047dc71769b92d486d185f5b80dfd6bbfd620558a2c",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "46635114fadd32bc2091b5ed29f57d9c7eb0ba7ca6cb7557a313d1e6778b85cc",
+  "phase_file": "5b08949a58d5e6248e9d36f7740065bc5e0b0cec8a94426bf2785b4ed68fb825",
+  "prefix": "44d37610894098bc124454970e9b1d014344239b1d8fb1d2315cdff4dd2742bd",
+  "request": "bacb261387aa8bdf672b1d9bb454f740a2035928df7e60442914cf55948251b9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "719182a74cd41845b78d767f71502402f22227c5e8544ebf763467569943db40",
+  "view": "d01c7be5a2edf59f33554866bcc8d188b118cf6da9db3d781afbd3be09d37df2"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "1_schema_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

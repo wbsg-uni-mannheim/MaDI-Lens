@@ -1,0 +1,479 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "first level (distinct-source count) is this record",
+      "kind": "sort_level",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "value after another tie-break is no step",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "written source priority is this record",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:212,218",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "value after another tie-break is no step",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "kept 3 priority rows",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "record-count vote is this record",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "value after another tie-break is no step",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:218",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "genres branch is this record",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:226-233",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "generic overflow removal and cap are part of the set-combination decision",
+      "kind": "second_purpose",
+      "lines": "work/pipeline.py:230-232",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "kept 11 generic genre terms; they are not whole task taxonomy entries",
+    "tests_fix": "kept one branch test; len>10 cap is parameter"
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Record-count vote after source order is recorded as separate M3 from distinct-source vote M1.",
+    "problem": "Does not state whether same-family stages separated by another family in a sort-key cascade are one record or separate.",
+    "where": "D5 [master 905]"
+   },
+   {
+    "case": "Counted 11 generic genre terms in M4 because they are not whole taxonomy entries.",
+    "problem": "Ambiguous whether genre overflow terms that are parts of taxonomy entries count as typed terms or task-given parameters.",
+    "where": "R7 [master 837]"
+   },
+   {
+    "case": "Kept parent expansion inside M4 as part of 1.9 set combination.",
+    "problem": "No explicit family for taxonomy-parent expansion inside a genre union.",
+    "where": "Level 4 section 5 rule 1 [level 4 358]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Vote scalar value by number of distinct sources holding it.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "First sort level; clustering/platform constraints are entity matching. id and genres handled elsewhere.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:216",
+       "why": "dropping empty values is part of the vote key, not a test"
+      },
+      {
+       "line": "work/pipeline.py:217",
+       "why": "empty-result guard is a fallback trigger, not a test"
+      },
+      {
+       "line": "work/pipeline.py:218",
+       "why": "source-order, record-count and lexical levels are separate records or no step"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Break distinct-source vote ties by written source priority Metacritic, sales, DBpedia.",
+    "family": "1.2",
+    "from": [
+     "M1",
+     "M2"
+    ],
+    "function": [
+     "priority",
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Priority is written trust/rank. Order can tie because clusters may hold multiple same-source records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:212",
+       "why": "source names alone are not typed terms; the rank table rows count"
+      },
+      {
+       "line": "work/pipeline.py:218",
+       "why": "priority lookup is a method level, not a test"
+      },
+      {
+       "line": "work/pipeline.py:218",
+       "why": "record-count and lexical levels are separate/no step"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:212",
+       "n": 3,
+       "what": "source priority ranks metacritic 0, sales 1, dbpedia 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 212,
+      "to": 212
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row written source priority table"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Break source-priority ties by number of member records holding the value.",
+    "family": "1.3",
+    "from": [
+     "M1",
+     "M2",
+     "M3"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Second vote stage after source order; same family but separated by 1.2, recorded as cascade stage.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:218",
+       "why": "record count is this vote step; final lexical value after another tie-break is no step"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Fuse genres by set union plus taxonomy parents, remove generic overflow, cap at 10.",
+    "family": "1.9",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Genres only; parent expansion and cap stay in set combination. Provenance ids are carry-out, no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:226",
+       "why": "branch on attribute names selects the genres resolver, no test"
+      },
+      {
+       "line": "work/pipeline.py:229",
+       "why": "PARENTS is computed from task taxonomy, not typed rows in fusion code"
+      },
+      {
+       "line": "work/pipeline.py:231",
+       "why": "len(vals)>10 is a schema cap parameter; generic membership is the counted branch"
+      },
+      {
+       "line": "work/pipeline.py:232",
+       "why": "cap 10 is target-schema maxItems parameter"
+      },
+      {
+       "line": "work/pipeline.py:233",
+       "why": "empty-list guard is no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:230",
+       "n": 11,
+       "what": "generic genre terms removed when list exceeds 10"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:231",
+       "names_values": true,
+       "what": "remove a generic genre term when the list exceeds 10"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 226,
+      "to": 233
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "11-term generic genre list and one overflow removal test"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GSOLgab1/5_data_fusion"
+ },
+ "cache_key": "d40cdcd0b768fcabb78b869dbdae4f7a604bf90a21f3efe2149908f8744e21e7",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "08a03d2b963abf1b451b80e2c52c7c4f194122fe88d7394f5358fc8f897c7a9a",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "e14756164fc4dd919afb1935b9e1590fad744daa9bf77a7dd97f224ee9c4ea8d",
+  "request": "9e8588dea9f8c8220c0731d4697d84e19afa714258d0035665582931e5d0dd76",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "314249224bb29255ea09ce9480bff5701924f0c91567f70d1e518bb8f4a13d44",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,349 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I coded only build_candidates passes as blocking steps and did not count alias-construction terms such as ' com' in blocking records.",
+    "problem": "The phase file does not say how to split shared alias construction in load_normalized among several blocking passes when it also feeds entity matching.",
+    "where": "B3; level 4 section 3, rule 1"
+   },
+   {
+    "case": "I split them into separate 1.2 records because they use different key functions.",
+    "problem": "It is not explicit whether exact compact alias blocks and acronym-to-alias links are one lexical pass or separate key passes.",
+    "where": "level 4 section 3, rule 1; B5"
+   },
+   {
+    "case": "I chose 1.2 because the pass uses the whole alias as one key rather than cutting the value into many keys.",
+    "problem": "Whole compact alias keys could be read either as key-based blocking or as token-based blocking.",
+    "where": "families 1.2 and 1.4"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Bidirectional top-12 TF-IDF character-n-gram cosine neighbors per source pair, keeping distance below 0.94.",
+    "family": "1.7",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Source is scikit-learn because NearestNeighbors.kneighbors returns the top k; the cutoff is checked after the call (B1, level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:166",
+       "why": "TF-IDF analyzer and n-gram options are parameters (R7)."
+      },
+      {
+       "line": "work/pipeline.py:172",
+       "why": "n_neighbors 12 is a k parameter (R7)."
+      },
+      {
+       "line": "work/pipeline.py:177",
+       "why": "distance threshold 0.94 is a similarity threshold parameter (R7)."
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "cross-source mask gets no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scikit-learn"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 165,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Shared alias words outside a stop list form token blocks; blocks larger than 100 are skipped.",
+    "family": "1.4",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "The stop words are typed terms because the pass leaves them out (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:185",
+       "why": "len(w)>2 is key-form/minimum length, a parameter (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:189",
+       "why": "block-size cap 100 is a written cap, a parameter (B4)."
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "cross-source mask gets no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:180",
+       "n": 22,
+       "what": "stop words omitted from alias token index"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 180,
+      "to": 185
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 188,
+      "to": 192
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 22,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "stop word list"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Exact compact alias keys block records sharing an alias; blocks larger than 100 are skipped.",
+    "family": "1.2",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Whole compact alias equality is key-based blocking (1.2), not token cutting.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:183",
+       "why": "removing spaces is a separator operation, not a typed term (R7)."
+      },
+      {
+       "line": "work/pipeline.py:189",
+       "why": "block-size cap 100 is a written cap, a parameter (B4)."
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "cross-source mask gets no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 183,
+      "to": 183
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 188,
+      "to": 192
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Compact alias keys are linked to acronym keys of other aliases, with alias length 3 to 8.",
+    "family": "1.2",
+    "function": [
+     "acronym",
+     "build_candidates"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Acronym-to-expanded alias matching is an alternative-name key pass (1.2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:187",
+       "why": "len(ac)>=3 is key-form/minimum length, a parameter (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:194",
+       "why": "len(k) bounds are a written cap/key-form filter, not a test (B4, level 4)."
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "cross-source mask gets no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:159",
+       "n": 7,
+       "what": "words omitted when forming acronyms"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 158,
+      "to": 159
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 183,
+      "to": 183
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 187
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 193,
+      "to": 196
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "acronym stop words"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DSOLcob1/3_blocking"
+ },
+ "cache_key": "9388b5ab08c8eb81a6f0af341a47c365d3c793f584c582bd4496d7bbe69d6562",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "d0233fdcb74eb8d73dd7a01fefd4985e297be135a3ee364227e856761357f698",
+  "request": "107f190f88d291241675bcab8a73d35e52467a35c94be7c8c82499591d7fe397",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "61ca9b009eb356456228081e02284d1867cd75b9908e555ab32fb18662b900e7",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

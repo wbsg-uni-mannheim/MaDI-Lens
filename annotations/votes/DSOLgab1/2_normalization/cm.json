@@ -1,0 +1,339 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "A+B": 1
+  },
+  "dropped": 3,
+  "final": 1,
+  "items": 1,
+  "outcomes": {
+   "decided": 1
+  },
+  "presence": 1,
+  "unresolved": 0
+ },
+ "dispute": "1 differing items",
+ "document_problems": [
+  {
+   "case": "Call 75 added two series re.sub operations; I recorded C1 as a branch change (why tests), while call 74 company term addition and call 30 alias row change were treated as notes.",
+   "from": "B",
+   "problem": "Unclear whether added sequential regex cleanup statements are branch changes (record) or typed-term/parameter changes (note).",
+   "where": "level 4 creation process, section 2 rule 1; master lines 859-876 cited as level 4 rule 9"
+  },
+  {
+   "case": "M4 encode_genres was added at call 33 and M7 developer validation at call 31; I gave no creation records because those steps did not change after introduction.",
+   "from": "B",
+   "problem": "Unclear whether newly introduced normalization steps that never later changed need creation records.",
+   "where": "level 4 creation process, section 2 rule 1"
+  }
+ ],
+ "dropped": [
+  {
+   "gate_split": [
+    "B:C1",
+    "C:C1",
+    "C:C2",
+    "C:C3"
+   ],
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "criticscore",
+     "esrb",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Empty releaseYear, scores and ESRB outside schema ranges/allowed values",
+    "family": "1.9",
+    "fate": {
+     "by": "M10",
+     "call": 31,
+     "kind": "replaced",
+     "what": "added DBpedia developer-is-platform emptying branch",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "normalize (validation branches)"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Schema ranges and ESRB allowed values are parameters, not counted tests.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "normalize releaseYear/criticScore/userScore/ESRB branches in initial pipeline.py",
+    "written_call": 18,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "gate_split": [
+    "A:C1",
+    "A:C2",
+    "B:C1"
+   ],
+   "group": "CM-L2",
+   "how": "c_only",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "genres"
+    ],
+    "does": "Maps genre strings via alias table and keyword rules, adds taxonomy parents, and joins sorted labels.",
+    "family": "1.6",
+    "fate": {
+     "by": "M3",
+     "call": 34,
+     "kind": "replaced",
+     "what": "added encode_genres to remove non-genre descriptors, prioritize taxonomy parents/aliases, and cap genres at 10",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "genre_labels",
+     "normalize"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Written at call 18 and run at call 19. Call 33 defined GENRE_PARENTS, GENRE_DESCRIPTORS, and encode_genres; call 34 switched genre_labels to return encode_genres(output).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:135-255,271-272",
+    "written_call": 18,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 161,
+     "tests": 20,
+     "tests_naming_values": 16,
+     "what": "GENRE_ALIASES table (100 non-taxonomy rows), 2 key-prep/cleanup patterns (4 terms), and 18 parent/compound genre tests (57 non-taxonomy terms)"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  },
+  {
+   "gate_split": [
+    "A:C1",
+    "A:C2",
+    "B:C1"
+   ],
+   "group": "CM-L2",
+   "how": "c_only",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "developer",
+     "publisher"
+    ],
+    "does": "Cleans text and strips trailing DBpedia disambiguator parentheses from developer and publisher.",
+    "family": "1.1",
+    "fate": {
+     "by": "M4",
+     "call": 74,
+     "kind": "replaced",
+     "what": "added 'game developer' to the DBpedia qualifier stripping regex",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "company",
+     "normalize"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Written at call 18 and run at calls 19, 46, and 68 (shifted to lines 269-273, 284-285 after call 33). Call 74 added 'game developer' to the regex.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     46,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:258-262,273-274",
+    "written_call": 18,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Regex test removing 5 parenthetical DBpedia company/developer qualifiers from developer and publisher"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "series"
+     ],
+     "family": "1.1",
+     "fate": [
+      "replaced",
+      75
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 4,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "series"
+     ],
+     "does": "Strip series/franchise disambiguator suffix in parentheses",
+     "family": "1.1",
+     "fate": {
+      "by": "M7",
+      "call": 75,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "normalize (series branch)"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Pattern is form of text normalization; its typed terms count as hard-coded values.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19,
+      46,
+      68
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "normalize series branch in initial pipeline.py",
+     "written_call": 18,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 4,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "series disambiguator pattern terms: video game series, series, franchise, video games"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": "C1",
+     "C": "C3"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C2",
+   "B": "C1",
+   "C": "C3",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "2_normalization",
+ "run": "DSOLgab1",
+ "schema": "madilens-method-vote",
+ "sided": {},
+ "unit": "DSOLgab1/2_normalization",
+ "unresolved": []
+}

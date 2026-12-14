@@ -1,0 +1,572 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     },
+     {
+      "file": "work/match.py",
+      "from": 166,
+      "to": 168
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Score candidate pairs with weighted ensemble of HistGradientBoosting over 31 features and fine-tuned DeBERTa-v3-large cross-encoder, then threshold at 0.2.",
+    "family": "3.4",
+    "function": [
+     "build",
+     "main",
+     "score"
+    ],
+    "id": "M1",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Dead code in match.py: heuristic() (lines 10-14, 27) never runs because matcher.pkl exists. Training code in train.py and ce.py sits outside rebuild.sh; report.md states HGB + DeBERTa-v3-large (0.8*CE + 0.2*GBM, thr 0.2) is cached in matcher.pkl.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "brand",
+        "description",
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/features.py:81",
+       "names_values": false,
+       "what": "cosine similarity of pre-trained record embeddings"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:82",
+       "names_values": false,
+       "what": "word TF-IDF cosine similarity on title"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:83",
+       "names_values": false,
+       "what": "rapidfuzz token_set_ratio on lowercased title"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:84",
+       "names_values": false,
+       "what": "rapidfuzz token_sort_ratio on lowercased title"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:86",
+       "names_values": false,
+       "what": "Jaccard similarity of alphanumeric title tokens"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:88",
+       "names_values": false,
+       "what": "Jaccard similarity of numeric tokens in title"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:89",
+       "names_values": false,
+       "what": "symmetric difference count of numeric tokens in title"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:91",
+       "names_values": true,
+       "what": "symmetric difference count of VARIANT keywords in title"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/features.py:93",
+       "names_values": false,
+       "what": "count of shared alphanumeric code_tokens"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/features.py:94",
+       "names_values": false,
+       "what": "indicator of non-empty disjoint code_tokens"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/features.py:96",
+       "names_values": false,
+       "what": "exact equality of normalized model_number (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/features.py:97",
+       "names_values": false,
+       "what": "count of each normalized model_number found in partner title"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/features.py:99",
+       "names_values": false,
+       "what": "exact equality of normalized model (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/features.py:100",
+       "names_values": false,
+       "what": "rapidfuzz ratio of normalized model (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/features.py:101",
+       "names_values": false,
+       "what": "case-insensitive equality of brand"
+      },
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/features.py:102",
+       "names_values": false,
+       "what": "case-insensitive equality of product_type"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/features.py:103",
+       "names_values": false,
+       "what": "relative difference of storage_gb"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/features.py:104",
+       "names_values": false,
+       "what": "relative difference of vram_gb"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s"
+       ],
+       "line": "work/features.py:105",
+       "names_values": false,
+       "what": "relative difference of read_speed_mb_s"
+      },
+      {
+       "attributes": [
+        "write_speed_mb_s"
+       ],
+       "line": "work/features.py:106",
+       "names_values": false,
+       "what": "relative difference of write_speed_mb_s"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/features.py:107",
+       "names_values": false,
+       "what": "case-insensitive equality of chipset_name"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/features.py:108",
+       "names_values": false,
+       "what": "case-insensitive equality of memory_type"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/features.py:109",
+       "names_values": false,
+       "what": "case-insensitive equality of interface_type"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/features.py:110",
+       "names_values": false,
+       "what": "case-insensitive equality of form_factor"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/features.py:111",
+       "names_values": false,
+       "what": "case-insensitive equality of bus_type"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/features.py:112",
+       "names_values": false,
+       "what": "case-insensitive equality of storage_connection_type"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:113",
+       "names_values": true,
+       "what": "GPU model token set agreement from title"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/features.py:114",
+       "names_values": false,
+       "what": "relative difference of RPM extracted from title and description"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:115",
+       "names_values": true,
+       "what": "relative difference of cache size extracted from title"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:116",
+       "names_values": false,
+       "what": "relative difference of capacity extracted from title via caps_in"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/features.py:117",
+       "names_values": false,
+       "what": "word TF-IDF cosine similarity on title plus description"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/features.py:10",
+       "why": "nvme, sata, sas, external in VARIANT are terms given in target_schema.json (R7 parameter)"
+      },
+      {
+       "line": "work/features.py:25,29,59,96,99,100",
+       "why": "missing-value guards (level 4: test whether a value is empty is no test)"
+      },
+      {
+       "line": "work/features.py:44",
+       "why": "rpm and k in rpm() are unit/scale symbols (R7 general facts) and v < 100 compares a quantity with a number (R7 parameter)"
+      },
+      {
+       "line": "work/features.py:50",
+       "why": "mb in cache() is a unit symbol (R7 general fact)"
+      },
+      {
+       "line": "work/blocking.py:24",
+       "why": "gb, tb, mb, mhz, rpm, gbps, mbs in code_tokens() are unit symbols (R7 general facts) and len(t2) >= 6 is extraction form (level 4)"
+      },
+      {
+       "line": "work/normalize.py:75",
+       "why": "TB, GB, TO, GO in caps_in() are unit symbols (R7 general facts)"
+      },
+      {
+       "line": "work/match.py:10-14,27",
+       "why": "heuristic() and fallback return are dead code because matcher.pkl exists (level 4 rule 5)"
+      },
+      {
+       "line": "work/match.py:25",
+       "why": "linear combination w*c + (1-w)*p is the ensemble combining rule (R7: belongs to family, no test)"
+      },
+      {
+       "line": "work/match.py:168",
+       "why": "cand.score >= thr is the threshold parameter of the matcher (R7 parameter)"
+      },
+      {
+       "line": "work/ce.py:16-24",
+       "why": "serialized record text read as it stands by cross-encoder is a parameter (R7)"
+      },
+      {
+       "line": "work/ce.py:33",
+       "why": "1, TRUE, 1.0 parse label CSV values, not record attributes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:9-11",
+       "n": 38,
+       "what": "VARIANT product/variant keywords (38 counted of 42: super, ti, xt, oc, pro, evo, plus, qvo, max, mini, lite, gaming, ultra, portable, nas, red, blue, black, green, purple, gold, dual, strix, tuf, windforce, ventus, aorus, eagle, twin, phoenix, amp, xc, ftw3, ftw, sc, hybrid, low, profile)"
+      },
+      {
+       "lines": "work/features.py:32",
+       "n": 11,
+       "what": "GPU_RE family and suffix terms (rtx, gtx, gt, rx, wx, quadro, vega, ti, super, xt, s)"
+      },
+      {
+       "lines": "work/features.py:38",
+       "n": 1,
+       "what": "GPU suffix rewrite condition (s)"
+      },
+      {
+       "lines": "work/features.py:50",
+       "n": 2,
+       "what": "cache regex terms (cache, buffer)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/match.py",
+      "from": 16,
+      "to": 26
+     },
+     {
+      "file": "work/features.py",
+      "from": 8,
+      "to": 119
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 19,
+      "to": 28
+     },
+     {
+      "file": "work/train.py",
+      "from": 14,
+      "to": 80
+     },
+     {
+      "file": "work/ce.py",
+      "from": 9,
+      "to": 81
+     }
+    ],
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 3,
+     "models_tested": [],
+     "rows": 52,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 similarity features (including 52 typed terms for variant keywords, GPU regex/suffix, and cache/buffer) plus serialized text for DeBERTa-v3-large; weighted blend (0.8 CE + 0.2 HGB) at threshold 0.2."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/match.py",
+      "from": 175,
+      "to": 181
+     },
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "brand",
+     "color",
+     "title"
+    ],
+    "does": "Merge clusters in descending score order if cross-source mean score >= 0.3 and no member colors conflict.",
+    "family": "4.5",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Dead code in match.py: cluster() (29-48), assign_clusters() (54-95), VETO=0.0 (152), ATTR_VETO&2 model_number core check (117-122, 131). Note line 116 WD black check reads title after line 111 already stripped matched color words.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/match.py:117-122",
+       "why": "model_number core extraction and suffix regex (wesn|wes|ww|eu|am|wrty) are computed in signature() but never used because default ATTR_VETO=1 (level 4 rule 5)"
+      },
+      {
+       "line": "work/match.py:131",
+       "why": "model_number core conflict branch (ATTR_VETO & 2) never runs under default ATTR_VETO=1 (level 4 rule 5)"
+      },
+      {
+       "line": "work/match.py:152",
+       "why": "VETO > 0 pair floor test never runs under default VETO=0.0 (level 4 rule 5)"
+      },
+      {
+       "line": "work/match.py:156",
+       "why": "tot / n >= AVG_MIN is the average-linkage similarity threshold (R7 parameter, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/match.py:102",
+       "n": 18,
+       "what": "COLORS list (rose gold, black, red, blue, orange, gold, white, silver, grey, gray, purple, yellow, green, pink, titan, indigo, cobalt, colbolt)"
+      },
+      {
+       "lines": "work/match.py:111",
+       "n": 2,
+       "what": "color spelling rewrite dict applied to title (gray -> grey, colbolt -> cobalt)"
+      },
+      {
+       "lines": "work/match.py:115",
+       "n": 2,
+       "what": "color spelling rewrite dict applied to color attribute (gray -> grey, colbolt -> cobalt)"
+      },
+      {
+       "lines": "work/match.py:116",
+       "n": 2,
+       "what": "WD Black product-line exception terms (wd, black)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "brand",
+        "color",
+        "title"
+       ],
+       "line": "work/match.py:130",
+       "names_values": true,
+       "what": "merge veto when two clusters have non-empty disjoint extracted color sets (ATTR_VETO & 1)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/match.py",
+      "from": 97,
+      "to": 160
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 24,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "18 color terms, 2x2 color alias dict rows, 2 WD Black exception terms, and 1 color-conflict merge veto test."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GOPUSprb1/4_entity_matching"
+ },
+ "cache_key": "9df9f041d50a9d8c6f212807b6ee1096cec88754c78bfd2729e269a6f7c3698d",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "4c48de2a46e12f4a2a4e6efb554b4348d9cbb8673c64fd8937833433bf8ea9f8",
+  "request": "d830575f25c415c8819691c2250eec53e2d2bdf7f6ff2348d1aa368791cbed27",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "59ff69776b98422716e83887f305d421981e9efb705f8d05ace457902259993d",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,165 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {},
+  "dropped": 2,
+  "final": 0,
+  "items": 0,
+  "outcomes": {},
+  "presence": 2,
+  "unresolved": 0
+ },
+ "dispute": "2 differing items",
+ "document_problems": [
+  {
+   "case": "Initial fuse written at call 16 and run at calls 19, 41 and 68; city order edited at call 89; fusion_rules.json written at call 93 and fuse edited at calls 94-95 to add preferred-record and founder-union steps.",
+   "from": "A",
+   "problem": "No earlier fusion version changed family, source, tests or model features: call 89 changed only the written city source order (a parameter), and calls 93-95 added the separate final steps M1 and M3 rather than rewriting M2's source-preference decision, so no creation record is created for M2.",
+   "where": "level 4 section 5 rule 1; D5"
+  },
+  {
+   "case": "In calls 19, 41, and 68 (code from call 16), the 1.1 record_id tie-break (M3) was the first tie-break for all 8 attributes including founded and keypeople. Adding M1 (1.12 preferred_records) at call 95 for founded and keypeople pushed record_id to the second tie-break for those two attributes (no longer a step under D5) without changing M3's own code, family, source, tests, or features; M2's city ",
+   "from": "C",
+   "problem": "The rules create a creation record only when a step is dropped or changes in family, method source, tests, or model features; no rule or fate.why code covers an unchanged tie-break step losing attributes when a new higher-precedence step is inserted ahead of it in the same sort key.",
+   "where": "level 4 creation process (level 4 9) and fate.why"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Choose first candidate by written per-attribute source priority.",
+    "family": "1.2",
+    "fate": {
+     "by": "M2",
+     "call": 95,
+     "kind": "replaced",
+     "what": "Sort key gained preferred-record override level; city priority row changed earlier at call 89.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "fuse",
+     "priorities"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Initial table also had id row; output id gets no record. Call 89 row change alone would be no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:262-271,278",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Source priority table for eight target attributes; city first FullContact."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "city",
+     "country",
+     "name"
+    ],
+    "does": "Break source-priority ties by record_id.",
+    "family": "1.1",
+    "fate": {
+     "by": "M3",
+     "call": 95,
+     "kind": "replaced",
+     "what": "Preferred-record level was added before source order and record_id in the same sort key.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "fuse",
+     "record_id tie-break"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Initial code applied record_id to all non-id attributes; final M3 lists attributes where it decides.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:278",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  }
+ ],
+ "items": {},
+ "list_id": "cm",
+ "matching": [],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "5_data_fusion",
+ "run": "DSOLcob1",
+ "schema": "madilens-method-vote",
+ "sided": {},
+ "unit": "DSOLcob1/5_data_fusion",
+ "unresolved": []
+}

@@ -1,0 +1,27 @@
+OVR = {
+ # forbes
+ 'Diversified Insurance':'Insurance','Investment Services':'Capital Markets','Department Stores':'Broadline Retail',
+ 'Printing & Publishing':'Media','Diversified Utilities':'Multi-Utilities','Household Appliances':'Household Durables',
+ 'Internet & Catalog Retail':'Broadline Retail','Rental & Leasing':'Trading Companies & Distributors','Trucking':'Ground Transportation',
+ 'Furniture & Fixtures':'Household Durables',
+ # dbpedia
+ 'Automotive industry':'Automobiles','Retail':'Broadline Retail','Video game industry':'Entertainment','Video game':'Entertainment',
+ 'Mobile game':'Entertainment','PC game':'Entertainment','Interactive entertainment':'Entertainment','Animation':'Entertainment',
+ 'Health care':'Health Care Providers & Services','Shipbuilding':'Machinery','Pornography':'Entertainment',
+ 'Internet':'Interactive Media & Services','Firearm':'Leisure Products','Freight transport':'Ground Transportation',
+ 'Public transport':'Ground Transportation','Finance':'Financial Services','Energy':'Oil Gas & Consumable Fuels',
+ 'Energy industry':'Oil Gas & Consumable Fuels','Technology':'IT Services','Watch':'Textiles Apparel & Luxury Goods',
+ 'Watchmaker':'Textiles Apparel & Luxury Goods','Final good':'Household Durables','Fast food':'Hotels Restaurants & Leisure',
+ 'Fast food restaurant':'Hotels Restaurants & Leisure','Mixed martial arts':'Entertainment','Bicycle':'Leisure Products',
+ 'Pottery':'Household Durables','Computer industry':'Technology Hardware Storage & Peripherals','Mail':'Air Freight & Logistics',
+ 'E-commerce':'Broadline Retail','Dairy':'Food Products','Hotel':'Hotels Restaurants & Leisure',
+ 'Mobile phone':'Technology Hardware Storage & Peripherals','Collectable':'Leisure Products',
+ 'Computer':'Technology Hardware Storage & Peripherals','Management consulting':'Professional Services',
+ 'Furniture':'Household Durables','Computer network':'Communications Equipment','Computer security':'Software',
+ 'Musical instrument':'Leisure Products','Internet security':'Software','Digital media':'Media',
+ 'Travel':'Hotels Restaurants & Leisure','Institutional investor':'Capital Markets','Private equity':'Capital Markets',
+ 'Production company':'Entertainment','Customer relationship management':'Software',
+ '3D printing':'Technology Hardware Storage & Peripherals','Software as a service':'Software','Multimedia':'Media',
+ 'Mass Media Inc.':'Media','HVAC':'Building Products','Network management':'Software','Cinema of China':'Entertainment',
+ 'Consumer electronics':'Household Durables','Arms industry':'Aerospace & Defense','Military':'Aerospace & Defense',
+}

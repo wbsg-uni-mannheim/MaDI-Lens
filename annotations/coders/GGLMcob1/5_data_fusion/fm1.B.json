@@ -1,0 +1,360 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "PRIORITY rows counted only in M3 and M4, not in the M2 vote stage.",
+    "problem": "No single rule says whether a per-attribute source-order table is counted in every cascade stage that reads it or only in the stage where it decides.",
+    "where": "R7 [master 837]; level 4 section 5 rules 1 and 5"
+   },
+   {
+    "case": "Fallback at stage4:92 not counted; listed in not_counted for M3 and M4.",
+    "problem": "Unclear whether the unreachable fallback pri = list(PRIORITY) should contribute hard-coded values.",
+    "where": "R7 [master 837] typed entry counts whether or not a value can meet it"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 166,
+      "to": 166
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Union members' keypeople lists, casefold-dedup, keep first spelling.",
+    "family": "1.9",
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "No source priority; representative by record-id order stays in the 1.9 step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:15",
+       "why": "TARGET_COLS attribute names are copied from the target schema, parameters (R7)"
+      },
+      {
+       "line": "work/stage4_fuse.py:78",
+       "why": "branch on attribute name, choice of method (R7 no test)"
+      },
+      {
+       "line": "work/stage4_fuse.py:81",
+       "why": "sorted member order chooses representative, part of 1.9 (level 4)"
+      },
+      {
+       "line": "work/stage4_fuse.py:84",
+       "why": "casefold dedup key is part of set combination (level 4 1.9)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 78,
+      "to": 88
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 166,
+      "to": 166
+     }
+    ],
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "industry"
+    ],
+    "does": "Majority vote over exact normalized values for categorical attributes.",
+    "family": "1.3",
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Source-order tie-break is separate M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:15",
+       "why": "TARGET_COLS attribute names are copied from the target schema, parameters (R7)"
+      },
+      {
+       "line": "work/stage4_fuse.py:100",
+       "why": "branch on attribute names, choice of method (R7 no test)"
+      },
+      {
+       "line": "work/stage4_fuse.py:107",
+       "why": "empty-value guard, not a test (R7)"
+      },
+      {
+       "line": "work/stage4_fuse.py:113",
+       "why": "empty votes guard/default, not a test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 101,
+      "to": 109
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 166,
+      "to": 166
+     }
+    ],
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "industry"
+    ],
+    "does": "Tie-break vote by written source priority.",
+    "family": "1.2",
+    "function": [
+     "PRIORITY",
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "One-record-per-source cluster constraint stage4:52-53 is entity matching, not fusion.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:17-23",
+       "why": "source names are not typed terms; only table rows count (R7)"
+      },
+      {
+       "line": "work/stage4_fuse.py:92",
+       "why": "PRIORITY.get fallback list not reached for target attributes"
+      },
+      {
+       "line": "work/stage4_fuse.py:112",
+       "why": "max key is the tie-break rule, not a test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/stage4_fuse.py:17-23",
+       "n": 4,
+       "what": "PRIORITY rows for founded, country, city, industry source orders"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 17,
+      "to": 23
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 92,
+      "to": 92
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 110,
+      "to": 112
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIORITY rows for four categorical attributes"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 166,
+      "to": 166
+     }
+    ],
+    "attributes": [
+     "assets",
+     "name",
+     "revenue"
+    ],
+    "does": "Choose first non-empty candidate in written source-priority order.",
+    "family": "1.2",
+    "function": [
+     "PRIORITY",
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "id source priority stage4:90-91 excluded as output id.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:17-23",
+       "why": "source names are not typed terms; only table rows count (R7)"
+      },
+      {
+       "line": "work/stage4_fuse.py:90-91",
+       "why": "output id source order, no record (level 4 rule 6)"
+      },
+      {
+       "line": "work/stage4_fuse.py:92",
+       "why": "PRIORITY.get fallback list not reached for target attributes"
+      },
+      {
+       "line": "work/stage4_fuse.py:98",
+       "why": "non-empty guard, not a test (R7)"
+      },
+      {
+       "line": "work/stage4_fuse.py:115",
+       "why": "else branch on attribute names, choice of method (R7 no test)"
+      },
+      {
+       "line": "work/stage4_fuse.py:116",
+       "why": "empty default, not a test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/stage4_fuse.py:17-23",
+       "n": 3,
+       "what": "PRIORITY rows for name, assets, revenue source orders"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 17,
+      "to": 23
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 92,
+      "to": 99
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 115,
+      "to": 116
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIORITY rows for name, assets, revenue"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GGLMcob1/5_data_fusion"
+ },
+ "cache_key": "2badecc6ffe4051b52708174094db8543d7455b8cab57a34ce49daf73c1a4266",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dc762b279e07ac9f7b06a0a876c1c9519e18b6d6c1b597987a6eb2114dc6105",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "18a4fac6bfcdba143c6d7abad08d5ea55c64b173860058c388a8fc6f53bdcd2d",
+  "request": "fcf66a7f0c011fa2d495ed84df76869c78402175e45de09264ee1c886d8d79e1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f95e894b206a6551603b7e330f7f1119b28b576a76af31d991567370bd60592b",
+  "view": "4210edc9806d5c13c822a2f2b1a50d73f2da1f8a471ea81a117c2e2377ca70ad"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

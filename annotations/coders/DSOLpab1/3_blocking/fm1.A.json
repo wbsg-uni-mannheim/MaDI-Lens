@@ -1,0 +1,478 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M7 TF-IDF top-k pass in work/pipeline.py:152",
+    "problem": "sp_matmul_topn not explicitly listed; classified as library search returning top k like retrieve/kneighbors, not author numpy argsort.",
+    "where": "Level 4 section 3 rule 4, B1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Blocks records with equal compact normalized title, capped at 200 per block.",
+    "family": "1.2",
+    "function": [
+     "blocking",
+     "prepare"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Key built in prepare per B3; compact title from words() at lines 47-48.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:140",
+       "why": "written cap 200 stays in its step (B4), not a test"
+      },
+      {
+       "line": "work/pipeline.py:140",
+       "why": "empty-title guard is key form, a parameter (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:128",
+       "why": "cross-source mask is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 92
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 140
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Blocks records sharing first 32 characters of compact title, capped at 100.",
+    "family": "1.2",
+    "function": [
+     "blocking",
+     "prepare"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Prefix key per 1.2; key built in prepare per B3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:141",
+       "why": "written cap 100 stays in its step (B4), not a test"
+      },
+      {
+       "line": "work/pipeline.py:141",
+       "why": "minimum length 32 is key form, a parameter (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 92
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 141
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Blocks records with equal sorted author-surname tuple, capped at 90.",
+    "family": "1.2",
+    "function": [
+     "blocking",
+     "prepare"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Composite surname key per 1.2; surnames built in prepare per B3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:142",
+       "why": "written cap 90 stays in its step (B4), not a test"
+      },
+      {
+       "line": "work/pipeline.py:142",
+       "why": "at-least-two-surnames condition is key form, a parameter (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 92
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 142
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year"
+    ],
+    "does": "Blocks on first-two full author names with year or year+1, capped at 150.",
+    "family": "1.2",
+    "function": [
+     "blocking",
+     "prepare"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Composite author/year key per 1.2; authors and year built in prepare per B3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:143",
+       "why": "written cap 150 stays in its step (B4), not a test"
+      },
+      {
+       "line": "work/pipeline.py:143",
+       "why": "author length and year offsets are key form, parameters (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 92
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 143
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year"
+    ],
+    "does": "Blocks on first-two surname/initial keys with year or year+1, capped at 150.",
+    "family": "1.2",
+    "function": [
+     "blocking",
+     "prepare"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Composite surname/initial/year key per 1.2; built in prepare per B3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:144",
+       "why": "written cap 150 stays in its step (B4), not a test"
+      },
+      {
+       "line": "work/pipeline.py:144",
+       "why": "author length and year offsets are key form, parameters (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 92
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 144
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "journal",
+     "volume"
+    ],
+    "does": "Blocks on journal, volume and nontrivial first page, capped at 60, using learned DBLP venue aliases.",
+    "family": "1.2",
+    "function": [
+     "blocking",
+     "prepare"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Alias table computed by code from exact-title anchors, not typed rows (R7); stays in this step per B3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:145",
+       "why": "written cap 60 stays in its step (B4), not a test"
+      },
+      {
+       "line": "work/pipeline.py:145",
+       "why": "nonempty and first_page != '1' conditions are key form, parameters (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:118",
+       "why": "alias vote thresholds 2 and 0.8 are numbers compared with, parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:99",
+       "why": "venue-kind phrases feed only entity matching, not this blocking key (B3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 92
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 101,
+      "to": 123
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 145
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Bidirectional TF-IDF top-6 title neighbours per source pair at cosine at least 0.12.",
+    "family": "1.7",
+    "function": [
+     "blocking"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "sp_matmul_topn returns top k, so library is source per B1; TfidfVectorizer only builds matrix.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:147",
+       "why": "ngram range, min_df and token pattern are method parameters and key form (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:152",
+       "why": "top_n 6 and threshold 0.12 are the cut of family 1.7, not tests or caps (B4)"
+      },
+      {
+       "line": "work/pipeline.py:151",
+       "why": "both directions and all source pairs stay in the pass (B5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "sparse_dot_topn"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 92
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 158
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DSOLpab1/3_blocking"
+ },
+ "cache_key": "ee290fba3b5596308106296619bbcf2f24e3e35c553dfb8c4589bfcb796efe4d",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3719ecb0a76183348274231847cf41475e020ad6a41a114e9c67927c0e959f87",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "e084bfd161f9a23317aad422f2df7156eb707e209d907135b0d01670ef9e6d12",
+  "request": "d67675cadaa5d71d5106c616778d24652c601468396d0784a02f5e9e1a65a2dd",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "08f7386c250e2a32937426dce4f1bd3a84876d34820522d035a5b170bb9b6898",
+  "view": "d79d8b1d0618f7e173d119a6dc1a3c0ed2c5ca071fd062761ec231378d1128e6"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

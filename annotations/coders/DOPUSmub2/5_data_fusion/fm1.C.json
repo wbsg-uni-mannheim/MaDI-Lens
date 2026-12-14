@@ -1,0 +1,427 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/fusion.py:9-18 (PREF): counted 1 row per (attribute, source) rank (2 for release-date in M2, 3 for duration in M4, and 13 across the 6 attributes in M5).",
+    "problem": "Level 4 states that a table of trust numbers or ranks per source keeps its rows although its keys are source names, but does not state explicitly whether a dict mapping each attribute to an ordered list of source names counts 1 row per attribute entry or 1 row per (attribute, source) rank.",
+    "where": "R7 [master 837], level 4 [level 4 7]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 92,
+      "to": 93
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer a specific calendar date over a YYYY-01-01 year-only placeholder.",
+    "family": "1.5",
+    "function": [
+     "fuse_date",
+     "is_placeholder_date"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "First level of sort key in fuse_date. Lines 69-82 form connected-component clusters from correspondences.csv (entity matching 4.4, no record here).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:27",
+       "why": "level 4 section 5 rule 1: dropping empty values carries out the decision"
+      },
+      {
+       "line": "work/fusion.py:28",
+       "why": "level 4: empty-list guard (if not vals) is no test"
+      },
+      {
+       "line": "work/fusion.py:33",
+       "why": "level 4 section 5 rule 6: provenance support filter is bookkeeping, no record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:22-22",
+       "n": 1,
+       "what": "placeholder date suffix '-01-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/fusion.py:22",
+       "names_values": true,
+       "what": "check whether release-date ends with '-01-01'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 21,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 test and 1 typed term checking for placeholder date suffix '-01-01'"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 92,
+      "to": 93
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Tie-break release-date by source order (musicbrainz before discogs).",
+    "family": "1.2",
+    "function": [
+     "PREF",
+     "fuse_date"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Second level of sort key in fuse_date (tie-break for M1). Cannot tie because matching.py enforces one record per source per cluster and PREF ranks are distinct.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:30",
+       "why": "R7: source names are not typed terms; the ranks are counted in rows"
+      },
+      {
+       "line": "work/fusion.py:32",
+       "why": "D5: first element after non-tying source order is no separate 1.1 step"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:12-12",
+       "n": 2,
+       "what": "source preference ranks for release-date (musicbrainz, discogs)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 12,
+      "to": 12
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 25,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "2 source-preference ranks for release-date (musicbrainz, discogs)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 94,
+      "to": 95
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Pick the duration value supported by the most cluster members within 5 seconds.",
+    "family": "1.13",
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First level of max key in fuse_duration (similarity vote with 5s tolerance).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:37",
+       "why": "level 4 section 5 rule 1: dropping empty values and int parsing carry out the decision"
+      },
+      {
+       "line": "work/fusion.py:38",
+       "why": "level 4: empty-list guard (if not vals) is no test"
+      },
+      {
+       "line": "work/fusion.py:42",
+       "why": "R7/level 4: <= 5 is the tolerance parameter of the 1.13 similarity vote, not a test"
+      },
+      {
+       "line": "work/fusion.py:43",
+       "why": "level 4 section 5 rule 6: provenance support filter is bookkeeping, no record"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 36,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 94,
+      "to": 95
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Tie-break duration by source order (musicbrainz, discogs, lastfm).",
+    "family": "1.2",
+    "function": [
+     "PREF",
+     "fuse_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second level of max key in fuse_duration (tie-break for M3). Cannot tie because matching.py enforces one record per source per cluster and PREF ranks are distinct.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:41",
+       "why": "R7: source names are not typed terms; the ranks are counted in rows"
+      },
+      {
+       "line": "work/fusion.py:42",
+       "why": "D5: first maximum after non-tying source order is no separate 1.1 step"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:17-17",
+       "n": 3,
+       "what": "source preference ranks for duration (musicbrainz, discogs, lastfm)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 17,
+      "to": 17
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 36,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3 source-preference ranks for duration (musicbrainz, discogs, lastfm)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 96,
+      "to": 97
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Select the value from the highest-ranked allowed source in PREF for each attribute.",
+    "family": "1.2",
+    "function": [
+     "PREF",
+     "fuse_pref"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Applies per-attribute source order; label and genre list only discogs (D5: stays 1.2). Cannot tie because matching.py enforces one record per source per cluster.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:47",
+       "why": "level 4 section 5 rule 1: dropping empty values carries out the decision"
+      },
+      {
+       "line": "work/fusion.py:48",
+       "why": "level 4: empty-list guard (if not vals) is no test"
+      },
+      {
+       "line": "work/fusion.py:51",
+       "why": "level 4 section 5 rule 1: filtering to allowed sources in PREF[attr] carries out source preference"
+      },
+      {
+       "line": "work/fusion.py:52",
+       "why": "level 4: empty-list guard (if not vals) is no test"
+      },
+      {
+       "line": "work/fusion.py:56-59",
+       "why": "level 4 section 5 rule 6: branch only computes provenance support, not the fused value"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:10-11",
+       "n": 6,
+       "what": "source preference ranks for name (3) and artist (3)"
+      },
+      {
+       "lines": "work/fusion.py:13-16",
+       "n": 7,
+       "what": "source preference ranks for release-country (2), label (1), genre (1), tracks (3)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 10,
+      "to": 11
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 13,
+      "to": 16
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 46,
+      "to": 60
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "13 source-preference ranks across 6 attributes in PREF"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSmub2/5_data_fusion"
+ },
+ "cache_key": "f9da22c66c9851a203e117c022c22b3388df1f2c446af1df518cea61179ac91d",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "4741fe5f5d1ea111ef1b194e8f246f30e19c22d0897482fb490c387897116dc7",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "a98eba77fa097fbbf2dabd3f9d30f237f9e129c5b7834ebec272ffbe65534847",
+  "request": "88224b8a03a681069df6ab20a5d852a643ed69294b8d55f913ac2e12d581935d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2631b8200f6bfe6fa1ef78d4e9d7e2ddabe0162efe98486c8401f19a93e3c99b",
+  "view": "4a4f31d9b036f28e3d8bf5c60dd34627dd8ef97f790b812c984b6aaad4aa3c9f"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

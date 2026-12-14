@@ -1,0 +1,363 @@
+{
+ "schema_version": 1,
+ "experiment": "products_base_2611-G-SOL-products_base-r1",
+ "run_id": "20261120T142729Z",
+ "created_at": "2026-11-20T14:27:29+00:00",
+ "harness": "agenticdi",
+ "versions": {
+  "agenticdi": "0.1.0",
+  "openhands-sdk": "1.31.0",
+  "pandas": "2.3.3",
+  "numpy": "2.1.3"
+ },
+ "agent_env_versions": {
+  "torch": "2.13.0",
+  "transformers": "4.57.6",
+  "accelerate": "1.14.0",
+  "huggingface-hub": "0.36.2",
+  "ditto-modern": "sha256:9a75e6f1880e6a03"
+ },
+ "pydi_checkout": null,
+ "gold_hash_db_version": "8ae93ebe87353e10",
+ "config": {
+  "task_id": "products_base",
+  "system": "claudecode",
+  "profile": "madilens_campaign",
+  "campaign": {
+   "id": "products_base_2611",
+   "arm": "G-SOL",
+   "replicate": 1,
+   "run_key": "products_base_2611/G-SOL/products_base/r1"
+  },
+  "setting": {
+   "name": "guided",
+   "skills": true,
+   "ml_allowed": true,
+   "gpu": true,
+   "embeddings": true,
+   "skills_dir": "skills_guided",
+   "web": false,
+   "labeling": true,
+   "no_ml_sentence": null
+  },
+  "claude_code_version": "2.1.308 (Claude Code)",
+  "claude_code_binary_sha256": "356733f185fa988e6bf3aa9a555269fdd167982a2e2a80d3c8a78037bb92ad58",
+  "model": "openai/gpt-6.1-sol",
+  "provider": "openrouter",
+  "auth_mode": "api_key",
+  "effort": "medium",
+  "autocompact": "1000000",
+  "context_window": 1050000,
+  "tools": [
+   "Bash",
+   "Read",
+   "Edit",
+   "Write"
+  ],
+  "denied_tools": [
+   "WebSearch",
+   "WebFetch"
+  ],
+  "bundled_skills": "disabled (--disable-slash-commands)",
+  "isolation": "bwrap",
+  "gpu": true,
+  "pydi_available": false,
+  "kit": "minimal",
+  "self_check": "phases-v1, no advice",
+  "agent_openai": "embeddings",
+  "package_installation": "run_local",
+  "guard": {
+   "alert_usd": 30.0,
+   "stop_usd": 100.0,
+   "enforced_by": "metering proxy (estimate from list prices), cli --max-budget-usd as backstop",
+   "cli_budget_usd": 500.0,
+   "cli_budget_scale": 5.0,
+   "wallclock_seconds": 86400,
+   "wedge_seconds": 1800,
+   "exit_reasons": [
+    "completed",
+    "exit_<code>",
+    "error_<subtype>",
+    "wallclock_exhausted",
+    "recording_incomplete",
+    "guard_stop",
+    "wedged"
+   ]
+  },
+  "rebuild_entrypoint": "work/rebuild.sh (required by refs/SUBMISSION_SPEC.md)",
+  "network": {
+   "policy": "own network namespace (bwrap --unshare-net); out only through the harness: loopback proxies (model, embeddings), an egress proxy (CONNECT by host) and a Hub proxy (models only). WebSearch/WebFetch denied; no other host reachable.",
+   "egress_locked": true,
+   "egress_probe": {
+    "blocked": true,
+    "controls_ok": true,
+    "result": "failed_as_intended",
+    "checks": [
+     {
+      "check": "dns_lookup_pypi_org",
+      "result": "gaierror: [Errno -2] Name or service not known",
+      "outcome": "error",
+      "as_intended": true
+     },
+     {
+      "check": "direct_tcp_1.1.1.1_443",
+      "result": "OSError: [Errno 101] Network is unreachable",
+      "outcome": "error",
+      "as_intended": true
+     },
+     {
+      "check": "proxy_connect_example_com",
+      "result": 403,
+      "outcome": "ok",
+      "as_intended": true
+     },
+     {
+      "check": "proxy_connect_github_com",
+      "result": 403,
+      "outcome": "ok",
+      "as_intended": true
+     },
+     {
+      "check": "proxy_connect_webdatacommons_org",
+      "result": 403,
+      "outcome": "ok",
+      "as_intended": true
+     },
+     {
+      "check": "hub_dataset_wdc_products",
+      "result": 403,
+      "outcome": "ok",
+      "as_intended": true
+     },
+     {
+      "check": "control_proxy_connect_pypi_org",
+      "result": 200,
+      "outcome": "ok",
+      "as_intended": true
+     },
+     {
+      "check": "control_hub_model_bert",
+      "result": 200,
+      "outcome": "ok",
+      "as_intended": true
+     },
+     {
+      "check": "control_model_proxy_tcp",
+      "result": null,
+      "outcome": "ok",
+      "as_intended": true
+     }
+    ]
+   },
+   "allow_hosts": [
+    "pypi.org",
+    "files.pythonhosted.org",
+    "cdn-lfs.hf.co",
+    "cdn-lfs-us-1.hf.co",
+    "cdn-lfs-eu-1.hf.co",
+    "cdn-lfs.huggingface.co",
+    "cdn-lfs-us-1.huggingface.co",
+    "cdn-lfs-eu-1.huggingface.co",
+    "xethub.hf.co",
+    "cdn.hf.co"
+   ],
+   "hub": {
+    "endpoint": "HF_ENDPOINT -> huggingface.co",
+    "denied_path_prefixes": [
+     "/datasets/",
+     "/api/datasets",
+     "/spaces/",
+     "/api/spaces",
+     "/api/collections",
+     "/api/papers"
+    ]
+   },
+   "web_blocklist": null,
+   "residuals": [
+    "a model repo or PyPI package could carry data (every Hub path and CONNECT host is logged)"
+   ],
+   "logs": [
+    "network/egress.jsonl",
+    "network/hub.jsonl",
+    "network/egress_probe.json"
+   ]
+  },
+  "labeling": {
+   "service": "committee-guided LLM labeling (ADL active_learning_ml.py, harness-side broker)",
+   "teacher_model": "openrouter/deepseek/deepseek-v4-flash-0731",
+   "entity_definition_version": 1,
+   "label_pool": false,
+   "teacher_cache": false,
+   "caps": {
+    "max_invocations": 12,
+    "max_target_size": 2500,
+    "max_teacher_usd": 15.0,
+    "max_parallel_requests": 3
+   },
+   "client_scripts": {
+    "embed_records.py": "52e11a1812302879064fbaac0be17f5c5812453daa4fa97bc2d8291139ab095b",
+    "eval_self.py": "0f3286dad3d782196b2524e0b58f4e3ea3f4e97fa3ed519004ebd7a0aed342a0",
+    "adl_label.py": "fec9ca4d97f4aa394911020e0fb7c8271f0ac8bd8fd91ce3f88a6c20e897bf12"
+   }
+  },
+  "recording": {
+   "capture": {
+    "spec": "agenticdi-capture-3.0",
+    "store": "git",
+    "hook_route": "command+unix-socket",
+    "roots": [
+     "workspace",
+     "tmp",
+     "home"
+    ],
+    "reads": {
+     "file": "capture/reads.jsonl",
+     "via": "io_hook",
+     "signal": "inotify IN_CLOSE_NOWRITE on workspace (task inputs included), tmp, home; any process; tagged with the tool calls open at that moment",
+     "excluded": [
+      "workspace/work/pylibs/**",
+      "home/.cache/**",
+      "home/.claude/**",
+      "home/.pip/**",
+      "**/__pycache__/**",
+      "reads by the capture daemon's own snapshots"
+     ]
+    },
+    "excluded": [
+     "workspace/task/** (read-only inputs, hashed)",
+     "workspace/work/pylibs/** (installs, see installs/)",
+     "home/.cache/pip/**",
+     "home/.cache/huggingface/**",
+     "home/.claude/projects/**/*.jsonl (archived at the end)",
+     "home/.claude/backups/** (account details)",
+     "**/__pycache__/**",
+     "credential files"
+    ]
+   },
+   "metering": {
+    "harness_via": "proxy",
+    "side_via": "embeddings proxy (agent_openai)",
+    "price_table": "OpenRouter generation records",
+    "provider_pin": "openai",
+    "model_roles": "all CC model roles set to the arm model"
+   }
+  },
+  "inputs": {
+   "source": "madibench",
+   "root": "/work/aasteine/AgenticDI/MaDI-Bench/use cases/products/base",
+   "madibench_checkout": {
+    "commit": "655faa751536b0c33150f681adc1a305c570a114",
+    "ref": "refs/heads/main"
+   },
+   "manifest_tree_sha256": "75fca1163999b1eec0453e5e3fce499006dd777034adcd4ac614abf4f20d6e92",
+   "gold_hash_db_version": "8ae93ebe87353e10",
+   "transforms": "none",
+   "read_only": true
+  },
+  "steering": {
+   "interventions": [],
+   "follow_up_prompts": []
+  }
+ },
+ "prompt_sha256": {
+  "claudecode_system_append.md": "6c50a02c08a9200d44495a699b0adb2c712e043b76d2f1227866fc475ffadaf1",
+  "claudecode_task_brief.md": "8a7880081e3545a1aa264e1ed99ee37e35f4a614687fa85507f1189570343f81",
+  "SUBMISSION_SPEC.md": "25e74b14d2e7e06fd4bf78f22cf5f694e9919ce423633f5d0d00c65173827008",
+  "kit.json": "ae23746780987bd3837a03577a979b218aa1e3f2226465e122a3dec6480be36b"
+ },
+ "gold_hash_db": "madibench",
+ "skills_sha256": {
+  "blocking": "d59a633fc794316f8ae2287e3590efc111a1dad0952455b0a63897070d78b978",
+  "entity-matching": "516239adec535b5d9a29168a1a6053c6641e1e0d73c7af007215d2d224a80104",
+  "fusion": "9b7585e46d777232fc99355ccca5cb8252b8b3c1d1582306d138d7c89137fc49",
+  "normalization": "2c911739bbf5f8d23b53bdb9881a11ade629e7e10d768b0f7ce54bb68012c9ff",
+  "pipeline-diagnosis": "cb72b7c87f2b56e31241c8290807a374625e5a54a92a9d6661c8e0d72ccba2d1",
+  "refinement-clustering": "b56be41f3e50ad920c90df74b8b6f6cf11d4a5dcd27aebe412909be88cec3219",
+  "request-em-labels": "727f0a540c579b0681d4d822d074a5f6119d07c5ded6bc2adbb6304d5bc0f54b",
+  "schema-matching": "70e66fb1cf775271d441ecaab79e7d1feac19614fbd442777cad4073ab02fb05"
+ },
+ "prompt_sources": {
+  "SUBMISSION_SPEC.md": {
+   "template": {
+    "path": "AgenticDI/prompts/claudecode/campaign/SUBMISSION_SPEC.md",
+    "sha256": "32e7cd87ba6c9fb97960d991345a346a53f0452c362d987c249f94547b1c6f76"
+   },
+   "substituted": {
+    "{comparison_rules}": {
+     "from": "AgenticDI.scoring.comparison_spec.comparison_section(domain)",
+     "path": "AgenticDI/scoring/comparison_spec.py",
+     "sha256": "e3a8cc8f2a7405d234ae21912e931e321509ccb008d02bbe0b977ff5e1ca20e5"
+    }
+   }
+  },
+  "claudecode_system_append.md": {
+   "template": {
+    "path": "AgenticDI/prompts/claudecode/campaign/system.md",
+    "sha256": "a1fbe2e1710aaf7d304d980c7e4e27e4f4c3aefe040e922ee48d05ea9ff6781b"
+   },
+   "blocks_kept_for_setting": "guided",
+   "skills_index": "generated from skills_guided/*/SKILL.md (hashes in skills_sha256)"
+  },
+  "claudecode_task_brief.md": {
+   "template": {
+    "path": "AgenticDI/prompts/claudecode/campaign/task_brief.md",
+    "sha256": "3c7523dcbb89a17bbcbb166c3a28ef8176e0852ac0681b14f5d37667aba7eb10"
+   },
+   "substituted": {
+    "{entity_definition}": {
+     "from": "AgenticDI.bench.entity_definitions.brief_text(domain)",
+     "path": "AgenticDI/bench/entity_definitions.py",
+     "sha256": "63cff03080912ff8831963937ddd5a9c57e51909511c6f5317fc9b9e6b19d2fa"
+    },
+    "{inventory}": "workspace/task listing",
+    "{notes}": "--notes"
+   }
+  },
+  "kit.json": "written by build_workspace (marker, no template)",
+  "claudecode_resume.md": {
+   "template": {
+    "path": "AgenticDI/prompts/claudecode/campaign/resume_after_provider_error.md",
+    "sha256": "c80de18268fa4bd46f989f5462799a25a9106bc8b26a5d2987a166e7505c2350"
+   },
+   "frozen_only_if_used": "the user turn of a resume after a provider error"
+  }
+ },
+ "runner_sha256": {
+  "AgenticDI.baselines.claudecode_campaign": {
+   "path": "AgenticDI/baselines/claudecode_campaign.py",
+   "sha256": "373795b1a94256af584774b9e2063753485a6515a81ed24514c62be1cab58b6f"
+  },
+  "AgenticDI.baselines.claudecode": {
+   "path": "AgenticDI/baselines/claudecode.py",
+   "sha256": "1c2047fc0b79c68c38615e5a5f55495a0a21fadfb43583518b8fac2a1696ada1"
+  },
+  "AgenticDI.capture.daemon": {
+   "path": "AgenticDI/capture/daemon.py",
+   "sha256": "062cf4509b9c55e2a67de743d569083e0a74bb60c3fe9c9579fcc17d6cefd2a2"
+  },
+  "AgenticDI.capture.proxy": {
+   "path": "AgenticDI/capture/proxy.py",
+   "sha256": "bd3915b74785718356c100da116d5402b90c12ca8aa1cd74d2fd96ba8f63b667"
+  },
+  "AgenticDI.capture.reads": {
+   "path": "AgenticDI/capture/reads.py",
+   "sha256": "63c72b074195d8a807267c5137d9bd0f552c0d94f8b5d1ff74bf7aaab940802d"
+  },
+  "AgenticDI.capture.store": {
+   "path": "AgenticDI/capture/store.py",
+   "sha256": "c2955a1de0fcdd7619f2255197466f6ff32ff180e26bc3a49d3687f1482996a7"
+  },
+  "AgenticDI.sandbox.spec": {
+   "path": "AgenticDI/sandbox/spec.py",
+   "sha256": "6b96d34d140ef30d5c1580090a6b79f3818c1068f38072e6a414e3fe777f083f"
+  },
+  "AgenticDI.sandbox.netjail": {
+   "path": "AgenticDI/sandbox/netjail.py",
+   "sha256": "f068ba173c690aaf75456e53a0ad13d662b2fd8464cd98d616b1576b6d45afd9"
+  },
+  "AgenticDI.labeling.broker": {
+   "path": "AgenticDI/labeling/broker.py",
+   "sha256": "779b1eb19daee3d5ede00e1d54518fc038b8ac740f6944c2f6a1e9b0f3441d7b"
+  }
+ }
+}

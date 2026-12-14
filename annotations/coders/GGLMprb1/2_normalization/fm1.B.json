@@ -1,0 +1,2612 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "For M9, M10, M12, M13, M20, and M21 I counted only non-task aliases/misspellings and treated SATA/SAS/USB/NVMe/GDDR/HBM/2.5-inch/SSD/HDD/USB_STICK etc. as parameters.",
+    "problem": "R7 says terms copied from the target schema or taxonomies are parameters, but many normalization keyword lists mix task-given terms with aliases and misspellings.",
+    "where": "R7, master lines 837; level 4 normalization rule 1, master lines 859-876"
+   },
+   {
+    "case": "cap_candidates and speed_candidates terms were counted in extraction records M2 and M4, not repeated in conversion records M3 and M5.",
+    "problem": "Helper extraction functions are used by both unit-conversion and fallback-selection code; the rule says a helper that two records call counts in each, but double counting candidate terms seemed excessive.",
+    "where": "level 4 normalization rule 1, master lines 859-876; R7, master lines 837"
+   },
+   {
+    "case": "I split M2/M3 and M4/M5 into extraction and conversion records; another coder might keep each function as one record.",
+    "problem": "The boundary between 1.3 unit conversion and 1.7 text extraction is blurred for storage and speed normalization.",
+    "where": "level 4 normalization rule 1, master lines 859-876"
+   },
+   {
+    "case": "In M10 and M11 I treated 6, 12, 3, 2.0, 3.2, 3.1, 3.0, 1.5, 150, 600, iii, ii, gen, 2x2 as parameters rather than counted typed terms.",
+    "problem": "Digits and version strings in bus/interface rules may be typed terms or numeric parameters depending on whether they spell codes or are compared quantities.",
+    "where": "R7, master lines 837; level 4 counting, master lines 859-876"
+   },
+   {
+    "case": "M18 counts BRAND_ALIAS keys, and M19 counts KNOWN_BRANDS as a read list, so alias brand terms appear in two records.",
+    "problem": "KNOWN_BRANDS is computed from BRAND_ALIAS keys plus typed extras; it is unclear whether computed rows count separately from the alias table.",
+    "where": "R7, master lines 837; R9, master lines 849-858"
+   },
+   {
+    "case": "work/scripts/normalize.py:409-441 was given no normalization record.",
+    "problem": "normalize.py also writes sm_mapping.csv, which is schema matching, not normalization.",
+    "where": "R1, master lines 825; phase boundary"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 362,
+      "to": 362
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 369,
+      "to": 373
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 376,
+      "to": 379
+     }
+    ],
+    "attributes": [
+     "height_mm",
+     "length_mm",
+     "price",
+     "read_speed_mb_s",
+     "storage_gb",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Parses numeric strings and writes target numeric notation.",
+    "family": "1.2",
+    "function": [
+     "fmt",
+     "num"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Writer record for numeric outputs; specialized numeric normalizers below decide the values before fmt.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:20",
+       "why": "parse form and separator cleanup, no typed terms (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:21-22",
+       "why": "emptying unparsable value belongs to parsing step (N3)"
+      },
+      {
+       "line": "work/scripts/normalize.py:33-34",
+       "why": "integer and %g formatting are target notation, no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 18,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 48,
+      "to": 48
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 65,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "storage_gb"
+    ],
+    "does": "Extracts capacity value/unit candidates from title and description text.",
+    "family": "1.7",
+    "function": [
+     "cap_candidates"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Extraction helper used by storage conversion; counted here rather than in M3 to avoid double counting.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:32",
+       "why": "regex form of extraction (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:32-35",
+       "why": "TB/GB/TO are unit names, general facts (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:36-37",
+       "why": "numbers are parameters compared with quantities (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:41",
+       "why": "W is a symbol/letter, not a typed token (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:39-42",
+       "n": 2,
+       "what": "BUFFER, CACHE context exclusions"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/normalize.py:36",
+       "names_values": false,
+       "what": "reject GB candidate above 100000"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/normalize.py:37",
+       "names_values": false,
+       "what": "reject TB candidate above 100"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:41",
+       "names_values": false,
+       "what": "reject TBW context"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:42",
+       "names_values": true,
+       "what": "reject buffer/cache context"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 30,
+      "to": 44
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 4,
+     "tests_naming_values": 1,
+     "what": "capacity text extraction with BUFFER/CACHE context terms and range/context tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 370,
+      "to": 371
+     }
+    ],
+    "attributes": [
+     "storage_gb"
+    ],
+    "does": "Converts storage capacity to GB and selects structured or text candidate.",
+    "family": "1.3",
+    "function": [
+     "norm_storage_gb"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Uses M2 candidates; fallback to extracted candidates is still unit conversion of those candidates.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:59",
+       "why": "USB_STICK is target-schema allowed value (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:53-55",
+       "why": "0.01 tolerance is parameter (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:57-59",
+       "why": "100 is number parameter (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:61",
+       "why": "non-empty list guard triggers fallback, no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:65-72",
+       "why": "candidate selection guards are not tests (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/normalize.py:53",
+       "names_values": false,
+       "what": "structured value matches TB candidate, multiply by 1000"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/normalize.py:55",
+       "names_values": false,
+       "what": "structured value matches GB candidate, keep it"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/normalize.py:57",
+       "names_values": false,
+       "what": "structured value at least 100, trust as GB"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "storage_gb"
+       ],
+       "line": "work/scripts/normalize.py:59",
+       "names_values": false,
+       "what": "small USB_STICK structured value kept as GB"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 46,
+      "to": 73
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "TB-to-GB conversion and structured-value trust rules with numeric tolerances"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 96,
+      "to": 98
+     }
+    ],
+    "attributes": [
+     "read_speed_mb_s",
+     "write_speed_mb_s"
+    ],
+    "does": "Extracts speed candidates and paired read/write speeds from text.",
+    "family": "1.7",
+    "function": [
+     "SPEED_RE",
+     "norm_speed pair branch",
+     "speed_candidates"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Split from M5 because text extraction is a fallback/purpose of another family.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:76",
+       "why": "regex form of extraction (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:76",
+       "why": "MB/s and Mbps unit names/symbols are general facts (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:81-82",
+       "why": "20000 and 8 are numeric parameters/factors (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:92",
+       "why": "1 is numeric tolerance parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "read_speed_mb_s",
+        "write_speed_mb_s"
+       ],
+       "line": "work/scripts/normalize.py:81",
+       "names_values": false,
+       "what": "speed above 20000 divided by 8 as megabits"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s",
+        "write_speed_mb_s"
+       ],
+       "line": "work/scripts/normalize.py:82",
+       "names_values": false,
+       "what": "keep extracted speed in 1..20000"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s",
+        "write_speed_mb_s"
+       ],
+       "line": "work/scripts/normalize.py:92",
+       "names_values": false,
+       "what": "use paired read/write when structured value missing or close"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 76,
+      "to": 93
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "speed text extraction with numeric range and megabit tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 372,
+      "to": 373
+     }
+    ],
+    "attributes": [
+     "read_speed_mb_s",
+     "write_speed_mb_s"
+    ],
+    "does": "Normalizes structured speeds and selects read/write from candidates.",
+    "family": "1.3",
+    "function": [
+     "norm_speed"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Text extraction is M4; this record covers structured conversion and candidate selection.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:94-95",
+       "why": "numbers are parameters/factors (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:97-98",
+       "why": "branch on attribute name key is method choice, no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:99",
+       "why": "default return is no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "read_speed_mb_s",
+        "write_speed_mb_s"
+       ],
+       "line": "work/scripts/normalize.py:94",
+       "names_values": false,
+       "what": "structured speed in 1..20000 kept"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s",
+        "write_speed_mb_s"
+       ],
+       "line": "work/scripts/normalize.py:95",
+       "names_values": false,
+       "what": "structured speed 20001..160000 divided by 8"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 85,
+      "to": 99
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "structured speed unit conversion and range rules"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 369,
+      "to": 369
+     }
+    ],
+    "attributes": [
+     "vram_gb"
+    ],
+    "does": "Keeps plausible structured VRAM or extracts GB VRAM from text.",
+    "family": "1.7",
+    "function": [
+     "norm_vram"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "No unit conversion beyond GB notation; regex vocabulary terms are task-given.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:106",
+       "why": "GDDR/HBM/DDR are target-schema memory families (R7 parameter)"
+      },
+      {
+       "line": "work/scripts/normalize.py:108",
+       "why": "GDDR/HBM are target-schema memory families (R7 parameter)"
+      },
+      {
+       "line": "work/scripts/normalize.py:110",
+       "why": "GPU is target-schema product_type enum (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:104",
+       "why": "0.5 and 128 are numeric/schema range parameters (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:106-112",
+       "why": "regex patterns are extraction form (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/scripts/normalize.py:104",
+       "names_values": false,
+       "what": "structured VRAM in 0.5..128 kept"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "vram_gb"
+       ],
+       "line": "work/scripts/normalize.py:110",
+       "names_values": false,
+       "what": "GPU records may use bare title GB value"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 102,
+      "to": 113
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "VRAM extraction and range rules without counted non-task terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 368,
+      "to": 368
+     }
+    ],
+    "attributes": [
+     "chipset_name"
+    ],
+    "does": "Canonicalizes structured chipset strings by stripping vendors and case.",
+    "family": "1.6",
+    "function": [
+     "norm_chip"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Structured-value path only; text fallback is M8.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:119",
+       "why": "non-empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:120-121",
+       "why": "replacement values are written by rule, not counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:120",
+       "n": 2,
+       "what": "NVIDIA, AMD prefixes"
+      },
+      {
+       "lines": "work/scripts/normalize.py:121",
+       "n": 1,
+       "what": "SUPER token"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 117,
+      "to": 122
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "chipset alias/cleanup with NVIDIA, AMD, SUPER terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 368,
+      "to": 368
+     }
+    ],
+    "attributes": [
+     "chipset_name"
+    ],
+    "does": "Extracts chipset name from title and description when structured value is empty.",
+    "family": "1.7",
+    "function": [
+     "CHIP_RE",
+     "norm_chip"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Fallback from M7; counted as separate 1.7 step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:125",
+       "why": "match guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:116",
+       "why": "numeric and word character classes name no typed term (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:127",
+       "why": "SUPER replacement value is written by rule, not counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:116",
+       "n": 12,
+       "what": "GeForce, RTX, GTX, GT, Ti, SUPER, Super, Radeon, RX, PRO, Quadro, FirePro"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 116,
+      "to": 128
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "chipset regex extraction naming product-line terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 381,
+      "to": 381
+     }
+    ],
+    "attributes": [
+     "memory_type"
+    ],
+    "does": "Maps memory technology to canonical tokens from structured value or text.",
+    "family": "1.6",
+    "function": [
+     "MEM_TOKENS",
+     "norm_mem"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Task-given taxonomy variants are treated as parameters; see document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:132-134",
+       "why": "most GDDR/HBM/DDR/LPDDR/NAND/TLC/MLC terms are task taxonomy or target schema terms (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:142",
+       "why": "GPU is target-schema enum (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:142",
+       "why": "DDR pattern term is task family (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:132-134",
+       "n": 7,
+       "what": "non-task tokens HBM1, LPDDR3, DDR2, V-NAND, SLC, QLC, XPOINT"
+      },
+      {
+       "lines": "work/scripts/normalize.py:141",
+       "n": 2,
+       "what": "typo tokens GDRR, GDD"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/scripts/normalize.py:141",
+       "names_values": true,
+       "what": "rewrite GDRR and GDD to GDDR"
+      },
+      {
+       "attributes": [
+        "memory_type",
+        "product_type"
+       ],
+       "line": "work/scripts/normalize.py:142",
+       "names_values": false,
+       "what": "GPU records with bare DDRn are prefixed with G"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/scripts/normalize.py:144",
+       "names_values": true,
+       "what": "search joined structured value for memory token"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/scripts/normalize.py:146",
+       "names_values": true,
+       "what": "search title/description for memory token"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 131,
+      "to": 148
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 4,
+     "tests_naming_values": 3,
+     "what": "memory token mapping with non-task tokens and typo rewrites"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 374,
+      "to": 374
+     }
+    ],
+    "attributes": [
+     "bus_type"
+    ],
+    "does": "Maps structured bus strings to canonical SATA/SAS/USB/Thunderbolt/FireWire/PCIe forms.",
+    "family": "1.6",
+    "function": [
+     "norm_bus"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Interface-derived fallback is M11.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:158",
+       "why": "non-empty structured value guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:159-198",
+       "why": "SATA/SAS/USB/Thunderbolt/FireWire/PCIe/PCI Express are target-schema bus families (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:160-198",
+       "why": "numbers, iii, ii, gen, 2x2 are version/unit or task-taxonomy parameters (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:199",
+       "why": "dict maps bare generations to SATA variants given by task taxonomy (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:159",
+       "n": 1,
+       "what": "serial ata alias"
+      },
+      {
+       "lines": "work/scripts/normalize.py:183",
+       "n": 1,
+       "what": "1394 alias"
+      },
+      {
+       "lines": "work/scripts/normalize.py:184",
+       "n": 1,
+       "what": "pci-e alias"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:159",
+       "names_values": true,
+       "what": "SATA branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:160",
+       "names_values": false,
+       "what": "SATA 6Gb/s qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:161",
+       "names_values": false,
+       "what": "SATA 3Gb/s qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:162",
+       "names_values": false,
+       "what": "SATA 1.5Gb/s qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:164",
+       "names_values": false,
+       "what": "SAS branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:165",
+       "names_values": false,
+       "what": "SAS 12Gb/s qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:166",
+       "names_values": false,
+       "what": "SAS 6Gb/s qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:167",
+       "names_values": false,
+       "what": "SAS 3Gb/s qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:169",
+       "names_values": false,
+       "what": "USB branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:170",
+       "names_values": false,
+       "what": "USB 2.0 qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:171",
+       "names_values": false,
+       "what": "USB 3.2 branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:172",
+       "names_values": false,
+       "what": "USB 3.2 Gen 2x2 qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:173",
+       "names_values": false,
+       "what": "USB 3.2 Gen 2 qualifier"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:175",
+       "names_values": false,
+       "what": "USB 3.1 branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:176",
+       "names_values": false,
+       "what": "USB 3.1 Gen 2 mapped to Gen 2"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:178",
+       "names_values": false,
+       "what": "USB 3.0 or Gen 1 mapped to Gen 1"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:180",
+       "names_values": false,
+       "what": "Thunderbolt branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:183",
+       "names_values": true,
+       "what": "FireWire branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:184",
+       "names_values": true,
+       "what": "PCIe branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:189",
+       "names_values": false,
+       "what": "single-digit PCIe generation padded to .0"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:192",
+       "names_values": false,
+       "what": "bare N G treated as SAS speed"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/normalize.py:195",
+       "names_values": false,
+       "what": "bare generation treated by interface"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:197",
+       "names_values": false,
+       "what": "bare generation with SAS interface"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:198",
+       "names_values": false,
+       "what": "bare generation with SATA interface"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 151,
+      "to": 201
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 24,
+     "tests_naming_values": 3,
+     "what": "bus keyword mapping with many branch tests and few non-task aliases"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 374,
+      "to": 374
+     }
+    ],
+    "attributes": [
+     "bus_type"
+    ],
+    "does": "Derives bus_type from interface, title, or product type when structured bus is empty.",
+    "family": "1.7",
+    "function": [
+     "norm_bus"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Separate fallback because it writes another attribute's value when bus is empty (N2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:204-208",
+       "why": "SATA/SAS/USB/NVMe/PCIe are task-given families (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:208",
+       "why": "GPU is target-schema enum (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "bus_type",
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:204",
+       "names_values": false,
+       "what": "SATA interface gives SATA bus"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:204",
+       "names_values": false,
+       "what": "SATA speed qualifier from interface"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:205",
+       "names_values": false,
+       "what": "SAS interface gives SAS bus"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:206",
+       "names_values": false,
+       "what": "USB interface gives USB bus"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:207",
+       "names_values": false,
+       "what": "NVMe interface gives PCIe bus"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "product_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:208",
+       "names_values": false,
+       "what": "GPU or PCIe text gives PCIe bus"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 202,
+      "to": 209
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "bus fallback from interface/text/product type"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 375,
+      "to": 375
+     }
+    ],
+    "attributes": [
+     "interface_type"
+    ],
+    "does": "Maps interface values to canonical interface terms and falls back to text keywords.",
+    "family": "1.6",
+    "function": [
+     "norm_iface"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Fallback text keywords are same family 1.6, so not split.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:213",
+       "why": "non-empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:216-229",
+       "why": "SATA/NVMe/SAS/Lightning/USB/PCIe are target-schema interface families (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:215",
+       "n": 1,
+       "what": "msata"
+      },
+      {
+       "lines": "work/scripts/normalize.py:216",
+       "n": 1,
+       "what": "serialata"
+      },
+      {
+       "lines": "work/scripts/normalize.py:217",
+       "n": 1,
+       "what": "otg"
+      },
+      {
+       "lines": "work/scripts/normalize.py:218",
+       "n": 1,
+       "what": "nvm"
+      },
+      {
+       "lines": "work/scripts/normalize.py:221",
+       "n": 1,
+       "what": "typec"
+      },
+      {
+       "lines": "work/scripts/normalize.py:227",
+       "n": 1,
+       "what": "msata"
+      },
+      {
+       "lines": "work/scripts/normalize.py:229",
+       "n": 1,
+       "what": "serial ata"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:215",
+       "names_values": true,
+       "what": "mSATA interface"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:216",
+       "names_values": true,
+       "what": "SATA interface"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:217",
+       "names_values": true,
+       "what": "OTG maps to USB"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:218",
+       "names_values": true,
+       "what": "NVMe interface"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:219",
+       "names_values": false,
+       "what": "SAS interface"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:220",
+       "names_values": false,
+       "what": "Lightning interface"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:221",
+       "names_values": true,
+       "what": "USB or Type-C interface"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/normalize.py:222",
+       "names_values": false,
+       "what": "PCIe interface"
+      },
+      {
+       "attributes": [
+        "description",
+        "interface_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:225",
+       "names_values": false,
+       "what": "text Lightning fallback"
+      },
+      {
+       "attributes": [
+        "description",
+        "interface_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:226",
+       "names_values": false,
+       "what": "text NVMe fallback"
+      },
+      {
+       "attributes": [
+        "description",
+        "interface_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:227",
+       "names_values": true,
+       "what": "text mSATA fallback"
+      },
+      {
+       "attributes": [
+        "description",
+        "interface_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:228",
+       "names_values": false,
+       "what": "text SAS fallback"
+      },
+      {
+       "attributes": [
+        "description",
+        "interface_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:229",
+       "names_values": true,
+       "what": "text SATA fallback"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 211,
+      "to": 230
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 13,
+     "tests_naming_values": 7,
+     "what": "interface alias mapping with non-task aliases and text fallbacks"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 383,
+      "to": 383
+     }
+    ],
+    "attributes": [
+     "form_factor"
+    ],
+    "does": "Maps form-factor values to canonical forms and falls back to text keywords.",
+    "family": "1.6",
+    "function": [
+     "norm_ff"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "Fallback text keywords are same family 1.6, so not split.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:236",
+       "why": "non-empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:237-256",
+       "why": "2.5-inch, 3.5-inch, M.2, mSATA, Low Profile, ATX, External, USB_STICK are task-given terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:238",
+       "n": 1,
+       "what": "sff"
+      },
+      {
+       "lines": "work/scripts/normalize.py:241",
+       "n": 1,
+       "what": "lff"
+      },
+      {
+       "lines": "work/scripts/normalize.py:244",
+       "n": 2,
+       "what": "m2, 2280"
+      },
+      {
+       "lines": "work/scripts/normalize.py:245",
+       "n": 1,
+       "what": "2280"
+      },
+      {
+       "lines": "work/scripts/normalize.py:248",
+       "n": 1,
+       "what": "sff-8639"
+      },
+      {
+       "lines": "work/scripts/normalize.py:249",
+       "n": 1,
+       "what": "portable"
+      },
+      {
+       "lines": "work/scripts/normalize.py:253",
+       "n": 1,
+       "what": "2280"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:237",
+       "names_values": false,
+       "what": "2.5-inch form factor"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:238",
+       "names_values": true,
+       "what": "SFF qualifier"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:240",
+       "names_values": false,
+       "what": "3.5-inch form factor"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:241",
+       "names_values": true,
+       "what": "LFF qualifier"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:243",
+       "names_values": false,
+       "what": "mSATA form factor"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:244",
+       "names_values": true,
+       "what": "M.2 form factor"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:245",
+       "names_values": true,
+       "what": "M.2 2280 qualifier"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:247",
+       "names_values": false,
+       "what": "Low Profile form factor"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:248",
+       "names_values": true,
+       "what": "U.2 form factor"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:249",
+       "names_values": true,
+       "what": "External or portable form factor"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/normalize.py:250",
+       "names_values": false,
+       "what": "ATX form factor"
+      },
+      {
+       "attributes": [
+        "description",
+        "form_factor",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:253",
+       "names_values": true,
+       "what": "text M.2 fallback"
+      },
+      {
+       "attributes": [
+        "description",
+        "form_factor",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:254",
+       "names_values": false,
+       "what": "text 3.5-inch fallback"
+      },
+      {
+       "attributes": [
+        "description",
+        "form_factor",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:255",
+       "names_values": false,
+       "what": "text 2.5-inch fallback"
+      },
+      {
+       "attributes": [
+        "form_factor",
+        "product_type"
+       ],
+       "line": "work/scripts/normalize.py:256",
+       "names_values": false,
+       "what": "USB_STICK records become External"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 233,
+      "to": 257
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 15,
+     "tests_naming_values": 7,
+     "what": "form-factor alias mapping with non-task aliases and text fallbacks"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 380,
+      "to": 380
+     }
+    ],
+    "attributes": [
+     "storage_connection_type"
+    ],
+    "does": "Maps connector values to canonical storage connection types.",
+    "family": "1.6",
+    "function": [
+     "norm_conn"
+    ],
+    "id": "M14",
+    "member_sources": [],
+    "notes": "Fallback from interface/bus is M15.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:261",
+       "why": "non-empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:264-268",
+       "why": "SATA/SAS/PCIe/USB/NVMe are task-given families (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:262",
+       "n": 1,
+       "what": "msata"
+      },
+      {
+       "lines": "work/scripts/normalize.py:263",
+       "n": 1,
+       "what": "m2"
+      },
+      {
+       "lines": "work/scripts/normalize.py:267",
+       "n": 1,
+       "what": "type"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:262",
+       "names_values": true,
+       "what": "mSATA connector"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:263",
+       "names_values": true,
+       "what": "M.2 connector"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:264",
+       "names_values": false,
+       "what": "SATA connector"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:265",
+       "names_values": false,
+       "what": "SAS connector"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:266",
+       "names_values": false,
+       "what": "PCIe connector"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:267",
+       "names_values": true,
+       "what": "USB or Type connector"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:268",
+       "names_values": false,
+       "what": "NVMe connector mapped to PCIe"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 259,
+      "to": 270
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 7,
+     "tests_naming_values": 3,
+     "what": "connector alias mapping with m2, type, msata terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 380,
+      "to": 380
+     }
+    ],
+    "attributes": [
+     "storage_connection_type"
+    ],
+    "does": "Derives storage connection type from interface, bus, or product type.",
+    "family": "1.7",
+    "function": [
+     "norm_conn"
+    ],
+    "id": "M15",
+    "member_sources": [],
+    "notes": "Separate fallback because it writes another attribute's value (N2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:272-281",
+       "why": "terms are task-given families or schema enum (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "interface_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:272",
+       "names_values": false,
+       "what": "NVMe interface gives PCIe"
+      },
+      {
+       "attributes": [
+        "interface_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:273",
+       "names_values": false,
+       "what": "SATA interface gives SATA"
+      },
+      {
+       "attributes": [
+        "interface_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:274",
+       "names_values": false,
+       "what": "SAS interface gives SAS"
+      },
+      {
+       "attributes": [
+        "interface_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:275",
+       "names_values": false,
+       "what": "USB interface gives USB"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:277",
+       "names_values": false,
+       "what": "SATA bus gives SATA"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:278",
+       "names_values": false,
+       "what": "SAS bus gives SAS"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:279",
+       "names_values": false,
+       "what": "USB bus gives USB"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:280",
+       "names_values": false,
+       "what": "PCIe bus gives PCIe"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/normalize.py:281",
+       "names_values": false,
+       "what": "GPU records give PCIe"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 271,
+      "to": 282
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 9,
+     "tests_naming_values": 0,
+     "what": "connection fallback from interface/bus/product type"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 382,
+      "to": 382
+     }
+    ],
+    "attributes": [
+     "color"
+    ],
+    "does": "Maps color aliases and compounds to canonical English color parts.",
+    "family": "1.6",
+    "function": [
+     "COLOR_MAP",
+     "norm_color"
+    ],
+    "id": "M16",
+    "member_sources": [],
+    "notes": "Title extraction fallback is M17.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:293",
+       "why": "structured value is read; no test"
+      },
+      {
+       "line": "work/scripts/normalize.py:298",
+       "why": "empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:299-300",
+       "why": "separator handling is text form, symbols not typed terms (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:304",
+       "why": "COLOR_MAP lookup applies table; canonical values written are not counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:285-291",
+       "n": 39,
+       "what": "non-English and variant color keys mapped to canonical colors"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 285,
+      "to": 291
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 292,
+      "to": 307
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 39,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "color alias table with 39 typed color aliases"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 382,
+      "to": 382
+     }
+    ],
+    "attributes": [
+     "color"
+    ],
+    "does": "Extracts color words from title when structured color is empty.",
+    "family": "1.7",
+    "function": [
+     "norm_color"
+    ],
+    "id": "M17",
+    "member_sources": [],
+    "notes": "Fallback from M16.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:294",
+       "why": "empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:295",
+       "why": "regex form of extraction (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:295",
+       "n": 13,
+       "what": "Black, White, Silver, Blue, Red, Green, Gray, Grey, Yellow, Orange, Purple, Pink, Gold"
+      },
+      {
+       "lines": "work/scripts/normalize.py:296",
+       "n": 3,
+       "what": "color, colour, colr"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "color",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:296",
+       "names_values": true,
+       "what": "title must contain color/colour/colr hint"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 294,
+      "to": 296
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 16,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "title color extraction with color-word and hint terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 359,
+      "to": 359
+     }
+    ],
+    "attributes": [
+     "brand"
+    ],
+    "does": "Maps structured brand aliases to canonical brand names.",
+    "family": "1.6",
+    "function": [
+     "BRAND_ALIAS",
+     "norm_brand"
+    ],
+    "id": "M18",
+    "member_sources": [],
+    "notes": "Title/model recovery fallback is M19.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:336",
+       "why": "empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:337",
+       "why": "BRAND_ALIAS values are written canonical names, not counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:310-318",
+       "n": 44,
+       "what": "brand alias keys such as western digital, wd, hpe, patriot memory"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 310,
+      "to": 318
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 336,
+      "to": 337
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 44,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "brand alias table with 44 typed brand keys"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 359,
+      "to": 359
+     }
+    ],
+    "attributes": [
+     "brand"
+    ],
+    "does": "Recovers brand from title prefix, product-line keywords, or first title word.",
+    "family": "1.7",
+    "function": [
+     "KNOWN_BRANDS",
+     "LINE_BRAND",
+     "norm_brand"
+    ],
+    "id": "M19",
+    "member_sources": [],
+    "notes": "KNOWN_BRANDS includes terms derived from BRAND_ALIAS; counted as a separate read list, see document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:323",
+       "why": "empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:329",
+       "why": "empty guard is no test (level 4)"
+      },
+      {
+       "line": "work/scripts/normalize.py:333",
+       "why": "regex first-word extraction form, no typed term (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:319",
+       "n": 61,
+       "what": "KNOWN_BRANDS terms searched in title prefix"
+      },
+      {
+       "lines": "work/scripts/normalize.py:320",
+       "n": 27,
+       "what": "LINE_BRAND product-line keys searched in title/model"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "brand",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:327",
+       "names_values": true,
+       "what": "search title prefix for KNOWN_BRANDS term"
+      },
+      {
+       "attributes": [
+        "brand",
+        "model",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:330",
+       "names_values": true,
+       "what": "search title/model for LINE_BRAND term"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 319,
+      "to": 334
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 88,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "brand extraction from title/model with brand and product-line term lists"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 356,
+      "to": 356
+     }
+    ],
+    "attributes": [
+     "product_type"
+    ],
+    "does": "Keeps source category when it is an allowed product type.",
+    "family": "1.6",
+    "function": [
+     "norm_cat"
+    ],
+    "id": "M20",
+    "member_sources": [],
+    "notes": "Text classification fallback is M21.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:342",
+       "why": "allowed values are target-schema enum terms, test only applies schema (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 340,
+      "to": 342
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 356,
+      "to": 356
+     }
+    ],
+    "attributes": [
+     "product_type"
+    ],
+    "does": "Classifies product type from title and description keywords.",
+    "family": "1.7",
+    "function": [
+     "norm_cat"
+    ],
+    "id": "M21",
+    "member_sources": [],
+    "notes": "Fallback from M20.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:344",
+       "why": "usb is task-given USB_STICK term (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:347",
+       "why": "ssd is target-schema enum term (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:348",
+       "why": "hdd is target-schema enum term (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:344",
+       "n": 4,
+       "what": "stick, flash, pen drive, pendrive"
+      },
+      {
+       "lines": "work/scripts/normalize.py:346",
+       "n": 3,
+       "what": "graphics, geforce, radeon"
+      },
+      {
+       "lines": "work/scripts/normalize.py:347",
+       "n": 1,
+       "what": "solid state"
+      },
+      {
+       "lines": "work/scripts/normalize.py:348",
+       "n": 2,
+       "what": "hard disk, hard drive"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "description",
+        "product_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:344",
+       "names_values": true,
+       "what": "USB stick/flash/pen drive implies USB_STICK"
+      },
+      {
+       "attributes": [
+        "description",
+        "product_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:346",
+       "names_values": true,
+       "what": "graphics/geforce/radeon implies GPU"
+      },
+      {
+       "attributes": [
+        "description",
+        "product_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:347",
+       "names_values": true,
+       "what": "ssd or solid state implies SSD"
+      },
+      {
+       "attributes": [
+        "description",
+        "product_type",
+        "title"
+       ],
+       "line": "work/scripts/normalize.py:348",
+       "names_values": true,
+       "what": "hard disk/hard drive/hdd implies HDD"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 343,
+      "to": 349
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 4,
+     "tests_naming_values": 4,
+     "what": "product-type text classification with non-task keyword terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 363,
+      "to": 363
+     }
+    ],
+    "attributes": [
+     "pricecurrency"
+    ],
+    "does": "Trims, uppercases, and truncates currency strings to three-letter codes.",
+    "family": "1.5",
+    "function": [
+     "main priceCurrency assignment"
+    ],
+    "id": "M22",
+    "member_sources": [],
+    "notes": "No ISO code lookup or currency symbol mapping is applied.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:363",
+       "why": "three-letter shape is target-schema pattern, no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 363,
+      "to": 363
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 360,
+      "to": 361
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 365,
+      "to": 366
+     }
+    ],
+    "attributes": [
+     "description",
+     "model",
+     "model_number"
+    ],
+    "does": "Trims identifiers and truncates description to schema length.",
+    "family": "1.1",
+    "function": [
+     "main text assignments"
+    ],
+    "id": "M23",
+    "member_sources": [],
+    "notes": "Title and URL are copied without transformation and get no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:361",
+       "why": "10000 is target-schema maxLength, applying schema is no test (R7)"
+      },
+      {
+       "line": "work/scripts/normalize.py:365-366",
+       "why": "strip only, no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 360,
+      "to": 361
+     },
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 365,
+      "to": 366
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMprb1/2_normalization"
+ },
+ "cache_key": "1772c60248286ff19f29b210eca9d5532ac5b0bc3d1aa7b1559721a2332c16ee",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "116bd6a0e5b151d76698b60ee9b621214663f810f1f2c784e91f5e07cec5bf17",
+  "phase_file": "fc177a1364747702e5f70d3c136ed596026c9b7964df95334eb5a7a103dbdabf",
+  "prefix": "b12ae3c7a5c45abcc1f4e0f136da9645d5fb4f6d531a6fee018cf005396a06d2",
+  "request": "7e29d63d5181a598d7ec0a36620173f874449a19738f5d741ecf0782ff83b5ad",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7a217b50fdd37d4f3045a23af8453d15eeba4948c10994da2564fe957b67345f",
+  "view": "57655c7a434c345e0e056c6f171e999a3c65e0f4ebdd489ac2efc85124c79e0b"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

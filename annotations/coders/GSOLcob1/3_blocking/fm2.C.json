@@ -1,0 +1,746 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:293-293",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:294-296",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 483,
+      "to": 483
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 495,
+      "to": 495
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Computes bidirectional top-12 character 2-5-gram TF-IDF cosine neighbors over normalized name keys with minimum similarity 0.08 across all source pairs.",
+    "family": "1.7",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "add_top",
+     "block",
+     "key",
+     "namekey",
+     "prepare",
+     "text"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Both directions of the top-k search and all source pairs stay in one pass (B5). Also cached in candidate_features.npz; key/namekey also feed entity matching (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37,72-79",
+       "why": "strip_legal and LEGAL are held by a normalization step (normalize line 215) and only called via namekey; counted in normalization only (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:61-62,65-69",
+       "why": "text() and key() use only character, case, whitespace, transliteration, and symbol/separator operations (R7)"
+      },
+      {
+       "line": "work/pipeline.py:260",
+       "why": "TfidfVectorizer analyzer, ngram_range, min_df, sublinear_tf, and dtype are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:279,286,293",
+       "why": "k=12 and similarity threshold 0.08 are parameters of family 1.7 (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 254
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 260,
+      "to": 261
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 280
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 286,
+      "to": 286
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 293,
+      "to": 293
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 483,
+      "to": 483
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 495,
+      "to": 495
+     }
+    ],
+    "attributes": [],
+    "does": "Computes bidirectional top-15/20 cosine nearest neighbors over cached OpenAI profile embeddings across all source pairs with positive similarity.",
+    "family": "2.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "add_top",
+     "block",
+     "prepare"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Reads cached record-profile embeddings from work/emb/*.npy and selects top-k via numpy argpartition (source coding_agent, B1). Bidirectional k=15/20 stays one pass (B5).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:279,287,294",
+       "why": "k=15, k=20, and default threshold 0 are parameters of family 2.3 (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 262,
+      "to": 263
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 280
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 287,
+      "to": 287
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 294,
+      "to": 296
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 483,
+      "to": 483
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 495,
+      "to": 495
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks records sharing an exact compact normalized name key (without legal suffixes or spaces) across each source pair.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "block",
+     "key",
+     "namekey",
+     "prepare",
+     "text"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First pass of the loop over [nk, ck, aliases]; nk also feeds entity matching (B3). strip_legal/LEGAL count in normalization only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37,72-79",
+       "why": "strip_legal and LEGAL are held by a normalization step (normalize line 215) and only called via namekey; counted in normalization only (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:61-62,65-69",
+       "why": "text() and key() use only character, case, whitespace, transliteration, and symbol/separator operations (R7)"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "if vals[j]: is an empty-value guard (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 254
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 483,
+      "to": 483
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 495,
+      "to": 495
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks records sharing an exact compact core name key (normalized name minus GENERIC tokens and spaces) across each source pair.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "GENERIC",
+     "block",
+     "core",
+     "key",
+     "namekey",
+     "prepare",
+     "text"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second pass of the loop over [nk, ck, aliases]; ck also feeds entity matching (B3). GENERIC has 20 terms, 16 counted (4 match CLDR Territory Codes).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37,72-79",
+       "why": "strip_legal and LEGAL are held by a normalization step (normalize line 215) and only called via namekey; counted in normalization only (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:38",
+       "why": "GENERIC entries 'co', 'sa', 'ag', 'se' match CLDR_Country_Taxonomy.csv Territory Code cells (CO, SA, AG, SE) case-insensitively, so parameters under R7"
+      },
+      {
+       "line": "work/pipeline.py:61-62,65-69",
+       "why": "text() and key() use only character, case, whitespace, transliteration, and symbol/separator operations (R7)"
+      },
+      {
+       "line": "work/pipeline.py:87",
+       "why": "t not in GENERIC is part of the key function's form removing stopwords/generic terms, not a test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "if vals[j]: is an empty-value guard (level 4 R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:38",
+       "n": 16,
+       "what": "GENERIC corporate/stopword tokens removed by core() (20 listed, 4 matching CLDR Territory Code cells excluded)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 38,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 87
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 253
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 255,
+      "to": 255
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 16,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "16 GENERIC stop/corporate tokens removed by core()"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 483,
+      "to": 483
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 495,
+      "to": 495
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Blocks records sharing an exact compact alias key (DBpedia URI slug or name without parentheticals, legal suffixes, or spaces).",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "block",
+     "key",
+     "namekey",
+     "prepare",
+     "text"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Third pass of the loop over [nk, ck, aliases]; aliases also feeds entity matching (B3). strip_legal/LEGAL count in normalization only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37,72-79",
+       "why": "strip_legal and LEGAL are held by a normalization step (normalize line 215) and only called via namekey; counted in normalization only (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:61-62,65-69",
+       "why": "text() and key() use only character, case, whitespace, transliteration, and symbol/separator operations (R7)"
+      },
+      {
+       "line": "work/pipeline.py:258-259",
+       "why": "source=='dbpedia' branch and trailing parenthetical regex are form of the alias key function; 'dbpedia' is a source name (R7, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "if vals[j]: is an empty-value guard (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 256,
+      "to": 259
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 483,
+      "to": 483
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 495,
+      "to": 495
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks records sharing at least one core-name token of length > 2, skipping blocks whose cross-source pair product exceeds 1,500.",
+    "family": "1.4",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "GENERIC",
+     "block",
+     "core",
+     "key",
+     "namekey",
+     "prepare",
+     "text"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Inverted index over ck tokens; ck also feeds entity matching (B3), and GENERIC counts in both M4 and M6 (level 4 R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37,72-79",
+       "why": "strip_legal and LEGAL are held by a normalization step (normalize line 215) and only called via namekey; counted in normalization only (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:38",
+       "why": "GENERIC entries 'co', 'sa', 'ag', 'se' match CLDR_Country_Taxonomy.csv Territory Code cells (CO, SA, AG, SE) case-insensitively, so parameters under R7"
+      },
+      {
+       "line": "work/pipeline.py:61-62,65-69",
+       "why": "text() and key() use only character, case, whitespace, transliteration, and symbol/separator operations (R7)"
+      },
+      {
+       "line": "work/pipeline.py:87",
+       "why": "t not in GENERIC is part of the key function's form removing stopwords/generic terms, not a test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:306,309",
+       "why": "len(t)>2 is a minimum token length in key-function form (parameter, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:311",
+       "why": "len(ai[t])*len(bi[t])<=1500 is a block-size cap (B4, level 4 R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:38",
+       "n": 16,
+       "what": "GENERIC corporate/stopword tokens removed by core() (20 listed, 4 matching CLDR Territory Code cells excluded)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 38,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 87
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 253
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 255,
+      "to": 255
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 303,
+      "to": 312
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 16,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "16 GENERIC stop/corporate tokens removed by core()"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GSOLcob1/3_blocking"
+ },
+ "cache_key": "555a0de090882d0e839bbb1f873699340a2086a71a66e0c0a81d359523990b3d",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "c56b1ce534e2d3948b3b686d9eed35315a90ac78418f7dda2c5cf9f05b19af5e",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "1eafd0ee97982ec086697f9945feda5083fbc6482891dfe7c3a1be1b65d4ea93",
+  "request": "f4295bd920b9aa314c4bb1f457c9b5e884022c03c53debbdbce1d59673f241a5",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9d511ae51efb05e4608ffdff14f7739620c449673f7670d6a1ab3b59108a101f",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

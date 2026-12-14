@@ -1,0 +1,377 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/scripts/fuse.py:14-23,131-132,138",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "",
+      "kind": "class_branch",
+      "lines": "work/scripts/fuse.py:133-135",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "",
+      "kind": "first_maximum",
+      "lines": "work/scripts/fuse.py:136",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently, also within one family.",
+      "kind": "class_branch",
+      "lines": "work/scripts/fuse.py:133-136",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "a tie-break decides what the vote left open, so it is its own step with the family of what decides.",
+      "kind": "tie_break",
+      "lines": "work/scripts/fuse.py:135-136",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "record id for its ties: 1.2 and 1.1 where the order can tie.",
+      "kind": "first_maximum",
+      "lines": "work/scripts/fuse.py:122,136",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Counted PREF's 8 attribute rows as hard-coded values in M1.",
+    "problem": "R7 says source names are not typed terms but table rows count; it does not explicitly say whether a source-order table whose values are only source names contributes rows.",
+    "where": "R7 [master 837], PREF rows"
+   },
+   {
+    "case": "Line 136 is cited in M1/M2/M3 as the pick after source order, length sort, or id order.",
+    "problem": "The same cands[0] line implements source-order carry-out and different tie-breaks; the rules do not state whether one line may stand in several records.",
+    "where": "D5 [master 905], line 136 overlap"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 128,
+      "to": 130
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Chooses the first source in PREF that has a non-empty candidate.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PREF"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Union-find/LIMIT clustering (fuse.py:56-106) is entity matching. Provenance/output id no record. Tie-breaks split to M2/M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:11-12",
+       "why": "ATTRS are target-schema attribute names, a parameter (R7)."
+      },
+      {
+       "line": "work/scripts/fuse.py:132",
+       "why": "Non-empty candidate guard is not a test (level 4)."
+      },
+      {
+       "line": "work/scripts/fuse.py:133",
+       "why": "Branch on attribute name selects a method, not a test (R1)."
+      },
+      {
+       "line": "work/scripts/fuse.py:136",
+       "why": "Record-id or length pick is counted in M2/M3."
+      },
+      {
+       "line": "work/scripts/fuse.py:139-144",
+       "why": "Mojibake repair, JSON serialization and duration cast change one value, normalization (D6)."
+      },
+      {
+       "line": "work/scripts/fuse.py:14-23",
+       "why": "Source names in PREF are not typed terms (R7); table rows are counted."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:14-23",
+       "n": 8,
+       "what": "PREF: source-priority list per target attribute."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 14,
+      "to": 23
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 131,
+      "to": 132
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 138,
+      "to": 138
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed source-order table with 8 attribute rows; no counted tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 131,
+      "to": 132
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name"
+    ],
+    "does": "After source order, picks the first non-empty candidate in record-id order where the chosen source can have duplicates.",
+    "family": "1.1",
+    "from": [
+     "M1",
+     "M3"
+    ],
+    "function": [
+     "cands[0]",
+     "sorted"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Release-date/country/label/genre cannot tie under LIMIT and empty LastFM values; tracks length precedes id (M3). Record-id order after length ties is no step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:122",
+       "why": "Record ids are not typed terms (R7); the id order is the step but adds no hard-coded values."
+      },
+      {
+       "line": "work/scripts/fuse.py:131-132",
+       "why": "PREF rows and source-order filtering are counted in M1."
+      },
+      {
+       "line": "work/scripts/fuse.py:132",
+       "why": "Non-empty candidate guard is not a test (level 4)."
+      },
+      {
+       "line": "work/scripts/fuse.py:133",
+       "why": "Tracks branch is counted in M3."
+      },
+      {
+       "line": "work/scripts/fuse.py:139-144",
+       "why": "One-value repairs are normalization (D6)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 122,
+      "to": 122
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 136,
+      "to": 136
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 131,
+      "to": 132
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "For tracks, after source order, picks the candidate with the longest parsed tracklist.",
+    "family": "1.5",
+    "from": [
+     "M1",
+     "M2"
+    ],
+    "function": [
+     "cands.sort"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Length is the first tie-break after source order; stable sort leaves record-id order for length ties, no further step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:133",
+       "why": "Branch on attribute name selects the tracks method, not a test (R1)."
+      },
+      {
+       "line": "work/scripts/fuse.py:135",
+       "why": "Length is the property named by family 1.5, a parameter (level 4)."
+      },
+      {
+       "line": "work/scripts/fuse.py:136",
+       "why": "Pick after the sort carries out the decision."
+      },
+      {
+       "line": "work/scripts/fuse.py:139-142",
+       "why": "JSON serialization and mojibake repair change one value, normalization (D6)."
+      },
+      {
+       "line": "work/scripts/fuse.py:122",
+       "why": "Record-id order after the length tie-break is no step (D5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 133,
+      "to": 136
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DGLMmub2/5_data_fusion"
+ },
+ "cache_key": "1c792fd28d7605e1a24bcdcfe4b12fea3e79d718d507211b82ed8f1a920abad0",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "81fbcac0ace51e60d1f501d7f1f3c4b67b8418fd5d7a8186377ef8f4cc306caa",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "089f3c28e47b7dcb1f5efeb037b68146939df057e0c1edfe051749b19a7c6b85",
+  "request": "05ce3fff8a12929b038dff5c59729f5e4027704b910d8ccd61b3d7ee3e435aa1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "1b2f35d90471ab0353389709c3ed9ab7c5ca6a7e1f5ffc1ae1512ea89672b8b7",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "fresh-corrective",
+ "valid": true,
+ "warnings": []
+}

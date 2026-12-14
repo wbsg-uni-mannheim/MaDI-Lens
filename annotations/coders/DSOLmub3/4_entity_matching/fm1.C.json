@@ -1,0 +1,508 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 642,
+      "to": 643
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 32 pair similarity/metadata features, combines them in a weighted logistic rule with bonuses, penalties, and veto caps, and thresholds at 0.82.",
+    "family": "1.3",
+    "function": [
+     "artist_similarity",
+     "artist_tokens",
+     "base_score",
+     "base_title",
+     "country_similarity",
+     "credit_similarity",
+     "feature_matrix",
+     "market_members",
+     "match",
+     "pair_features"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Pair scoring uses hand-written logistic weights over 32 precomputed features; no model was trained. Helpers base_title, artist_tokens, and track_set are shared with blocking (B3), and artist_similarity is also called by normalization (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:55",
+       "why": "R7: character-level fold ('ß' to 'ss') and symbol replacement ('&' to ' and ') in shared key helper"
+      },
+      {
+       "line": "work/pipeline.py:65",
+       "why": "level 4: regex stripping parenthesized/bracketed text holds only symbols (key form)"
+      },
+      {
+       "line": "work/pipeline.py:133",
+       "why": "R7: '|' is a separator"
+      },
+      {
+       "line": "work/pipeline.py:139-149",
+       "why": "R7: COUNTRY maps country names and codes (general facts)"
+      },
+      {
+       "line": "work/pipeline.py:150",
+       "why": "R7: EUROPE lists country names (general facts)"
+      },
+      {
+       "line": "work/pipeline.py:152-155",
+       "why": "R7: MARKETS values are sets of country names (general facts and mapped-to values)"
+      },
+      {
+       "line": "work/pipeline.py:163-164",
+       "why": "R7: separators (' & ', ', ') and country names/codes ('USA', 'UK', 'Germany, Austria' as general facts)"
+      },
+      {
+       "line": "work/pipeline.py:263",
+       "why": "R7: '' is empty string and 'unknown' is a general word for a missing value"
+      },
+      {
+       "line": "work/pipeline.py:426",
+       "why": "R7: 'lastfm' is a source name"
+      },
+      {
+       "line": "work/pipeline.py:433",
+       "why": "R7: 'features-v3' is a cache signature string, not searched in task records"
+      },
+      {
+       "line": "work/pipeline.py:462",
+       "why": "level 4: both_tracks, both_duration (470), and both_date (474) are emptiness/presence guards for weighted terms"
+      },
+      {
+       "line": "work/pipeline.py:506",
+       "why": "R7: 0.82 is the decision threshold parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:66",
+       "n": 3,
+       "what": "removed title articles {'the', 'a', 'an'} in base_title"
+      },
+      {
+       "lines": "work/pipeline.py:92",
+       "n": 2,
+       "what": "removed artist stop words {'the', 'and'} in artist_tokens"
+      },
+      {
+       "lines": "work/pipeline.py:102",
+       "n": 2,
+       "what": "leading 'the ' and initial 't' in artist_similarity (symmetric check on line 104 counted once)"
+      },
+      {
+       "lines": "work/pipeline.py:151-156",
+       "n": 4,
+       "what": "MARKETS regional market rows ('Europe', 'Scandinavia', 'Benelux', 'Australasia')"
+      },
+      {
+       "lines": "work/pipeline.py:263",
+       "n": 3,
+       "what": "removed generic track names {'untitled', 'intro', 'outro'} in track_set"
+      },
+      {
+       "lines": "work/pipeline.py:408",
+       "n": 3,
+       "what": "generic artist credits {'various', 'various artists', 'unknown artist'} (symmetric check counted once)"
+      },
+      {
+       "lines": "work/pipeline.py:412",
+       "n": 8,
+       "what": "edition/version tokens {'live', 'remixes', 'remix', 'acoustic', 'instrumental', 'tour', 'deluxe', 'remastered'}"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:453",
+       "names_values": false,
+       "what": "Last.fm track containment boost when nsmall >= 2, track_contain >= 0.85, track_count_ratio >= 0.3, artist >= 0.8"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:455",
+       "names_values": false,
+       "what": "title containment boost when title_containment == 1, title_token_ratio >= 0.4, track >= 0.6"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:457",
+       "names_values": false,
+       "what": "title containment boost when title_containment == 1, title_token_ratio >= 0.65, artist >= 0.94"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:459",
+       "names_values": false,
+       "what": "artist similarity floor boost when nsmall >= 4, track_intersection >= 4, track >= 0.8, title >= 0.94"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:461",
+       "names_values": false,
+       "what": "weighted term 6 * title"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:461",
+       "names_values": false,
+       "what": "weighted term 6 * artist"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:463",
+       "names_values": false,
+       "what": "weighted term 7 * track - 2.2 when both have tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:464",
+       "names_values": false,
+       "what": "low track similarity penalty track < 0.3"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:466",
+       "names_values": false,
+       "what": "track count/containment mismatch penalty track_count_ratio < 0.35 and track_contain < 0.8"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:469",
+       "names_values": false,
+       "what": "missing-tracks bonus branch title >= 0.97 and artist >= 0.94"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:469",
+       "names_values": false,
+       "what": "missing-tracks bonus branch title >= 0.92 and artist >= 0.94"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:471",
+       "names_values": false,
+       "what": "weighted term 1.7 * duration_sim"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:472",
+       "names_values": false,
+       "what": "low duration ratio penalty duration_ratio < 0.65"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:475",
+       "names_values": false,
+       "what": "same release year bonus year_diff == 0"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:477",
+       "names_values": false,
+       "what": "1-year difference penalty year_diff <= 1"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:479",
+       "names_values": false,
+       "what": "multi-year difference weighted penalty -(3 + 0.5 * year_diff)"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:481",
+       "names_values": false,
+       "what": "exact release date bonus date_equal"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:483",
+       "names_values": false,
+       "what": "weighted term country_compat with weight 1.4 if positive else 1.8"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:484",
+       "names_values": true,
+       "what": "version_conflict penalty testing release names against typed versions list"
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:486",
+       "names_values": true,
+       "what": "artist_generic penalty testing artist against generic credits list"
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:488",
+       "names_values": false,
+       "what": "low artist similarity veto cap when nsmall < 3 or track < 0.8"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:490",
+       "names_values": false,
+       "what": "low title similarity veto cap unless strong track and artist match"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:492",
+       "names_values": false,
+       "what": "release year difference > 2 veto cap"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:495",
+       "names_values": false,
+       "what": "Discogs-MusicBrainz track_count_ratio < 0.85 penalty"
+      },
+      {
+       "attributes": [
+        "duration",
+        "release-country",
+        "release-date",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:497",
+       "names_values": false,
+       "what": "Discogs-MusicBrainz track_count_ratio < 0.85 with duration_ratio < 0.85 and year/country conflict veto cap"
+      },
+      {
+       "attributes": [
+        "duration",
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:499",
+       "names_values": true,
+       "what": "Discogs-MusicBrainz duration_ratio < 0.65 with track mismatch or version_conflict veto cap"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 64,
+      "to": 66
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 90,
+      "to": 136
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 150,
+      "to": 177
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 259,
+      "to": 264
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 363,
+      "to": 508
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 25,
+     "tests": 26,
+     "tests_naming_values": 3,
+     "what": "25 typed terms (stop words, leading 'the '/'t', 4 market names, generic track/artist terms, version tokens) and 26 weighted terms, bonuses, penalties, and veto caps."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 643,
+      "to": 643
+     }
+    ],
+    "attributes": [],
+    "does": "Clusters positive pairs via constrained union-find: merges Discogs-MusicBrainz edges first, then Last.fm edges by anchor consensus, keeping at most one record per anchor source.",
+    "family": "4.5",
+    "function": [
+     "match"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Two-phase union-find (Discogs-MusicBrainz edges then Last.fm consensus-ranked groups) is one constrained clustering step (E3/level 4). Unscored anchor pairs invoke M1's base_score(pair_features(...)) inside the compatibility check.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:512",
+       "why": "R7: 'lastfm', 'discogs' (526), and 'musicbrainz' (526) are source names"
+      },
+      {
+       "line": "work/pipeline.py:522",
+       "why": "level 4: already-merged check (a == b) records redundant within-cluster edges"
+      },
+      {
+       "line": "work/pipeline.py:529",
+       "why": "level 4: call to base_score(pair_features(...)) belongs to M1's record only"
+      },
+      {
+       "line": "work/pipeline.py:547",
+       "why": "E1/level 4: group_rank only computes merge ordering score (with source-based lastfm_pair phase split at 537, 543)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:524",
+       "names_values": false,
+       "what": "source-consistency constraint allowing at most one record per non-lastfm source"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:530",
+       "names_values": false,
+       "what": "anchor compatibility floor refusing merge if Discogs-MusicBrainz anchor pair scores below 0.65"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 509,
+      "to": 563
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 merge constraints: one-record-per-anchor-source test and Discogs-MusicBrainz anchor pair score >= 0.65 floor."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DSOLmub3/4_entity_matching"
+ },
+ "cache_key": "bbd86069aec0f7167ebfbe1e027599edeeb5fc653eaf4f8c8e6f8239f1620cac",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "95d3e76d2af91335e2b6a51bdc83ba6e1e56070f40944d90386494dd962ae358",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "0e2a9583725368ffc50074881dfeebd482f3bfabec18daba3879fffde7c56bb0",
+  "request": "b4a8024dce2baada992f9636504674feeaafc290f29245028a0a978f810601b0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "387127440263aff5177594f44cc21534820a19188c2928d024b8ee4e93645fc1",
+  "view": "14870fa6e7b7da76816980519d50ee08ef190176fed0676f95b85f611a0e8f97"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

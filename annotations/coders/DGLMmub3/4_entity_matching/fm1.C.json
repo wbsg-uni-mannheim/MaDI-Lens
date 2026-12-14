@@ -1,0 +1,310 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs with a weighted sum of title, artist, and tracklist similarities, duration/date adjustments, and similarity vetoes.",
+    "family": "1.3",
+    "function": [
+     "artist_sim",
+     "fuzzy_intersect",
+     "pair_score",
+     "sim",
+     "title_sim"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses norm_tokens (lines 48-51, shared with other phases) for text tokenization. Main threshold s >= 0.58 is a parameter; component similarity vetoes, tracklist floor, containment branches, and duration/date adjustments are counted as tests.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-51",
+       "why": "norm_tokens performs generic character operations (NFKD, lowercase, punctuation removal) naming no tokens (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:376",
+       "why": "single-character initial matching is part of the generic token-set similarity measure (parameter, R7)"
+      },
+      {
+       "line": "work/pipeline.py:385",
+       "why": "empty-input guard in sim (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:388",
+       "why": "empty-set guard in sim (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:390",
+       "why": "identical-set short-circuit in Jaccard similarity (measure form, R7)"
+      },
+      {
+       "line": "work/pipeline.py:408",
+       "why": "empty-set guard in artist_sim (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:425",
+       "why": "guard for missing duration values (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:428",
+       "why": "guard for missing release-date values (da_ and db_, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:446",
+       "why": "s >= 0.58 is the main score threshold of the weighted scoring rule (parameter, R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:401",
+       "names_values": false,
+       "what": "token-set containment boosts name similarity to at least 0.85"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:410",
+       "names_values": false,
+       "what": "token-set containment sets artist similarity to 1.0"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:421",
+       "names_values": false,
+       "what": "weighted term 0.35 * title_sim on name"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:421",
+       "names_values": false,
+       "what": "weighted term 0.25 * artist_sim on artist"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:421",
+       "names_values": false,
+       "what": "weighted term 0.40 * sim on tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "floor score at 0.7 when tracklist similarity >= 0.2"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:426",
+       "names_values": false,
+       "what": "bonus +0.03 if duration difference <= 5s else penalty -0.15"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:428",
+       "names_values": false,
+       "what": "penalty -0.15 if release-date years differ by more than 1"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:446",
+       "names_values": false,
+       "what": "veto requiring artist similarity >= 0.34"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:446",
+       "names_values": false,
+       "what": "veto requiring tracks similarity >= 0.2 or name similarity >= 0.85"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 368,
+      "to": 447
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 10,
+     "tests_naming_values": 0,
+     "what": "10 tests (weighted terms for name/artist/tracks, containment boosts for name/artist, tracklist floor, duration tolerance bonus/penalty, release-year penalty, artist and tracks/name vetoes); no typed terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Applies strict greedy one-to-one filtering over accepted pairs sorted by descending score, keeping at most one match per record.",
+    "family": "4.1",
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Filters across all three sources globally via a used-record set, leaving only pairs of size 2 or unmatched singletons.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:457",
+       "why": "selects accepted pairs (d == 1) as input to the filter (family 4.1)"
+      },
+      {
+       "line": "work/pipeline.py:461",
+       "why": "descending score sort key (-m[2]) is the defining order of family 4.1"
+      },
+      {
+       "line": "work/pipeline.py:462",
+       "why": "used-record check (a in used or b in used) is the defining check of family 4.1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 457,
+      "to": 466
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Forms entity clusters via union-find connected components over the kept correspondences and all source records.",
+    "family": "4.4",
+    "function": [
+     "find"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Includes unmatched records as singleton clusters; because M2 already enforces degree <= 1, clusters have size 1 or 2.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:481",
+       "why": "path compression loop in union-find (implementation of family 4.4)"
+      },
+      {
+       "line": "work/pipeline.py:489",
+       "why": "root inequality check before union (implementation of family 4.4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 494
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub3/4_entity_matching"
+ },
+ "cache_key": "f84b1fe67d082fccae5b2b217104629176d4d85ea9dbd0ae99e5cbc834e80eff",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "ef94b68b047550d29a4cc951d710bd1d1addf3fa7f801f5fdc45eb724a468d72",
+  "request": "5984b330c29e6a5e7fce8b2368fa52a1534117cd58de8df06029da38e77f68be",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "06edd0c0fcd3445cd8aaa8898cd3cd30e780f104a5d8b047b3c40e9871bf0224",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

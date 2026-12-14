@@ -1,0 +1,431 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 80,
+      "to": 80
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 358,
+      "to": 358
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 359,
+      "to": 359
+     }
+    ],
+    "attributes": [
+     "genres",
+     "name",
+     "releaseyear"
+    ],
+    "does": "Computes weighted title, year-gap, and genre-overlap pair score and accepts pairs at threshold 0.88.",
+    "family": "1.3",
+    "function": [
+     "key_title",
+     "record_units",
+     "score_pair",
+     "score_records",
+     "title_score",
+     "year_gap"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "key_title builds _key for blocking and matching (B3); _DISAMB counts in normalization. Call 2 truncated Video_Game_Genres_Taxonomy.csv at 30 lines, so unseen genre terms cannot be checked against _VARIANT.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:94",
+       "why": "_DISAMB and clean_title belong to normalization's record (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:106",
+       "why": "_ROMAN entries are Roman numerals (general facts, R7)"
+      },
+      {
+       "line": "work/normalize.py:112",
+       "why": "unicode ASCII folding is a generic character operation (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:113",
+       "why": "lowercasing and replacing symbol '&' or quote are generic/symbol operations (R7)"
+      },
+      {
+       "line": "work/normalize.py:115",
+       "why": "character class [^a-z0-9 ]+ adds no term (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:117",
+       "why": "condition checking toks[0] is form of key_title (parameter, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:125",
+       "why": "_NUM regex \\d names no term (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:127",
+       "why": "'2nd' and '3rd' in _VARIANT are whole cells in Gaming_Platforms_Taxonomy.csv (R7)"
+      },
+      {
+       "line": "work/pipeline.py:131",
+       "why": "'zero' in _VARIANT is a number word (general fact, R7)"
+      },
+      {
+       "line": "work/pipeline.py:132",
+       "why": "'mobile' in _VARIANT is a whole cell in Gaming_Platforms_Taxonomy.csv (R7)"
+      },
+      {
+       "line": "work/pipeline.py:133",
+       "why": "'ii' in _VARIANT is a Roman numeral (general fact, R7)"
+      },
+      {
+       "line": "work/pipeline.py:159",
+       "why": "default return 0.86 of subset branch is no test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:167",
+       "why": "'dbpedia' is a source name, not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:181",
+       "why": "THRESH = 0.88 is the matcher's similarity threshold (parameter, R7)"
+      },
+      {
+       "line": "work/pipeline.py:221",
+       "why": "'dbpedia' is a source name, not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:223",
+       "why": "sc >= THRESH applies the similarity threshold (parameter, R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:114-114",
+       "n": 1,
+       "what": "possessive suffix pattern 's removed in key_title"
+      },
+      {
+       "lines": "work/normalize.py:117-117",
+       "n": 1,
+       "what": "leading stop word 'the' removed in key_title"
+      },
+      {
+       "lines": "work/pipeline.py:126-133",
+       "n": 70,
+       "what": "_VARIANT edition/subtitle words (75 entries minus 3 taxonomy cells and 2 general facts)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:137",
+       "names_values": false,
+       "what": "exact normalized title key equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:142",
+       "names_values": false,
+       "what": "sorted number tokens in titles differ (caps score at 0.5)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:145",
+       "names_values": false,
+       "what": "title token sets equal (reordered tokens)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:147",
+       "names_values": false,
+       "what": "one title token set is a strict subset of the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:149",
+       "names_values": true,
+       "what": "extra subset tokens intersect _VARIANT list"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:152",
+       "names_values": false,
+       "what": "shorter subset title has fewer than 2 distinct tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:155",
+       "names_values": false,
+       "what": "shorter title is a prefix of longer title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:157",
+       "names_values": false,
+       "what": "shorter title is a suffix of longer title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:161",
+       "names_values": false,
+       "what": "fuzzy title ratio below 0.9 penalized by 0.1"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:166",
+       "names_values": false,
+       "what": "year-gap penalty weighted term (0, 1, <=3, >3, missing; dbpedia vs other)"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:221",
+       "names_values": false,
+       "what": "genre overlap +0.003 tie-break bonus for dbpedia pairs"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 106,
+      "to": 119
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 108,
+      "to": 181
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 212,
+      "to": 223
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 72,
+     "tests": 11,
+     "tests_naming_values": 1,
+     "what": "72 typed terms ('s, 'the', 70 _VARIANT words); 11 tests for title structure/variants, year-gap penalty, and genre bonus"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 359,
+      "to": 359
+     }
+    ],
+    "attributes": [],
+    "does": "Fallback rule accepting weak pairs (>= 0.84) that are mutually best when neither record has a strong match from the other source.",
+    "family": "1.2",
+    "function": [
+     "score_records"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Second pass inside score_records over pairs left open by M1; reads M1 scores and source names before writing scored_pairs.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:182",
+       "why": "WEAK = 0.84 is a similarity threshold (parameter, R7)"
+      },
+      {
+       "line": "work/pipeline.py:237",
+       "why": "dec is fallback guard on M1 decision and sc < WEAK is a similarity threshold (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:240",
+       "names_values": false,
+       "what": "neither record has a strong accepted candidate from the other's source"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:242",
+       "names_values": false,
+       "what": "pair is mutually highest-scoring for each record's source pair"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 182,
+      "to": 182
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 224,
+      "to": 243
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 tests (no strong candidate from other source; mutually best score)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 364,
+      "to": 364
+     }
+    ],
+    "attributes": [],
+    "does": "Greedily merges accepted pairs, metacritic-sales first then best-first by score, refusing merges that put two records of one source in a cluster.",
+    "family": "4.5",
+    "function": [
+     "cluster"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Union-find constrained clustering enforcing at most one record per source; retains consistent triangle edges in correspondences.csv.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:269",
+       "why": "'dbpedia' is a source name (R7) and descending score -t[2] is the family's parameter (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:271",
+       "why": "dec guard selects accepted pairs (no test)"
+      },
+      {
+       "line": "work/pipeline.py:274",
+       "why": "ri == rj checks already-merged cluster membership (union-find mechanics)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:269",
+       "names_values": false,
+       "what": "sort key prioritizes non-dbpedia (metacritic-sales) edges before dbpedia edges"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:277",
+       "names_values": false,
+       "what": "source-consistency check refusing merges with overlapping sources"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 257,
+      "to": 285
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 tests (non-dbpedia source priority in edge order; one-record-per-source merge constraint)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSgab1/4_entity_matching"
+ },
+ "cache_key": "1d4721176637e6a6ffd3efe2f3f5ae01c33cc24280019b85d08bbaddea5ec66d",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8b962f1ab991cc1c155b0c4d61d5f943ad913d879bb33d8ddac42116d6fe10d0",
+  "request": "115fce92a0913619c29f774daf4058fa933d0147b98067bafc9a1bf24e001025",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

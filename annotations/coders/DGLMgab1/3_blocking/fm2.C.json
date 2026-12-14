@@ -1,0 +1,317 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a written test that refines one key or token pass",
+      "kind": "filter",
+      "lines": "work/pipeline.py:619-620",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 512,
+      "to": 512
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Indexes records by normalized platform and first normalized title token, keeping cross-source pairs with overlapping title tokens.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "norm_title"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Shares norm_title (also read by entity matching, B3) and clean platform; the sa & sb check is always true since toks[0] is shared.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:55",
+       "why": "WS regex [^a-z0-9]+ is character/spacing cleanup with no typed terms (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:58-60",
+       "why": "ROMAN dict maps 16 Roman numerals (ii-xvii), which are general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:64",
+       "why": "lower() is generic case folding (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:65",
+       "why": "parenthetical stripping regex \\([^)]*\\) is key-function form with no typed terms (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "'&' is a symbol and ' and ' is only written (R7)"
+      },
+      {
+       "line": "work/pipeline.py:67",
+       "why": "'sorcerers' is only written as the replacement of a named token (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:591",
+       "why": "empty-value guard if not r.plat (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:594",
+       "why": "empty-value guard if not toks (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:617",
+       "why": "cross-source pair check if a.src == b.src (level 4 section 3 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:67-67",
+       "n": 1,
+       "what": "typed term 'philosopher's' rewritten to 'sorcerers' in norm_title"
+      },
+      {
+       "lines": "work/pipeline.py:69-69",
+       "n": 7,
+       "what": "stopword list in norm_title (the, a, an, of, video, games, game)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:620",
+       "names_values": false,
+       "what": "shared normalized title token check sa & sb"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 55,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 589,
+      "to": 596
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 601,
+      "to": 601
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 611,
+      "to": 621
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "8 typed terms in norm_title (1 token rewrite, 7 stopwords) and 1 token-overlap pair check"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 512,
+      "to": 512
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Indexes records by normalized platform and first two normalized title tokens, emitting cross-source pairs for blocks up to 60 records.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "norm_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Shares norm_title (also read by entity matching, B3) and clean platform; skips blocks larger than 60 records (B4 cap).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:55",
+       "why": "WS regex [^a-z0-9]+ is character/spacing cleanup with no typed terms (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:58-60",
+       "why": "ROMAN dict maps 16 Roman numerals (ii-xvii), which are general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:64",
+       "why": "lower() is generic case folding (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:65",
+       "why": "parenthetical stripping regex \\([^)]*\\) is key-function form with no typed terms (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "'&' is a symbol and ' and ' is only written (R7)"
+      },
+      {
+       "line": "work/pipeline.py:67",
+       "why": "'sorcerers' is only written as the replacement of a named token (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:591",
+       "why": "empty-value guard if not r.plat (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:594",
+       "why": "empty-value guard if not toks (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:597",
+       "why": "key-function length guard if len(toks) > 1 (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:602",
+       "why": "pass-dispatch branch if len(key) == 3 (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:605",
+       "why": "written block-size cap if n <= 60 (B4, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:609",
+       "why": "cross-source pair check if a.src != b.src (level 4 section 3 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:67-67",
+       "n": 1,
+       "what": "typed term 'philosopher's' rewritten to 'sorcerers' in norm_title"
+      },
+      {
+       "lines": "work/pipeline.py:69-69",
+       "n": 7,
+       "what": "stopword list in norm_title (the, a, an, of, video, games, game)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 55,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 589,
+      "to": 595
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 597,
+      "to": 598
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 601,
+      "to": 610
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "8 typed terms in norm_title (1 token rewrite, 7 stopwords)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DGLMgab1/3_blocking"
+ },
+ "cache_key": "13b50a3c664a4e98c43d7c09aa06f9566aba7d908123f661d7c5cc6c2e6c069d",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "9ee7c604db525df2755242cbd662b275325a710494f5d4fedaef9b637d3a5dd1",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "73e5de3bd753c1674dbcabd505155ac01ca97b3adf32a73b94db676adde6749d",
+  "request": "615d6496252618e073d406a3b04af848df2eb9996150388881f1fa4b39a6266d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a5af84a4cc4c00b1ca1634e93a1c4ebeba72d818d59ebf3f27707785a235ccbe",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

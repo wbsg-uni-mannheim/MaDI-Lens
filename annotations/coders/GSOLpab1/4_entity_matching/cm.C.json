@@ -1,0 +1,181 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "Scores and decides candidate pairs using five Boolean bibliographic accept branches (strong, exact, fuzzy, truncated, missing) at threshold 0.8.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 108,
+     "kind": "replaced",
+     "what": "Replaced standalone Boolean rule matcher with self-labeled CatBoost classifier M1 (and override rules C3 beside M1).",
+     "why": "family"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "baseline",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Because work/matcher.cbm did not yet exist at calls 40 and 85 (work/train_matcher.py from call 42 never ran), score() executed the else: baseline(X) branch. At call 107 resolve.py was edited and at call 108 train_self.py created matcher.cbm so M1+C3 took over.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     40,
+     85
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/resolve.py:14-39 (version at call 37)",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "5 Boolean accept branches (strong, exact, fuzzy, truncated, missing) over precomputed similarity, length, missingness, and coordinate-equality columns; fallback score <=0.48 below 0.8 threshold."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Sorts positive candidate pairs by decreasing matcher score and merges components via union-find only when their source bitmasks are disjoint.",
+    "family": "4.5",
+    "fate": {
+     "by": "M3",
+     "call": 114,
+     "kind": "replaced",
+     "what": "Added 8 weighted publication-coordinate agreement/conflict terms to the edge-ranking sort key before merging.",
+     "why": "tests"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "find",
+     "produce"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Ran unchanged at calls 40 and 85 (edits in calls 57-84 only modified data fusion). Call 114 added 8 weighted terms on volume, issue, first_page, and last_page to rank positive edges.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     40,
+     85
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/resolve.py:85-100 (version at call 37)",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 merge constraint checking disjoint source sets (masks[a] & masks[b]); edges sorted solely by matcher score."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "Overrides CatBoost scores with baseline, year_rescue, and short_rescue accept rules plus sparse-title, publication-conflict, year-unsupported, and unrelated vetoes.",
+    "family": "1.2",
+    "fate": {
+     "by": "M2",
+     "call": 112,
+     "kind": "replaced",
+     "what": "Added misleading_short_title veto and expanded sparse_exact and publication_conflict conditions.",
+     "why": "tests"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "baseline",
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 108 ran resolve.score() and compared candidate positives against baseline; call 111 inspected 50 changed pairs. Call 112 modified sparse_exact, added misleading_short_title, and updated publication_conflict; call 113 refined misleading_short_title before the next run at call 117.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/resolve.py:14-28, work/resolve.py:38-55 (version at call 107)",
+    "written_call": 107,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "M1"
+     ],
+     "rows": 0,
+     "tests": 12,
+     "tests_naming_values": 0,
+     "what": "12 Boolean accept/veto branches: 5 baseline accept branches, year_rescue, short_rescue, sparse-title veto (with sparse_ok/sparse_exact exceptions), 2 publication_conflict branches, year_unsupported, and unrelated."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLpab1/4_entity_matching"
+ },
+ "cache_key": "4bc15c38a246eb83f517f21125ccb00fa5e1090d72ccf99c0e6ac0987373d670",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "08ab7a947b21b6e21c8670fbbe78ac54dc6a17c3664b4535284b508ad4c21aa9",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "0c37bc26e8675b2d31454a96e39d0e29d53e6899cb47a2f7090c6e648701be75",
+  "request": "78c8a92b14e5930eb671c72bb35e5111d5437553316b84195ef93bcbbd3f42ec",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "efa646dc535b384e38784007105b8ca8ac100d841e9c162233426c00587608c8",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,361 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/featurize.py",
+      "from": 6,
+      "to": 9
+     },
+     {
+      "file": "work/src/matching.py",
+      "from": 41,
+      "to": 42
+     }
+    ],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Scores candidate pairs with an additive log-odds rule over title, author, bibliographic, year, and venue-kind features, accepting pairs with score >= 2.5.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "build_records",
+     "eq",
+     "jac",
+     "main",
+     "name_keys",
+     "num",
+     "pair_features",
+     "prefix_kind",
+     "score_pairs",
+     "venue_kind"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Features are cached via work/src/featurize.py to work/cache/features.parquet. Unused LightGBM-era features in features.py (t_tsr, j_jac, cite_rel, ref_diff, type_a/b, etc.) are not read by matching.py and are excluded from counts.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:43,71,102",
+       "why": "R7: source names ('dblp', 'crossref', 'open_alex') are not typed terms"
+      },
+      {
+       "line": "work/src/features.py:44-45",
+       "why": "R7: 'inproceedings', 'incollection', 'book-chapter' are allowed values copied from target_schema.json (parameters)"
+      },
+      {
+       "line": "work/src/features.py:41-49,51-71,76,84-86,112",
+       "why": "level 4: conditions, regexes, internal category labels ('C', 'J', 'U'), and punctuation characters in feature functions are form (parameters), while their counted typed terms stand in rows"
+      },
+      {
+       "line": "work/src/features.py:105-106,109,116-119,125-126,130-139",
+       "why": "level 4 rule 5 / R7: unused features (t_tsr, t_partial, t_prefix, t_lenratio, a_jac, a_fjac, a_tokjac, a_ndiff, a_nmin, volume_eq, issue_eq, *_pres, type_a, type_b, j_jac, cite_rel, ref_diff) not read by score_pairs (first_page_eq, last_page_eq, type_eq on 130 are read)"
+      },
+      {
+       "line": "work/src/features.py:129-130",
+       "why": "R7: column names outside schema matching are not typed terms"
+      },
+      {
+       "line": "work/src/matching.py:6,35,37",
+       "why": "R7: THRESH = 2.5 is a threshold parameter; sigmoid scaling does not alter decisions"
+      },
+      {
+       "line": "work/src/matching.py:18",
+       "why": "level 4: np.isnan(g('a_tokcont')) is a missing-value guard returning 0.0"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:32-34",
+       "n": 20,
+       "what": "PROC regex: 20 proceedings/conference keywords matched in journal"
+      },
+      {
+       "lines": "work/src/features.py:36-37",
+       "n": 13,
+       "what": "JOUR regex: 13 journal-exception phrases (7 under 'proceedings of the (...)', 1 'proceedings on privacy', 5 under 'proc. (...)')"
+      },
+      {
+       "lines": "work/src/features.py:39",
+       "n": 5,
+       "what": "RETR regex: 5 retraction/withdrawal prefix markers stripped from title"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:11",
+       "names_values": false,
+       "what": "base continuous title similarity term from char ratio and token Jaccard"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:13",
+       "names_values": false,
+       "what": "prefix branch: t_prefix2 == 1 and t_minlen >= 20 floor"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:14",
+       "names_values": false,
+       "what": "prefix branch: t_prefix2 == 3 (shorter dblp title truncated)"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:15",
+       "names_values": false,
+       "what": "prefix branch: t_prefix2 == 2 (separator prefix, conditional weight by length)"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:16",
+       "names_values": false,
+       "what": "exact title key branch (t_exact == 1, conditional weight by length)"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:17",
+       "names_values": false,
+       "what": "empty title penalty (t_minlen == 0 sets T to -1.0)"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/src/matching.py:18",
+       "names_values": false,
+       "what": "author token containment weighted term"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/src/matching.py:19",
+       "names_values": false,
+       "what": "first author surname agreement bonus (a_first == 1)"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "volume numeric agreement/conflict weighted term (vnum_eq)"
+      },
+      {
+       "attributes": [
+        "first_page"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "first_page agreement/conflict weighted term (first_page_eq)"
+      },
+      {
+       "attributes": [
+        "last_page"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "last_page agreement/conflict weighted term (last_page_eq)"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "issue numeric agreement/conflict weighted term (inum_eq)"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/src/matching.py:25",
+       "names_values": false,
+       "what": "publication_year absolute difference tiered penalty (0, 1, 2, >=3)"
+      },
+      {
+       "attributes": [
+        "type"
+       ],
+       "line": "work/src/matching.py:27",
+       "names_values": false,
+       "what": "type mismatch penalty for crossref-dblp pairs (sp == 0 and type_eq == 0)"
+      },
+      {
+       "attributes": [
+        "journal",
+        "type"
+       ],
+       "line": "work/src/matching.py:29",
+       "names_values": false,
+       "what": "venue kind conflict penalty (proceedings vs journal)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/matching.py",
+      "from": 6,
+      "to": 38
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 8,
+      "to": 140
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 38,
+     "tests": 15,
+     "tests_naming_values": 0,
+     "what": "38 typed terms across PROC (20), JOUR (13), and RETR (5) regexes for venue-kind and retracted-title features; 15 weighted scoring terms and override branches across title, authors, bibliographic fields, year, type, and venue kind"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/cluster.py",
+      "from": 45,
+      "to": 46
+     }
+    ],
+    "attributes": [],
+    "does": "Merges accepted pairs in descending score order via union-find, rejecting merges that would place two records from the same source in one cluster.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Reads record_id (extracting source prefix) and scored_pairs.csv (decision == 1). Writes correspondences.csv (including consistent within-cluster edges) and work/cache/membership.csv.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster.py:8",
+       "why": "R7: filtering to accepted pairs (decision == 1) and sorting by score with id tie-break are standard procedure parameters"
+      },
+      {
+       "line": "work/src/cluster.py:22-31",
+       "why": "R7: union-find with one-record-per-source merge constraint (set(members[ra]) & set(members[rb])) is the defining procedure of family 4.5 with no attribute tests or hard-coded values"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster.py",
+      "from": 6,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSpab1/4_entity_matching"
+ },
+ "cache_key": "8d684fae86f11049ad640802c6fb87837dd3e4f4f2d44c5098a9c66497cd1d63",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "71ac19a922dbb1d316edd9f4ca385584f9807c55f11de4e3fb33522dca630d4c",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a4271bde1b2e27025cce56132307dc11ec5fb91a59fb04271fdaf87a262b08b7",
+  "request": "349709a29812253f7f379e83a7f90dfe15033e0a37cb41a0211571fdc6bf2a4c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

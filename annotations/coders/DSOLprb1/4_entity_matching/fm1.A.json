@@ -1,0 +1,467 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Coded as 1.2 Boolean match rules (decision list with vetoes/accept branches); 1.3 was the alternative.",
+    "problem": "matchscore returns continuous scores via ordered branches, not a weighted sum; no single family text covers branch-scored rules unambiguously.",
+    "where": "R1/E2, master lines 825/881; family 1.2 vs 1.3"
+   },
+   {
+    "case": "Counted as part of M1 pair function per E1/B3; normalization steps themselves get no record in this phase.",
+    "problem": "identities() both builds matcher-only features (_family,_gpu,_pns) and rewrites normalized brand/product_type/chipset/capacity that reach output, so phase boundary is unclear.",
+    "where": "level 4 section 4 rule 1; identities() work/pipeline.py:217-280"
+   },
+   {
+    "case": "Row counts are best-effort counts of alternatives in family/GPU patterns; terms are listed by description in what.",
+    "problem": "Large regex alternations give one term per alternative but exact alternative counts are hard to verify from cut alone.",
+    "where": "R7 typed-term counting, identity.py:18-107"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 363,
+      "to": 365
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb"
+    ],
+    "does": "Scores candidate pairs by ordered branches on part numbers, text similarity, capacity, family, GPU line and conflicts; threshold 0.92 decides.",
+    "family": "1.2",
+    "function": [
+     "compatible",
+     "family",
+     "gpu_features",
+     "identities",
+     "matchscore",
+     "pnkey"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "identities also rewrites brand/product_type/chipset/capacity in normalized output (normalization phase); counted here only as matcher feature building per E1/B3. TF-IDF sim computed in integrate.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:290",
+       "why": "number a quantity is compared with (0.025 tolerance) is a parameter, R7"
+      },
+      {
+       "line": "work/pipeline.py:364",
+       "why": "threshold 0.92 is a parameter, R7"
+      },
+      {
+       "line": "work/pipeline.py:346",
+       "why": "TF-IDF parameters char_wb, 3-5 grams, min_df are parameters; similarity is a test inside written rule, E2"
+      },
+      {
+       "line": "work/pipeline.py:284",
+       "why": "product_type values GPU/SSD/HDD/USB_STICK copied from target schema enum are parameters, R7"
+      },
+      {
+       "line": "work/pipeline.py:217-280",
+       "why": "conditions building _family/_gpu/_pns/_ff/_color/_rpm features are form of key/feature functions, level 4; their terms counted in rows"
+      },
+      {
+       "line": "work/pipeline.py:39-54",
+       "why": "BRANDS alias table is normalization brand mapping, not read by matchscore/compatible directly"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/identity.py:4-11",
+       "n": 10,
+       "what": "pnkey suffixes and specific part-code rewrites ww/am/eu, mz-, bw, wesn/eesn, ph-gtx1660s codes, 1.0"
+      },
+      {
+       "lines": "work/identity.py:18-36",
+       "n": 70,
+       "what": "SSD family patterns per brand: model numbers, evo/pro/qvo, kc, mx, sn, aorus and other family terms"
+      },
+      {
+       "lines": "work/identity.py:52-59",
+       "n": 40,
+       "what": "HDD family patterns: ironwolf, skyhawk, exos, barracuda, red, purple, my passport, elements and others"
+      },
+      {
+       "lines": "work/identity.py:60-68",
+       "n": 50,
+       "what": "USB_STICK family patterns and aliases: dt, datatraveler, ultra, cruzer, cz codes and others"
+      },
+      {
+       "lines": "work/identity.py:74-107",
+       "n": 80,
+       "what": "GPU line/edition/flag terms per brand: strix, dual, aorus, gaming, ventus, ftw3, nitro and others"
+      },
+      {
+       "lines": "work/pipeline.py:226-233",
+       "n": 35,
+       "what": "identities inference terms: flash/usb/pen drive, ssd/solid/a400, Samsung/Kingston/WD/Seagate/Intel/ADATA/ASUS/MSI/EVGA/Gigabyte/AMD patterns, SG, Radeon"
+      },
+      {
+       "lines": "work/pipeline.py:246-249",
+       "n": 6,
+       "what": "brand-from-title terms: m3 portable, enterprise capacity/performance, archive hdd, nhp"
+      },
+      {
+       "lines": "work/pipeline.py:265-266",
+       "n": 6,
+       "what": "catalog-code patterns ST, WD, WDS, 6-digit-B21, HDW, MG in title/url"
+      },
+      {
+       "lines": "work/pipeline.py:269-279",
+       "n": 20,
+       "what": "form-factor, color and rpm terms: 2.5/3.5 inch, m.2, black/blue/red/silver/white/gold/gray/orange/yellow/purple, rpm/k values"
+      },
+      {
+       "lines": "work/pipeline.py:286-286",
+       "n": 6,
+       "what": "compatible brand pairs HP/HPE, Kingston/HyperX, Crucial/Micron"
+      },
+      {
+       "lines": "work/pipeline.py:312-317",
+       "n": 4,
+       "what": "numeric part-number prefixes 90yv/912v and brands AMD/NVIDIA"
+      },
+      {
+       "lines": "work/pipeline.py:327-327",
+       "n": 7,
+       "what": "portable-family substrings passport, portable, t5, t7, expansion, backupplus, rugged"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/pipeline.py:284",
+       "names_values": false,
+       "what": "product_type mismatch veto"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/pipeline.py:285",
+       "names_values": true,
+       "what": "brand mismatch veto except listed pairs"
+      },
+      {
+       "attributes": [
+        "storage_gb",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:288",
+       "names_values": false,
+       "what": "capacity relative difference veto"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/pipeline.py:298",
+       "names_values": false,
+       "what": "shared part-number accept"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:299",
+       "names_values": false,
+       "what": "identical normalized title accept"
+      },
+      {
+       "attributes": [
+        "url"
+       ],
+       "line": "work/pipeline.py:300",
+       "names_values": false,
+       "what": "identical url accept"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:305",
+       "names_values": false,
+       "what": "GPU chipset mismatch veto"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:307",
+       "names_values": false,
+       "what": "GPU board line mismatch veto"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:308",
+       "names_values": false,
+       "what": "GPU edition mismatch veto"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:309",
+       "names_values": false,
+       "what": "GPU flags mismatch veto"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:310",
+       "names_values": false,
+       "what": "memory_type mismatch veto"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/pipeline.py:311",
+       "names_values": true,
+       "what": "both part numbers numeric-prefix branch"
+      },
+      {
+       "attributes": [
+        "chipset_name",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:315",
+       "names_values": false,
+       "what": "GPU chipset equal with capacity or high similarity accept"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/pipeline.py:320",
+       "names_values": false,
+       "what": "both part numbers present non-GPU branch"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:322",
+       "names_values": false,
+       "what": "HDD protocol/rpm mismatch veto"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/pipeline.py:324",
+       "names_values": false,
+       "what": "family mismatch branch"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:325",
+       "names_values": true,
+       "what": "form_factor mismatch veto except M.2"
+      },
+      {
+       "attributes": [
+        "color",
+        "title"
+       ],
+       "line": "work/pipeline.py:327",
+       "names_values": false,
+       "what": "color mismatch branch for USB/portable families"
+      },
+      {
+       "attributes": [
+        "model",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:329",
+       "names_values": false,
+       "what": "family equal and capacity equal accept by type"
+      },
+      {
+       "attributes": [
+        "model",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:335",
+       "names_values": false,
+       "what": "model equal, capacity equal and similarity accept"
+      },
+      {
+       "attributes": [
+        "model",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:336",
+       "names_values": false,
+       "what": "high similarity with capacity accept"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 217,
+      "to": 337
+     },
+     {
+      "file": "work/identity.py",
+      "from": 1,
+      "to": 107
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 347
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 334,
+     "tests": 21,
+     "tests_naming_values": 3,
+     "what": "Hard-coded family/GPU/part-number patterns and inference terms in identity.py and identities, plus ordered accept/veto branches in compatible/matchscore using TF-IDF title similarity."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Merges scored pairs in descending score order by union-find only if every cross-cluster pair scores at least 0.90 (complete-link).",
+    "family": "4.5",
+    "function": [
+     "integrate"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "No one-record-per-source test; test is complete-link matchscore on all cross-cluster pairs before each merge.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:364",
+       "why": "acceptance threshold 0.92 is a parameter, R7"
+      },
+      {
+       "line": "work/pipeline.py:379",
+       "why": "complete-link cut 0.90 is a threshold parameter; merge test only calls matchscore, whose tests count in M1 only, level 4"
+      },
+      {
+       "line": "work/pipeline.py:372",
+       "why": "sorting by score is ordering for merge, stays in step, E1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 366,
+      "to": 384
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DSOLprb1/4_entity_matching"
+ },
+ "cache_key": "feaa8346fbbc9169f54a5218a1e44e1adea629fcc2c80b28f1e06ca87aa93a52",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "9c0e70933965991e461614ceb306c4b95455b23894072c15edb3f412c4ae1f8a",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "fb7594e1f2a2c1143779c6070164539cd32cfa5306a632b90c8c091ad51d9e03",
+  "request": "7c2e56ce0b6525bfec57128420dd82b61624549e25646795ebda764dbbd5c91c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "fc2042c4924226f33c0daca55da5a8a3f95f0a4b7e192ca69e870fcfd1ac6b14",
+  "view": "0f2de191db5e942295f868f7b6d69a65bfc4222e73598fd5a1e0adefbb88d96e"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

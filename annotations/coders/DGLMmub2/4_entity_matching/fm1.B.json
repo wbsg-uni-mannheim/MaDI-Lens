@@ -1,0 +1,314 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Chose family 1.2 under E2, though a weighted-score reading could support 1.3.",
+    "problem": "The pair function computes a weighted total but decides by Boolean conditions; the total only orders later clustering.",
+    "where": "4. Entity matching, families 1.2/1.3 (master lines 459-461; E2 master line 881)"
+   },
+   {
+    "case": "Counted the four weighted comparisons as tests, plus the decision conditions.",
+    "problem": "Unclear whether weighted score terms that do not decide should be counted as tests in a Boolean pair function.",
+    "where": "R7 written content, tests vs weighted terms (master line 837)"
+   },
+   {
+    "case": "Counted LIMIT as three table rows for the clustering step.",
+    "problem": "A per-source cap table could be treated as parameters rather than table rows.",
+    "where": "R7 rows/caps (master line 837)"
+   },
+   {
+    "case": "Counted STOP in the entity matching pair-decision record because the matcher reads tt/at.",
+    "problem": "Tokenization helpers and STOP serve both blocking and entity matching.",
+    "where": "B3 shared columns (master lines 861-862)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 179,
+      "to": 183
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Boolean pair decision with weighted score: title/artist/track/duration similarities, date/edition vetoes, thresholds.",
+    "family": "1.2",
+    "function": [
+     "score (with load_norm/toks/key_toks/stem/fix_mojibake helpers)"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "STOP/token helpers also feed blocking; counted here because matcher reads tt/at. block() and cross-source filter belong to blocking; source-pair choice no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/block_match.py:16-24",
+       "why": "mojibake marker characters are symbols/cleanup, not typed terms (R7 symbols)"
+      },
+      {
+       "line": "work/scripts/block_match.py:27-31",
+       "why": "stemming suffixes are affix cleanup, not values searched (R7 operations on characters)"
+      },
+      {
+       "line": "work/scripts/block_match.py:36-37",
+       "why": "accent stripping is generic character operation"
+      },
+      {
+       "line": "work/scripts/block_match.py:112,125-137,141-147",
+       "why": "numeric weights, thresholds, tolerances are parameters (R7)"
+      },
+      {
+       "line": "work/scripts/block_match.py:161-162",
+       "why": "cross-source filter/source-pair choice belongs to blocking/no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/scripts/block_match.py:67-88",
+       "why": "block() candidate generation belongs to blocking; no entity matching record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/block_match.py:13",
+       "n": 11,
+       "what": "STOP words dropped from title/artist token sets"
+      },
+      {
+       "lines": "work/scripts/block_match.py:115-117",
+       "n": 19,
+       "what": "EDITION words causing title conflict"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/block_match.py:92-97,125",
+       "names_values": false,
+       "what": "title similarity weighted term (Jaccard/difflib max)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/block_match.py:98-99,125",
+       "names_values": false,
+       "what": "artist similarity weighted term (Jaccard/difflib max)"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:102-106,126-129",
+       "names_values": false,
+       "what": "track Jaccard/subset weighted term or neutral"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scripts/block_match.py:108-112,130-133",
+       "names_values": false,
+       "what": "duration agreement weighted term or neutral"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/block_match.py:118-120,134-135",
+       "names_values": true,
+       "what": "edition-word conflict penalty/veto"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/block_match.py:122-123,136-137",
+       "names_values": false,
+       "what": "year conflict penalty/veto"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/block_match.py:141",
+       "names_values": false,
+       "what": "title similarity threshold >= 0.85"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/block_match.py:141",
+       "names_values": false,
+       "what": "artist similarity threshold >= 0.75"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:142-149",
+       "names_values": false,
+       "what": "track/duration contradiction accept branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 13,
+      "to": 64
+     },
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 91,
+      "to": 150
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 30,
+     "tests": 9,
+     "tests_naming_values": 1,
+     "what": "STOP list (11) and EDITION list (19); title/artist/track/duration weighted comparisons, date/edition vetoes, title/artist thresholds, track/duration branch."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 104,
+      "to": 106
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Sorts accepted edges by score and merges clusters with union-find under per-source caps.",
+    "family": "4.5",
+    "function": [
+     "main (union-find constrained clustering)"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Fusion source priority later in fuse.py belongs to data fusion.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:71",
+       "why": "score sort only orders merge, not a test (E1)"
+      },
+      {
+       "line": "work/scripts/fuse.py:90-91",
+       "why": "same-root guard, not a decision test (R7 guard)"
+      },
+      {
+       "line": "work/scripts/fuse.py:76",
+       "why": "source names are source names, not typed terms (R7); caps are parameters"
+      },
+      {
+       "line": "work/scripts/fuse.py:11-23,127-150",
+       "why": "fusion source priority belongs to data fusion, no entity matching record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:76",
+       "n": 3,
+       "what": "per-source merge caps (discogs/musicbrainz/lastfm)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/scripts/fuse.py:92-98",
+       "names_values": false,
+       "what": "merge clusters only if combined per-source counts stay within caps"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "per-source caps table (3 rows); constrained merge test."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub2/4_entity_matching"
+ },
+ "cache_key": "1631427cb6376f3fbf7cbb62f390a99d2adb16226446dd158872641b64211f35",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a255b4f791c6150623affb5f909cf5d4b6cc682c46c7d17595cf9d7cb7fc3577",
+  "request": "5558535835a61afa76ffe6dca41f1e3c7b66fde53524ea9f5d9acf09c4785ef9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "1b2f35d90471ab0353389709c3ed9ab7c5ca6a7e1f5ffc1ae1512ea89672b8b7",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items line 'work/scripts/block_match.py:92-97,125' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/scripts/block_match.py:98-99,125' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/scripts/block_match.py:102-106,126-' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/scripts/block_match.py:108-112,130-' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/scripts/block_match.py:118-120,134-' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/scripts/block_match.py:122-123,136-' is not file:lines"
+ ]
+}

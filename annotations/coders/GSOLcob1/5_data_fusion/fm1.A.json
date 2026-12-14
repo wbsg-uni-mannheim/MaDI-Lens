@@ -1,0 +1,334 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:459-464 prefers fullcontact city using fused country, containment and length.",
+    "problem": "City override could be read as conditional source preference or quality selection; phase file gives no single answer for clean-city preference using fused country.",
+    "where": "5.1 family 1.10 vs 1.2/1.6, D6"
+   },
+   {
+    "case": "work/pipeline.py:451-458 picks strict superset, largest first.",
+    "problem": "Superset founder-list pick could be set combination; rule says whole-list winner takes family of what picks it, but superset/length criterion is not named.",
+    "where": "5.1 family 1.5 vs 1.9, level 4 rule 1"
+   },
+   {
+    "case": "work/pipeline.py:429 priority dict counted as 8 rows; source names themselves are not terms.",
+    "problem": "No single count for per-attribute source-order table: 8 attribute rows vs 24 source entries.",
+    "where": "R7 rows, priority table"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "city",
+     "country",
+     "founded"
+    ],
+    "does": "Vote by equivalent value key, most frequent wins",
+    "family": "1.3",
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Equivalent key (year, normalized key) prepares vote; dropping empties stays in record. Vote level active only for listed attributes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:441",
+       "why": "branch on attribute name is choice of method, no test"
+      },
+      {
+       "line": "work/pipeline.py:437",
+       "why": "empty-value guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:446",
+       "why": "conflict counter is diagnostic, does not decide value"
+      },
+      {
+       "line": "work/pipeline.py:449",
+       "why": "constant 0 vote level for other attributes is no level (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 437,
+      "to": 449
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Written per-attribute source priority breaks vote ties",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Order can tie: cluster() allows duplicate fullcontact records, so id level is after tie-break and counts with this step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:429",
+       "why": "source names are no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:429",
+       "why": "attribute names are target-schema parameters"
+      },
+      {
+       "line": "work/pipeline.py:449",
+       "why": "record-id sort after source-order tie-break is no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:429-429",
+       "n": 8,
+       "what": "per-attribute source priority lists"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 429,
+      "to": 429
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 449,
+      "to": 450
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "per-attribute source priority order"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Strict-superset founder list overrides chosen list, largest first",
+    "family": "1.5",
+    "function": [
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cascade stage after M1/M2 for keypeople only; whole winning list taken, so family is what picks it (length/superset).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:456",
+       "why": "list length is property family names, parameter not test"
+      },
+      {
+       "line": "work/pipeline.py:456",
+       "why": "source-order and id levels after length are tie-breaks counted with M2/D5"
+      },
+      {
+       "line": "work/pipeline.py:456",
+       "why": "if supersets is empty guard, no test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:455",
+       "names_values": false,
+       "what": "candidate founder set is strict superset of chosen set"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 451,
+      "to": 458
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "strict-superset founder list wins, largest first"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "city"
+    ],
+    "does": "Fullcontact city overrides when fused country agrees and supported",
+    "family": "1.10",
+    "function": [
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "City branch uses already fused country (D6 test on another fused attribute), hence corresponding-value selection over source preference.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:462",
+       "why": "source names are no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:464",
+       "why": "45 is number quantity compared with, parameter"
+      },
+      {
+       "line": "work/pipeline.py:459",
+       "why": "branch on attribute name is choice of method, no test"
+      },
+      {
+       "line": "work/pipeline.py:464",
+       "why": "fc/db presence is empty guard, no test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "city",
+        "country"
+       ],
+       "line": "work/pipeline.py:462",
+       "names_values": false,
+       "what": "fullcontact candidate whose country equals fused country"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:464",
+       "names_values": false,
+       "what": "fullcontact city in raw DBpedia city or DBpedia city length over 45"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 464
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "fullcontact city wins when country agrees and city supported or DBpedia city long"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GSOLcob1/5_data_fusion"
+ },
+ "cache_key": "ba7c3bc2a660774bdb875c514a29c8a5ffb2dfa4bc60c08122dd68c291faa261",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "de4e8249a89208ec32480c833975979f6d9e01a940647575a199b9b6543e18b6",
+  "request": "32cb115679d0d4a39b087158c17b1057d0b04852b452bd37a7b191103d36a7c2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9d511ae51efb05e4608ffdff14f7739620c449673f7670d6a1ab3b59108a101f",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,434 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "pipeline.py contains pair_features/decide fallback, but matcher.pkl exists, so the fallback is not run; no record was made.",
+    "problem": "The phase file does not say whether an unused fallback branch in the final code should get a record when the final pipeline normally takes the model branch.",
+    "where": "level 4, section 4, rule 5; R1 fallback"
+   },
+   {
+    "case": "STOP from title_tokens was counted in M1 because title_tokens builds token features; ROMAN was not counted as general facts.",
+    "problem": "It is not fully clear whether shared tokenization terms used to build matcher inputs should be counted in the entity-matching model record.",
+    "where": "B3; R7 helper counting"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Trained classifier scores candidate pairs; stored threshold decides matches.",
+    "family": "3.2",
+    "function": [
+     "featurize",
+     "load_matcher",
+     "main",
+     "title_tokens"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Model trained by work/train_matcher.py; rebuild only loads matcher.pkl. pair_features/decide fallback unused.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:519",
+       "names_values": false,
+       "what": "name token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:521",
+       "names_values": false,
+       "what": "normalized name sequence similarity"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:522",
+       "names_values": false,
+       "what": "platform equality"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:523-524",
+       "names_values": false,
+       "what": "absolute year difference"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:527",
+       "names_values": false,
+       "what": "year missing flag"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:529",
+       "names_values": false,
+       "what": "developer sequence similarity"
+      },
+      {
+       "attributes": [
+        "publisher"
+       ],
+       "line": "work/pipeline.py:531",
+       "names_values": false,
+       "what": "publisher sequence similarity"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:532-534",
+       "names_values": false,
+       "what": "year-token conflict in titles"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:535",
+       "names_values": false,
+       "what": "token superset flag"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:536-538",
+       "names_values": false,
+       "what": "numeric-token difference"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:539-541",
+       "names_values": false,
+       "what": "non-numeric token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:539",
+       "names_values": false,
+       "what": "shared non-numeric token count"
+      },
+      {
+       "attributes": [
+        "esrb"
+       ],
+       "line": "work/pipeline.py:542",
+       "names_values": false,
+       "what": "ESRB equality"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:543-544",
+       "names_values": false,
+       "what": "genre-set Jaccard"
+      },
+      {
+       "attributes": [
+        "criticscore"
+       ],
+       "line": "work/pipeline.py:545-548",
+       "names_values": false,
+       "what": "critic-score distance scaled by 20"
+      },
+      {
+       "attributes": [
+        "userscore"
+       ],
+       "line": "work/pipeline.py:549-552",
+       "names_values": false,
+       "what": "user-score distance scaled by 5"
+      },
+      {
+       "attributes": [
+        "series"
+       ],
+       "line": "work/pipeline.py:553-554",
+       "names_values": false,
+       "what": "series substring overlap"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:556",
+       "names_values": false,
+       "what": "left token count"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:556",
+       "names_values": false,
+       "what": "right token count"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "Roman numeral map is general facts, R7 parameter"
+      },
+      {
+       "line": "work/pipeline.py:18-19",
+       "why": "symbols '&' and '+' are separators, not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:513",
+       "why": "YEAR_RE digits name no typed term"
+      },
+      {
+       "line": "work/pipeline.py:546,550",
+       "why": "20.0 and 5.0 are numeric tolerances, parameters"
+      },
+      {
+       "line": "work/pipeline.py:641",
+       "why": "model threshold is a parameter"
+      },
+      {
+       "line": "work/pipeline.py:632",
+       "why": "branch selecting model/fallback is method choice, no test"
+      },
+      {
+       "line": "work/pipeline.py:489-510,578-606",
+       "why": "fallback not run because matcher.pkl exists; no final decision record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP title tokens removed before token features"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 28,
+      "to": 29
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 31,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 515,
+      "to": 556
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 563,
+      "to": 569
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 628,
+      "to": 641
+     }
+    ],
+    "written_content": {
+     "features": 19,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 stop words; 19 model features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Overrides model: different non-empty platforms never match.",
+    "family": "1.2",
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Applied after classifier threshold; implements entity definition.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:647",
+       "why": "empty-platform guards are part of the veto condition, not separate tests"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:647",
+       "names_values": false,
+       "what": "platform mismatch veto"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 646,
+      "to": 648
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "platform equality veto"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "source"
+    ],
+    "does": "Greedy union-find merges accepted edges if clusters share no source.",
+    "family": "4.5",
+    "function": [
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Produces membership and correspondences; singleton clusters remain.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:667",
+       "why": "score sort only orders merges, parameter"
+      },
+      {
+       "line": "work/pipeline.py:678",
+       "why": "already same cluster is a guard, not a decision test"
+      },
+      {
+       "line": "work/pipeline.py:696",
+       "why": "redundant cross-source output filter, carries out decision"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:683",
+       "names_values": false,
+       "what": "one-record-per-source merge test"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 666,
+      "to": 690
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "source-consistent greedy clustering"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMgab1/4_entity_matching"
+ },
+ "cache_key": "64e377ba79998d05a798e9e4d8f2c3ff59c6157bc249df1321f3f37bd7aa75fe",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "c86ca24f114702ab399c205c7d206e567df0695e20d0a93952d8d0f062e9cb1f",
+  "request": "85fe17deaed84bd2e7db38ff6e1e812a028560cfe5ba9d4b7544c8f77ecf7320",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

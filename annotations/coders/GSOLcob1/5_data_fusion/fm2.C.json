@@ -1,0 +1,678 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "The same function on several attributes is one record that lists them, also with another key or tolerance per attribute.",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:440-444",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides... Such a sort counts with the tie-break it follows",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:449",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides... Such a sort counts with the tie-break it follows",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:457",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M7",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Parts that only prepare or carry out the decision stay in its record: the key function, dropping empty values, the choice of the winner's spelling or of a representative of the winning group, also by a source order.",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:464",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "city",
+     "country",
+     "founded"
+    ],
+    "does": "Majority vote over cluster candidates using year prefix for founded and lowercase alphanumeric key for country and city.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "equivalent() at lines 440-444 prepares vote keys; line 446 only counts conflicts for fusion_metrics.json.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:436",
+       "why": "branch on attribute name id and output id assignment get no record or test (level 4 rule 6)"
+      },
+      {
+       "line": "work/pipeline.py:437-438",
+       "why": "dropping empty values and empty guard are not tests (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:441-443",
+       "why": "branches on attribute names select the key form (parameter) and are not tests (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:65-69",
+       "why": "key() performs generic character/symbol operations and writes ' and ' / ' plus ' only as replacements for symbols (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:449",
+       "why": "branch on attribute names ['country','founded','city'] is a method choice per attribute (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 435,
+      "to": 450
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "city",
+     "country",
+     "founded"
+    ],
+    "does": "Break voting ties on founded, country, and city using a per-attribute written source priority order, then record id.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse",
+     "priority"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Secondary tie-break r['id'] follows the source-priority tie-break, so it is no step under D5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:429",
+       "why": "source names inside priority are not typed terms beyond the table's rank entries (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:449",
+       "why": "r['id'] comes after source-priority tie-break and is absorbed into this step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:429",
+       "n": 9,
+       "what": "per-attribute source priority ranks for founded, country, and city (3 sources each)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 429,
+      "to": 429
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 449,
+      "to": 450
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "per-attribute source priority table for founded, country, and city"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "assets",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Pick candidate for name, industry, assets, revenue, and initial keypeople by per-attribute written source priority order.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse",
+     "priority"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Because line 449 sets the vote level to constant 0 for these attributes, source priority is their primary decision (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:429",
+       "why": "source names inside priority are not typed terms beyond the table's rank entries (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:449",
+       "why": "constant 0 in else branch is no level of this attribute chain (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:429",
+       "n": 15,
+       "what": "per-attribute source priority ranks for name, industry, assets, revenue, and keypeople (3 sources each)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 429,
+      "to": 429
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 449,
+      "to": 450
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "per-attribute source priority table for name, industry, assets, revenue, and keypeople"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "assets",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Tie-break equal-source candidates by minimum record id when clusters contain duplicate fullcontact records.",
+    "family": "1.1",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "cluster() allows multiple fullcontact records per cluster, so source priority can tie and r['id'] is a separate 1.1 tie-break under D5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:449",
+       "why": "sorting by record id is the family's parameter (D5, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 449,
+      "to": 450
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Replace initial keypeople pick with the longest candidate founder list that is a strict superset of the initial pick.",
+    "family": "1.5",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Cascade stage following M3/M4 when a candidate's normalized keypeople set strictly contains the initial winner's set.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:451",
+       "why": "branch on attribute name keypeople is method selection (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:456",
+       "why": "if supersets is an emptiness guard / fallback trigger (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:457",
+       "why": "list length in sort key is the property of family 1.5, a parameter (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:65-69",
+       "why": "key() performs generic character/symbol operations (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:455",
+       "names_values": false,
+       "what": "candidate founder set is a strict superset of initial winner's founder set"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 451,
+      "to": 458
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "strict-superset filter test on keypeople"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Break ties among equal-length keypeople strict supersets using written source priority, then record id.",
+    "family": "1.2",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "fuse",
+     "priority"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Tie-break level inside the keypeople superset cascade stage; secondary r['id'] tie-break is absorbed per D5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:429",
+       "why": "source names inside priority are not typed terms beyond the table's rank entries (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:457",
+       "why": "r['id'] comes after source-priority tie-break and is absorbed into this step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:429",
+       "n": 3,
+       "what": "source priority ranks for keypeople (3 sources)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 429,
+      "to": 429
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 457,
+      "to": 458
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority table for keypeople"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Override city with fullcontact city when its country matches fused country and dbpedia city is long or contains it raw.",
+    "family": "1.6",
+    "from": [
+     "M7"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Classified as 1.6 (signs of concatenated/long DBpedia city and cross-field support) rather than 1.10 because fused country only guards the quality override; fc[0] inherits candidates's earlier sort order.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:459",
+       "why": "branch on attribute name city is method selection (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:462",
+       "why": "r['country'] truthiness check is an emptiness guard (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:464",
+       "why": "fc and db truthiness checks are emptiness guards, and 45 is a numeric threshold parameter (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:65-69",
+       "why": "key() performs generic character/symbol operations (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:462",
+       "names_values": false,
+       "what": "candidate source equals fullcontact"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline.py:462",
+       "names_values": false,
+       "what": "candidate country equals fused country"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:463",
+       "names_values": false,
+       "what": "candidate source equals dbpedia"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:464",
+       "names_values": false,
+       "what": "key of fullcontact city contained in key of dbpedia raw city"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:464",
+       "names_values": false,
+       "what": "length of dbpedia city exceeds 45"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 464
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "quality and fused-country agreement override tests for fullcontact over dbpedia city"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GSOLcob1/5_data_fusion"
+ },
+ "cache_key": "546b9630c2587f08969e7d9d9f2c566a99c801428257c2ccc1c9f540453b072d",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "98d747c287d040b69241016fea513d85d6ed63773c4d1832bab382ec1ee8b791",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "de4e8249a89208ec32480c833975979f6d9e01a940647575a199b9b6543e18b6",
+  "request": "cb82eea5f7a58c1895987ce00449d3f599c9f6eca934a0df4b3f76af4d746f17",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9d511ae51efb05e4608ffdff14f7739620c449673f7670d6a1ab3b59108a101f",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

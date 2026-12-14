@@ -1,0 +1,1247 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Recorded canon_platform taxonomy-name and family fallbacks, and genre MC/racing fallbacks as separate records M2, M3, M5, M6.",
+    "problem": "Fallback splitting inside one function is not fully explicit for several nested fallbacks.",
+    "where": "level 4, section 2, rule 1; master lines 809-812"
+   },
+   {
+    "case": "Split into M7 alias mapping 1.6 and M8 allowed-value validation 1.9.",
+    "problem": "canon_esrb both applies a schema alias and an allowed-value list; family boundary is not single.",
+    "where": "N3; master lines 855-857"
+   },
+   {
+    "case": "norm_title, norm_ws, digits_of, jaro_winkler, and year_of were excluded from final_methods.",
+    "problem": "Derived columns used only for blocking, matching, or fusion are not normalization output steps.",
+    "where": "level 4 rule 5; B3; D6"
+   },
+   {
+    "case": "Counted platform and genre alias keys as rows; did not count ESRB allowed codes.",
+    "problem": "Alias-table keys sometimes equal taxonomy terms, but the task does not give alias mappings.",
+    "where": "R7 given terms; master line 837"
+   },
+   {
+    "case": "No normalization record for full date-range validation; year_of affects matching/fusion only.",
+    "problem": "Report says releaseYear years outside 1960-2024 are dropped, but normalized output only empties metacritic 0001.",
+    "where": "report vs final code"
+   },
+   {
+    "case": "Counted all typed entries, giving 182; unique-key count would be 181.",
+    "problem": "Duplicate alias term in PLATFORM_MAP list makes row count ambiguous.",
+    "where": "work/pipeline.py:149-150"
+   },
+   {
+    "case": "Counted unique removed terms, giving 12; counting duplicate entries would give 13.",
+    "problem": "Duplicate pattern alternative franchise makes term count ambiguous.",
+    "where": "work/pipeline.py:444"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 480,
+      "to": 480
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 492,
+      "to": 492
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 505,
+      "to": 505
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Map source platform strings to canonical taxonomy platforms via alias table.",
+    "family": "1.6",
+    "function": [
+     "add_plat",
+     "canon_platform"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Same table retry after cleanup kept here; taxonomy-name and family fallbacks separate.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:133-209",
+       "why": "canonical platform values are what code writes (R7)"
+      },
+      {
+       "line": "work/pipeline.py:214",
+       "why": "empty guard, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:217",
+       "why": "exact lookup, not a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:220",
+       "why": "lookup after cleanup, not a test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:133-209",
+       "n": 182,
+       "what": "PLATFORM_MAP alias variants"
+      },
+      {
+       "lines": "work/pipeline.py:220",
+       "n": 2,
+       "what": "cleanup terms removed before lookup: operating system, console"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 210
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 212,
+      "to": 221
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 184,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "182 alias variants plus cleanup terms; no tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 480,
+      "to": 480
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 492,
+      "to": 492
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 505,
+      "to": 505
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Fallback: match cleaned platform against taxonomy Platform Name list.",
+    "family": "1.6",
+    "function": [
+     "canon_platform"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Uses given taxonomy list; no hard-coded terms counted.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:223",
+       "why": "platform_names loaded from task taxonomy, parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:225",
+       "why": "pattern uses symbols only, no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:225",
+       "why": "test applies taxonomy terms, no test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 222,
+      "to": 226
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 480,
+      "to": 480
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 492,
+      "to": 492
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 505,
+      "to": 505
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Keyword rules map remaining platform strings to taxonomy platforms or empty.",
+    "family": "1.6",
+    "function": [
+     "canon_platform"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Family fallbacks are a separate fallback after alias and taxonomy-name matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:229",
+       "why": "returned canonical platform is what code writes (R7)"
+      },
+      {
+       "line": "work/pipeline.py:265",
+       "why": "default return empty, no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:228-263",
+       "n": 25,
+       "what": "typed search terms in fallback branches"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:228",
+       "names_values": true,
+       "what": "windows/ms dos/dos branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:230",
+       "names_values": true,
+       "what": "mac/os x branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:232",
+       "names_values": true,
+       "what": "android branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:234",
+       "names_values": true,
+       "what": "ios/iphone branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:236",
+       "names_values": true,
+       "what": "ipad branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:238",
+       "names_values": true,
+       "what": "linux branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:240",
+       "names_values": true,
+       "what": "stadia branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:242",
+       "names_values": true,
+       "what": "arcade branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:244",
+       "names_values": true,
+       "what": "dreamcast branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:246",
+       "names_values": true,
+       "what": "saturn branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:248",
+       "names_values": true,
+       "what": "game gear branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:250",
+       "names_values": true,
+       "what": "master system branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:252",
+       "names_values": true,
+       "what": "genesis/mega drive branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:254",
+       "names_values": true,
+       "what": "neo geo branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:256",
+       "names_values": true,
+       "what": "xbox branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:258",
+       "names_values": true,
+       "what": "playstation/ps digit branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:260",
+       "names_values": true,
+       "what": "nintendo/famicom empty branch"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:262",
+       "names_values": true,
+       "what": "atari empty branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 228,
+      "to": 265
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 25,
+     "tests": 18,
+     "tests_naming_values": 18,
+     "what": "25 fallback terms; 18 naming tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 478,
+      "to": 478
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 490,
+      "to": 490
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 502,
+      "to": 502
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Map genre strings/tokens to taxonomy terms via GENRE_MAP exact lookup and suffix retry.",
+    "family": "1.6",
+    "function": [
+     "GENRE_MAP",
+     "map_genres"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Same table retry on suffix-stripped key stays here; MC and racing fallbacks separate.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:277-343",
+       "why": "canonical genre values are what code writes (R7)"
+      },
+      {
+       "line": "work/pipeline.py:381",
+       "why": "branch on source kind selects format, no test (R1)"
+      },
+      {
+       "line": "work/pipeline.py:382",
+       "why": "separator pattern, no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:385",
+       "why": "MC_GENRE_MAP fallback recorded separately"
+      },
+      {
+       "line": "work/pipeline.py:394",
+       "why": "racing list fallback recorded separately"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:277-343",
+       "n": 99,
+       "what": "GENRE_MAP source genre keys"
+      },
+      {
+       "lines": "work/pipeline.py:391",
+       "n": 2,
+       "what": "suffix cleanup terms: video game, game"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 277,
+      "to": 343
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 381,
+      "to": 393
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 101,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "99 genre keys plus suffix cleanup terms; no tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 490,
+      "to": 490
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Fallback for metacritic genre tokens: map via MC_GENRE_MAP after GENRE_MAP miss.",
+    "family": "1.6",
+    "function": [
+     "MC_GENRE_MAP",
+     "map_genres"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Fallback with another table is its own record (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:345-376",
+       "why": "canonical genre values are what code writes (R7)"
+      },
+      {
+       "line": "work/pipeline.py:385",
+       "why": "GENRE_MAP first try belongs to M4"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:345-376",
+       "n": 68,
+       "what": "MC_GENRE_MAP source genre keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 376
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 385,
+      "to": 385
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 68,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "68 fallback genre keys; no tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 478,
+      "to": 478
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 502,
+      "to": 502
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Fallback: racing phrases not mapped by GENRE_MAP become Racing.",
+    "family": "1.6",
+    "function": [
+     "map_genres"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Fallback with another list is separate from GENRE_MAP retry.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:395",
+       "why": "Racing is what code writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:394",
+       "n": 3,
+       "what": "sim racing, kart racing, arcade racing"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:394",
+       "names_values": true,
+       "what": "racing phrase list check"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 394,
+      "to": 395
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "3 racing terms; 1 naming test."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 496,
+      "to": 496
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 509,
+      "to": 509
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Map K-A/KA to E; uppercase and strip.",
+    "family": "1.6",
+    "function": [
+     "canon_esrb"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Alias part separated from allowed-value validation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:411",
+       "why": "K-A mapping is given by target schema (R7)"
+      },
+      {
+       "line": "work/pipeline.py:412",
+       "why": "E is what code writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:411",
+       "n": 1,
+       "what": "KA alias"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "esrb"
+       ],
+       "line": "work/pipeline.py:411",
+       "names_values": true,
+       "what": "K-A/KA alias check"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 407,
+      "to": 412
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "KA alias; one naming test."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 496,
+      "to": 496
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 509,
+      "to": 509
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Keep allowed ESRB codes; empty other values.",
+    "family": "1.9",
+    "function": [
+     "canon_esrb"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Emptying non-allowed values is validation; allowed list is task-given.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:413",
+       "why": "allowed codes are from ESRB taxonomy, parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:413",
+       "why": "test only applies given allowed list, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:415",
+       "why": "default empty belongs to validation (N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 413,
+      "to": 415
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 477
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 489,
+      "to": 489
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 501
+     }
+    ],
+    "attributes": [
+     "developer"
+    ],
+    "does": "Strip parenthetical company/studio suffixes and bracketed annotations from developer.",
+    "family": "1.1",
+    "function": [
+     "clean_dev"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Text cleanup for developer only; ndev for matching is separate key use.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:437",
+       "why": "character class [a-z]+ adds nothing (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:438",
+       "why": "bracket pattern uses symbols/classes, no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:439",
+       "why": "strip removes whitespace, generic (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:437",
+       "n": 12,
+       "what": "alternatives: company, developer, video game [a-z]+, game, studio, software, publisher, division, inc, ltd, corp, corporation"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 435,
+      "to": 439
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "12 removed parenthetical terms; no tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 484,
+      "to": 484
+     }
+    ],
+    "attributes": [
+     "series"
+    ],
+    "does": "Strip series/franchise parentheticals and List of prefix.",
+    "family": "1.1",
+    "function": [
+     "clean_series"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Series cleanup only applies to dbpedia franchise in final code.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:444",
+       "why": "duplicate franchise alternative not counted as new term"
+      },
+      {
+       "line": "work/pipeline.py:444",
+       "why": "optional s forms read as game/comic/novel/film (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:446",
+       "why": "strip removes whitespace, generic (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:444-445",
+       "n": 12,
+       "what": "video game series, series, video game, franchise, comic, tv series, media franchise, novel series, film series, novel, film, list of"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 442,
+      "to": 446
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "12 removed series terms; no tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 475,
+      "to": 475
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 486,
+      "to": 486
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 499,
+      "to": 499
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strip video-game parentheticals and move year out of parentheses.",
+    "family": "1.1",
+    "function": [
+     "clean_name"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Name cleanup for output; ntitle blocking key is not normalization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:451",
+       "why": "optional year part is absent, digits name no term (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:452",
+       "why": "pattern digits only, no typed term (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:452",
+       "why": "replacement writes year, not a looked-for term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:453",
+       "why": "strip removes whitespace, generic (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:451",
+       "n": 1,
+       "what": "video game"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 449,
+      "to": 453
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "one removed video-game term; no tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 494,
+      "to": 495
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 507,
+      "to": 508
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "userscore"
+    ],
+    "does": "Parse critic/user scores and write integers without .0.",
+    "family": "1.2",
+    "function": [
+     "fmt_num"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Covers fmt_num and direct score casts in make_rec.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:458",
+       "why": "empty guard, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:461",
+       "why": "float parse failure empty belongs to parsing step (N3)"
+      },
+      {
+       "line": "work/pipeline.py:493",
+       "why": "plain casts feed the writer, no separate record (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:507",
+       "why": "plain casts feed the writer, no separate record (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "criticscore",
+        "userscore"
+       ],
+       "line": "work/pipeline.py:464",
+       "names_values": false,
+       "what": "integer-valued float branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 456,
+      "to": 466
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 493,
+      "to": 495
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 507,
+      "to": 508
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "numeric writer with one formatting branch."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 488,
+      "to": 488
+     }
+    ],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Empty metacritic placeholder date 0001-01-01.",
+    "family": "1.9",
+    "function": [
+     "make_rec"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "Only metacritic placeholder is emptied in normalized releaseYear output.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:487",
+       "why": "strip removes whitespace, generic (R7)"
+      },
+      {
+       "line": "work/pipeline.py:488",
+       "why": "target schema date format is parameter (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:488",
+       "n": 1,
+       "what": "0001 placeholder code"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:488",
+       "names_values": true,
+       "what": "metacritic placeholder date check"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 487,
+      "to": 488
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "placeholder term and one naming test."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DGLMgab1/2_normalization"
+ },
+ "cache_key": "8b573aa25768e576fbc00b1f37758aca24f94e4c00996e0fdfc391a9dd136ee8",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "9421c4b326d2586458fdb81eadd2a0ee62a2e1c269d643e04ec1f73d36245229",
+  "request": "e62f8df793b8f23dad606946b70ac438ea477376dc63a152a448ff240cbd84be",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a5af84a4cc4c00b1ca1634e93a1c4ebeba72d818d59ebf3f27707785a235ccbe",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

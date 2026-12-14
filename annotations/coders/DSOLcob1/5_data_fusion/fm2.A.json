@@ -1,0 +1,292 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides",
+      "kind": "sort_level",
+      "lines": "work/pipeline.py:307",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "founded",
+     "keypeople"
+    ],
+    "does": "Preferred specific member record wins before source order",
+    "family": "1.12",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Table keyed by member record id, effect per entity; nearest 1.2 is source-keyed, this is id-keyed per 1.12. Id attribute excluded per level 4 rule 6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:307",
+       "why": "record_id sort level after source-order tie-break is no step (D5); source and attribute names are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:307",
+       "why": "attribute names copied from target schema are parameters (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion_rules.json:3-4",
+       "n": 13,
+       "what": "preferred record ids: 12 for founded, 1 for keypeople"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 288,
+      "to": 289
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 305,
+      "to": 308
+     },
+     {
+      "file": "work/fusion_rules.json",
+      "from": 2,
+      "to": 5
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "13 preferred record ids in fusion_rules.json applied as first sort level"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Per-attribute written source priority picks first non-empty value",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Sort key: M1 preferred, then this source order, then record_id. FullContact duplicates can tie on source, but id follows another tie-break so no 1.1 record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:291-300",
+       "why": "source names are not typed terms (R7); ranks table counted as rows above"
+      },
+      {
+       "line": "work/pipeline.py:307",
+       "why": "record_id level after source order, which is tie-break for M1, is no step (D5)"
+      },
+      {
+       "line": "work/pipeline.py:306",
+       "why": "dropping empty values is preparation in same step (R1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:291-300",
+       "n": 8,
+       "what": "per-attribute source priority orders for 8 attributes excluding id"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 291,
+      "to": 308
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "8 per-attribute source orders in priorities dict"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Union founder names for two listed entities instead of single pick",
+    "family": "1.9",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cascade after M2 pick for keypeople only; replaces single value with set union for listed entities.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:313",
+       "why": "key(name) deduplication is key function form, parameter not test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:310",
+       "why": "keypeople attribute name copied from target schema is parameter (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion_rules.json:6-6",
+       "n": 2,
+       "what": "union_founders_for record ids: PPG_Industries, Sherwin-Williams"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:310",
+       "names_values": true,
+       "what": "attr is keypeople and cluster contains a union_founders record"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 310,
+      "to": 316
+     },
+     {
+      "file": "work/fusion_rules.json",
+      "from": 6,
+      "to": 6
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "2 union entity record ids; union of founder names deduplicated by key"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DSOLcob1/5_data_fusion"
+ },
+ "cache_key": "ff1a2bb32ccd557ee388e2aaf955f8fcd182295096389af8ae04df09a9b9b5a7",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a064f4cba5c5baef993508d3ebcf71105dd913771fc735b895c31e6033cfb948",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "b8b5e17adf3640477768396b6ad286ec0a71f7ebe5362e18830103bd3a8dad67",
+  "request": "52e6a84f0e01fe99b837638f28fba89cfe2dc8018af7b0896998940d62b5a108",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "61ca9b009eb356456228081e02284d1867cd75b9908e555ab32fb18662b900e7",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,698 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "MAPS applies source-to-target correspondences; no normalization record was made.",
+    "problem": "Boundary between schema matching and normalization for raw column copy.",
+    "where": "work/pipeline.py:31-35,149"
+   },
+   {
+    "case": "COUNTRY_ALIASES rows were counted as hard-coded table rows.",
+    "problem": "Ambiguity between alias-table rows and country names as general facts.",
+    "where": "R7 [master 837], family 1.5"
+   },
+   {
+    "case": "Split into M5 1.2 parsing and M6 1.9 validation.",
+    "problem": "duration_value both parses and validates range in one function.",
+    "where": "N3 [master 855], level 4 section 2 rule 1"
+   },
+   {
+    "case": "No normalization records because they do not write normalized target values.",
+    "problem": "market_members and _date_precision are derived fields used by matching/fusion.",
+    "where": "work/pipeline.py:187-198,201-228"
+   },
+   {
+    "case": "No records because they assert or report but do not decide normalized values.",
+    "problem": "Rebuild runs normalization tests and audit checks.",
+    "where": "work/test_pipeline.py, work/audit.py"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 150,
+      "to": 150
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Unicode/whitespace repair; restore MusicBrainz inverted sort names.",
+    "family": "1.1",
+    "function": [
+     "artist_name"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "clean() is helper text cleanup counted with this step; MAPS column copy is schema matching, no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:79",
+       "why": "source name 'musicbrainz' is a source name, not a typed term"
+      },
+      {
+       "line": "work/pipeline.py:80",
+       "why": "', ' is a separator"
+      },
+      {
+       "line": "work/pipeline.py:81",
+       "why": "'&' is a symbol"
+      },
+      {
+       "line": "work/pipeline.py:83",
+       "why": "'II' and 'III' are Roman numerals, general facts"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:81-81",
+       "n": 1,
+       "what": "pattern term 'and' in co-artist guard"
+      },
+      {
+       "lines": "work/pipeline.py:83-83",
+       "n": 3,
+       "what": "suffix terms Jr., Jr, Sr.; Roman numerals II/III not counted"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist",
+        "source"
+       ],
+       "line": "work/pipeline.py:79",
+       "names_values": false,
+       "what": "source-specific branch for MusicBrainz sort names"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:81",
+       "names_values": true,
+       "what": "two-part name without co-artist marker"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:83",
+       "names_values": true,
+       "what": "three-part name with suffix"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 76,
+      "to": 85
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 3,
+     "tests_naming_values": 2,
+     "what": "Suffix/co-artist terms and source-specific branches."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 151,
+      "to": 151
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Unicode/whitespace repair; strip retrieval decorations, album suffixes, redundant artist prefix.",
+    "family": "1.1",
+    "function": [
+     "title_name"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "key() is a comparison helper used by this step; it does not write normalized output.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:90",
+       "why": "punctuation and brackets are symbols"
+      },
+      {
+       "line": "work/pipeline.py:91",
+       "why": "parentheses are symbols"
+      },
+      {
+       "line": "work/pipeline.py:93",
+       "why": "separator tuple is separators, not typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:90-90",
+       "n": 4,
+       "what": "prefix decoration terms Album, popular, explicit, new"
+      },
+      {
+       "lines": "work/pipeline.py:91-91",
+       "n": 3,
+       "what": "suffix terms album, release, orig"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:93",
+       "names_values": false,
+       "what": "separator present in title"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:96",
+       "names_values": false,
+       "what": "prefix key equals artist key"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 88,
+      "to": 99
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Decoration/suffix terms; prefix-removal tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 152,
+      "to": 152
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Parse ISO dates; complete year/year-month with 01; empty unparseable dates.",
+    "family": "1.2",
+    "function": [
+     "date_value"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Range checking is not done here; audit.py reports it but does not change values.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:104",
+       "why": "empty-value guard, not a test"
+      },
+      {
+       "line": "work/pipeline.py:106",
+       "why": "digit-only pattern is parse form, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:108",
+       "why": "digit-only pattern is parse form, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:107",
+       "why": "'-01-01' is a date filler placeholder"
+      },
+      {
+       "line": "work/pipeline.py:109",
+       "why": "'-01' is a date filler placeholder"
+      },
+      {
+       "line": "work/pipeline.py:110",
+       "why": "emptying unparseable values belongs to parsing step"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 102,
+      "to": 113
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Date parse/pad; no hard-coded terms counted."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Map country aliases to long-form country names.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY_ALIASES"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "market_members() expands countries for matching/fusion, not normalized output; no normalization record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:153",
+       "why": "dict.get default belongs to the mapping's default"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:39-39",
+       "n": 14,
+       "what": "country alias table rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 39,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 153,
+      "to": 153
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 14,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed country alias table."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 154,
+      "to": 154
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parse duration as integer seconds; empty non-parsing values.",
+    "family": "1.2",
+    "function": [
+     "duration_value"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "No unit conversion: metadata and target schema both state seconds.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:134",
+       "why": "range/zero check is the separate validation record"
+      },
+      {
+       "line": "work/pipeline.py:135",
+       "why": "emptying unparseable values belongs to parsing step"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 132,
+      "to": 133
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 135,
+      "to": 136
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Numeric parse only; no hard-coded values counted."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 154,
+      "to": 154
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empty parsed durations that are zero or outside schema range.",
+    "family": "1.9",
+    "function": [
+     "duration_value"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Split from parsing because N3 treats emptying parsed values that break range as 1.9.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:134",
+       "why": "0 and 86400 are target-schema range/zero-as-missing constraints; test only applies them"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 134,
+      "to": 134
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Schema-driven duration validation; no hard-coded values counted."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "label"
+    ],
+    "does": "Split pipe-separated labels, clean each, drop empty, rejoin.",
+    "family": "1.1",
+    "function": [],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Uses clean() helper; no typed terms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:155",
+       "why": "'|' is a separator"
+      },
+      {
+       "line": "work/pipeline.py:155",
+       "why": "drop-empty filter is an empty-value guard"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 155,
+      "to": 155
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Map genre aliases, then keep first value recognized in supplied taxonomy.",
+    "family": "1.6",
+    "function": [
+     "GENRE_ALIASES"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Unmapped genres become empty as the mapping default.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37",
+       "why": "GENRES loads the task taxonomy; vocabulary loading is no record"
+      },
+      {
+       "line": "work/pipeline.py:157",
+       "why": "membership in GENRES applies the task-given taxonomy; test only applies it"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:38-38",
+       "n": 7,
+       "what": "genre alias table rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 156,
+      "to": 157
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed genre alias table."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 158,
+      "to": 159
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parse Python/JSON track lists, clean elements, drop empties, serialize JSON.",
+    "family": "1.2",
+    "function": [
+     "track_values"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "JSON serialization is target notation, not a separate writer.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:117",
+       "why": "empty-value guard"
+      },
+      {
+       "line": "work/pipeline.py:119",
+       "why": "fallback parse of same value stays in parsing step"
+      },
+      {
+       "line": "work/pipeline.py:121",
+       "why": "fallback parse of same value stays in parsing step"
+      },
+      {
+       "line": "work/pipeline.py:126",
+       "why": "list type check is parse form"
+      },
+      {
+       "line": "work/pipeline.py:128",
+       "why": "empty-string filter is an empty-value guard"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 116,
+      "to": 128
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "List parse/serialize; no hard-coded values counted."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GSOLmub3/2_normalization"
+ },
+ "cache_key": "912a08812f032d74e34d1031d39e2664a067a61606f1c280cf9418918efd218e",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "000bdd6d52c8d1664a52d100c7d315ad44959d3688ef3ae999fdbf41b75e02ed",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "a4bfb193d6bb1570ed392f7ba6f1e053834577c736bc1748b8229ad915681415",
+  "request": "c23ecff8252a055aa29a0fdd58d942e5673c50f4d83e366f932afa87b10c8242",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ee88920468f7daf6a4f4833fcc5aba0db492c213e77dec063069a3ccda474a83",
+  "view": "d896e0a0aac8fab6d604b9443603cec4a724dfd91102f29331d34132b9171454"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,149 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:17-21 MAPS lists exactly the column names the three *_metadata.json files give (calls 7-9); counted as 34 rows by the explicit column-map sentence.",
+    "problem": "Two clauses conflict: in schema matching a column name that a dataset description lists is a parameter, yet a column map keeps all its rows.",
+    "where": "R7, given-by-task clause and column-map clause (master lines 837)"
+   },
+   {
+    "case": "work/pipeline.py:17-21 with ATTRS at line 16; recorded as 1.1 because the source column names are typed out, not inferred from position alone.",
+    "problem": "No single answer which family fits a typed per-source column list paired by position with a schema order read at run time.",
+    "where": "R1 (master line 825), family 1.1 vs 1.2 (master lines 12-13)"
+   },
+   {
+    "case": "Decided the single record M1 from R1 and R7; normalization steps in the same file left out.",
+    "problem": "The phase file states level 4 has no section for schema matching, so the 'no record' rules (level 4 rules 5-6) are unavailable and only R1/R7 guide the cut.",
+    "where": "Level 4 for this phase"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "id",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Typed per-source column map paired by position with the target attribute order; applied to build normalized rows and exported as submission/sm_mapping.csv.",
+    "family": "1.1",
+    "function": [
+     "MAPS"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Only schema-matching step in the rebuild code; no name/value similarity, no LLM, no labelled correspondences. TYPES and normalize_value sit in the same file but belong to normalization. MAPS counted as a column map (R7: 'a column map keeps all its rows') rather than 1.2 position pairing with a typed copy of the schema order.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:15-16",
+       "why": "ATTRS/SCHEMA: attribute names and their order copied from the target schema the task gives (R7 given-by-task parameter)"
+      },
+      {
+       "line": "work/pipeline.py:55",
+       "why": "'if c' skips the None entries: a test whether a value is empty, the guard of a fallback, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:64",
+       "why": "'papers' target_dataset label and the CSV header names: names of sources/files/columns, not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:22",
+       "why": "TYPES alias table decides values, not correspondences: normalization family 1.6, no record here"
+      },
+      {
+       "line": "work/pipeline.py:31-49",
+       "why": "clean/normalize_value are normalization steps, not correspondence decisions"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:17-21",
+       "n": 34,
+       "what": "column map: 34 source-column to target-attribute correspondences (crossref 12, dblp 10, open_alex 12; dblp reference/citation counts left unmapped as None)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 17,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 55,
+      "to": 55
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 64,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 34,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "One typed column map of 34 correspondences; no tests, no features, nothing learned; target attribute names/order and source column names come from the task's schema and metadata files."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "1. Schema matching",
+  "unit": "GSOLpab1/1_schema_matching"
+ },
+ "cache_key": "d181c2518472617b87b8b688ad3d7fce96e4bff46f19446555810a8dae9331ba",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "5b08949a58d5e6248e9d36f7740065bc5e0b0cec8a94426bf2785b4ed68fb825",
+  "prefix": "85256523c9538c23bc935bfd67428c1a497a61bf81f7e37b7a496ad15ed1093e",
+  "request": "753e5080ffd523b99eca7e09a45dc0e6977ca58b470f803399081366181b6b52",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "4cd091517eb966f3a4d5d428223f58e040e3b316b7bf9aaf960a357c3ea851cf",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "1_schema_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

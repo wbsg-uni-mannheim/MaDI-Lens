@@ -1,0 +1,327 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 481,
+      "to": 481
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "tracks"
+    ],
+    "does": "Compute weighted attribute similarity scores for ranking and decide matches using four OR-joined threshold branches on title, artist, tracks, and duration.",
+    "family": "1.2",
+    "function": [
+     "jaccard",
+     "match",
+     "norm_text",
+     "score_pair",
+     "token_set"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "score_pair computes a weighted score used only to order pairs for M2 (one_to_one), while match decides dec=1 via four OR-branches (E2 gives family 1.2). blocking (lines 262-299) belongs to phase 3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:21",
+       "why": "emptiness guard in norm_text (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:25",
+       "why": "generic character/spacing normalization naming no token (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:35",
+       "why": "emptiness guard in jaccard (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:312",
+       "why": "emptiness guard checking da and db (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:314",
+       "why": "default return 0.0 in conditional expression for dsc (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:317",
+       "why": "emptiness guard checking ta and tb (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:328",
+       "why": "default decision dec = 0 (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:314",
+       "names_values": false,
+       "what": "duration difference <= 5 seconds gives dsc = 1.0"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:314",
+       "names_values": false,
+       "what": "duration difference <= 60 seconds gives dsc = 0.6"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:319",
+       "names_values": false,
+       "what": "weighted term 0.30 * tj (title token Jaccard, line 304)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:319",
+       "names_values": false,
+       "what": "weighted term 0.25 * aj (artist token Jaccard, line 305)"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:319",
+       "names_values": false,
+       "what": "weighted term 0.30 * trj (normalized track-set Jaccard, line 308)"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:319",
+       "names_values": false,
+       "what": "weighted term 0.10 * (dsc or 0) (duration agreement, lines 312-314)"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:319",
+       "names_values": false,
+       "what": "weighted term 0.05 * cover (max one-sided track containment, lines 316-318)"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:329",
+       "names_values": false,
+       "what": "accept branch: tj >= 0.8 and aj >= 0.6"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:330",
+       "names_values": false,
+       "what": "accept branch: tj >= 0.6 and trj >= 0.5 and aj >= 0.4"
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:331",
+       "names_values": false,
+       "what": "accept branch: trj >= 0.85 and aj >= 0.5"
+      },
+      {
+       "attributes": [
+        "artist",
+        "duration",
+        "name"
+       ],
+       "line": "work/pipeline.py:332",
+       "names_values": false,
+       "what": "accept branch: tj >= 0.5 and aj >= 0.8 and dsc == 1.0"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 303,
+      "to": 335
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "5 weighted scoring terms (name, artist, tracks, duration, track coverage), 2 duration-difference conditions (<=5s, <=60s), and 4 OR-joined accept branches"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 488,
+      "to": 488
+     }
+    ],
+    "attributes": [],
+    "does": "Sort scored pairs by descending score and greedily accept decided matches where neither record has already been used.",
+    "family": "4.1",
+    "function": [
+     "one_to_one"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Greedy one-to-one filtering over scored pairs; report.md states all 6,774 accepted edges are cross-source.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:343",
+       "why": "dec check reads prior match decision and used-set check is the defining procedure of family 4.1, not an added test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 338,
+      "to": 347
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 493,
+      "to": 493
+     }
+    ],
+    "attributes": [],
+    "does": "Group records into entity clusters by transitive closure using union-find over the accepted edges.",
+    "family": "4.4",
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Lines 435-452 assign deterministic cluster IDs (preferring MusicBrainz IDs), call fuse_cluster (phase 5 Data fusion), and format membership and provenance rows.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:428",
+       "why": "union-find root inequality check is the defining procedure of family 4.4, not an added test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 417,
+      "to": 433
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub1/4_entity_matching"
+ },
+ "cache_key": "e6bff2950ef1a327e88485a1ee8a002d537f59c922279fe1a583a9a892ae2825",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "d4e088ff6d594b30955590e89cecb836118472088b6ce694bc4f2d0ba0785024",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "40c49afd3838900f0233739642b5709c26c9908e5db4b00574af1b34830c006c",
+  "request": "fdb668c8d45bb2bad1bba7b75d1d2c1388cba5f5c88e550d8d0896c009a7dba8",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9b19c30abe15cf1a24b2b1ccc85fd0cccae21ab2e78924ac8a335ca24611c379",
+  "view": "a644f94b4eb6b3c72a0a8d5d9458d4e504505c8126b45050d76119be33a2f2c5"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,336 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function ... or one text view or scorer with its own cut.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:509-537",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "No record: a test or mask that only keeps cross-source pairs.",
+      "kind": "filter",
+      "lines": "work/pipeline.py:559-560",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function ... or one text view or scorer with its own cut.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:542-557",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Several scores before one cut are one step; a similarity cut on the pairs of a key or token pass is 1.6.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:555-557",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "No record: a test or mask that only keeps cross-source pairs.",
+      "kind": "filter",
+      "lines": "work/pipeline.py:559-560",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 757,
+      "to": 757
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Pairs records sharing one rare normalized-name token (df<=120, block<=400).",
+    "family": "1.4",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "STOP_BLOCK",
+     "SUFFIX_TOKENS",
+     "build_candidates",
+     "norm_name"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Shared token index is reused by M2; cross-source mask and union are no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:67-69",
+       "why": "regex punctuation/bracket removals are key form/symbols, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:70",
+       "why": "len(t)>2 and SUFFIX_TOKENS membership are key form; terms counted in rows"
+      },
+      {
+       "line": "work/pipeline.py:509",
+       "why": "max_block_df=120 is a written cap parameter (B4)"
+      },
+      {
+       "line": "work/pipeline.py:519",
+       "why": "STOP_BLOCK membership and len(t)>2 are key form; terms counted in rows"
+      },
+      {
+       "line": "work/pipeline.py:526",
+       "why": "df<=max_block_df is a frequency cap, not a test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:530",
+       "why": "len(rids)>400 is a block-size cap, not a test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:559-560",
+       "why": "cross-source mask is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:50-59",
+       "n": 70,
+       "what": "SUFFIX_TOKENS legal suffixes removed from normalized names"
+      },
+      {
+       "lines": "work/pipeline.py:504-506",
+       "n": 17,
+       "what": "STOP_BLOCK generic name tokens excluded from blocking keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 50,
+      "to": 59
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 62,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 504,
+      "to": 506
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 509,
+      "to": 509
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 515,
+      "to": 537
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 87,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "SUFFIX_TOKENS and STOP_BLOCK terms; caps and token length are parameters"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 757,
+      "to": 757
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Pairs records sharing at least two moderately common normalized-name tokens (120<df<=3000, block<=2000).",
+    "family": "1.6",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "STOP_BLOCK",
+     "SUFFIX_TOKENS",
+     "build_candidates",
+     "norm_name"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Uses the same normalized-name token index as M1; >=2 shared tokens makes it similarity-join blocking.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:67-69",
+       "why": "regex punctuation/bracket removals are key form/symbols, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:70",
+       "why": "len(t)>2 and SUFFIX_TOKENS membership are key form; terms counted in rows"
+      },
+      {
+       "line": "work/pipeline.py:509",
+       "why": "max_block_df=120 is a written cap parameter (B4)"
+      },
+      {
+       "line": "work/pipeline.py:519",
+       "why": "STOP_BLOCK membership and len(t)>2 are key form; terms counted in rows"
+      },
+      {
+       "line": "work/pipeline.py:539-540",
+       "why": "items and big are unused preparation/dead code (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:544",
+       "why": "max_block_df<df<=3000 is a frequency cap parameter (B4)"
+      },
+      {
+       "line": "work/pipeline.py:548",
+       "why": "len(rids)>2000 is a block-size cap parameter (B4)"
+      },
+      {
+       "line": "work/pipeline.py:556",
+       "why": "c>=2 is the overlap/similarity threshold of family 1.6, not a test"
+      },
+      {
+       "line": "work/pipeline.py:559-560",
+       "why": "cross-source mask is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:50-59",
+       "n": 70,
+       "what": "SUFFIX_TOKENS legal suffixes removed from normalized names"
+      },
+      {
+       "lines": "work/pipeline.py:504-506",
+       "n": 17,
+       "what": "STOP_BLOCK generic name tokens excluded from blocking keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 50,
+      "to": 59
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 62,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 504,
+      "to": 506
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 509,
+      "to": 509
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 515,
+      "to": 523
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 542,
+      "to": 557
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 87,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "SUFFIX_TOKENS and STOP_BLOCK terms; caps and overlap threshold are parameters"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DGLMcob1/3_blocking"
+ },
+ "cache_key": "6c66320ccb1ecda87e2688987cd6af807a563da11809232664ae718c2dc72c0e",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "7078e0df707c7ac9cc7d7e097e7f09fef70960b2d737a048c447a17502151add",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "7fa18f9dd5c733b05bac6ab956eb1c4c4376251bd169300ffd7f15b0b99e2208",
+  "request": "9782aa3b4e1044e5fb5bc0e06590538f371ec2e37a8ef4dd44b98e06b7ae2f39",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f4e66a2dee0fa372a1a58911e39882375a53f461f4a41ba087a0686eec2bbbba",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

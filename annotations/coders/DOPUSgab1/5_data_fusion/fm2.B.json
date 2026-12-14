@@ -1,0 +1,249 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2)",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:289-297,328-341",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A tie-break for a written source order that cannot tie ... decides nothing: it is no step and counts with the order's step.",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:334-339",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a list of sources that only sets the order in which they are loaded is row order",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:311",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "pipeline.py:311 is kept in M2 as no separate source-order record.",
+    "problem": "No exact clause for a written source order that only orders members for a set union, not candidate choice or loading.",
+    "where": "D5 source_order; level 4 section 5 rule 1"
+   },
+   {
+    "case": "pipeline.py:334-339 is kept in M1 rather than split.",
+    "problem": "Inner within-source resolvers are present but cannot fire because cluster keeps one record per source; the file does not name this branch kind explicitly.",
+    "where": "D5 class_branch/first_maximum"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "For each scalar attribute, take the first non-empty value from sources in PRI order.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PRI",
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Inner dbpedia min/vote/first-value branches cannot decide because cluster lets no cluster hold two records of one source; output id/provenance are no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:289-297",
+       "why": "PRI keys are target attribute names and values source names; not typed terms, but table rows counted instead"
+      },
+      {
+       "line": "work/pipeline.py:312",
+       "why": "output id selection is no record"
+      },
+      {
+       "line": "work/pipeline.py:332",
+       "why": "empty-value guard is no test"
+      },
+      {
+       "line": "work/pipeline.py:334-339",
+       "why": "branches on source/attribute names choose inner resolvers; source order cannot tie (D5), and branch on attribute names is no test"
+      },
+      {
+       "line": "work/pipeline.py:340",
+       "why": "equality used for provenance only, not deciding the fused value"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:289-297",
+       "n": 9,
+       "what": "PRI per-attribute source-order table"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 289,
+      "to": 297
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 341
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRI source-order table; no counted tests or features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union all member genre lists over all_ids, removing duplicate values.",
+    "family": "1.9",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Source tuple only orders the union and output id; output id/provenance are no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:311",
+       "why": "source tuple only orders all_ids and output id; source names are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:312",
+       "why": "output id selection is no record"
+      },
+      {
+       "line": "work/pipeline.py:318-319",
+       "why": "empty-value guard is no test"
+      },
+      {
+       "line": "work/pipeline.py:321-322",
+       "why": "dedup by equality is part of set combination, not a hard-coded test"
+      },
+      {
+       "line": "work/pipeline.py:324",
+       "why": "JSON serialization is output format, no record"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 311,
+      "to": 311
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 315,
+      "to": 326
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic union; no hard-coded values or tests"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSgab1/5_data_fusion"
+ },
+ "cache_key": "d4440e7cddc2d08f60069cb5ba13780d5d1c2d87e2b1849cf06143abf6388e8d",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "3fe8354b53b3f7bc135159d3e3c80cf53e25fae712efe6af116946652eda3144",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "edf5758a01520e9effcb22028cb5017288da86952933c409f3c6d7e2ceff8bd4",
+  "request": "50d22e29027a5fb7b9d42ae9001e40296f301363269e22df0234e0f1d4b412b1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

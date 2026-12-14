@@ -1,0 +1,311 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Coded as a bonus/test inside M1 (1.3), following level 4 rule 1 that a pair function with bonuses is one record; no separate 1.6 record created.",
+    "problem": "Third-source support (work/s4_match.py:14-24) reads other pairs to boost a pair score; phase file gives no single answer whether this is a separate collective step 1.6 or a bonus inside the 1.3 pair function.",
+    "where": "E1 / family 1.6 vs 1.3, master lines 879 and 447-626"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/s3_features.py",
+      "from": 11,
+      "to": 13
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Weighted title/artist/track score with penalties, bonuses, third-source support and 0.8 decision threshold",
+    "family": "1.3",
+    "function": [
+     "artist_sim",
+     "pair_features",
+     "score",
+     "track_sim"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Features in features.py are computed for this written total; no trained model. Transitive support in s4_match.py:14-24 is treated as a bonus of this pair decision, see document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scoring.py:13",
+       "why": "weights and threshold are parameters; weighted terms counted above"
+      },
+      {
+       "line": "work/scoring.py:6",
+       "why": "lastFM is a source name, no typed term (R7)"
+      },
+      {
+       "line": "work/features.py:9",
+       "why": "STOP list is defined but never read by the step"
+      },
+      {
+       "line": "work/features.py:13",
+       "why": "bracket pattern names no typed term; form of feature (level 4)"
+      },
+      {
+       "line": "work/features.py:39",
+       "why": "similarity thresholds 85/95 are parameters (R7)"
+      },
+      {
+       "line": "work/s4_match.py:25",
+       "why": "decision threshold is a parameter of 1.3 (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:22-22",
+       "n": 2,
+       "what": "artist tokens removed: and, the"
+      },
+      {
+       "lines": "work/features.py:21-21",
+       "n": 1,
+       "what": "artist pattern term: and others"
+      },
+      {
+       "lines": "work/features.py:26-28",
+       "n": 1,
+       "what": "artist initial token t. dropped beside the"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scoring.py:7",
+       "names_values": false,
+       "what": "title weighted term max of title ratios"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scoring.py:8",
+       "names_values": false,
+       "what": "artist weighted term choosing a_sim or a_ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scoring.py:11",
+       "names_values": false,
+       "what": "track weighted term choosing containment or similarity"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scoring.py:15",
+       "names_values": false,
+       "what": "penalty for artist disagreement"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scoring.py:17",
+       "names_values": false,
+       "what": "penalty for title disagreement"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scoring.py:19",
+       "names_values": false,
+       "what": "penalty for disjoint tracklists"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scoring.py:20",
+       "names_values": false,
+       "what": "penalty for low track count ratio"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scoring.py:21",
+       "names_values": false,
+       "what": "bonus for equal release date"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scoring.py:21",
+       "names_values": false,
+       "what": "penalty for year difference over two"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/scoring.py:22",
+       "names_values": false,
+       "what": "bonus for equal release country"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scoring.py:23",
+       "names_values": false,
+       "what": "bonus for close duration"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scoring.py:23",
+       "names_values": false,
+       "what": "penalty for very different duration"
+      },
+      {
+       "attributes": [],
+       "line": "work/s4_match.py:24",
+       "names_values": false,
+       "what": "bonus for third-source transitive support"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/features.py",
+      "from": 12,
+      "to": 92
+     },
+     {
+      "file": "work/scoring.py",
+      "from": 5,
+      "to": 24
+     },
+     {
+      "file": "work/s4_match.py",
+      "from": 11,
+      "to": 25
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 13,
+     "tests_naming_values": 0,
+     "what": "weighted title/artist/track terms with disagreement penalties, agreement bonuses and third-source support; artist stopwords and initial handling"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Greedy merge of accepted pairs by score, refusing merges sharing a source",
+    "family": "4.5",
+    "function": [
+     "find"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Union-find keeps clusters, not used-record marks, so 4.5 not 4.1. Writes correspondences.csv.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/s4_match.py:30",
+       "why": "sorting accepted pairs by score only orders the merge (E1)"
+      },
+      {
+       "line": "work/s4_match.py:47",
+       "why": "already same cluster is a guard, no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/s4_match.py:50",
+       "names_values": false,
+       "what": "merge refused if clusters share a source (one record per source)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/s4_match.py",
+      "from": 29,
+      "to": 57
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source test before each greedy merge"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSmub1/4_entity_matching"
+ },
+ "cache_key": "d59c091b7c91f1c490c9209e190258e4ab39011bdbd8c321e971744994a12044",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ff2b3a120d92f21f1a05aafe04a899b43dabc4332c63dcf5dc2e253cf6d579cc",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "b119432d17aa5f6c96b7a351806a9a9cf1319b84b344c78ade3b8b3bd8384461",
+  "request": "bdcec1791889f4a5f5ab6b3f7b1220b02e67e8f6bfd526d2a5944cdc5e206c1a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2fe941799f05dc9e2e12ba093e21ab7ba66238f7d473410f8f5ea90a77c2ac29",
+  "view": "a960de9e00c23860111943b7b2aea6651d2f1df6caef36478a060904e201ed2b"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

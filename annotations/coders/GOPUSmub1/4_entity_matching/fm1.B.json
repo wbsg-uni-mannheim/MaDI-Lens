@@ -1,0 +1,615 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "match.py line 69 sets score=0.5+0.5*p when content_rule holds; we record it as separate M2 1.2.",
+    "problem": "Ambiguous whether a conditional score boost that guarantees crossing the threshold is an accept branch of its own or a bonus inside the trained-model step.",
+    "where": "E3 [master 883]; level 4 section 4 rule 1 [level 4 197]"
+   },
+   {
+    "case": "features.py line 70 searches 'various'; counted as one row and one naming feature.",
+    "problem": "Unclear whether typed terms named only inside model features belong in r7_items.rows or only in features_naming_values.",
+    "where": "R7 [master 837]"
+   },
+   {
+    "case": "cluster.py uses 'mbrainz', 'discogs_', 'lastFM_'; treated as source names not typed terms, while the tests are counted with names_values false.",
+    "problem": "No explicit rule for source-name prefixes used in id tests.",
+    "where": "R7 [master 837]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 78,
+      "to": 78
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "embedding",
+     "name",
+     "release-country",
+     "release-date",
+     "source_pair",
+     "track_count",
+     "tracks"
+    ],
+    "does": "LightGBM scores candidate pairs from similarity features; threshold 0.5 writes scored_pairs.csv.",
+    "family": "3.2",
+    "function": [
+     "featurize",
+     "load_records",
+     "score"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Pair function includes features.py helpers. Model.txt was trained earlier on LLM teacher labels with content-rule relabeling; rebuild only scores. Blocking.py belongs to blocking.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "source_pair"
+       ],
+       "line": "work/src/features.py:55-56",
+       "names_values": false,
+       "what": "source-pair type code"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:58",
+       "names_values": false,
+       "what": "name Levenshtein ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:59",
+       "names_values": false,
+       "what": "name token-set ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:60",
+       "names_values": false,
+       "what": "name token-sort ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:61",
+       "names_values": false,
+       "what": "name partial ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:62",
+       "names_values": false,
+       "what": "name exact equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:63",
+       "names_values": false,
+       "what": "name Jaro-Winkler similarity"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:64",
+       "names_values": false,
+       "what": "core title ratio after removing bracketed parts"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:66",
+       "names_values": false,
+       "what": "name token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:67",
+       "names_values": false,
+       "what": "name length difference"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:68",
+       "names_values": false,
+       "what": "artist token-set ratio"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:68",
+       "names_values": false,
+       "what": "artist abbreviation match"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:69",
+       "names_values": false,
+       "what": "artist Levenshtein ratio"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:70",
+       "names_values": true,
+       "what": "artist contains 'various'"
+      },
+      {
+       "attributes": [
+        "embedding"
+       ],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "record embedding cosine"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:75",
+       "names_values": false,
+       "what": "track-set Jaccard"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:76",
+       "names_values": false,
+       "what": "track-set coverage of shorter list"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:77",
+       "names_values": false,
+       "what": "track-list token-set ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:78",
+       "names_values": false,
+       "what": "track-list token-sort ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "fuzzy track coverage over shorter list"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:85",
+       "names_values": false,
+       "what": "fuzzy track coverage over longer list"
+      },
+      {
+       "attributes": [
+        "track_count"
+       ],
+       "line": "work/src/features.py:90",
+       "names_values": false,
+       "what": "track-count difference"
+      },
+      {
+       "attributes": [
+        "track_count"
+       ],
+       "line": "work/src/features.py:91",
+       "names_values": false,
+       "what": "track-count equality"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/features.py:97",
+       "names_values": false,
+       "what": "duration absolute difference"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/features.py:98",
+       "names_values": false,
+       "what": "duration relative difference"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/features.py:104",
+       "names_values": false,
+       "what": "release-year difference"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/features.py:106",
+       "names_values": false,
+       "what": "exact date equality when both full"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/features.py:107",
+       "names_values": false,
+       "what": "year-month equality when precision allows"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/src/features.py:111",
+       "names_values": false,
+       "what": "release-country equality"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match.py:12",
+       "why": "Decision threshold is a parameter (R7)."
+      },
+      {
+       "line": "work/src/match.py:32-34",
+       "why": "LightGBM parameters are model parameters, not tests or features."
+      },
+      {
+       "line": "work/src/features.py:13-16",
+       "why": "key() regex is feature form, not typed terms (level 4)."
+      },
+      {
+       "line": "work/src/features.py:30",
+       "why": "core() regex strips brackets; form of feature, no specific terms."
+      },
+      {
+       "line": "work/src/features.py:55-56",
+       "why": "Source-pair names are source names, not typed terms (R7)."
+      },
+      {
+       "line": "work/src/features.py:43-47",
+       "why": "Abbreviation length and startswith are feature form/parameters."
+      },
+      {
+       "line": "work/src/features.py:83",
+       "why": "85 is a numeric threshold inside feature form, a parameter (R7)."
+      },
+      {
+       "line": "work/src/features.py:105",
+       "why": "Date precision 3 is a guard/parameter, not a typed term."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:70",
+       "n": 1,
+       "what": "typed term 'various' searched in artist_various feature"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 62,
+      "to": 73
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 13,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "LightGBM model features; one typed term 'various'; no hard-coded tests in this record."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 78,
+      "to": 78
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name",
+     "source_pair",
+     "tracks"
+    ],
+    "does": "Content rule boosts model score for Last.fm-compatible pairs, forcing acceptance.",
+    "family": "1.2",
+    "function": [
+     "content_rule"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Recorded as accept branch beside trained model (E3). If treated as a bonus, it would stay in M1; ambiguity noted in document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match.py:26-29",
+       "why": "0.85, 0.95, 0.8 are thresholds/parameters (R7)."
+      },
+      {
+       "line": "work/src/match.py:29",
+       "why": "pair_type==0 names a source pair; source names are not typed terms (R7)."
+      },
+      {
+       "line": "work/src/match.py:30",
+       "why": "final AND/OR combination joins counted conditions (R7)."
+      },
+      {
+       "line": "work/src/match.py:69",
+       "why": "0.5+0.5*p score transformation uses model output and threshold, not a separate test."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/match.py:26",
+       "names_values": false,
+       "what": "artist token-set ratio or abbreviation match"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/match.py:27",
+       "names_values": false,
+       "what": "core title ratio or name token-set ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/match.py:28",
+       "names_values": false,
+       "what": "fuzzy track coverage threshold"
+      },
+      {
+       "attributes": [
+        "name",
+        "source_pair",
+        "tracks"
+       ],
+       "line": "work/src/match.py:29",
+       "names_values": false,
+       "what": "no-track alternative for MusicBrainz-Last.fm pairs with high core title ratio"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 23,
+      "to": 30
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 68,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "Four Boolean content-rule tests; no typed terms counted; no model features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     },
+     {
+      "file": "work/src/cluster.py",
+      "from": 53,
+      "to": 53
+     }
+    ],
+    "attributes": [
+     "record_id",
+     "score",
+     "source"
+    ],
+    "does": "Greedy constrained clustering merges scored edges with one record per source; writes correspondences and membership.",
+    "family": "4.5",
+    "function": [
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "One constrained clustering step (4.5) with phase ordering and source-consistency test. fuse.py is data fusion, not recorded here.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster.py:8",
+       "why": "CLUSTER_T default 0.5 is a threshold parameter (R7)."
+      },
+      {
+       "line": "work/src/cluster.py:13",
+       "why": "score >= T is the step's cut, a threshold parameter."
+      },
+      {
+       "line": "work/src/cluster.py:9",
+       "why": "id prefixes are source names, not typed terms (R7)."
+      },
+      {
+       "line": "work/src/cluster.py:15",
+       "why": "the name 'mbrainz' is a source name, so the test names no counted value."
+      },
+      {
+       "line": "work/src/cluster.py:16",
+       "why": "sorting by score and ids is an ordering parameter."
+      },
+      {
+       "line": "work/src/cluster.py:45",
+       "why": "cluster_id from minimum record id is deterministic labelling, not a decision test."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/cluster.py:15",
+       "names_values": false,
+       "what": "MusicBrainz-involving edges are processed before other edges"
+      },
+      {
+       "attributes": [
+        "record_id"
+       ],
+       "line": "work/src/cluster.py:25",
+       "names_values": false,
+       "what": "edge is kept if its records are already in one cluster"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/cluster.py:29",
+       "names_values": false,
+       "what": "merge is refused when clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster.py",
+      "from": 11,
+      "to": 50
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Three clustering/order branches; no hard-coded typed terms or model features."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GOPUSmub1/4_entity_matching"
+ },
+ "cache_key": "15eefd1fc2b4035d3365108bb911b4e0bf757383f4b7b278122a98b8ddfea8bf",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "9660b6bceadc036d212b65eea0741d116312da388a32087b8c3067b4e0345fe5",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "21f759604ad51d3387a84dc0a41fae423a16e36e1e81bed981ad1ad73f462971",
+  "request": "96835a3322f2205f30ff40903e213781693c522199114ca505b1081808caf395",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2412580db4695e4c02728b9327eba7e26d6ede03f6b88ac30fa41f4e6e65944d",
+  "view": "2a631365b3f5022cf4385f4853e4dd3cf16cf08904284776c7304d1f8e9e6a27"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

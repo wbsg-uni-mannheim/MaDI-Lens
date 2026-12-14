@@ -1,0 +1,410 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Report says text-embedding-3-small on record text; blocking.py itself only reads work/emb/*.npy and record_id/source.",
+    "problem": "Blocking code loads cached .npy embeddings without naming the embedding model or its text columns; attributes inferred from report and label CSVs, not from this code.",
+    "where": "M6 attributes/model, blocking.py:87-105"
+   },
+   {
+    "case": "Model_number tokens each form a key; coded 1.4 as many keys per value, the better fit, not no_family_fits.",
+    "problem": "Phase file gives no single boundary for splitting a value into tokens versus a few alternative keys.",
+    "where": "M3 family 1.4 vs 1.2"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "product_type",
+     "storage_gb"
+    ],
+    "does": "Composite key brand+product_type+2% log capacity bucket; equal keys cross-source are candidates.",
+    "family": "1.2",
+    "function": [],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "B1 pass in blocking.py header; cap_bucket helper shared with M2 counts in both.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:22",
+       "why": "Empty-value guard is no test (level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:25",
+       "why": "1.02 and 50 are key-form/tolerance parameters, not typed terms or tests."
+      },
+      {
+       "line": "work/scripts/blocking.py:44",
+       "why": "Condition building the composite key is form of the key, a parameter not a test (level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:36",
+       "why": "Cross-source-only mask is no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 21,
+      "to": 25
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 40,
+      "to": 46
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "product_type",
+     "storage_gb"
+    ],
+    "does": "Composite key product_type+capacity bucket for records with missing brand; equal keys cross-source are candidates.",
+    "family": "1.2",
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "B2 pass; separate key rule from M1 per B5, union itself gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:22",
+       "why": "Empty-value guard is no test (level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:52",
+       "why": "Conditions building the key, including missing-brand gate, are form of the key not a test (level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:36",
+       "why": "Cross-source-only mask is no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 21,
+      "to": 25
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 48,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model_number"
+    ],
+    "does": "Each model_number token of length at least 4 is a key; records sharing a token are candidates.",
+    "family": "1.4",
+    "function": [],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "B3 pass; many tokens per value, hence token-based 1.4 rather than one-key 1.2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:60",
+       "why": "Empty-value guard is no test (level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:62",
+       "why": "Token length minimum is form of the key; 'mpn' label is only written, not searched for (R7)."
+      },
+      {
+       "line": "work/scripts/blocking.py:64",
+       "why": "Block size below 50 is a written cap staying in its step (B4), not a test."
+      },
+      {
+       "line": "work/scripts/blocking.py:36",
+       "why": "Cross-source-only mask is no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 27,
+      "to": 28
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 56,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "chipset_name"
+    ],
+    "does": "Normalized chipset_name equality is the key; records with equal keys cross-source are candidates.",
+    "family": "1.2",
+    "function": [],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "B4 pass; one normalized key per record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:70",
+       "why": "Empty-value guard is no test (level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:71",
+       "why": "Whitespace regex names no typed term; key form is a parameter (level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:36",
+       "why": "Cross-source-only mask is no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 66,
+      "to": 72
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "title"
+    ],
+    "does": "Rare title tokens (document frequency at most 8, length at least 4, minus brand tokens) are keys; sharing one is candidacy.",
+    "family": "1.4",
+    "function": [],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "B5 pass; document frequencies computed from data, not hard-coded terms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:78",
+       "why": "Removing brand tokens is key form using an attribute, not a typed term (R7)."
+      },
+      {
+       "line": "work/scripts/blocking.py:84",
+       "why": "Frequency at most 8 is a written cap and length at least 4 a minimum, both form/cap not tests (B4, level 4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:36",
+       "why": "Cross-source-only mask is no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 27,
+      "to": 28
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 74,
+      "to": 85
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "description",
+     "title"
+    ],
+    "does": "Cosine over cached record embeddings; top 15 neighbours per record per source pair are candidates.",
+    "family": "2.3",
+    "function": [],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "B6 pass; numpy argsort over cached embeddings is author's own search (B1), embeddings are inputs not answers (R3).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:96",
+       "why": "K=15 is the top-k cut of family 2.3, a parameter not a test (B4)."
+      },
+      {
+       "line": "work/scripts/blocking.py:99",
+       "why": "Source-pair loop choice is no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/scripts/blocking.py:95",
+       "why": "Embedding normalization and cosine are the method's form, no typed terms named."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 87,
+      "to": 105
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GGLMprb1/3_blocking"
+ },
+ "cache_key": "ffd3deb9271d3fabe00a1d3986b54816380725c02cb5ac90a584dece6231af28",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "116bd6a0e5b151d76698b60ee9b621214663f810f1f2c784e91f5e07cec5bf17",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "dbb54e05dd8000d870f097f2ab3c7e20caa82d41a470b9eeaaba4576a2b3b3ff",
+  "request": "28bc30c497e6d6f0825a5f7d62e518104050f8d6c12ed5a9daba34350a814351",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7a217b50fdd37d4f3045a23af8453d15eeba4948c10994da2564fe957b67345f",
+  "view": "57655c7a434c345e0e056c6f171e999a3c65e0f4ebdd489ac2efc85124c79e0b"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,1514 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "brand",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Trains and 5-fold cross-validates an XGBoost classifier on 13 features using part-number pseudo-labels.",
+    "family": "2.1",
+    "fate": {
+     "by": "C2",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Added color_conf feature in pairs.py and moved training/scoring into train.py and run.py.",
+     "why": "features"
+    },
+    "file": "work/src/explore4.py",
+    "function": [
+     "codes_from",
+     "features",
+     "prepare"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Crashed on line 18 after printing CV AUC (0.8862). At call 32, explore5.py fit the same 13-feature model to inspect unlabelled code==0 score bands.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     29
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/explore4.py:8-16 (with 13 FEATS in pairs.py, prepare in prep.py, codes_from in codes.py)",
+    "written_call": 29,
+    "written_content": {
+     "features": 13,
+     "features_naming_values": 9,
+     "models_tested": [],
+     "rows": 265,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "13 pair features (STOP, GPU_LINE, BRAND_FAMILY, spec_flags, codes) and code in (2, -1) pseudo-label rule."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Trains XGBoost on 14 features using pseudo-labels, applies color_conf penalty in combine, and cuts at T_MATCH=0.5.",
+    "family": "2.1",
+    "fate": {
+     "by": "C5",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added mod_mis multiplicative penalty to combine in run.py.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "Scorer",
+     "codes_from",
+     "combine",
+     "features",
+     "prepare"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "train.py was written at call 40 and run at call 41; run.py was written at call 42 and run at call 43.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     41,
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:Scorer, combine (color_conf); work/src/train.py; work/src/pairs.py (14 FEATS); work/src/prep.py; work/src/codes.py",
+    "written_call": 42,
+    "written_content": {
+     "features": 14,
+     "features_naming_values": 10,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 292,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "14 features (added color_conf with BASE_COLORS), pseudo-label rule, and color_conf multiplicative penalty (x0.5)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Applies written hard-conflict vetoes and code-relation score overrides beside the XGBoost classifier.",
+    "family": "1.2",
+    "fate": {
+     "by": "C6",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added generic veto branch (p = 0.0 when generic and code != 2) to combine.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "code_rel",
+     "codes_from",
+     "combine",
+     "hard"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine (hard and code branches); work/src/pairs.py:code_rel, hard; work/src/codes.py:codes_from",
+    "written_call": 42,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 81,
+     "tests": 8,
+     "tests_naming_values": 4,
+     "what": "5 hard vetoes (type, brand, cap, vram, chip) and 3 code-relation override branches (code==2, 1, -1)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Greedily agglomerates pairs >= 0.5 in score order when no cross-cluster pair violates cannot_link and average linkage >= 0.5.",
+    "family": "4.5",
+    "fate": {
+     "by": "C7",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added generic (with code != 2) and flag_conf tests to cannot_link.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "cluster"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, cluster (T_MATCH=0.5, T_LINK=0.5)",
+    "written_call": 42,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 27,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "cannot_link checks hard/code (in C3) and color_conf (BASE_COLORS)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Scores pairs with 14-feature XGBoost and applies multiplicative penalties for color_conf and modifier mismatches (mod_mis).",
+    "family": "2.1",
+    "fate": {
+     "by": "C8",
+     "call": 49,
+     "kind": "replaced",
+     "what": "Added line_conf multiplicative penalty to combine in run.py (and populated x.lines with STORAGE_LINE).",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "Scorer",
+     "codes_from",
+     "combine",
+     "features",
+     "prepare"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine (color_conf, mod_mis); work/src/train.py; work/src/pairs.py; work/src/prep.py; work/src/codes.py",
+    "written_call": 46,
+    "written_content": {
+     "features": 14,
+     "features_naming_values": 10,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 333,
+     "tests": 3,
+     "tests_naming_values": 2,
+     "what": "14 features (updated spec_flags/code_similar), pseudo-label rule, and color_conf + mod_mis penalties in combine."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Applies hard-conflict and unbranded generic-title vetoes plus code-relation overrides beside the XGBoost classifier.",
+    "family": "1.2",
+    "fate": {
+     "by": "C9",
+     "call": 49,
+     "kind": "replaced",
+     "what": "Rewrote generic veto in combine to include half_generic.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "code_rel",
+     "codes_from",
+     "combine",
+     "hard"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "At call 46, code_similar in pairs.py also added a shape equality check.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine (hard, code, generic); work/src/pairs.py:code_rel, hard; work/src/codes.py:codes_from",
+    "written_call": 46,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 81,
+     "tests": 9,
+     "tests_naming_values": 4,
+     "what": "5 hard vetoes, 3 code branches, and generic (and code != 2) veto."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs greedy average-linkage clustering with cannot_link checks including generic-pair and spec-flag conflicts.",
+    "family": "4.5",
+    "fate": {
+     "by": "C10",
+     "call": 49,
+     "kind": "replaced",
+     "what": "Added half_generic and line_conf tests to cannot_link.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "cluster"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, cluster",
+    "written_call": 46,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 41,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "cannot_link tests color_conf and flag_conf (plus hard/code/generic in C6)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Scores pairs with 14-feature XGBoost and applies multiplicative penalties for color_conf, mod_mis, and line_conf.",
+    "family": "2.1",
+    "fate": {
+     "by": "C11",
+     "call": 54,
+     "kind": "replaced",
+     "what": "Added mv_conf and mv_shared brand-vocabulary features to FEATS (and strip_codes/cache flag).",
+     "why": "features"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "Scorer",
+     "codes_from",
+     "combine",
+     "features",
+     "prepare"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine (color_conf, mod_mis, line_conf); work/src/train.py; work/src/pairs.py; work/src/prep.py; work/src/codes.py",
+    "written_call": 49,
+    "written_content": {
+     "features": 14,
+     "features_naming_values": 10,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 374,
+     "tests": 4,
+     "tests_naming_values": 3,
+     "what": "14 features (STORAGE_LINE added to x.lines), pseudo-label rule, and color_conf, mod_mis, line_conf penalties."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Applies hard-conflict and generic/half_generic vetoes plus code-relation overrides beside the XGBoost classifier.",
+    "family": "1.2",
+    "fate": {
+     "by": "C19",
+     "call": 92,
+     "kind": "replaced",
+     "what": "Added mem veto and code != 2 exception for brand == -1 in hard; excluded GPUs from generic/half_generic.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "code_rel",
+     "codes_from",
+     "combine",
+     "hard"
+    ],
+    "id": "C9",
+    "member_sources": [],
+    "notes": "At call 66, 'LaCie': 'Seagate' was removed from BRAND_FAMILY table.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     49,
+     54,
+     56,
+     64,
+     66,
+     73,
+     78,
+     80,
+     84,
+     88
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine (hard, code, generic/half_generic); work/src/pairs.py:code_rel, hard; work/src/codes.py:codes_from",
+    "written_call": 49,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 81,
+     "tests": 9,
+     "tests_naming_values": 4,
+     "what": "5 hard vetoes, 3 code branches, and (generic or half_generic) with code != 2 veto."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs greedy average-linkage clustering with cannot_link checks adding half_generic and line_conf constraints.",
+    "family": "4.5",
+    "fate": {
+     "by": "C13",
+     "call": 64,
+     "kind": "replaced",
+     "what": "Added mt_conf (model-token conflict) test to cannot_link.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "cluster"
+    ],
+    "id": "C10",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     49,
+     54,
+     56
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, cluster",
+    "written_call": 49,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 82,
+     "tests": 3,
+     "tests_naming_values": 3,
+     "what": "cannot_link tests color_conf, flag_conf, and line_conf (plus hard/code/generic/half_generic in C9)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Trains 16-feature XGBoost adding mv_conf and mv_shared brand-vocabulary features and applies 3 multiplicative penalties.",
+    "family": "2.1",
+    "fate": {
+     "by": "C12",
+     "call": 56,
+     "kind": "replaced",
+     "what": "Added no_evidence filter to drop indistinguishable code == -1 pairs from pseudo-label training in train.py.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "Scorer",
+     "codes_from",
+     "combine",
+     "features",
+     "prepare",
+     "strip_codes"
+    ],
+    "id": "C11",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     54
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine; work/src/train.py; work/src/pairs.py (16 FEATS); work/src/prep.py; work/src/codes.py",
+    "written_call": 54,
+    "written_content": {
+     "features": 16,
+     "features_naming_values": 12,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 374,
+     "tests": 4,
+     "tests_naming_values": 3,
+     "what": "16 features (added mv_conf, mv_shared; strip_codes on titles), pseudo-label rule, and 3 combine penalties."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Trains 16-feature XGBoost excluding indistinguishable negative pseudo-labels via no_evidence and applies 3 combine penalties.",
+    "family": "2.1",
+    "fate": {
+     "by": "C14",
+     "call": 64,
+     "kind": "replaced",
+     "what": "Added mt_conf and mt_shared model-token features to FEATS and mt_conf penalty to combine.",
+     "why": "features"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "Scorer",
+     "codes_from",
+     "combine",
+     "features",
+     "prepare",
+     "strip_codes"
+    ],
+    "id": "C12",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     56
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine; work/src/train.py:22 (no_evidence); work/src/pairs.py (16 FEATS); work/src/prep.py; work/src/codes.py",
+    "written_call": 56,
+    "written_content": {
+     "features": 16,
+     "features_naming_values": 12,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 374,
+     "tests": 5,
+     "tests_naming_values": 4,
+     "what": "16 features, pseudo-label rule with no_evidence filter in train.py, and 3 combine penalties."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs greedy average-linkage clustering with cannot_link checks adding model-token conflict (mt_conf).",
+    "family": "4.5",
+    "fate": {
+     "by": "C16",
+     "call": 73,
+     "kind": "replaced",
+     "what": "Added series_conf (GPU board-series conflict) test to cannot_link and lowered T_LINK to 0.42.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "cluster"
+    ],
+    "id": "C13",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     64,
+     66
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, cluster",
+    "written_call": 64,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 144,
+     "tests": 4,
+     "tests_naming_values": 4,
+     "what": "cannot_link tests color_conf, flag_conf, line_conf, and mt_conf (model_tokens)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Trains 18-feature XGBoost adding mt_conf and mt_shared and applies 4 multiplicative penalties in combine.",
+    "family": "2.1",
+    "fate": {
+     "by": "C15",
+     "call": 73,
+     "kind": "replaced",
+     "what": "Added series_conf penalty to combine (and to no_evidence) and lowered T_MATCH to 0.42.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "Scorer",
+     "codes_from",
+     "combine",
+     "features",
+     "model_tokens",
+     "prepare",
+     "strip_codes"
+    ],
+    "id": "C14",
+    "member_sources": [],
+    "notes": "At call 66, 'LaCie': 'Seagate' was removed from BRAND_FAMILY table and modeltok.py regex adjusted.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     64,
+     66
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine (4 penalties); work/src/train.py; work/src/pairs.py (18 FEATS); work/src/prep.py; work/src/codes.py; work/src/modeltok.py",
+    "written_call": 64,
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 14,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 436,
+     "tests": 6,
+     "tests_naming_values": 5,
+     "what": "18 features (added mt_conf, mt_shared via modeltok.py), pseudo-label rule with no_evidence, and 4 combine penalties."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Trains 18-feature XGBoost, applies 5 multiplicative penalties including series_conf, and cuts at T_MATCH=0.42.",
+    "family": "2.1",
+    "fate": {
+     "by": "M1",
+     "call": 78,
+     "kind": "replaced",
+     "what": "Rewrote mod_mis penalty in combine into mod_conf (x0.3) and mod_mis (x0.8), and added mod_conf to no_evidence.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "Scorer",
+     "codes_from",
+     "combine",
+     "features",
+     "model_tokens",
+     "prepare",
+     "strip_codes"
+    ],
+    "id": "C15",
+    "member_sources": [],
+    "notes": "series_conf added to prep.py/pairs.py/run.py at call 69 and T_MATCH lowered to 0.42 at call 72 before running at call 73.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     73
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:16, combine (5 penalties); work/src/train.py; work/src/pairs.py (18 FEATS); work/src/prep.py; work/src/codes.py; work/src/modeltok.py",
+    "written_call": 72,
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 14,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 494,
+     "tests": 7,
+     "tests_naming_values": 6,
+     "what": "18 features, pseudo-label rule, and 5 combine penalties (color_conf, mod_mis, line_conf, mt_conf, series_conf)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs greedy average-linkage clustering at T_LINK=0.42 with cannot_link adding GPU board-series conflict (series_conf).",
+    "family": "4.5",
+    "fate": {
+     "by": "C17",
+     "call": 78,
+     "kind": "replaced",
+     "what": "Added mod_conf test to cannot_link.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "cluster"
+    ],
+    "id": "C16",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     73
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, cluster (T_LINK=0.42)",
+    "written_call": 72,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 197,
+     "tests": 5,
+     "tests_naming_values": 5,
+     "what": "cannot_link tests color_conf, flag_conf, line_conf, mt_conf, and series_conf (GPU_SERIES)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs greedy average-linkage clustering with cannot_link adding named-product modifier conflict (mod_conf).",
+    "family": "4.5",
+    "fate": {
+     "by": "C18",
+     "call": 80,
+     "kind": "replaced",
+     "what": "Rewrote cannot_link with code == 2 override and STRICT gate on soft conflicts.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "cluster"
+    ],
+    "id": "C17",
+    "member_sources": [],
+    "notes": "Call 74 added mod_mis to cannot_link, which call 77 replaced with mod_conf before running at call 78.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     78
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, cluster",
+    "written_call": 77,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 6,
+     "tests_naming_values": 6,
+     "what": "cannot_link tests color_conf, flag_conf, line_conf, mt_conf, series_conf, and mod_conf."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs greedy average-linkage clustering with cannot_link overriding soft conflicts on code==2 and gating them on STRICT.",
+    "family": "4.5",
+    "fate": {
+     "by": "C21",
+     "call": 100,
+     "kind": "replaced",
+     "what": "Replaced greedy constrained clustering (cluster) with structured_cluster (Hungarian 4.2 + attach 1.2 + merge 4.5).",
+     "why": "family"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "cluster"
+    ],
+    "id": "C18",
+    "member_sources": [],
+    "notes": "Call 80 tested STRICT=0 and STRICT=1, keeping STRICT=1. cluster remained uncalled dead code in run.py after call 100.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     80,
+     84,
+     88,
+     92
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, cluster",
+    "written_call": 80,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 7,
+     "tests_naming_values": 7,
+     "what": "cannot_link adds code == 2 override and STRICT gate over the 6 soft conflict tests."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Applies hard-conflict vetoes (adding GPU memory_type and code!=2 brand exception) and non-GPU generic vetoes beside XGBoost.",
+    "family": "1.2",
+    "fate": {
+     "by": "C27",
+     "call": 109,
+     "kind": "replaced",
+     "what": "Added code != 2 override to chip and mem vetoes in hard (and added Micron/HyperX to BRAND_FAMILY).",
+     "why": "tests"
+    },
+    "file": "work/src/pairs.py",
+    "function": [
+     "code_rel",
+     "codes_from",
+     "combine",
+     "hard"
+    ],
+    "id": "C19",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     92,
+     100,
+     102,
+     104
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine; work/src/pairs.py:code_rel, features (generic/half_generic/mem), hard; work/src/codes.py:codes_from",
+    "written_call": 91,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 81,
+     "tests": 10,
+     "tests_naming_values": 4,
+     "what": "6 hard vetoes (brand==-1 requires code!=2; mem added), 3 code overrides, and non-GPU generic/half_generic veto."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Solves unconstrained maximum-weight one-to-one assignment between dataset_1 and dataset_2 over Scorer weights.",
+    "family": "4.2",
+    "fate": {
+     "by": "C21",
+     "call": 100,
+     "kind": "replaced",
+     "what": "Moved Hungarian assignment into structured_cluster in run.py with T_ASSIGN, cannot_link, and dataset_3/dataset_4 assignment.",
+     "why": "tests"
+    },
+    "file": "work/src/hyp.py",
+    "function": [
+     "linear_sum_assignment"
+    ],
+    "id": "C20",
+    "member_sources": [],
+    "notes": "Call 96 appended a score-band print section to hyp.py without changing the assignment.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     94,
+     96
+    ],
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": "work/src/hyp.py:12-20",
+    "written_call": 94,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs Hungarian assignment between dataset_1 and dataset_2, then assigns dataset_3 and dataset_4 onto existing clusters under cannot_link.",
+    "family": "4.2",
+    "fate": {
+     "by": "C24",
+     "call": 102,
+     "kind": "replaced",
+     "what": "Restricted ds3/ds4 assignment to seeded (ds1/ds2) clusters and added BONUS4 for clusters with ds3.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "linear_sum_assignment",
+     "link",
+     "structured_cluster"
+    ],
+    "id": "C21",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     100
+    ],
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": "work/src/run.py:cannot_link, structured_cluster (parts 1 & 2)",
+    "written_call": 100,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 7,
+     "tests_naming_values": 7,
+     "what": "cannot_link constraints (7 tests) applied on assignment edges and cluster links."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Greedily attaches leftover singletons to the highest-scoring compatible neighbor cluster >= T_MATCH.",
+    "family": "1.2",
+    "fate": {
+     "by": "C26",
+     "call": 104,
+     "kind": "replaced",
+     "what": "Added hole test (T_HOLE=0.1 and +0.2 bonus when cluster lacks singleton's source).",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "link",
+     "structured_cluster"
+    ],
+    "id": "C22",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     100,
+     102
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, structured_cluster (part 3)",
+    "written_call": 100,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 7,
+     "tests_naming_values": 7,
+     "what": "cannot_link constraints (7 tests) and T_MATCH threshold on cluster-singleton link."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Iteratively merges assigned clusters with an edge >= 0.6 when no member pair triggers cannot_link and average linkage >= 0.6.",
+    "family": "4.5",
+    "fate": {
+     "by": "M5",
+     "call": 118,
+     "kind": "replaced",
+     "what": "Replaced flag_conf with flag_hard in cannot_link (edited at call 117, run at call 118).",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "structured_cluster"
+    ],
+    "id": "C23",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     100,
+     102,
+     104,
+     109,
+     114
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, structured_cluster (part 4)",
+    "written_call": 100,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 7,
+     "tests_naming_values": 7,
+     "what": "cannot_link constraints (7 tests) before merging clusters at T_MERGE=0.6."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Runs Hungarian assignment for ds1<->ds2 and then ds3/ds4 onto seeded clusters with a BONUS4 prior for clusters holding ds3.",
+    "family": "4.2",
+    "fate": {
+     "by": "C25",
+     "call": 104,
+     "kind": "replaced",
+     "what": "Filtered pairs < T_ASSIGN or triggering cannot_link out of matrix W before phase-1 Hungarian assignment.",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "linear_sum_assignment",
+     "link",
+     "structured_cluster"
+    ],
+    "id": "C24",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     102
+    ],
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": "work/src/run.py:cannot_link, structured_cluster (parts 1 & 2)",
+    "written_call": 102,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 9,
+     "tests_naming_values": 7,
+     "what": "cannot_link (7 tests), seeded cluster filter, and dataset_3 presence bonus for dataset_4."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Pre-filters phase-1 matrix W by T_ASSIGN and cannot_link and assigns ds1<->ds2 then ds3/ds4 onto seeded clusters.",
+    "family": "4.2",
+    "fate": {
+     "by": "M3",
+     "call": 118,
+     "kind": "replaced",
+     "what": "Replaced flag_conf with flag_hard in cannot_link (edited at call 117, run at call 118).",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "linear_sum_assignment",
+     "link",
+     "structured_cluster"
+    ],
+    "id": "C25",
+    "member_sources": [],
+    "notes": "At call 114, link(c, i) changed from mean of all members to mean of top LINK_TOP=3 member scores.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     104,
+     109,
+     114
+    ],
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": "work/src/run.py:cannot_link, structured_cluster (parts 1 & 2)",
+    "written_call": 104,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 9,
+     "tests_naming_values": 7,
+     "what": "cannot_link (7 tests), seeded filter, BONUS4, and pre-assignment W filtering."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Attaches leftover singletons to the best compatible cluster using T_HOLE=0.1 and +0.2 bonus for missing-source holes.",
+    "family": "1.2",
+    "fate": {
+     "by": "M4",
+     "call": 118,
+     "kind": "replaced",
+     "what": "Replaced flag_conf with flag_hard in cannot_link (edited at call 117, run at call 118).",
+     "why": "tests"
+    },
+    "file": "work/src/run.py",
+    "function": [
+     "cannot_link",
+     "link",
+     "structured_cluster"
+    ],
+    "id": "C26",
+    "member_sources": [],
+    "notes": "At call 114, link(c, i) changed from mean of all members to mean of top LINK_TOP=3 member scores.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     104,
+     109,
+     114
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:cannot_link, structured_cluster (part 3)",
+    "written_call": 104,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 217,
+     "tests": 8,
+     "tests_naming_values": 7,
+     "what": "cannot_link (7 tests) and hole condition (T_HOLE=0.1 + 0.2 bonus vs T_MATCH=0.42)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Applies hard-conflict vetoes (allowing code==2 to override brand, chip, and mem) and non-GPU generic vetoes beside XGBoost.",
+    "family": "1.2",
+    "fate": {
+     "by": "M2",
+     "call": 114,
+     "kind": "replaced",
+     "what": "Rewrote generic and half_generic vetoes in features() to allow cos >= 0.95 or both capacities (call 112, run at call 114).",
+     "why": "tests"
+    },
+    "file": "work/src/pairs.py",
+    "function": [
+     "code_rel",
+     "codes_from",
+     "combine",
+     "hard"
+    ],
+    "id": "C27",
+    "member_sources": [],
+    "notes": "Call 109 also added Micron->Crucial and HyperX->Kingston to BRAND_FAMILY.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     109
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/run.py:combine; work/src/pairs.py:code_rel, features (generic/half_generic/mem), hard; work/src/codes.py:codes_from",
+    "written_call": 109,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBClassifier"
+     ],
+     "rows": 83,
+     "tests": 10,
+     "tests_naming_values": 4,
+     "what": "6 hard vetoes (brand, chip, mem overridden by code==2), 3 code overrides, and non-GPU generic/half_generic veto."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUSprb1/4_entity_matching"
+ },
+ "cache_key": "f43a44f46661f7d0a2aa34f8f99e093a25ed1a5d2cdb9da91f9fdfbb408949c1",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "bbfd90589c9488b6aeb4dab8ff0d1d64f49fb3a149007b2c558ecc5227d032f2",
+  "files_block": "be16ae780128de4d6e9c709c29b433db9e70343eaf44b4fc40d8779a128ca7b8",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "b5e999c809992bebad4c806e51397cf65546e700eb8ce17df6ef2963d000169b",
+  "request": "d4a09b14c037f50d4191b62475d9850e87a17bd12b41d6a9e55ceb51f0a0c708",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6d83bdff1f20f8d73a5ca41b2497afa328edbb82820c6d87979700a0c5a28d0e",
+  "view": "2efb68e534618892afcf8af45f436d29b493a528192bfaf34a82385591df8df8"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

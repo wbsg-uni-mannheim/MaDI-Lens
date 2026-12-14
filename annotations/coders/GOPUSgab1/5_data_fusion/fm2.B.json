@@ -1,0 +1,370 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a union with a key, a source order and a cap, also ordered by how many members hold an item",
+      "kind": "source_order",
+      "lines": "work/src/cluster_fuse.py:110",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "valid",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/src/cluster_fuse.py:124",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "valid",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "the choice of the winner's spelling or of a representative of the winning group, also by a source order",
+      "kind": "first_maximum",
+      "lines": "work/src/cluster_fuse.py:125",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "valid",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "if one value is left, that record is all",
+      "kind": "first_maximum",
+      "lines": "work/src/cluster_fuse.py:131",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "add PRIO rows used by pick; ATTR_PRIO rows remain",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union members' normalized genre lists, ordered by source priority.",
+    "family": "1.9",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "genres union"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Entity-matching steps in cluster_fuse.py are not fusion records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:110",
+       "why": "empty-value guard; dropping empty values stays in the resolver record"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:111",
+       "why": "JSON list parse is a format parameter"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:112",
+       "why": "set-union dedup key is part of family 1.9, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/cluster_fuse.py:7",
+       "n": 3,
+       "what": "PRIO source ranks used to order members before union"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 108,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority table; union key generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Majority vote over members' release-year prefixes.",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "releaseYear vote"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "The source-order tie-break on line 124 is its own record M3 (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:120",
+       "why": "empty-value guard; dropping empty values stays in the vote record"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:123",
+       "why": "y[:4] is the vote key form, a parameter"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:124",
+       "why": "source-order tie part split off as M3"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 123,
+      "to": 124
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic year-prefix vote"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Breaks year-vote ties by source priority and picks the top source's full date.",
+    "family": "1.2",
+    "from": [
+     "M2",
+     "M3"
+    ],
+    "function": [
+     "releaseYear source-order tie-break"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "D5: vote with source-order ties gives 1.3 and 1.2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:125",
+       "why": "choosing the winner's full-date spelling by source order stays in the tie-break record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/cluster_fuse.py:10",
+       "n": 1,
+       "what": "ATTR_PRIO releaseYear source order"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 124,
+      "to": 125
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "one source-order row"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "series",
+     "userscore"
+    ],
+    "does": "First source in the attribute's priority list with a non-empty value wins.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "attribute source preference"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "pick helper is part of this step; one record per source means no separate vote.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:131",
+       "why": "default source list unused for these attributes; source names are not typed terms"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:132",
+       "why": "pick is trivial because clusters hold at most one record per source (D5)"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:133",
+       "why": "empty-value guard and fallback trigger, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/cluster_fuse.py:9-14",
+       "n": 8,
+       "what": "ATTR_PRIO source-order rows except releaseYear"
+      },
+      {
+       "lines": "work/src/cluster_fuse.py:7",
+       "n": 3,
+       "what": "PRIO ranks used by pick's tie-break"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 128,
+      "to": 135
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "per-attribute source priority table and source-rank table for pick"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSgab1/5_data_fusion"
+ },
+ "cache_key": "df7e05641675cbaa6861a903a79ef4c80600f8d1450cfd8f398e7a909c0a24ed",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "847115b22a562c71903d969418b4d9fa288bccd7a59591a32ea3904299339a76",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "89e9c1c4bd04a9ea3e49beb21c77aa59f0a8fb9c5c88d44802735aad0d73683d",
+  "request": "52cc6e03c7894079bef128b78c5d12f1fba71d4f8bb9fa40a418db0167c249cc",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6ed0119e359eae7c3e76b4b1936f4e32cc641582d5e8505559332d5b5c00d160",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/src/cluster_fuse.py:7' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/src/cluster_fuse.py:10' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/src/cluster_fuse.py:9-14' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/src/cluster_fuse.py:7' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

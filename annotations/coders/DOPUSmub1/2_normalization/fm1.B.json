@@ -1,0 +1,917 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/common.py:44-46; chose library ftfy.",
+    "problem": "No single answer for source of fix because ftfy library decides mojibake while author's regex handles whitespace.",
+    "where": "R6/N1, method source"
+   },
+   {
+    "case": "norm_title_lastfm and norm_artist_mb; chose 1.1.",
+    "problem": "Text functions that use another attribute or parse a value could be text normalization or information extraction.",
+    "where": "level 4 section 2 rule 1; families 1.1 vs 1.7"
+   },
+   {
+    "case": "norm_artist_mb: treated branches as form, terms counted as rows.",
+    "problem": "Unclear whether regex branches in a normalization parse count as tests or as parse form.",
+    "where": "R7/level 4, form vs tests"
+   },
+   {
+    "case": "norm_date and norm_duration split into parsing plus generic validation records.",
+    "problem": "One function both parses and validates; range bounds are copied from target schema.",
+    "where": "N3, validation"
+   },
+   {
+    "case": "common.key/toks and features.py get no normalization records.",
+    "problem": "Keys and features built in common/features serve blocking/entity matching, not normalized output.",
+    "where": "B3/level 4 no record"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 144,
+      "to": 144
+     },
+     {
+      "file": "work/common.py",
+      "from": 148,
+      "to": 148
+     },
+     {
+      "file": "work/common.py",
+      "from": 153,
+      "to": 153
+     },
+     {
+      "file": "work/common.py",
+      "from": 157,
+      "to": 157
+     },
+     {
+      "file": "work/common.py",
+      "from": 159,
+      "to": 159
+     },
+     {
+      "file": "work/common.py",
+      "from": 110,
+      "to": 110
+     },
+     {
+      "file": "work/common.py",
+      "from": 115,
+      "to": 115
+     },
+     {
+      "file": "work/common.py",
+      "from": 131,
+      "to": 131
+     },
+     {
+      "file": "work/common.py",
+      "from": 134,
+      "to": 134
+     },
+     {
+      "file": "work/common.py",
+      "from": 103,
+      "to": 103
+     }
+    ],
+    "attributes": [
+     "artist",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Repairs mojibake with ftfy and collapses whitespace.",
+    "family": "1.1",
+    "function": [
+     "fix"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Whitespace regex is author's; ftfy source chosen for the mojibake decision.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:45",
+       "why": "ftfy's own repair rules/lists are parameters (R7/N1)."
+      },
+      {
+       "line": "work/common.py:46",
+       "why": "Whitespace regex names no typed terms (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "ftfy"
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 44,
+      "to": 46
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 145,
+      "to": 145
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Strips trailing (n) and rewrites pipe-separated artists as comma list.",
+    "family": "1.1",
+    "function": [
+     "DISC_SUFFIX",
+     "norm_artist_discogs"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Discogs artist only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:106",
+       "why": "Pattern names no term; digits are any number, not a code (level 4)."
+      },
+      {
+       "line": "work/common.py:110",
+       "why": "Pipe and comma are separators/symbols, not typed terms (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 106,
+      "to": 111
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Removes MusicBrainz title suffixes (orig.), (album), (release).",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:148",
+       "why": "Parentheses and period are symbols/punctuation, not separate terms."
+      },
+      {
+       "line": "work/common.py:148",
+       "why": "fix call is counted in M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:148",
+       "n": 3,
+       "what": "Suffix terms orig., album, release."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 147,
+      "to": 148
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3 suffix terms: orig., album, release"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 149,
+      "to": 149
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Removes (and others) and inverts Last, First / article band names.",
+    "family": "1.1",
+    "function": [
+     "norm_artist_mb"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Regex branches treated as parse form, not tests.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:120",
+       "why": "Regex form names no typed terms (level 4)."
+      },
+      {
+       "line": "work/common.py:117",
+       "why": "Comma is a separator, not a term."
+      },
+      {
+       "line": "work/common.py:115",
+       "why": "fix call is counted in M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:116",
+       "n": 1,
+       "what": "Suffix phrase and others."
+      },
+      {
+       "lines": "work/common.py:117",
+       "n": 10,
+       "what": "Articles The, A, An, Die, Les, Le, La, Los, El, Il."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 114,
+      "to": 123
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 terms: and others plus 10 articles"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 151,
+      "to": 152
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips Last.fm noise prefixes and a leading artist prefix.",
+    "family": "1.1",
+    "function": [
+     "LFM_PREFIX",
+     "norm_title_lastfm"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Could also be read as 1.7 because it uses artist; chose 1.1 prefix cleanup.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:126",
+       "why": "Symbols and punctuation around terms are not separate terms (R7)."
+      },
+      {
+       "line": "work/common.py:132",
+       "why": "Loop count is a cap/parameter, not a test."
+      },
+      {
+       "line": "work/common.py:135",
+       "why": "Condition uses artist value, names no typed term."
+      },
+      {
+       "line": "work/common.py:131",
+       "why": "fix call is counted in M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:126",
+       "n": 4,
+       "what": "Prefix terms album, popular, explicit, new."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 126,
+      "to": 137
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "4 prefix terms: album, popular, explicit, new"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 154,
+      "to": 154
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Pads year/year-month to ISO dates and empties unparsable values.",
+    "family": "1.2",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:79-82",
+       "why": "Date format patterns/digits are parse form, no typed terms (level 4)."
+      },
+      {
+       "line": "work/common.py:80",
+       "why": "Padding values are written, not searched terms (R7)."
+      },
+      {
+       "line": "work/common.py:82",
+       "why": "Padding value is written, not a typed term (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 77,
+      "to": 84
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 154,
+      "to": 154
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Empties dates outside the target-schema range.",
+    "family": "1.9",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Separated from parsing by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:85",
+       "why": "Range bounds are copied from target schema; a test that only applies it is no test (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 85,
+      "to": 86
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps five country variants to standard names; keeps others.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:51-55",
+       "why": "Mapped standard names are values written by rows, not separate terms (R7)."
+      },
+      {
+       "line": "work/common.py:157",
+       "why": "fix call is counted in M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:50-56",
+       "n": 5,
+       "what": "Country alias keys: UK, Russia, South Korea, Bosnia & Herzegovina, Bolivia."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 50,
+      "to": 56
+     },
+     {
+      "file": "work/common.py",
+      "from": 156,
+      "to": 157
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 country alias rows"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "label"
+    ],
+    "does": "Splits labels at |, fixes parts, drops empties, rejoins.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:159",
+       "why": "Pipe is a separator, not a typed term (R7)."
+      },
+      {
+       "line": "work/common.py:159",
+       "why": "fix call is counted in M1."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 158,
+      "to": 160
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps first Discogs category to taxonomy genre; empties unmapped.",
+    "family": "1.6",
+    "function": [
+     "GENRE",
+     "norm_genre"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Same table tried on pipe-separated parts stays one step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:70",
+       "why": "Pipe is a separator, not a typed term (R7)."
+      },
+      {
+       "line": "work/common.py:60-66",
+       "why": "Taxonomy target values are written by rows, not counted separately (R7)."
+      },
+      {
+       "line": "work/common.py:72",
+       "why": "if g is a guard/default, not a test (R7/level 4)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:59-66",
+       "n": 15,
+       "what": "Source category keys mapped to taxonomy terms."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 59,
+      "to": 66
+     },
+     {
+      "file": "work/common.py",
+      "from": 69,
+      "to": 74
+     },
+     {
+      "file": "work/common.py",
+      "from": 161,
+      "to": 161
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "15 genre alias rows"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses track-list strings, fixes elements, writes JSON arrays.",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:100",
+       "why": "ast.literal_eval is standard-library parsing used by author's code (N1)."
+      },
+      {
+       "line": "work/common.py:103",
+       "why": "fix call is counted in M1."
+      },
+      {
+       "line": "work/common.py:163",
+       "why": "JSON serialization is target notation, a parameter (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 98,
+      "to": 103
+     },
+     {
+      "file": "work/common.py",
+      "from": 162,
+      "to": 163
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 164,
+      "to": 164
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Casts duration to integer seconds and empties unparsable values.",
+    "family": "1.2",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:92",
+       "why": "int/float casts are author's plain Python (N1)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 90,
+      "to": 94
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 164,
+      "to": 164
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empties durations outside 1..86400, treating 0 as missing.",
+    "family": "1.9",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "Separated from parsing by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:95",
+       "why": "Min/max bounds are target-schema constraints; a test that only applies them is no test (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 95,
+      "to": 95
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DOPUSmub1/2_normalization"
+ },
+ "cache_key": "4d9e0b1a4fae8497088a97bec1218a35806b5b22062ba1e8ecf6247e1679cb72",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ff2b3a120d92f21f1a05aafe04a899b43dabc4332c63dcf5dc2e253cf6d579cc",
+  "phase_file": "fc177a1364747702e5f70d3c136ed596026c9b7964df95334eb5a7a103dbdabf",
+  "prefix": "2ae0b7ee7ef2fd66895acedff874d35258eccf982782514463e46d18cd8da172",
+  "request": "5d8ca6f5b2a62c640081c632957d432595e6535cb24b02f0524b2e87a0e7c55a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2fe941799f05dc9e2e12ba093e21ab7ba66238f7d473410f8f5ea90a77c2ac29",
+  "view": "a960de9e00c23860111943b7b2aea6651d2f1df6caef36478a060904e201ed2b"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

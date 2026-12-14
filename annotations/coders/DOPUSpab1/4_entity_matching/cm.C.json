@@ -1,0 +1,212 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Trains 4-fold LightGBM on weak-labeling rules over 36 pair features and accepts candidate pairs with score >= 0.5.",
+    "family": "2.1",
+    "fate": {
+     "by": "C2",
+     "call": 24,
+     "kind": "replaced",
+     "what": "Replaced self-supervised LightGBM (2.1) with a hand-built additive log-odds scoring rule (1.3).",
+     "why": "family"
+    },
+    "file": "work/src/matching.py",
+    "function": [
+     "build_records",
+     "eq",
+     "jac",
+     "name_keys",
+     "num",
+     "pair_features"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Trained on rule-generated positives and negatives with 4-fold out-of-fold scoring; dropped after inspection showed it missed title-with-subtitle matches.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     20
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/matching.py:6-61 (call 20); features from work/src/features.py (calls 16, 19)",
+    "written_call": 20,
+    "written_content": {
+     "features": 36,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "36 pair features and 4 weak-labeling rules (pos1, pos2, easy_neg, hard_neg) for LightGBM"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Scores candidate pairs with an initial additive log-odds rule over title, author, bibliographic, year, and type features, accepting score >= 2.5.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 31,
+     "kind": "replaced",
+     "what": "Replaced t_tsr with t_jac in tr, t_prefix with t_prefix2 == 2, and added kind_conflict penalty term.",
+     "why": "tests"
+    },
+    "file": "work/src/matching.py",
+    "function": [
+     "build_records",
+     "eq",
+     "jac",
+     "main",
+     "name_keys",
+     "num",
+     "pair_features",
+     "score_pairs"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "First rule-based additive log-odds version; replaced after inspecting rejected pairs and cross-source type/venue differences.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     24
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/matching.py:6-34 (call 24); features from work/src/features.py (calls 16, 19)",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 12,
+     "tests_naming_values": 0,
+     "what": "12 weighted terms and branches over title, author, bibliographic, year, and crossref-dblp type features"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Scores candidate pairs with an additive log-odds rule adding venue-kind conflict penalties and separator-aware title-prefix matching.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added two prefix-matching branches (pk == 1 with t_minlen >= 20, and pk == 3 for truncated DBLP titles).",
+     "why": "tests"
+    },
+    "file": "work/src/matching.py",
+    "function": [
+     "build_records",
+     "eq",
+     "jac",
+     "main",
+     "name_keys",
+     "num",
+     "pair_features",
+     "prefix_kind",
+     "score_pairs",
+     "venue_kind"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 34 added RETR cleanup in features.py and updated T clip parameters; call 36 changed tr from max to mean of t_ratio and t_jac. Replaced at call 37 by M1's version (updated in weight and JOUR feature form at call 39).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     31,
+     34,
+     36
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/matching.py:6-36 (calls 31, 34, 36); features from work/src/features.py (calls 30, 34)",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 25,
+     "tests": 13,
+     "tests_naming_values": 0,
+     "what": "20 PROC and 5 RETR regex terms in feature functions; 13 weighted terms and branches including kind_conflict"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUSpab1/4_entity_matching"
+ },
+ "cache_key": "1cb17cf9b298f85ec1b59b9b22ed3ad5a796644b4883923256c445ae234031b7",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "367f1acc35fd11b3fb1f6f36230dba1241d83ad6032cc53f950333740c2a6c4d",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "9892ac8a5b8b1eda25d670b96317bb380b783839e6876ce34708fc45b032f395",
+  "request": "e4e52bd0277cec2fdc38fac4d660172a16774e4a379250120d2b9c20267b9a66",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9db1b3b1562c6fb7ad28d12a0023c9d7c7ff991e7494b7198a752f02e025461c",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

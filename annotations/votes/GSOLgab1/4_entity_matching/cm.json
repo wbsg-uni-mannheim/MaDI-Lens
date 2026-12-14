@@ -1,0 +1,1406 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "B+C,median": 1
+  },
+  "dropped": 6,
+  "final": 1,
+  "items": 5,
+  "outcomes": {
+   "median": 1,
+   "partly": 4
+  },
+  "presence": 5,
+  "unresolved": 4
+ },
+ "dispute": "7 differing items",
+ "document_problems": [
+  {
+   "case": "Recorded heuristic as C1 and trained 31-feature version as C2, with family change noted in C2 notes.",
+   "from": "A",
+   "problem": "Heuristic branch and trained-model branch share score() code; whether training at call 99 alone creates a new version is ambiguous.",
+   "where": "M1 transition, level 4 creation rule"
+  },
+  {
+   "case": "Treated as parameter change noted on C4, not a separate creation record.",
+   "from": "A",
+   "problem": "Changing fixed anchor score from .995 to 1.0 and cap to .999 could be read as test rewrite rather than parameter change.",
+   "where": "M2 exact anchor, R7 parameters"
+  },
+  {
+   "case": "C1/C2 recorded as feature additions because the same pair-feature vector later feeds C7/M1.",
+   "from": "B",
+   "problem": "Whether heuristic pair features before a trained model exist count as model features for creation records.",
+   "where": "Level 4 section 4 rule 1; R7 model features"
+  },
+  {
+   "case": "C2 is marked replaced at call 99, when train_matcher.py created matcher.joblib, although pipeline.py code was unchanged.",
+   "from": "B",
+   "problem": "No single answer for the call that changes a pipeline step when only a saved model artifact appears.",
+   "where": "Level 4 creation process; E4"
+  },
+  {
+   "case": "Recorded C2 to C8 as a tests change.",
+   "from": "B",
+   "problem": "Changing an exact-anchor score from max .995 to fixed 1.0 plus cap .999 could be parameter or branch rewrite.",
+   "where": "Level 4 section 4 rule 1; R7 parameters vs tests"
+  },
+  {
+   "case": "Call 102 omitted as key form; call 156 recorded as test because it changes the merge exception condition.",
+   "from": "B",
+   "problem": "M6 key changed from title_text/year to identity at call 102, and M3 homonym key changed at call 156; boundary between form and test is unclear.",
+   "where": "Level 4 creation process: key or feature form changes are notes"
+  },
+  {
+   "case": "No creation records for call 105/106/107, call 149, or call 157 retraining.",
+   "from": "B",
+   "problem": "Training-script changes to labels, weights, and validation split did not change family, source, tests, or model features.",
+   "where": "Level 4 section 4 rule 5; train_matcher.py versions"
+  },
+  {
+   "case": "C5 rows set to three aggregate regex terms; later final M5 terms not separately counted in creation records.",
+   "from": "B",
+   "problem": "The exact count of typed terms in aggregate detection and episode/collection lists is ambiguous under pattern/term rules.",
+   "where": "R7 hard-coded values in regex and word lists"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "31-feature scorer, first as heuristic then as trained ExtraTrees classifier",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 127,
+     "kind": "replaced",
+     "what": "five features added: alpha stem, numeric identity, episode, collection, tail ratio",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "features",
+     "score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Heuristic branch superseded when matcher.joblib was trained at call 99; family change to 3.2 noted here.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     58,
+     72,
+     96,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score() heuristic branch, then saved matcher.joblib from call 99; features() with embedding_cosine",
+    "written_call": 51,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Written platform veto and exact-title accept branch beside scorer",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 46,
+     "kind": "replaced",
+     "what": "aggregate-page veto added",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Refactor into constrain() at calls 55-56 changed no test.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "platform-conflict cap and exact-title anchor inside score()",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L3",
+   "how": "presence",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "name",
+     "platform",
+     "source"
+    ],
+    "does": "Accept branch: compact-exact title and equal platform boosts score.",
+    "family": "1.2",
+    "fate": {
+     "by": "C8",
+     "call": 110,
+     "kind": "replaced",
+     "what": "Anchor set to 1.0 and non-anchor scores capped.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "constrain"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Branch action changed; condition largely same.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32,
+     58,
+     72,
+     96,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 29 exact compact title/platform anchor with homonym exception",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Exact anchor and same-source homonym exception; no typed terms."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L4",
+   "how": "presence",
+   "id": "C7",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "embedding",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "releaseyear",
+     "source",
+     "userscore"
+    ],
+    "does": "Trains ExtraTrees on 30 pair features; saved model scores pairs.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 134,
+     "kind": "replaced",
+     "what": "Added five title/episode/collection features and retrained.",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "main"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Later label/split changes did not alter features or written tests.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     99,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 57 train_matcher fits and saves model; pipeline score loads it",
+    "written_call": 57,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "30 model features; threshold .5 selected on validation."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L5",
+   "how": "presence",
+   "id": "C8",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "name",
+     "platform",
+     "source"
+    ],
+    "does": "Accept branch: exact title/platform anchor fixed at 1.0, others capped.",
+    "family": "1.2",
+    "fate": {
+     "by": "M3",
+     "call": 156,
+     "kind": "replaced",
+     "what": "Homonym exception uses raw-title identity key.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "constrain"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Call 110 action change treated as branch rewrite.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     134,
+     153
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 110 exact anchor set 1.0; other scores capped .999",
+    "written_call": 110,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Exact anchor and homonym exception; cap is fixed action."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L6",
+   "how": "c_only",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Scores candidate pairs on 30 similarity and metadata features using an ExtraTreesClassifier trained on seed, manual, and later weak labels.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 129,
+     "kind": "replaced",
+     "what": "Added 5 title-stem, numeric-identity, episode/collection, and tail-similarity features (30 to 35) at calls 127-129.",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "features",
+     "load",
+     "score",
+     "title_text"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "work/train_matcher.py (written call 57, edited calls 79-80, 97-98, 105-107) trained ExtraTreesClassifier, RandomForestClassifier, and XGBClassifier and saved ExtraTreesClassifier to matcher.joblib; call 105-107 added 14,500 weak labels.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     99,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:11-35,112-138",
+    "written_call": 98,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 removed title terms in title_text; 30 similarity, difference, compatibility, and embedding cosine features; no hard-coded tests."
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "B": [
+       "criticscore",
+       "developer",
+       "esrb",
+       "genres",
+       "name",
+       "platform",
+       "releaseyear",
+       "source",
+       "userscore"
+      ],
+      "C": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "decided_by": "A+C"
+     },
+     "features": {
+      "A": 0,
+      "B": 29,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "tests",
+      "B": "tests_and_features",
+      "C": "rows_and_tests",
+      "decided_by": null
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+C",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": null,
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": null,
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      51
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": null,
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 5,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "does": "Heuristic weighted score decides pairs before any trained model exists",
+     "family": "1.3",
+     "fate": {
+      "by": "C2",
+      "call": 51,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "features",
+      "score"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "30-feature version; later title-number regex change at call 59 is feature form only.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      32
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "score() heuristic branch and features() as written at call 29",
+     "written_call": 29,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 5,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "unresolved",
+    "support": {
+     "A": "C1",
+     "B": "C1",
+     "C": "C1"
+    },
+    "unresolved_fields": [
+     "r7_kind"
+    ]
+   },
+   {
+    "ballots": {
+     "tests": {
+      "A": 3,
+      "B": 1,
+      "C": 4,
+      "decided_by": "median"
+     },
+     "tests_naming_values": {
+      "A": 3,
+      "B": 1,
+      "C": 1,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C,median",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "name",
+      "platform"
+     ],
+     "family": "1.2",
+     "fate": [
+      "replaced",
+      130
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 3,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 3,
+     "tests_naming_values": 1
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "name",
+      "platform"
+     ],
+     "does": "Written vetoes and exact-title accept branch override model scores",
+     "family": "1.2",
+     "fate": {
+      "by": "M2",
+      "call": 130,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "constrain"
+     ],
+     "id": "C4",
+     "member_sources": [],
+     "notes": "Exact-anchor values changed at call 110 treated as parameter; homonym key changed at call 156 as key form.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      58,
+      72,
+      96,
+      100,
+      108,
+      134
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "constrain() platform, exact-anchor and aggregate vetoes",
+     "written_call": 46,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 3,
+      "tests": 3,
+      "tests_naming_values": 1,
+      "what": "aggregate title terms List of, series, video game collections"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C4",
+     "B": "C5",
+     "C": "C5"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "name",
+       "platform"
+      ],
+      "B": [
+       "id",
+       "name",
+       "platform",
+       "source"
+      ],
+      "C": null,
+      "decided_by": "per_element"
+     },
+     "family": {
+      "A": "4.4",
+      "B": "4.5",
+      "C": null,
+      "decided_by": null
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       47
+      ],
+      "B": [
+       "replaced",
+       103
+      ],
+      "C": null,
+      "decided_by": null
+     },
+     "r7_kind": {
+      "A": "generic",
+      "B": "tests",
+      "C": null,
+      "decided_by": null
+     },
+     "tests": {
+      "A": 0,
+      "B": 2,
+      "C": null,
+      "decided_by": null
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": null,
+     "fate": null,
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": null,
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": null,
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": null,
+    "fid": "CM3",
+    "fields": {
+     "attributes": [
+      "name",
+      "platform"
+     ],
+     "family": null,
+     "fate": null,
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": null,
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": null,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "name",
+      "platform"
+     ],
+     "does": "Same-source consolidation merges records with same source, platform and title",
+     "family": null,
+     "fate": null,
+     "file": "work/pipeline.py",
+     "function": [
+      "cluster_and_fuse"
+     ],
+     "id": "C5",
+     "member_sources": [],
+     "notes": "Grouping key changed to raw identity at call 102 is key form only, noted on final record.",
+     "paradigm": null,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      32
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "same-source grouping in cluster_and_fuse() as written at call 29",
+     "written_call": 29,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": null,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "unresolved",
+    "support": {
+     "A": "C5",
+     "B": "C4",
+     "C": null
+    },
+    "unresolved_fields": [
+     "family",
+     "fate",
+     "r7_kind",
+     "tests"
+    ]
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "name",
+       "platform",
+       "source"
+      ],
+      "C": [
+       "name",
+       "platform"
+      ],
+      "decided_by": "per_element"
+     },
+     "family": {
+      "A": null,
+      "B": "1.1",
+      "C": "1.2",
+      "decided_by": null
+     },
+     "fate": {
+      "A": null,
+      "B": [
+       "replaced",
+       47
+      ],
+      "C": [
+       "replaced",
+       47
+      ],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "generic",
+      "C": "rows_and_tests",
+      "decided_by": null
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 0,
+      "C": 6,
+      "decided_by": null
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 0,
+      "C": 1,
+      "decided_by": null
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": null,
+     "fate": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": null,
+     "residual_nearest": "B+C",
+     "rows": null,
+     "source": "B+C",
+     "tests": null,
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": null,
+    "fid": "CM4",
+    "fields": {
+     "attributes": [
+      "name",
+      "platform"
+     ],
+     "family": null,
+     "fate": [
+      "replaced",
+      47
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": null,
+     "residual_nearest": null,
+     "rows": null,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": null,
+     "tests_naming_values": 0
+    },
+    "how": "presence B+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "name",
+      "platform"
+     ],
+     "does": "Groups repeated same-source title-platform projections before cross-source matching.",
+     "family": null,
+     "fate": {
+      "by": "M6",
+      "call": 47,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "cluster_and_fuse"
+     ],
+     "id": "C3",
+     "member_sources": [],
+     "notes": "Later key-form change to identity treated as parameter.",
+     "paradigm": null,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      32
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "call 29 same-source duplicate grouping by source/platform/title/year",
+     "written_call": 29,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": null,
+      "tests": null,
+      "tests_naming_values": 0,
+      "what": "Key-based grouping; no explicit pair tests."
+     }
+    },
+    "record_from": "B",
+    "status": "unresolved",
+    "support": {
+     "A": null,
+     "B": "C3",
+     "C": "C2"
+    },
+    "unresolved_fields": [
+     "family",
+     "r7_kind",
+     "rows",
+     "tests"
+    ]
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "criticscore",
+       "developer",
+       "embedding",
+       "esrb",
+       "genres",
+       "name",
+       "platform",
+       "releaseyear",
+       "source",
+       "userscore"
+      ],
+      "C": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "decided_by": "per_element"
+     },
+     "family": {
+      "A": null,
+      "B": "1.3",
+      "C": "1.3",
+      "decided_by": "B+C"
+     },
+     "fate": {
+      "A": null,
+      "B": [
+       "replaced",
+       99
+      ],
+      "C": [
+       "replaced",
+       99
+      ],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 30,
+      "C": 0,
+      "decided_by": null
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "tests_and_features",
+      "C": "rows_and_tests",
+      "decided_by": null
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 0,
+      "C": 9,
+      "decided_by": null
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 5,
+      "C": 9,
+      "decided_by": null
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 1,
+      "decided_by": null
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "B+C",
+     "fate": "B+C",
+     "features": null,
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": null,
+     "residual_nearest": "B+C",
+     "rows": null,
+     "source": "B+C",
+     "tests": null,
+     "tests_naming_values": null
+    },
+    "decided_by_item": null,
+    "fid": "CM5",
+    "fields": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      99
+     ],
+     "features": null,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": null,
+     "residual_nearest": null,
+     "rows": null,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": null,
+     "tests_naming_values": null
+    },
+    "how": "presence B+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "does": "Heuristic weighted score now includes cached embedding cosine.",
+     "family": "1.3",
+     "fate": {
+      "by": "C7",
+      "call": 99,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "score"
+     ],
+     "id": "C6",
+     "member_sources": [],
+     "notes": "Code path existed; model artifact activated at call 99.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      58,
+      72,
+      96
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "call 51 heuristic score with embedding cosine feature",
+     "written_call": 51,
+     "written_content": {
+      "features": null,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": null,
+      "tests": null,
+      "tests_naming_values": null,
+      "what": "30 pair features; same heuristic weighted terms and boost."
+     }
+    },
+    "record_from": "B",
+    "status": "unresolved",
+    "support": {
+     "A": null,
+     "B": "C6",
+     "C": "C3"
+    },
+    "unresolved_fields": [
+     "features",
+     "r7_kind",
+     "rows",
+     "tests",
+     "tests_naming_values"
+    ]
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C1",
+   "C": "C1",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "C4",
+   "B": "C5",
+   "C": "C5",
+   "fid": "CM2",
+   "key_C": "fate",
+   "list": "creation_methods",
+   "overlap": 0.8571,
+   "overlap_C": 0.25
+  },
+  {
+   "A": "C5",
+   "B": "C4",
+   "C": null,
+   "fid": "CM3",
+   "list": "creation_methods",
+   "overlap": 0.3333,
+   "overlap_C": 0.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "partly",
+ "phase": "4_entity_matching",
+ "run": "GSOLgab1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 2,
+  "B": 18,
+  "neither": 13
+ },
+ "unit": "GSOLgab1/4_entity_matching",
+ "unresolved": [
+  {
+   "fid": "CM1",
+   "fields": [
+    "r7_kind"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": {
+     "r7_kind": "tests"
+    },
+    "B": {
+     "r7_kind": "tests_and_features"
+    },
+    "C": {
+     "r7_kind": "rows_and_tests"
+    }
+   }
+  },
+  {
+   "fid": "CM3",
+   "fields": [
+    "family",
+    "fate",
+    "r7_kind",
+    "tests"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": {
+     "family": "4.4",
+     "fate": [
+      "replaced",
+      47
+     ],
+     "r7_kind": "generic",
+     "tests": 0
+    },
+    "B": {
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      103
+     ],
+     "r7_kind": "tests",
+     "tests": 2
+    },
+    "C": null
+   }
+  },
+  {
+   "fid": "CM4",
+   "fields": [
+    "family",
+    "r7_kind",
+    "rows",
+    "tests"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": null,
+    "B": {
+     "family": "1.1",
+     "r7_kind": "generic",
+     "rows": 0,
+     "tests": 0
+    },
+    "C": {
+     "family": "1.2",
+     "r7_kind": "rows_and_tests",
+     "rows": 6,
+     "tests": 1
+    }
+   }
+  },
+  {
+   "fid": "CM5",
+   "fields": [
+    "features",
+    "r7_kind",
+    "rows",
+    "tests",
+    "tests_naming_values"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": null,
+    "B": {
+     "features": 30,
+     "r7_kind": "tests_and_features",
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0
+    },
+    "C": {
+     "features": 0,
+     "r7_kind": "rows_and_tests",
+     "rows": 9,
+     "tests": 9,
+     "tests_naming_values": 1
+    }
+   }
+  }
+ ]
+}

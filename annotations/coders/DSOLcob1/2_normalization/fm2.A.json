@@ -1,0 +1,986 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "Removed replacement-char test: condition picking URI-derived value is form of extraction (level 4), not a test."
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "validation",
+      "lines": "work/pipeline.py:68-68",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "Moved n>=0 range emptying to validation record M11; finite check is parse failure, not a test."
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "validation",
+      "lines": "work/pipeline.py:139-140",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "Moved year<=2016 range emptying to M11; full-date pattern is form of parse, not a test."
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Removed 53 alias rows: country names/codes are general-fact parameters (R7); actual typed aliases are 60, all general facts, so rows=0.",
+    "tests_fix": ""
+   },
+   {
+    "id": "M7",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "validation",
+      "lines": "work/pipeline.py:102-106",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "Moved REGIONS (117) and facility list to validation record; added pattern terms province/county/prefecture/district/campus/towers/plaza/building/street/avenue/road/region/center/centre (14) and arrondissement (1) as typed terms of extraction form.",
+    "tests_fix": "Moved region/facility/street emptying tests to validation record; kept arrondissement and Tokyo-ward mapping tests."
+   },
+   {
+    "id": "M8",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M9",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M10",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "Added founded>2016 and negative-number range tests moved from M5/M4."
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:76-77 60 aliases",
+    "problem": "Country alias rows are country names/codes, listed as general-fact parameters, but also a typed alias table; counted as parameters in pass 2.",
+    "where": "R7 general facts, M6"
+   },
+   {
+    "case": "work/make_industry_overrides.py:5-64, work/industry_overrides.json 925 keys",
+    "problem": "Industry override rows: typed groups in make_industry_overrides.py filtered by code to 925 json rows; whether counted rows are typed labels or computed json rows is ambiguous.",
+    "where": "R7 rows, M10 (pass1 M9)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 127,
+      "to": 127
+     }
+    ],
+    "attributes": [
+     "keypeople",
+     "name"
+    ],
+    "does": "Unicode/case cleanup, null markers to empty, strip legal suffixes and parenthetical disambiguators",
+    "family": "1.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "ascii_text",
+     "clean",
+     "key",
+     "name_clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "MAPPINGS dict at 16-19 is schema matching, no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:33-33",
+       "why": "null/missing words are general-fact parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:28-30",
+       "why": "case/Unicode operations name no token (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:34-34",
+       "n": 36,
+       "what": "LEGAL suffix alternatives"
+      },
+      {
+       "lines": "work/pipeline.py:37-37",
+       "n": 103,
+       "what": "parenthetical disambiguator words"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 28,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 139,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "legal suffixes and parenthetical words stripped from names"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Recover broken DBpedia name from its resource URI",
+    "family": "1.7",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "load_normalized"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:125",
+       "why": "URI split on '/' is form of extraction, no typed term"
+      },
+      {
+       "line": "work/pipeline.py:126",
+       "why": "replacement-char condition is form of extraction, not a test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 125,
+      "to": 126
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 134,
+      "to": 137
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parse list/string founders to JSON array, strip titles/parentheticals, dedupe, drop self-founder",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "people"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:51-51",
+       "why": "'[' separator is symbol, no term"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:58-58",
+       "n": 4,
+       "what": "honorific titles Dr Mr Mrs Sir"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople",
+        "name"
+       ],
+       "line": "work/pipeline.py:136",
+       "names_values": false,
+       "what": "founder equals company name"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "list parsing with title stripping and self-founder removal"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 131,
+      "to": 132
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Parse decimal string to integer string",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "number"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Negative emptying split to M11.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:67",
+       "why": "comma separator and 0 comparison are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:68",
+       "why": "finite check is parse failure; >=0 moved to validation M11"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Extract year, complete to YYYY-01-01, keep full ISO date",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "load_normalized"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Range emptying counted in M11.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:138",
+       "why": "year pattern digits name no term (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:139-140",
+       "why": "year<=2016 moved to validation M11; date pattern is form of parse"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 138,
+      "to": 140
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 128,
+      "to": 128
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Map country variants via CLDR taxonomy plus typed aliases to canonical name",
+    "family": "1.5",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "country_map"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:73-75",
+       "why": "CLDR taxonomy rows are given by task, parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:76-77",
+       "why": "60 country alias rows are general facts (country names/codes), parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 71,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 129,
+      "to": 129
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Clean concatenated city strings, map city aliases and Tokyo wards",
+    "family": "1.6",
+    "from": [
+     "M7"
+    ],
+    "function": [
+     "CITY_VOCAB",
+     "clean_city"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Cleanup beside mapping belongs to 1.6 step (1.6 text). Emptying split to M8.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:110-113",
+       "why": "CITY_VOCAB computed from source data, rows computed do not count (R7)"
+      },
+      {
+       "line": "work/pipeline.py:82-82",
+       "why": "REGIONS list moved to validation record M8"
+      },
+      {
+       "line": "work/pipeline.py:105-105",
+       "why": "facility list moved to validation record M8"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:81-81",
+       "n": 8,
+       "what": "city alias rows"
+      },
+      {
+       "lines": "work/pipeline.py:98-98",
+       "n": 14,
+       "what": "facility/region pattern words province county prefecture district campus towers plaza building street avenue road region center centre"
+      },
+      {
+       "lines": "work/pipeline.py:104-104",
+       "n": 1,
+       "what": "arrondissement"
+      },
+      {
+       "lines": "work/pipeline.py:107-107",
+       "n": 9,
+       "what": "Tokyo ward names"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:104",
+       "names_values": true,
+       "what": "arrondissement with Paris"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:107",
+       "names_values": true,
+       "what": "Tokyo ward mapped to Tokyo"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 81,
+      "to": 113
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 32,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "city aliases, facility pattern words, arrondissement, Tokyo wards"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 129,
+      "to": 129
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Empty region-only, facility/country and street-address city values",
+    "family": "1.9",
+    "from": [
+     "M7"
+    ],
+    "function": [
+     "clean_city"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Split from M7 validation part (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:82-82",
+       "n": 117,
+       "what": "region names checked against city"
+      },
+      {
+       "lines": "work/pipeline.py:105-105",
+       "n": 6,
+       "what": "facility/country names"
+      },
+      {
+       "lines": "work/pipeline.py:106-106",
+       "n": 6,
+       "what": "street words ave avenue st street rd road"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:102",
+       "names_values": true,
+       "what": "city is region without city context"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:105",
+       "names_values": true,
+       "what": "facility/country value emptied"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:106",
+       "names_values": true,
+       "what": "street address emptied"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 82
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 102,
+      "to": 106
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 129,
+     "tests": 3,
+     "tests_naming_values": 3,
+     "what": "region, facility and street lists emptying city values"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Map source industry label to GICS Industry Name by embedding similarity",
+    "family": "2.3",
+    "from": [
+     "M8"
+    ],
+    "function": [
+     "load_normalized (industry_map lookup)"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Final code only reads cached industry_map.csv; family/source kept from computing code (R2).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prepare_industries.py:19-19",
+       "why": "model name text-embedding-3-small is parameter; embeddings are inputs not answers (R3)"
+      },
+      {
+       "line": "work/industry_map.csv:1-1",
+       "why": "rows computed by embedding code do not count (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 116,
+      "to": 117
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 130,
+      "to": 130
+     },
+     {
+      "file": "work/prepare_industries.py",
+      "from": 1,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Override embedding industry with typed semantic mapping table",
+    "family": "1.6",
+    "from": [
+     "M9"
+    ],
+    "function": [
+     "load_normalized (industry_overrides lookup)"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Fallback with another table after M9, own record (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/make_industry_overrides.py:66-66",
+       "why": "GICS taxonomy terms are given by task; rows counted as typed table (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/make_industry_overrides.py:5-64",
+       "n": 925,
+       "what": "raw industry label to GICS Industry Name rows (industry_overrides.json)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 116,
+      "to": 117
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 130,
+      "to": 130
+     },
+     {
+      "file": "work/make_industry_overrides.py",
+      "from": 5,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 925,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "925 typed industry override rows"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "founded",
+     "revenue"
+    ],
+    "does": "Empty negative, above-maximum, placeholder and post-2016 values",
+    "family": "1.9",
+    "from": [
+     "M10",
+     "M4",
+     "M5"
+    ],
+    "function": [
+     "load_normalized",
+     "number"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Includes validation parts split from M4 and M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:133",
+       "why": "schema maximum is task-given parameter, test only applies it (R7)"
+      },
+      {
+       "line": "work/pipeline.py:139",
+       "why": "2016 is schema maximum date, parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline.py:68",
+       "names_values": false,
+       "what": "parsed number negative"
+      },
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline.py:133",
+       "names_values": false,
+       "what": "assets/revenue above schema maximum"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline.py:139",
+       "names_values": false,
+       "what": "founded year after 2016"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline.py:141",
+       "names_values": false,
+       "what": "fullcontact founded starts 1000-"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 68,
+      "to": 68
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 133,
+      "to": 133
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 139,
+      "to": 141
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "range/placeholder validation emptying"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "DSOLcob1/2_normalization"
+ },
+ "cache_key": "ff4285f450caeba1269ce6b906736b76de13d8e55eab739e4139888283b78281",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "19b11eb5f1225f6fadd906414914e6af4b0659888b26cf0179b56e5ce45d8ec6",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "d213825745eb1a89fe477f3b74a752917a7670a33fc2f7c75e094829805596c7",
+  "request": "40c402bf05c0e3662f77d892f8b1acf1e60d98c77ce57c0171ba479b15fc7b61",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "61ca9b009eb356456228081e02284d1867cd75b9908e555ab32fb18662b900e7",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,673 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "Added source/tracks to posA/negA attributes; added dur_diff and has_tr branch to not_counted; expanded where to oof_predict/logit and key helper."
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M1 counted posB/negB/posA/negA as tests.",
+    "problem": "The text says a self-supervised model is one step with its labelling rule, but does not state whether the labelling conditions count as R7 tests.",
+    "where": "R7 and level 4, section 4, rules 1 and 5; E4"
+   },
+   {
+    "case": "M4 kept separate from M3.",
+    "problem": "It is unclear whether connected-component closure after constrained clustering is a separate group-4 step or only carries out the previous clustering.",
+    "where": "level 4, section 4, rule 1; E1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 12
+     },
+     {
+      "file": "work/matching.py",
+      "from": 138,
+      "to": 146
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Two-view self-supervised pair scoring: rule-labelled track/title models combined; threshold decides matches.",
+    "family": "2.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "artist_sim",
+     "build_idf",
+     "compute",
+     "key",
+     "logit",
+     "oof_predict",
+     "score",
+     "title_sims",
+     "track_sims"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "features.py, common.key, oof_predict/logit are pair-function helpers; comparison vectors get no separate record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/matching.py:64",
+       "names_values": false,
+       "what": "ts: max of title fuzzy ratio and core title ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:70",
+       "names_values": false,
+       "what": "t_ratio: fuzzy ratio of normalized titles"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:70",
+       "names_values": false,
+       "what": "t_set: token-set ratio of titles"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:70",
+       "names_values": false,
+       "what": "t_core: fuzzy ratio after stripping parentheticals"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:70",
+       "names_values": false,
+       "what": "t_exact: exact normalized title equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:70",
+       "names_values": false,
+       "what": "t_numdiff: number sets differ in titles"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:52-59",
+       "names_values": false,
+       "what": "artist: Dice token alignment over artist variants"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:106",
+       "names_values": false,
+       "what": "tr_min: minimum track fuzzy coverage direction"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:106",
+       "names_values": false,
+       "what": "tr_max: maximum track fuzzy coverage direction"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:98",
+       "names_values": false,
+       "what": "tr_exact: Jaccard over exact track keys"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:101-106",
+       "names_values": false,
+       "what": "tr_wcov: minimum IDF-weighted track coverage"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:105",
+       "names_values": false,
+       "what": "tr_info: minimum IDF information mass of matched tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:106",
+       "names_values": false,
+       "what": "tr_n: minimum track count"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:134",
+       "names_values": false,
+       "what": "ntr_eq: track-count equality"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:128",
+       "names_values": false,
+       "what": "dur_rel: relative duration difference"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:130",
+       "names_values": false,
+       "what": "date_eq: exact release-date equality"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:130",
+       "names_values": false,
+       "what": "year_eq: release-year equality"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/features.py:133",
+       "names_values": false,
+       "what": "country_eq: normalized country equality"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/matching.py:66",
+       "names_values": false,
+       "what": "p_dl: source pair is discogs-lastfm"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/matching.py:67",
+       "names_values": false,
+       "what": "p_dm: source pair is discogs-musicbrainz"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/matching.py:68",
+       "names_values": false,
+       "what": "p_lm: source pair is lastfm-musicbrainz"
+      }
+     ],
+     "models_tested": [
+      "HistGradientBoostingClassifier"
+     ],
+     "not_counted": [
+      {
+       "line": "work/matching.py:18",
+       "why": "final decision threshold is a parameter"
+      },
+      {
+       "line": "work/matching.py:73-74",
+       "why": "numeric similarity/quantity thresholds are parameters, not typed terms"
+      },
+      {
+       "line": "work/matching.py:80-81",
+       "why": "model-score thresholds are parameters"
+      },
+      {
+       "line": "work/matching.py:89",
+       "why": "clip bounds are combination parameters"
+      },
+      {
+       "line": "work/matching.py:66-68",
+       "why": "source names are not typed terms outside schema matching"
+      },
+      {
+       "line": "work/matching.py:90",
+       "why": "has_tr branch handles missing track view, an empty-value guard in pair function"
+      },
+      {
+       "line": "work/features.py:12",
+       "why": "regex digits and symbols name no typed term"
+      },
+      {
+       "line": "work/features.py:29-31",
+       "why": "length and similarity thresholds are feature form/parameters"
+      },
+      {
+       "line": "work/features.py:101-104",
+       "why": "0.85 coverage threshold is a similarity threshold"
+      },
+      {
+       "line": "work/features.py:93,127-133",
+       "why": "empty-value guards are not tests"
+      },
+      {
+       "line": "work/features.py:127",
+       "why": "dur_diff is computed but not used by final models"
+      },
+      {
+       "line": "work/common.py:54",
+       "why": "'and' is written as a separator replacement, not a term looked for"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:8",
+       "n": 6,
+       "what": "artist stop tokens: and, feat, featuring, ft, with, vs"
+      },
+      {
+       "lines": "work/features.py:47-48",
+       "n": 1,
+       "what": "ignored unmatched token 'the' in artist Dice feature"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/matching.py:73",
+       "names_values": false,
+       "what": "positive track-view labels: weighted coverage >=0.9, info >=12, track count >=2"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/matching.py:74",
+       "names_values": false,
+       "what": "negative track-view labels: coverage <=0.2 and max track similarity <0.5"
+      },
+      {
+       "attributes": [
+        "artist",
+        "duration",
+        "name",
+        "release-country",
+        "release-date",
+        "source",
+        "tracks"
+       ],
+       "line": "work/matching.py:80",
+       "names_values": false,
+       "what": "positive title-view labels: model A probability >=0.95 with tracks present"
+      },
+      {
+       "attributes": [
+        "artist",
+        "duration",
+        "name",
+        "release-country",
+        "release-date",
+        "source",
+        "tracks"
+       ],
+       "line": "work/matching.py:81",
+       "names_values": false,
+       "what": "negative title-view labels: model A probability <=0.05 with tracks present"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 15,
+      "to": 18
+     },
+     {
+      "file": "work/matching.py",
+      "from": 29,
+      "to": 94
+     },
+     {
+      "file": "work/features.py",
+      "from": 1,
+      "to": 141
+     },
+     {
+      "file": "work/common.py",
+      "from": 52,
+      "to": 55
+     }
+    ],
+    "written_content": {
+     "features": 21,
+     "features_naming_values": 0,
+     "models_tested": [
+      "HistGradientBoostingClassifier"
+     ],
+     "rows": 7,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "7 hard-coded terms; 4 label rules; 21 model features; no feature names values."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/matching.py",
+      "from": 147,
+      "to": 147
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Greedy one-to-one per source pair: accept pairs in score order, at most one partner per other source.",
+    "family": "4.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "one_to_one_and_cluster",
+     "src_of"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First half of one_to_one_and_cluster; second half is M3.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:100",
+       "why": "decision==1 is a guard reading M1's threshold output"
+      },
+      {
+       "line": "work/matching.py:100",
+       "why": "score order is a parameter of greedy matching"
+      },
+      {
+       "line": "work/matching.py:21-22",
+       "why": "source names are not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/matching.py:104",
+       "names_values": false,
+       "what": "skip pair if either record already has a partner from the other source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 97,
+      "to": 108
+     },
+     {
+      "file": "work/matching.py",
+      "from": 21,
+      "to": 22
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one one-to-one filter test; no hard-coded values."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/matching.py",
+      "from": 147,
+      "to": 149
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Score-order union edges: merge clusters only if no source appears twice, output accepted correspondences.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "one_to_one_and_cluster",
+     "src_of"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Constrained clustering inside matching.py; final closure is M4.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:120",
+       "why": "same-component branch is union-find bookkeeping, not a value test"
+      },
+      {
+       "line": "work/matching.py:116",
+       "why": "score order is a parameter of the clustering procedure"
+      },
+      {
+       "line": "work/matching.py:21-22",
+       "why": "source names are not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/matching.py:123",
+       "names_values": false,
+       "what": "skip merge if the two clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 109,
+      "to": 128
+     },
+     {
+      "file": "work/matching.py",
+      "from": 21,
+      "to": 22
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one source-consistency merge test; no hard-coded values."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 13,
+      "to": 13
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 102,
+      "to": 103
+     }
+    ],
+    "attributes": [],
+    "does": "Connected components of accepted correspondences, plus singletons, form final entity clusters and membership.",
+    "family": "4.4",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Clustering part of fusion.py; boundary with data fusion is clear by code.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:81",
+       "why": "adding every record as a singleton is default cluster formation, not a test"
+      },
+      {
+       "line": "work/fusion.py:90-100",
+       "why": "attribute fusion belongs to data fusion, not this phase"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 64,
+      "to": 82
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic connected-component clustering."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSmub2/4_entity_matching"
+ },
+ "cache_key": "2e7880c916736110509b518c2cf47e3f173f5d26cff72bd28201d5a438d34ddc",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "bcfa6e1f6656e7beda7ecbc15eb187d036ee0ac6076eb005ea509ba28483b8d7",
+  "files_block": "4741fe5f5d1ea111ef1b194e8f246f30e19c22d0897482fb490c387897116dc7",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "29589db6bac377dbb21e86afae73a8179583840ab08cc471e4c0b9a88c3eac14",
+  "request": "d4e397e03c9127a4df3878f87210d51a7f46c5bd83763efeb9c4d68227c2ec34",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2631b8200f6bfe6fa1ef78d4e9d7e2ddabe0162efe98486c8401f19a93e3c99b",
+  "view": "4a4f31d9b036f28e3d8bf5c60dd34627dd8ef97f790b812c984b6aaad4aa3c9f"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

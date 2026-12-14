@@ -1,0 +1,411 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "\"A pass is one key function (two key rules joined by OR are two passes), or one text view or scorer with its own cut (a k, a threshold or both; another cut is another pass).\"",
+      "kind": "similarity_cut",
+      "lines": "work/src/blocking.py:36",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "\"Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.\"",
+      "kind": "pass",
+      "lines": "work/src/blocking.py:42-43",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "\"A test without a similarity that refines one key or token pass stays in it\"",
+      "kind": "filter",
+      "lines": "work/src/blocking.py:51",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "\"Parts that only prepare or carry out that decision stay in its record: ... a written cap (B4)\"",
+      "kind": "block_processing",
+      "lines": "work/src/blocking.py:57",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "\"A test without a similarity that refines one key or token pass stays in it\"",
+      "kind": "filter",
+      "lines": "work/src/blocking.py:59",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "\"A test without a similarity that refines one key or token pass stays in it\"",
+      "kind": "filter",
+      "lines": "work/src/blocking.py:51",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "\"Parts that only prepare or carry out that decision stay in its record: ... a written cap (B4)\"",
+      "kind": "block_processing",
+      "lines": "work/src/blocking.py:57",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "\"A test without a similarity that refines one key or token pass stays in it\"",
+      "kind": "filter",
+      "lines": "work/src/blocking.py:59",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "TF-IDF char 3-gram cosine over normalized titles; keeps top 8 neighbours per source pair and direction with similarity >= 0.25.",
+    "family": "1.7",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "main",
+     "topk"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses sklearn TfidfVectorizer for vectors, then explicit matrix multiply Ac @ Bt, torch.topk, and v >= MINSIM; author's own search over a score matrix (B1). Calls common.tokens and common.fold.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:7",
+       "why": "k parameter (R7)"
+      },
+      {
+       "line": "work/src/blocking.py:8",
+       "why": "similarity threshold parameter (R7)"
+      },
+      {
+       "line": "work/src/blocking.py:20",
+       "why": "TF-IDF vectorizer settings are parameters (R7, level 4 sec 3 rule 4)"
+      },
+      {
+       "line": "work/src/blocking.py:39",
+       "why": "source-pair selection gets no record/test (level 4 sec 3 rule 5)"
+      },
+      {
+       "line": "work/src/common.py:18-23",
+       "why": "fold performs generic Unicode/case normalization with no named tokens (level 4)"
+      },
+      {
+       "line": "work/src/common.py:28-29",
+       "why": "tokens regex is key/text-view form with no named tokens (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 7,
+      "to": 8
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Blocks <=3-token titles on first author surname+initial (cap 600) with year difference <= 1.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "author_key",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First iteration (key='fa') of the loop over ('fa', 'la') at lines 54-61 (two key rules joined by OR are two passes, B5). The single year-difference condition refines this pass and stays in it (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:12",
+       "why": "empty guard and default return (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:14",
+       "why": "key form and separator symbol '_' (R7, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:48",
+       "why": "empty-value guard if s else None (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:57",
+       "why": "written block-size cap <= 600 (R7, B4, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:59",
+       "why": "cross-source pair filter m.source != m.source_o (level 4 sec 3 rule 5)"
+      },
+      {
+       "line": "work/src/common.py:18-23",
+       "why": "fold performs generic Unicode/case normalization with no named tokens (level 4)"
+      },
+      {
+       "line": "work/src/common.py:28-29",
+       "why": "tokens regex is key form with no named tokens (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/blocking.py:51",
+       "names_values": false,
+       "what": "restricts left side of pass to short/missing titles (ntok <= 3)"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/src/blocking.py:59",
+       "names_values": false,
+       "what": "requires absolute publication year difference <= 1"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 10,
+      "to": 14
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 47,
+      "to": 48
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 50,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two conditions (title token count <= 3; year difference <= 1)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Blocks <=3-token titles on last author surname+initial (cap 600) with year difference <= 1.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "author_key",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Second iteration (key='la') of the loop over ('fa', 'la') at lines 54-61 (two key rules joined by OR are two passes, B5). Shares helper author_key and loop tests with M2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:12",
+       "why": "empty guard and default return (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:14",
+       "why": "key form and separator symbol '_' (R7, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:49",
+       "why": "empty-value guard if s else None (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:57",
+       "why": "written block-size cap <= 600 (R7, B4, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:59",
+       "why": "cross-source pair filter m.source != m.source_o (level 4 sec 3 rule 5)"
+      },
+      {
+       "line": "work/src/common.py:18-23",
+       "why": "fold performs generic Unicode/case normalization with no named tokens (level 4)"
+      },
+      {
+       "line": "work/src/common.py:28-29",
+       "why": "tokens regex is key form with no named tokens (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/blocking.py:51",
+       "names_values": false,
+       "what": "restricts left side of pass to short/missing titles (ntok <= 3)"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/src/blocking.py:59",
+       "names_values": false,
+       "what": "requires absolute publication year difference <= 1"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 10,
+      "to": 14
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 47,
+      "to": 47
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 49,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two conditions (title token count <= 3; year difference <= 1)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DOPUSpab1/3_blocking"
+ },
+ "cache_key": "992eb202e2790a180b66550a6603d6502faeacf6bb53bfaba2debbc4d2073a33",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "3060c1b9bcf86a2eb761f8c84a8f3e60aef04e83ed386f05e7152641ea13aeb8",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "f19ab09c6ed1ce01290c5fed6e0c854035b8be6c88d3f227cc879e4a7c824811",
+  "request": "58a086c04572aa35113c8fa8c402f1789121a0e599f61a06415247bf17c098a7",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

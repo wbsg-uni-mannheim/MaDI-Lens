@@ -1,0 +1,658 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Added STOP word list (10 terms) from title_tokens helper used to build toks for featurize; ROMAN numerals are general-fact parameters in not_counted.",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "M3",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Added STOP word list (10 terms) via title_tokens helper; SEQUEL_WORDS row retained in merged record.",
+    "tests_fix": "Weighted terms retained as tests of merged fallback pair-function record; score alone does not threshold-decide."
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Added STOP word list (10 terms) via title_tokens helper.",
+    "tests_fix": "Absorbed pair_features weighted terms from M2 as part of same pair function."
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Trained classifier scores candidate pairs from 19 similarity features; threshold decides",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "featurize",
+     "load_matcher",
+     "main",
+     "train_matcher.main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "RandomForest/LogisticRegression trained in train_matcher.py on harness labels, saved to matcher.pkl, applied in pipeline.py; threshold chosen on validation split is selection.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:519",
+       "names_values": false,
+       "what": "title token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:521",
+       "names_values": false,
+       "what": "difflib name sequence ratio"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:522",
+       "names_values": false,
+       "what": "platform equality"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:524",
+       "names_values": false,
+       "what": "release year difference"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:527",
+       "names_values": false,
+       "what": "year missing flag"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:529",
+       "names_values": false,
+       "what": "developer difflib similarity"
+      },
+      {
+       "attributes": [
+        "publisher"
+       ],
+       "line": "work/pipeline.py:531",
+       "names_values": false,
+       "what": "publisher difflib similarity"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:534",
+       "names_values": false,
+       "what": "year-token conflict flag"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:535",
+       "names_values": false,
+       "what": "title token superset flag"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:538",
+       "names_values": false,
+       "what": "numeric token difference flag"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:541",
+       "names_values": false,
+       "what": "non-numeric token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:539",
+       "names_values": false,
+       "what": "shared non-numeric token count"
+      },
+      {
+       "attributes": [
+        "esrb"
+       ],
+       "line": "work/pipeline.py:542",
+       "names_values": false,
+       "what": "ESRB equality"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:544",
+       "names_values": false,
+       "what": "genre set Jaccard"
+      },
+      {
+       "attributes": [
+        "criticscore"
+       ],
+       "line": "work/pipeline.py:546",
+       "names_values": false,
+       "what": "critic score distance scaled"
+      },
+      {
+       "attributes": [
+        "userscore"
+       ],
+       "line": "work/pipeline.py:550",
+       "names_values": false,
+       "what": "user score distance scaled"
+      },
+      {
+       "attributes": [
+        "series"
+       ],
+       "line": "work/pipeline.py:554",
+       "names_values": false,
+       "what": "series containment equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:556",
+       "names_values": false,
+       "what": "title token count record1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:556",
+       "names_values": false,
+       "what": "title token count record2"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:513",
+       "why": "YEAR_RE pattern numbers name no term (level 4 pattern rule); form of feature"
+      },
+      {
+       "line": "work/train_matcher.py:78",
+       "why": "threshold sweep is selection, no record (level 4 rule 5, E5)"
+      },
+      {
+       "line": "work/train_matcher.py:60",
+       "why": "platform label conversion is label making / training preparation, counted in veto record M3 where applied"
+      },
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "ROMAN numerals are general facts, parameter under R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 10,
+       "what": "STOP words removed from title tokens"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 515,
+      "to": 569
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 628,
+      "to": 645
+     },
+     {
+      "file": "work/train_matcher.py",
+      "from": 47,
+      "to": 105
+     }
+    ],
+    "written_content": {
+     "features": 19,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "stop words; 19 model features on title, platform, year, developer, publisher, ESRB, genres, scores, series"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 642,
+      "to": 645
+     }
+    ],
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Fallback boolean decision list on title, platform, year and developer; weighted score computed for output",
+    "family": "1.2",
+    "from": [
+     "M2",
+     "M3"
+    ],
+    "function": [
+     "SEQUEL_WORDS",
+     "decide",
+     "pair_features"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Fallback pair function used only when no trained matcher is loaded; pair_features prepares comparisons and score, decide() decides, so one record per level 4 rule 1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:585",
+       "why": "platform presence guard is not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "ROMAN numerals are general facts, parameter under R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:572-576",
+       "n": 37,
+       "what": "sequel/distinguishing tokens 1-20 and edition words"
+      },
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 10,
+       "what": "STOP words removed from title tokens"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:504",
+       "names_values": false,
+       "what": "weighted term title Jaccard 0.45"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:504",
+       "names_values": false,
+       "what": "weighted term name sequence ratio 0.25"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:504",
+       "names_values": false,
+       "what": "weighted term platform equality 0.15"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:504",
+       "names_values": false,
+       "what": "weighted term developer similarity 0.15"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:506",
+       "names_values": false,
+       "what": "year equal bonus branch"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:508",
+       "names_values": false,
+       "what": "year difference over 1 penalty branch"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:582",
+       "names_values": true,
+       "what": "extra title token in SEQUEL_WORDS veto"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:587",
+       "names_values": false,
+       "what": "both platforms present and unequal veto"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "year diff at least 2 without near-perfect title and developer veto"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:593",
+       "names_values": false,
+       "what": "one platform present, year missing or diff at least 2 veto"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:595",
+       "names_values": false,
+       "what": "one platform present, weak title veto"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:598",
+       "names_values": false,
+       "what": "no platform, year missing or diff at least 2 veto"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:600",
+       "names_values": false,
+       "what": "no platform, weak title veto"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:602",
+       "names_values": false,
+       "what": "strong title accept branch"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:604",
+       "names_values": false,
+       "what": "moderate title with strong developer and close year accept branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 489,
+      "to": 510
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 572,
+      "to": 606
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 47,
+     "tests": 15,
+     "tests_naming_values": 1,
+     "what": "sequel token list and stop words; boolean branches and weighted terms on title/platform/year/developer"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Hard veto: differing non-empty platforms never match",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Veto beside model gets own record per E3; also applied in train_matcher label conversion.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "trained classifier in M1"
+     ],
+     "not_counted": [],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:647",
+       "names_values": false,
+       "what": "platform mismatch veto beside trained model"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 646,
+      "to": 648
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "trained classifier in M1"
+     ],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "platform mismatch veto beside trained model"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Greedy union-find clustering of accepted edges with one-record-per-source test",
+    "family": "4.5",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Edges sorted by descending score; test before each merge makes it 4.5 not 4.4.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:678",
+       "why": "already same cluster guard, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:696",
+       "why": "cross-source export check for correspondences file, not a merge test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:683",
+       "names_values": false,
+       "what": "merge refused if clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 666,
+      "to": 698
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source merge test"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GGLMgab1/4_entity_matching"
+ },
+ "cache_key": "8abca30be472de6b232da092cad57b249770ae0be7cf0920c0dcff79f34fb2ab",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "d28d949fb0a9b3fd474c96b59ccdbd2e9ded873b9bd27d7f772d1f7bd92ae5eb",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "c86ca24f114702ab399c205c7d206e567df0695e20d0a93952d8d0f062e9cb1f",
+  "request": "45c83d91fa30d5fc8d71f2fa9520d65ddab470e35f75c5f4eee07506e7d8d3e9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:28-29' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:28-29' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

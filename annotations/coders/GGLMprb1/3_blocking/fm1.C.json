@@ -1,0 +1,396 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "product_type",
+     "storage_gb"
+    ],
+    "does": "Key-based pass blocking cross-source records on exact lowercased brand, product_type, and 2%-log-grid storage_gb capacity bucket.",
+    "family": "1.2",
+    "function": [
+     "cap_bucket"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Calls add_pairs (lines 32-38) for cross-source pair emission and union deduplication (no record per level 4 rule 5). Reads work/norm.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:22",
+       "why": "Empty-value guard (`if not r['storage_gb']`); no test per level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:25",
+       "why": "2%-log-grid capacity bucket formula; key form parameter per R7 and level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:44",
+       "why": "Empty-value guard (`if r['brand'] and r['product_type'] and b is not None`); no test per level 4."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 21,
+      "to": 25
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 40,
+      "to": 46
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "product_type",
+     "storage_gb"
+    ],
+    "does": "Fallback key-based pass blocking records with empty brand on product_type and 2%-log-grid storage_gb capacity bucket.",
+    "family": "1.2",
+    "function": [
+     "cap_bucket"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Comment on line 48 says 'brand missing on one side', but code on line 52 requires `not r['brand']` on every record entering the block (both sides missing brand).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:22",
+       "why": "Empty-value guard (`if not r['storage_gb']`); no test per level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:25",
+       "why": "2%-log-grid capacity bucket formula; key form parameter per R7 and level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:52",
+       "why": "Empty-value checks (`r['product_type'] and b is not None and not r['brand']`) gating a fallback pass; no test per level 4."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 21,
+      "to": 25
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 48,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model_number"
+    ],
+    "does": "Token-based pass blocking records sharing alphanumeric model_number tokens of length >= 4 in blocks smaller than 50.",
+    "family": "1.4",
+    "function": [
+     "toks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Shared helper `toks` (lines 27-28) is counted in both M3 and M5 per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:28",
+       "why": "Generic alphanumeric tokenizer (`[a-z0-9]+`) and `.lower()`; names no typed terms per R7 and level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:60",
+       "why": "Empty-value guard (`if mpn:`); no test per level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:62",
+       "why": "Minimum token length (`len(t) >= 4`, key form parameter per level 4) and dict key tag `'mpn'` (not searched in record values, R7)."
+      },
+      {
+       "line": "work/scripts/blocking.py:64",
+       "why": "Written block-size cap (`len(v) < 50`); parameter per B4 and level 4."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 27,
+      "to": 28
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 56,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "chipset_name"
+    ],
+    "does": "Key-based pass blocking records on lowercased whitespace-stripped chipset_name.",
+    "family": "1.2",
+    "function": [],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:69",
+       "why": "Lowercasing; generic character operation per level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:70",
+       "why": "Empty-value guard (`if c:`); no test per level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:71",
+       "why": "Whitespace stripping (`re.sub(r'\\s+', '', c)`, generic) and dict key tag `'chip'` (not searched in record values, R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 66,
+      "to": 72
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "title"
+    ],
+    "does": "Token-based pass blocking records sharing rare non-brand title tokens (length >= 4, corpus df <= 8).",
+    "family": "1.4",
+    "function": [
+     "toks"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Computes document frequencies across all 4 sources in work/norm.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:28",
+       "why": "Generic alphanumeric tokenizer (`[a-z0-9]+`) and `.lower()`; names no typed terms per R7 and level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:78",
+       "why": "Subtracting record's own brand tokens (`toks(title) - toks(brand)`); key form parameter naming no typed terms per R7 and level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:84",
+       "why": "Written token-frequency cap (`df[w] <= 8`, parameter per B4 and level 4) and minimum token length (`len(w) >= 4`, key form parameter per level 4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 27,
+      "to": 28
+     },
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 74,
+      "to": 85
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Embedding-based pass taking top-15 cross-source cosine nearest neighbours per record from cached work/emb/*.npy vectors.",
+    "family": "2.3",
+    "function": [],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Reads cached embeddings work/emb/dataset_*.npy (from OpenAI text-embedding-3-small, per submission/report.md:52) and performs numpy cosine matrix multiplication and argsort (source coding_agent per B1 and level 4 rule 4). Docstring B7 (line 10) is unimplemented.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/blocking.py:96",
+       "why": "Top-k cutoff (`K = 15`); parameter per R7 and level 4."
+      },
+      {
+       "line": "work/scripts/blocking.py:99",
+       "why": "Cross-source loop guard (`if s1 >= s2: continue`); source-pair selection gets no record or test per level 4 rule 5."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/blocking.py",
+      "from": 87,
+      "to": 105
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GGLMprb1/3_blocking"
+ },
+ "cache_key": "29b69012c2c83f72550d3ffa77b7b193f141c32e79078d1afb995dc7f2463c27",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "116bd6a0e5b151d76698b60ee9b621214663f810f1f2c784e91f5e07cec5bf17",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "dbb54e05dd8000d870f097f2ab3c7e20caa82d41a470b9eeaaba4576a2b3b3ff",
+  "request": "28bc30c497e6d6f0825a5f7d62e518104050f8d6c12ed5a9daba34350a814351",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7a217b50fdd37d4f3045a23af8453d15eeba4948c10994da2564fe957b67345f",
+  "view": "57655c7a434c345e0e056c6f171e999a3c65e0f4ebdd489ac2efc85124c79e0b"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

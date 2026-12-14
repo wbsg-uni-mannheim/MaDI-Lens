@@ -1,0 +1,572 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2)",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:300-312,319-322",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A tie-break for a written source order that cannot tie ... decides nothing: it is no step and counts with the order's step.",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:322",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:323-325",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:326-328",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Code that a step only calls and another record holds, of the same phase or of another one, counts in that record only",
+      "kind": "second_purpose",
+      "lines": "work/pipeline.py:160-177",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:329-332",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "an order, also a source order, that only picks the value written for the winning key or group",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:332",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A cascade gives one record per stage, and stages of the same family one record",
+      "kind": "cascade_stage",
+      "lines": "work/pipeline.py:333-334",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "an order, also a source order, that only picks the value written for the winning key or group",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:334",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M3 chooses a whole authors list by length with a similarity guard; coded 1.5.",
+    "problem": "Text says a whole list that wins takes the family of what picks it, naming 1.2, 1.3, 1.13, but not a length/value-property pick.",
+    "where": "Level 4 section 5, rule 5, family 1.9"
+   },
+   {
+    "case": "M5 replaces referenced_works_count zero with the first positive member value.",
+    "problem": "A positive-over-zero fallback could be value-property selection or quality-based selection; no single answer in the file.",
+    "where": "Families 1.5 and 1.6"
+   },
+   {
+    "case": "M2 title override uses prefix containment with length.",
+    "problem": "A prefix/subset test is named as a yes/no test for grouped votes, but here it guards a longer-value choice.",
+    "where": "D1 and family 1.5"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 345
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Sort non-empty member values by written per-attribute source order and take first.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PREFER",
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Source order cannot tie: cluster() keeps one record per source. Empty drop and chosen default carry out the order.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:320",
+       "why": "R7: empty-value guard is no test"
+      },
+      {
+       "line": "work/pipeline.py:321",
+       "why": "R7: source names are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:322",
+       "why": "R7: guard/default is no test"
+      },
+      {
+       "line": "work/pipeline.py:301",
+       "why": "level 4: output id gets no record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:300-312",
+       "n": 11,
+       "what": "per-attribute source preference lists, excluding id"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 300,
+      "to": 312
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 319,
+      "to": 322
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PREFER table rows for non-id attributes"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 345
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Replace preferred title with longer option starting with it.",
+    "family": "1.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Uses _compact prepared elsewhere; prefix containment guards the longer-value choice.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:323",
+       "why": "R7: branch on attribute name is no test"
+      },
+      {
+       "line": "work/pipeline.py:323",
+       "why": "R7: chosen guard is no test"
+      },
+      {
+       "line": "work/pipeline.py:324",
+       "why": "R7: 1.15 is a numeric threshold parameter"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:324",
+       "names_values": false,
+       "what": "longer compact title with prefix containment"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 323,
+      "to": 325
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one title length/prefix test"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 345
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Replace preferred authors with longer author list if sufficiently similar.",
+    "family": "1.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Similarity guards the longer-list choice; author_similarity internals are entity-matching code.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:326",
+       "why": "R7: branch on attribute name and chosen guard are no tests"
+      },
+      {
+       "line": "work/pipeline.py:327",
+       "why": "R7: .82 is a threshold parameter"
+      },
+      {
+       "line": "work/pipeline.py:160-177",
+       "why": "level 4: called helper counted in entity-matching record"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/pipeline.py:327",
+       "names_values": false,
+       "what": "longer author list with similarity at least .82"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 328
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one author length/similarity test"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 345
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "Override source choice when at least two of three page/volume values agree.",
+    "family": "1.3",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Counter on raw values; runs only with three candidates. Source order picks the representative of the winning value.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:329",
+       "why": "R7: attribute-name set is a branch on attribute names"
+      },
+      {
+       "line": "work/pipeline.py:329",
+       "why": "R7: len>=3 is a guard/trigger for the vote"
+      },
+      {
+       "line": "work/pipeline.py:332",
+       "why": "D5: source order only picks the winning value"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "last_page",
+        "volume"
+       ],
+       "line": "work/pipeline.py:332",
+       "names_values": false,
+       "what": "majority count at least two"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 329,
+      "to": 332
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one majority threshold test"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 345
+     }
+    ],
+    "attributes": [
+     "referenced_works_count"
+    ],
+    "does": "Replace zero referenced count with first positive member value.",
+    "family": "1.5",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Fallback after source preference; positive property decides, source order picks among positives.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:333",
+       "why": "R7: branch on attribute name is no test"
+      },
+      {
+       "line": "work/pipeline.py:333",
+       "why": "R7: 0 is a numeric comparison parameter"
+      },
+      {
+       "line": "work/pipeline.py:334",
+       "why": "R7: 0 is a numeric comparison parameter"
+      },
+      {
+       "line": "work/pipeline.py:334",
+       "why": "D5: source order carries out the positive filter"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/pipeline.py:333",
+       "names_values": false,
+       "what": "preferred value equals zero"
+      },
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/pipeline.py:334",
+       "names_values": false,
+       "what": "candidate value greater than zero"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 333,
+      "to": 334
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "zero and positive numeric tests"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DSOLpab1/5_data_fusion"
+ },
+ "cache_key": "48607cbde6ffbd7df53364961d3a5a941f749550fd82c623f8c3fa6ec7ed2397",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e0b43ecc694dc234981d368cda5f773cd0a87bafc79e0889fedf55f8ae0b1200",
+  "files_block": "3719ecb0a76183348274231847cf41475e020ad6a41a114e9c67927c0e959f87",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "3c1b51dea7d6c418128e82cd01fa3b657a4fdc71d9e8d0a3a58c15faaf1978a2",
+  "request": "37d556bca8ecbf3ba16e37b5e280e0d146b3e1085cda79e35f98793479ae826f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "08f7386c250e2a32937426dce4f1bd3a84876d34820522d035a5b170bb9b6898",
+  "view": "d79d8b1d0618f7e173d119a6dc1a3c0ed2c5ca071fd062761ec231378d1128e6"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

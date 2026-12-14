@@ -1,0 +1,528 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:569-578,591-592,596,551",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently.",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:593-595",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:554",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:554",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently.",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:556-563",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Source-order decisions were recorded as M1 and M5.",
+    "problem": "The same written source order appears in several cascade positions; the rules allow one source-preference record or separate steps per position.",
+    "where": "D5 [master 905]; level 4 section 5 rule 1 [level 4 358]"
+   },
+   {
+    "case": "Line 554 is assigned to M3 for the vote-support level and to M5 for the source-order tie-break.",
+    "problem": "One line can contain several sort-key levels, so where lines may overlap between records.",
+    "where": "Level 4 section 5 rule 1 sort-key sentence [level 4 358]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 584,
+      "to": 601
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 597,
+      "to": 598
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Apply written per-attribute source order to choose, fallback, or tie-break values, including specific dates and duration fallback.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "choose_duration",
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Clusters have at most one record per source, so source ranks are unique. Output id and provenance get no fusion record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:569-578",
+       "why": "source names inside priority rows are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:582",
+       "why": "output id selection gets no fusion record (level 4 rule 6)"
+      },
+      {
+       "line": "work/pipeline.py:587",
+       "why": "empty-available guard, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:593,597",
+       "why": "attribute-name branches select methods, no tests (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:569-578",
+       "n": 8,
+       "what": "per-attribute source priority lists"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 569,
+      "to": 578
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 591,
+      "to": 592
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 596,
+      "to": 596
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 551,
+      "to": 551
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "8 priority rows; no tests or model features"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 584,
+      "to": 601
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer non-padded release dates over first-day/year defaults before source order.",
+    "family": "1.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "If no specific date exists, M1 source order chooses among all dates.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:593",
+       "why": "attribute-name branch selects method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:595",
+       "why": "empty specific-list guard, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:596",
+       "why": "source-order level belongs to M1; source names are not typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:594",
+       "n": 1,
+       "what": "padded-date suffix -01-01"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:594",
+       "names_values": true,
+       "what": "date does not end in padded suffix"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 593,
+      "to": 595
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 padded-date term; 1 test naming it"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 597,
+      "to": 598
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Select duration supported by most other durations within five seconds.",
+    "family": "1.13",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Similarity vote over duration values; source-order tie-break split to M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:552",
+       "why": "numeric tolerance 5 is a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:552",
+       "why": "support counts are computed inputs, not model features"
+      },
+      {
+       "line": "work/pipeline.py:554",
+       "why": "source-order tie-break level split to M5"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:553",
+       "names_values": false,
+       "what": "require at least two duration supporters"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 552,
+      "to": 553
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 support-threshold test; tolerance 5 parameter"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 597,
+      "to": 598
+     }
+    ],
+    "attributes": [
+     "duration",
+     "tracks"
+    ],
+    "does": "Override duration to Discogs when MusicBrainz total seems too short for comparable tracklist.",
+    "family": "1.6",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Quality/plausibility test compares duration with tracklist length; source-order fallback remains M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:556",
+       "why": "source-presence guard; source names are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:560,562",
+       "why": "numeric thresholds are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:563",
+       "why": "value written by rule is not counted (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:560",
+       "names_values": false,
+       "what": "track-count ratio >=0.8 and MusicBrainz duration <67% Discogs"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:562",
+       "names_values": false,
+       "what": "Discogs average plausible and MusicBrainz short/many/ratio"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 556,
+      "to": 563
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 numeric plausibility tests; no hard-coded terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 597,
+      "to": 598
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Break duration vote ties by written source order.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Split from M3: source-order tie-break level of the duration sort key.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:554",
+       "why": "source names are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:554",
+       "why": "vote-support level belongs to M3"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 554,
+      "to": 554
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DSOLmub2/5_data_fusion"
+ },
+ "cache_key": "b9e06eabc78454ea4556e72356d5763cfbc68f9ce33e7100ab72f6767821b134",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "cd5b32dbac02a2077da958557ca63ca7ffa43d540cbb0c184709112bd617fe80",
+  "files_block": "bb4ef5b85595060274640ac76de9063b9d5fb9d68f44b6d9acbc43df08b914e8",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "56ad4dafb25be847523153fe35bff73d1427126ed993af70ec47b90a5d16a3fd",
+  "request": "8f0005afd2e28985fcedad28e9260acea1e8a731734f80567d5fe9782b36270f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "5bb3b57edab4bc24291aa962e1ccbd4f4158e0a751f55e08c37597297a2960cd",
+  "view": "9b81713468e55d30d9e950cf00cd1823c2f667e4f4ba6ec2508c90379c417402"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

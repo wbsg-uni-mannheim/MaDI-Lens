@@ -1,0 +1,279 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Provisional weighted similarity rule scoring candidates before trained matcher existed",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 42,
+     "kind": "replaced",
+     "what": "replaced by CatBoost classifier trained on generated labels",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "initial_scores"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Ran as --initial pipeline; later versions use trained model.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     39,
+     87
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "initial_scores weighted title/artist/track score with strong-accept branch and catalog-country penalty",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "weighted title/artist/track total, strong-accept branch, country-conflict penalty"
+    }
+   },
+   {
+    "attributes": [
+     "release-country",
+     "release-date",
+     "source"
+    ],
+    "does": "Greedy merge rejecting catalog pairs with unequal country or year gap at least two",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 52,
+     "kind": "replaced",
+     "what": "country equality test rewritten to market-set compatibility",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Europe and multi-country markets no longer treated as contradictory.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     39,
+     87
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "cluster_and_fuse merge loop with country equality and year-difference tests",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "one-per-source test, country-inequality veto, year-gap veto"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "First trained matcher; low threshold admitted many false positives",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 147,
+     "kind": "replaced",
+     "what": "added base-track, non-title and informative-track features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "pipeline.features",
+     "train_matcher.main"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Validation F1 1.0 on small selected set; threshold 0.1 driven by one outlier.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     121
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "CatBoost over original 62 pair features, threshold 0.1 from 28-item validation",
+    "written_call": 42,
+    "written_content": {
+     "features": 62,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "62 title/artist/track/duration/date/country/embedding/frequency features"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Revised matcher with subtitle-tolerant track features and richer hard negatives",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 182,
+     "kind": "replaced",
+     "what": "added tribute/live/extended/remix and live-track conflict features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "pipeline.features",
+     "train_matcher.main"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Threshold rose to 0.5; tribute and deluxe errors remained.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     161
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "CatBoost over 68 features with same-artist/different-title weak negatives",
+    "written_call": 151,
+    "written_content": {
+     "features": 68,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "68 features including track_base and informative shared tracks"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Issue-aware matcher distinguishing tribute, live, deluxe and compilation issues",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 204,
+     "kind": "replaced",
+     "what": "added base-track minimum count and numeric title conflict features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "pipeline.features",
+     "train_matcher.main"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Final M1 adds two features; other final changes are parameter/form only.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     189
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "CatBoost over 73 features with performance/extended-issue weak negatives",
+    "written_call": 186,
+    "written_content": {
+     "features": 73,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "73 features including title variant flags and track live conflict"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "initial_scores branches and merge vetoes counted as 3 each; alternative grouping could differ",
+    "problem": "Exact test count for provisional rule and early clustering not uniquely determined by phase file text",
+    "where": "R7 counts for C1/C2"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLmub2/4_entity_matching"
+ },
+ "cache_key": "f5bb16bc137436dac4612904b741c9f1f23391c516ae661d29e13fe078b50124",
+ "coder": "A",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "079a67b753c1716d5a193acb5db2b863837a68628808fa02a76bfa1d063bb9c9",
+  "files_block": "53312efe7d2bce480e66f0254f807937f690fba494a03f58f1001cbec2671d26",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "4473ff91f42671f52c860548fbf631f3bd4cb17de021239f4113482bfb03e4e3",
+  "request": "9fdf9b9988141344b5072a8470948e73d13e940bb8080518a060751a7657fcf2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "3470fe0390b7b27760898061ed007535e2231bad04919433123d8fb7f2193c54",
+  "view": "b46a2c548f29a33af5ea936ac59a3076f1a8a116767883e0a66752c876d824f3"
+ },
+ "list": "cm",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,585 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Added market_set to where and counted six release-market labels (Europe, Scandinavia, Benelux, Australasia, North America (inc Mexico), South America); excluded '&' as a symbol and USA/UK as country-code general facts.",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "One chain: levels of one family in one chain are one record (E3); the same assignment method is run on the next source pair.",
+      "kind": "fallback_route",
+      "lines": "work/pipeline.py:516-539",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "Removed source-pair selection branches and the dummy/positive-weight guard as tests; kept the score floor, support bonus, and correspondence output filter."
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:448-459,622; chose 1.6 because it adjusts pair scores before the 0.80 decision.",
+    "problem": "contextual_scores could be read as collective pair matching (1.6) or as a filter that reads other pairs before the cut (group 4).",
+    "where": "4.1 family 1.6 vs E1/group 4 [master 503, 879]"
+   },
+   {
+    "case": "work/pipeline.py:328-340; counted six region/market labels and excluded '&' and USA/UK.",
+    "problem": "market_set labels are ambiguous between task-description terms, country-code general facts, and counted typed terms.",
+    "where": "R7 [master 837]"
+   },
+   {
+    "case": "work/pipeline.py:462-498; chose library scipy per the level-4 example for 4.2.",
+    "problem": "The source of a wrapper around scipy linear_sum_assignment is ambiguous between coding_agent and library.",
+    "where": "Level 4 section 4, rule 4"
+   },
+   {
+    "case": "work/pipeline.py:622; placed it with M2 because the cut applies contextual scores.",
+    "problem": "The 0.80 threshold could belong to the pair function or to the collective correction that changes scores before the cut.",
+    "where": "Level 4 section 4, rule 1; E1 [master 879]"
+   },
+   {
+    "case": "work/pipeline.py:496,510,520; excluded them as source-pair choice/implementation guards.",
+    "problem": "Conditions selecting source pairs and guarding dummy assignment entries are ambiguous as tests.",
+    "where": "Level 4 section 4, rule 5; R7 [master 837]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 621,
+      "to": 621
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs with a written weighted evidence rule over title, artist, track, date, duration, and country features.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "artist_similarity",
+     "features_for",
+     "heuristic_scores",
+     "market_set",
+     "title_modifiers"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Rebuild uses cached features; feature helpers are included as pair-function preparation. Blocking, normalization, and fusion steps belong to other phases.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:312-317",
+       "why": "FEATURES names are feature/column names, not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:37-44",
+       "why": "COUNTRIES aliases are country names/codes, general facts (R7)."
+      },
+      {
+       "line": "work/pipeline.py:319-322",
+       "why": "Country names in EUROPE are general facts (R7)."
+      },
+      {
+       "line": "work/pipeline.py:329-339",
+       "why": "Returned country names in market_set are general facts; only market labels counted."
+      },
+      {
+       "line": "work/pipeline.py:340",
+       "why": "'&' is a symbol/separator; USA/UK are country-code general facts (R7)."
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "Canonical modifier values written by the mapping are not counted beside keys; they appear in vocab."
+      },
+      {
+       "line": "work/pipeline.py:158-179",
+       "why": "Numeric conditions inside artist_similarity are comparator form/parameters (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:373-404",
+       "why": "Numeric conditions inside features_for are feature form/parameters (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:394",
+       "why": "Source names in source_pair are source names, not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:431",
+       "why": "Bias -12.0 is a written parameter, not a test."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:151-152",
+       "n": 6,
+       "what": "Artist tokens removed before fuzzy artist alignment."
+      },
+      {
+       "lines": "work/pipeline.py:351",
+       "n": 7,
+       "what": "Edition-modifier aliases mapped to canonical modifier words."
+      },
+      {
+       "lines": "work/pipeline.py:353",
+       "n": 12,
+       "what": "Edition-modifier words searched in title tokens."
+      },
+      {
+       "lines": "work/pipeline.py:328-339",
+       "n": 6,
+       "what": "Release-market labels whose country sets are compared."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:420",
+       "names_values": false,
+       "what": "Title evidence max(title, title_sort) weighted 7.5."
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:421",
+       "names_values": false,
+       "what": "Artist evidence weighted 7.5."
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "Omitted-word title branch sets title evidence to 0.94 under seven numeric conditions."
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:427",
+       "names_values": false,
+       "what": "Track evidence max(track_dice, track_fuzzy) weighted by track_both and track_nmin."
+      },
+      {
+       "attributes": [
+        "source",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:429",
+       "names_values": false,
+       "what": "Last.fm incomplete-tracklist branch raises track evidence under source, nmin, and count-ratio conditions."
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:433",
+       "names_values": false,
+       "what": "High track agreement bonus when track evidence >= 0.97 and track_nmin >= 3."
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:434",
+       "names_values": false,
+       "what": "duration_close weighted 0.8."
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:434",
+       "names_values": false,
+       "what": "duration_5 weighted 0.4."
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:435",
+       "names_values": false,
+       "what": "year_equal weighted 1.0."
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:435",
+       "names_values": false,
+       "what": "date_specific_equal weighted 0.6."
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:435",
+       "names_values": false,
+       "what": "country_overlap weighted 0.7."
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:436",
+       "names_values": false,
+       "what": "country_conflict penalty scaled by lack of overlap."
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:437",
+       "names_values": false,
+       "what": "year_delta penalty capped at 6 when both years exist."
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:438",
+       "names_values": false,
+       "what": "duration_ratio penalty when both durations exist."
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:439",
+       "names_values": false,
+       "what": "Track disagreement penalty when both tracklists exist."
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:440",
+       "names_values": false,
+       "what": "Title modifier conflict penalty, smaller when track evidence is high."
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:441",
+       "names_values": false,
+       "what": "Title number conflict penalty, smaller when track evidence is high."
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:443",
+       "names_values": false,
+       "what": "Artist disagreement penalty, stronger when track evidence is low."
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:444",
+       "names_values": false,
+       "what": "Title disagreement penalty when track evidence is low."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 143,
+      "to": 180
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 325,
+      "to": 347
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 350,
+      "to": 354
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 404
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 418,
+      "to": 445
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 31,
+     "tests": 19,
+     "tests_naming_values": 0,
+     "what": "Weighted logistic evidence rule with subset and Last.fm branches, track/date/duration/country penalties, and stop-word/modifier/market lists."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 621,
+      "to": 621
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Adds a competition penalty from stronger rival pairs and accepts pairs at threshold 0.80.",
+    "family": "1.6",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "contextual_scores"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Treated as a correction step after heuristic_scores; it makes pair decisions depend on related pairs before the 0.80 cut.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:450",
+       "why": "Logit transform is a parameter/computation, not a test."
+      },
+      {
+       "line": "work/pipeline.py:451-454",
+       "why": "Best-rival bookkeeping is form of the competition rule, not separate tests."
+      },
+      {
+       "line": "work/pipeline.py:622",
+       "why": "Threshold 0.80 is a written threshold parameter (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:458",
+       "names_values": false,
+       "what": "Penalty when the best rival for the same record/source exceeds the pair logit by more than 1.0."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 448,
+      "to": 459
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 622,
+      "to": 622
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One-pass collective competition penalty with one numeric condition and a fixed acceptance threshold."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 623,
+      "to": 623
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Assigns accepted pairs by maximum-weight bipartite matching, first DM then Last.fm, and outputs clusters.",
+    "family": "4.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "maximum_weight_links",
+     "refine"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "The two assignment passes form one 4.2 chain. Source is scipy because linear_sum_assignment decides the assignment; author wrapper supplies edge sets and constraints.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:510",
+       "why": "Source-pair selection branch; source names are not typed terms and source-pair choice gets no record."
+      },
+      {
+       "line": "work/pipeline.py:520",
+       "why": "Source-pair selection branch; source names are not typed terms."
+      },
+      {
+       "line": "work/pipeline.py:496",
+       "why": "Dummy/positive-weight guard in assignment, not a written match test."
+      },
+      {
+       "line": "work/pipeline.py:506-508",
+       "why": "Log-odds transform and 0.80/.01 offsets are parameters, not tests."
+      },
+      {
+       "line": "work/pipeline.py:474-494",
+       "why": "Component traversal and matrix construction are the assignment algorithm, not separate tests."
+      },
+      {
+       "line": "work/pipeline.py:494",
+       "why": "scipy linear_sum_assignment makes the 4.2 assignment decision (library source)."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:530",
+       "names_values": false,
+       "what": "Drop a Last.fm join if any cross-pair score with target entity members is below 0.22."
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:534",
+       "names_values": false,
+       "what": "Add 0.35 of second agreeing source edge to Last.fm assignment weight."
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:541",
+       "names_values": false,
+       "what": "Write an accepted edge to correspondences only if its endpoints share final cluster."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 462,
+      "to": 498
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 501,
+      "to": 547
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Two-stage maximum-weight bipartite assignment with score floor, support bonus, and correspondence filter."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DSOLmub2/4_entity_matching"
+ },
+ "cache_key": "784228ee58dca2bdb738b7a61d56c5461515df566070556a54952b9ccc82457c",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "5b247fd05ea62210ba3fa505424ac64afade27126d2a428ec3961594ef0e33f0",
+  "files_block": "bb4ef5b85595060274640ac76de9063b9d5fb9d68f44b6d9acbc43df08b914e8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "c8793ab1fe4f595ef4a7df758e88616edbf57f734d7f97a64545c8c6cbc7a35b",
+  "request": "c166761aa2bfaff3cf53c89fa66b37b3075f67e5bb6d392cc8999a96e3c9cb88",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "5bb3b57edab4bc24291aa962e1ccbd4f4158e0a751f55e08c37597297a2960cd",
+  "view": "9b81713468e55d30d9e950cf00cd1823c2f667e4f4ba6ec2508c90379c417402"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

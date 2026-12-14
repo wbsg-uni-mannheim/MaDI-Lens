@@ -1,0 +1,251 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:791",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "",
+      "kind": "one_value",
+      "lines": "work/pipeline.py:786",
+      "other_phase": "2_normalization",
+      "split": "out"
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:791",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 863,
+      "to": 863
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "height_mm",
+     "interface_type",
+     "length_mm",
+     "memory_type",
+     "model",
+     "model_number",
+     "price",
+     "pricecurrency",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Most frequent non-empty normalized value per attribute per cluster wins.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "fmt_num at line 786 is a one-value normalization writer (D6), excluded here. Empty values dropped as preparation of vote.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:785",
+       "why": "empty-value guard, no test (level 4 rule 6, R7)"
+      },
+      {
+       "line": "work/pipeline.py:786",
+       "why": "fmt_num writer changing fused form is normalization per D6, no fusion record"
+      },
+      {
+       "line": "work/pipeline.py:38",
+       "why": "attribute names copied from target schema are parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 765,
+      "to": 770
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 772,
+      "to": 793
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "height_mm",
+     "interface_type",
+     "length_mm",
+     "memory_type",
+     "model",
+     "model_number",
+     "price",
+     "pricecurrency",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Tie among most frequent values broken toward shorter string length.",
+    "family": "1.5",
+    "from": [
+     "M1",
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Tie-break for M1 vote per D5, own record 1.5. Residual first-maximum by member order after it is no step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:791",
+       "why": "length property named by family is a parameter, not a test (level 4 sort key)"
+      },
+      {
+       "line": "work/pipeline.py:791",
+       "why": "first maximum after length tie-break is no step (D5 sort after another tie-break)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 791,
+      "to": 791
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DGLMprb1/5_data_fusion"
+ },
+ "cache_key": "0e9db1ffb673bc75580b84eaf4891a02ed307570d74aee12c85fd77cd19d7249",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "0fcd5e9057d7111632aad2dc5e0f2d356ff7806a3ab47c7e103a5e66981e30ed",
+  "files_block": "e3d36479cb1aa788d6a30289d886ca41b7904a188d254a87dcf65699bfe516a7",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "4a72b215bf6bb11dfef3bb0d03d326f6e9fdfb920fb7d94e6798788d3d7564fe",
+  "request": "e0964cb8e77ad396014b9666c085c3bedfa580c0ab2ad84306a2f77aa76138bf",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f0eb3a3c8b4a7c3299b00de8ce016553298545bf6d768979e9d0e5773aeaaf55",
+  "view": "642fc0c8da1b11f4996c60fe9a50c0c0a6254ef9190634463e6e356bdadc6890"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

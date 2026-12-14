@@ -1,0 +1,569 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "description",
+     "model",
+     "model_number",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Score candidate pairs with weighted linear combination of 10 similarity and mismatch terms, then threshold at 0.62.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Replaced hand-written weighted rule (1.3) with trained HistGradientBoostingClassifier (3.2) saved to matcher.pkl",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "heuristic",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Fallback heuristic(F) ran at call 30 before matcher.pkl existed; code_tokens unit regex terms are general facts.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:heuristic,score (call 29); work/features.py:build (call 24); work/blocking.py:code_tokens (call 22)",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 10,
+     "tests_naming_values": 0,
+     "what": "10 weighted terms combining TF-IDF, embedding cosine, token-set ratio, model-number/code matches, and capacity/VRAM/chipset/brand mismatches"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily merge decided pairs in descending score order only when merged clusters share no source.",
+    "family": "4.5",
+    "fate": {
+     "by": "C6",
+     "call": 52,
+     "kind": "replaced",
+     "what": "Replaced greedy source-consistent clustering (4.5) with Hungarian one-to-one assignment (4.2)",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "cluster"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Remained in match.py as unused code after call 51/52.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     30,
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:cluster (call 29)",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 merge test enforcing at most one record per source (srcs[a] & srcs[b])"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Train HistGradientBoostingClassifier on 26 similarity features using p41+p42 train labels and tune threshold on validation.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 39,
+     "kind": "replaced",
+     "what": "Added 5 features (gpu_m, rpm_rel, cache_rel, tcap_rel, tfidf_desc) in features.py",
+     "why": "features"
+    },
+    "file": "work/train.py",
+    "function": [
+     "main"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 36 crashed on FALSE label string; call 37 fixed parsing, selected hgb over lr on val (F1 0.739, thr 0.2), and saved matcher.pkl and val_pred.pkl.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train.py:main (call 37); work/features.py:build (call 24); work/blocking.py:code_tokens (call 22)",
+    "written_call": 37,
+    "written_content": {
+     "features": 26,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 42,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "26 similarity features and 42 VARIANT terms (super, ti, xt, oc, ...)"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Train HistGradientBoostingClassifier on 31 similarity features and score candidate pairs at validation-chosen threshold 0.2.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 50,
+     "kind": "replaced",
+     "what": "Combined HistGradientBoosting (3.2) with DeBERTa cross-encoder (3.3) into weighted ensemble (3.4)",
+     "why": "family"
+    },
+    "file": "work/train.py",
+    "function": [
+     "main"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 39 trained on 31 features (val F1 0.733). At call 49 train.py failed AssertionError, so match.py ran this matcher.pkl (hgb+ce0.0) on candidates.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     39,
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train.py:main (call 37); work/features.py:build (call 39); work/match.py:score (call 48)",
+    "written_call": 39,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 3,
+     "models_tested": [],
+     "rows": 56,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 features, 42 VARIANT terms, 12 GPU_RE/suffix terms (rtx, gtx, ..., s), and 2 cache terms (cache, buffer)"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Fine-tune DeBERTa-v3-base cross-encoder on serialized pairs from p41+p42 train split, evaluate on validation, and score candidates.",
+    "family": "3.3",
+    "fate": {
+     "by": "M1",
+     "call": 50,
+     "kind": "replaced",
+     "what": "Blended cross-encoder scores (3.3) with HistGradientBoosting (3.2) in weighted ensemble (3.4)",
+     "why": "family"
+    },
+    "file": "work/ce.py",
+    "function": [
+     "main",
+     "ser"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Reached val F1 0.863 (epoch 2) / 0.852 (epoch 3) and saved ce_val.pkl and ce_scores.pkl. Subsequent ce.py runs (ce2, ce3, ce4) were parameter/data updates inside M1.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/ce.py:main,ser (call 45)",
+    "written_call": 45,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Assign each source's records one-to-one to existing clusters via Hungarian linear_sum_assignment on mean cross-source score, with 2 refinement rounds.",
+    "family": "4.2",
+    "fate": {
+     "by": "C7",
+     "call": 64,
+     "kind": "replaced",
+     "what": "Replaced Hungarian one-to-one assignment (4.2) with greedy average-linkage clustering (4.8) to allow within-source duplicates",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "assign_clusters"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Call 51 crashed with KeyError before completing; call 52 fixed cluster key naming. Call 61 swept ASSIGN_MIN 0.1-0.4; call 64 ran it once alongside avg_link.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     52,
+     61,
+     64
+    ],
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": "work/match.py:assign_clusters (call 52)",
+    "written_call": 52,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Merge clusters greedily in descending score order when mean cross-source score over all member pairs meets AVG_MIN.",
+    "family": "4.8",
+    "fate": {
+     "by": "M2",
+     "call": 73,
+     "kind": "replaced",
+     "what": "Changed default ATTR_VETO from 0 to 1, adding color-conflict merge veto (4.5)",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Swept AVG_MIN 0.15-0.7 at calls 64-65; also run as baseline (VETO=0, ATTR_VETO=0) at calls 68-70.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     64,
+     65,
+     68,
+     69,
+     70
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link (call 64)",
+    "written_call": 64,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Merge clusters by average linkage only if no cross-cluster record pair has score below VETO floor.",
+    "family": "4.5",
+    "fate": {
+     "by": "",
+     "call": 68,
+     "kind": "dropped",
+     "what": "",
+     "why": ""
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Tested VETO in {0.01, 0.03, 0.1} with ATTR_VETO=0 at call 68; lowered val closure F1 and was never run again.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link (call 68)",
+    "written_call": 68,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 merge veto rejecting merges if any member pair score < VETO"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "model_number",
+     "title"
+    ],
+    "does": "Merge clusters by average linkage only if member pairs have no conflicting colors or conflicting model numbers.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 71,
+     "kind": "replaced",
+     "what": "Removed model_number conflict test from ATTR_VETO=1 after inspecting lost matches at call 70",
+     "why": "tests"
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "C9",
+    "member_sources": [],
+    "notes": "Run with AVG_MIN 0.15-0.3 at calls 68-70; call 70 inspected 48 lost true pairs due to regional/spare MPNs.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     68,
+     69,
+     70
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link,conflict,signature (call 68)",
+    "written_call": 68,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 28,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "2 conflict vetoes (color, model_number); 18 COLORS terms, 2 color aliases, 2 WD-black exception terms, 6 MPN suffix terms"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "model_number",
+     "title"
+    ],
+    "does": "Merge clusters by average linkage with both score-floor veto (VETO=0.03) and color/model-number conflict vetoes.",
+    "family": "4.5",
+    "fate": {
+     "by": "",
+     "call": 68,
+     "kind": "dropped",
+     "what": "",
+     "why": ""
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "C10",
+    "member_sources": [],
+    "notes": "Tested once (VETO=0.03, ATTR_VETO=1) at call 68; lowered val closure F1 to 0.865 and was not used again.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link,conflict,signature (call 68)",
+    "written_call": 68,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 28,
+     "tests": 3,
+     "tests_naming_values": 2,
+     "what": "3 vetoes (score floor, color conflict, model_number conflict); 18 COLORS, 2 aliases, 2 WD-black, 6 MPN suffixes"
+    }
+   },
+   {
+    "attributes": [
+     "model_number"
+    ],
+    "does": "Merge clusters by average linkage only if member pairs have no conflicting normalized model numbers.",
+    "family": "4.5",
+    "fate": {
+     "by": "",
+     "call": 71,
+     "kind": "dropped",
+     "what": "",
+     "why": ""
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "C11",
+    "member_sources": [],
+    "notes": "Tested once (ATTR_VETO=2) at call 71; rejected in favor of color-only veto (M2, F1 0.891 vs 0.878). Dead branch remained in conflict().",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     71
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link,conflict,signature (call 71)",
+    "written_call": 71,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 model_number conflict veto using 6 MPN suffix terms (wesn, wes, ww, eu, am, wrty)"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSprb1/4_entity_matching"
+ },
+ "cache_key": "30fdef7b52604f153f998ce6bfef42034bd458bc6f457348a4ce9736819bf7a2",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "d7059ea6f87072cdc4c1287cb5546da4a8a29811e1a97275398d242a0e777415",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "e3bcfac02f5525240c36db868b9c8378e6bcb6404244a2d99a775a72784f9fe8",
+  "request": "e7327c160a90ce9b41fa3079a4e4d8ea450ab8ae1bbc78c45023d0f4d3ccd1dd",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "39a41e3892973a34ed20423adde9a22d066d3c164ad13d820db053201a2e6208",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

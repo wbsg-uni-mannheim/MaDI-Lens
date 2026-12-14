@@ -1,0 +1,377 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "features.py and refine.py have no separate records; JSTOP in features.py is counted in M1.",
+    "problem": "Unclear whether feature-computation code that produces comparison vectors contributes typed terms to the pair-decision record.",
+    "where": "Level 4, 4, rule 1 and rule 5"
+   },
+   {
+    "case": "M1 records the heuristic; the trained branch is not run because no match_model.joblib exists.",
+    "problem": "Selection among matchers gets no record, but the final code has a conditional trained-model branch.",
+    "where": "R1 and Level 4, 4, rule 5"
+   },
+   {
+    "case": "M1 treats score>=0.75 and title Jaccard>=0.7 as parameters, not tests.",
+    "problem": "Whether final score and similarity thresholds count as tests is not explicit.",
+    "where": "R7"
+   },
+   {
+    "case": "M1 treats them as numeric parameters, not hard-coded values.",
+    "problem": "Whether internal feature category codes such as jmatch 2/0 count as typed terms is not explicit.",
+    "where": "R7"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Scores candidate pairs by weighted feature sum with penalties; accepts if total and title Jaccard pass thresholds.",
+    "family": "1.3",
+    "function": [
+     "heuristic_scores",
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Heuristic final; train.py and trained-model branch not run because no match_model.joblib. Features from features.py/refine.py counted as helpers.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:14-15",
+       "why": "dead code: TYPES set unused"
+      },
+      {
+       "line": "work/matching.py:29-32",
+       "why": "file-existence guard, no test"
+      },
+      {
+       "line": "work/matching.py:58",
+       "why": "score threshold is a parameter"
+      },
+      {
+       "line": "work/matching.py:58",
+       "why": "title Jaccard threshold is a similarity threshold parameter"
+      },
+      {
+       "line": "work/matching.py:59-67",
+       "why": "trained-model branch not run; no match_model.joblib"
+      },
+      {
+       "line": "work/features.py:42",
+       "why": "feature form: token-length condition"
+      },
+      {
+       "line": "work/features.py:137",
+       "why": "feature form: similarity threshold"
+      },
+      {
+       "line": "work/refine.py:25-26",
+       "why": "feature form: initials weighting parameter"
+      },
+      {
+       "line": "work/refine.py:44",
+       "why": "feature form: name-similarity threshold"
+      },
+      {
+       "line": "work/refine.py:58",
+       "why": "feature selection threshold, similarity threshold"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:30",
+       "n": 10,
+       "what": "journal stop words used in abbreviation compatibility"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matching.py:35",
+       "names_values": false,
+       "what": "title token Jaccard weighted term"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/matching.py:35",
+       "names_values": false,
+       "what": "author similarity weighted term, refined where available"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/matching.py:35",
+       "names_values": false,
+       "what": "year equal or missing weighted term"
+      },
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/matching.py:35",
+       "names_values": false,
+       "what": "journal token Jaccard weighted term"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "last_page"
+       ],
+       "line": "work/matching.py:36",
+       "names_values": false,
+       "what": "any page equality weighted term"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/matching.py:36",
+       "names_values": false,
+       "what": "volume equality weighted term"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/matching.py:36",
+       "names_values": false,
+       "what": "issue equality weighted term"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/matching.py:38",
+       "names_values": false,
+       "what": "year difference penalty"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "last_page"
+       ],
+       "line": "work/matching.py:39",
+       "names_values": false,
+       "what": "both pages present but different penalty"
+      },
+      {
+       "attributes": [
+        "type"
+       ],
+       "line": "work/matching.py:40",
+       "names_values": false,
+       "what": "type conflict penalty"
+      },
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/matching.py:41",
+       "names_values": false,
+       "what": "journal compatible bonus"
+      },
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/matching.py:41",
+       "names_values": false,
+       "what": "journal conflict penalty"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 26,
+      "to": 42
+     },
+     {
+      "file": "work/matching.py",
+      "from": 56,
+      "to": 58
+     },
+     {
+      "file": "work/features.py",
+      "from": 30,
+      "to": 51
+     },
+     {
+      "file": "work/features.py",
+      "from": 59,
+      "to": 147
+     },
+     {
+      "file": "work/refine.py",
+      "from": 15,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 12,
+     "tests_naming_values": 0,
+     "what": "10 stop-word terms; 12 weighted terms/penalties; no model features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Greedy one-to-one selection of accepted pairs by descending score, each record used once.",
+    "family": "4.1",
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes correspondences from scored pairs; cross-source assumed by blocking.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:85",
+       "why": "guard applying pair decision, no test"
+      },
+      {
+       "line": "work/matching.py:88",
+       "why": "greedy one-to-one algorithm condition, no hard-coded values"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 80,
+      "to": 99
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Union-find connected components over correspondences to form entity clusters.",
+    "family": "4.4",
+    "function": [
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Singleton records remain clusters. Attribute fusion rules in fuse.py are data fusion, not entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:27-38",
+       "why": "union-find algorithmic form, no hard-coded values"
+      },
+      {
+       "line": "work/fuse.py:43-45",
+       "why": "reads accepted correspondences, no decision content"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 25,
+      "to": 50
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMpab1/4_entity_matching"
+ },
+ "cache_key": "96f523c1396cbf014f26dda8bc79dc5523401f8ce02765d9c681847470d608df",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ee7324a401bc07b3324909178570c499fcd1ea86ab6973a8fbb744684e51581f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "ead73de1482470ec5fa14d6afff5db7f1faf36f6943681d877c3cfc43edaae6a",
+  "request": "fe064d8b9bb01be0df4ad50a35c46b0b579641bc16b5eea921ddec7f49016c15",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "88b3b32ada07f9167f3f00ce319ae50b402a425a5622a26f3bc361f96ac3b815",
+  "view": "665e9ca91d9665883d60cd39084a5e4e500e02e0a38757c08ac45c1d6cef6beb"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,2914 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "A+C,B+C,median": 4,
+   "B+C": 3,
+   "B+C,median": 1,
+   "B+C,median,per_element": 4
+  },
+  "dropped": 4,
+  "final": 12,
+  "items": 13,
+  "outcomes": {
+   "decided": 3,
+   "median": 9,
+   "partly": 1
+  },
+  "presence": 3,
+  "unresolved": 1
+ },
+ "dispute": "17 differing items",
+ "document_problems": [
+  {
+   "case": "C4 and C10 included as ran because score_pair executed; alternative would merge them into neighbours",
+   "from": "A",
+   "problem": "Broken versions ran scoring but crashed before decide; unclear whether they count as ran versions",
+   "where": "level 4 creation cut, calls 22-23 and 35"
+  },
+  {
+   "case": "Counted as typed terms in C10-C16; if form, rows/tests would be lower but fate tests unchanged",
+   "from": "A",
+   "problem": "Spec-word list could be feature form (parameter) rather than test terms",
+   "where": "R7 / level 4 form vs test for SPEC_WORDS and rare-token filter"
+  },
+  {
+   "case": "C17 kept to name M1 replacement; could be merged into C16 with note",
+   "from": "A",
+   "problem": "nconf counting and decide guard were in same patch call, so pre-guard version may not have a distinct run",
+   "where": "C17/M1 boundary at call 51"
+  },
+  {
+   "case": "Recorded call 29 as a pair-function version because the MPN conflict test was rewritten; treated call 42 MPN chunk refinements as notes unless combined with call 46 test changes.",
+   "from": "B",
+   "problem": "Ambiguous whether changes to helper functions used by a pair veto (mpn_conflict/mpn_chunks) are rewritten tests or feature-form notes.",
+   "where": "level 4, creation process, rule 9"
+  },
+  {
+   "case": "Counted only non-general, non-task-given SPEC_WORDS terms in pair-function versions from call 40 onward.",
+   "from": "B",
+   "problem": "SPEC_WORDS mixes unit names, Roman numerals, task-schema terms and domain stop words; the boundary for counted rows is not fully decidable.",
+   "where": "R7 typed terms vs parameters"
+  },
+  {
+   "case": "Combined call 22 score_pair and call 25 decide into C4, using the first successful run at call 26.",
+   "from": "B",
+   "problem": "Unclear whether a partially failed version that scored pairs but crashed before decisions gets its own record.",
+   "where": "level 4, creation process, step that ran"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Jaccard plus rare-token title, model, MPN, brand, numeric, categorical score with hard conflicts",
+    "family": "1.3",
+    "fate": {
+     "by": "C5",
+     "call": 25,
+     "kind": "replaced",
+     "what": "decide rewritten to hard-guarded thresholds on jac and MPN",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "build_idf",
+     "decide",
+     "gpu_sigs",
+     "match",
+     "score_pair"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Runs at calls 22-23 crashed in decide on missing title key after scoring.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     23
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: score_pair replaced at call 22",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 10,
+     "tests_naming_values": 2,
+     "what": "jac and rare weighted terms, GPU signature conflict, MPN conflict, decide still referencing old title field"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C10",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Weighted score with rare tokens excluding spec words and unit numbers",
+    "family": "1.3",
+    "fate": {
+     "by": "C11",
+     "call": 40,
+     "kind": "replaced",
+     "what": "rare df cut to 30 and GPU line-token hard conflict added",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "is_spec_token",
+     "score_pair"
+    ],
+    "id": "C10",
+    "member_sources": [],
+    "notes": "Call 35 run failed on missing is_spec_token; fixed at call 37, run at 38.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     38
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: SPEC_WORDS and is_spec_token added at call 37, rare filter at call 35",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 14,
+     "tests_naming_values": 3,
+     "what": "SPEC_WORDS list and digit-start spec token test applied to rare title tokens"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L3",
+   "how": "presence",
+   "id": "C17",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Final weighted score and decide, but decide lacks numeric-conflict block",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 51,
+     "kind": "replaced",
+     "what": "decide guard requiring nconf zero added",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "decide",
+     "score_pair"
+    ],
+    "id": "C17",
+    "member_sources": [],
+    "notes": "This record is the pre-guard version run at call 51; final M1 adds guard in same call patch.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     51
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: nconf counted in score_pair and decide patched at call 51",
+    "written_call": 51,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 165,
+     "tests": 18,
+     "tests_naming_values": 90,
+     "what": "same as C16; nconf counted but not yet used as decide guard"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L4",
+   "how": "c_only",
+   "id": "C13",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Adds cluster-level non-GPU series-phrase intersection check to constrained union-find.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 48,
+     "kind": "replaced",
+     "what": "Removed 4 tokens from GPU_LINES and added 25 phrases to SERIES_PHRASES checked by cluster compatibility.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "DSU",
+     "cluster",
+     "rel_close"
+    ],
+    "id": "C13",
+    "member_sources": [],
+    "notes": "Calls series_extract held by the matcher step.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     46,
+     47
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "compatible() inside cluster() updated in call 46",
+    "written_call": 46,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 11,
+     "tests_naming_values": 1,
+     "what": "2 hp/hpe compat pairs plus 11 tests adding cluster-level series_extract intersection check."
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "rows_and_tests",
+      "B": "tests",
+      "C": "tests",
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 7,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 9,
+      "B": 19,
+      "C": 20,
+      "decided_by": "median"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "B+C",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C,median",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      20
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 19,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Jaccard title/model, exact MPN, brand, numeric and categorical weighted score with thresholds",
+     "family": "1.3",
+     "fate": {
+      "by": "C3",
+      "call": 20,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "decide",
+      "match",
+      "score_pair"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "First matching version; run at call 18 gave 1469 decisions.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      18
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: score_pair and decide as appended at call 15",
+     "written_call": 15,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 19,
+      "tests_naming_values": 0,
+      "what": "weighted terms for title, model, MPN, brand, numeric, categorical; decide branches at 0.62, MPN, title/model"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C1",
+     "B": "C1",
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "rows_and_tests",
+      "B": "tests",
+      "C": "tests",
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 5,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 4,
+      "B": 5,
+      "C": 5,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "B+C",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "chipset_name",
+      "memory_type",
+      "product_type",
+      "storage_gb",
+      "vram_gb"
+     ],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      29
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 5,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "chipset_name",
+      "memory_type",
+      "product_type",
+      "storage_gb",
+      "vram_gb"
+     ],
+     "does": "Score-ordered union-find merging only if capacity/VRAM and chip/memory/type compatible",
+     "family": "4.5",
+     "fate": {
+      "by": "C8",
+      "call": 29,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "DSU",
+      "cluster",
+      "compatible"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Initial clustering; no brand, MPN, GPU or rare-token test.",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      18
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: cluster as appended at call 15",
+     "written_call": 15,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 5,
+      "tests_naming_values": 0,
+      "what": "numeric closure and chip/memory/product_type compatibility tests"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": "C2",
+     "C": "C2"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "rows": {
+      "A": 10,
+      "B": 6,
+      "C": 6,
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 10,
+      "B": 22,
+      "C": 22,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": 2,
+      "B": 1,
+      "C": 1,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM3",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      22
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 6,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 22,
+     "tests_naming_values": 1
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "IDF-cosine title, model, MPN, brand, numeric, categorical score with GPU/MPN hard cap",
+     "family": "1.3",
+     "fate": {
+      "by": "C4",
+      "call": 22,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "build_idf",
+      "decide",
+      "match",
+      "score_pair"
+     ],
+     "id": "C3",
+     "member_sources": [],
+     "notes": "Run at call 20 gave only 109 decisions, prompting rewrite.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      20
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: score_pair replaced at call 20",
+     "written_call": 20,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 6,
+      "tests": 22,
+      "tests_naming_values": 1,
+      "what": "IDF title term, GPU variant and MPN near-miss hard conflicts, reweighted terms, hard-guarded decide"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C3",
+     "B": "C3",
+     "C": "C3"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "per_element"
+     },
+     "rows": {
+      "A": 12,
+      "B": 8,
+      "C": 10,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 10,
+      "B": 23,
+      "C": 23,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": 2,
+      "B": 1,
+      "C": 1,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C,median,per_element",
+    "fid": "CM4",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      27
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 10,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 23,
+     "tests_naming_values": 1
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Same weighted score, decide at 0.58 or MPN or jac/model routes under hard guard",
+     "family": "1.3",
+     "fate": {
+      "by": "C6",
+      "call": 27,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "decide",
+      "score_pair"
+     ],
+     "id": "C5",
+     "member_sources": [],
+     "notes": "Run at call 26 gave 2734 decisions and large clusters.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      26
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: decide edited at call 25",
+     "written_call": 25,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 10,
+      "tests": 23,
+      "tests_naming_values": 1,
+      "what": "decide branches at 0.58, MPN with jac 0.12, jac 0.70 with model 0.5"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C5",
+     "B": "C4",
+     "C": "C4"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "per_element"
+     },
+     "rows": {
+      "A": 15,
+      "B": 11,
+      "C": 13,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 12,
+      "B": 24,
+      "C": 24,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": 3,
+      "B": 2,
+      "C": 2,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C,median,per_element",
+    "fid": "CM5",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      29
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 13,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 24,
+     "tests_naming_values": 2
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Weighted score with brand incompatibility penalty, evidence-guarded threshold decide",
+     "family": "1.3",
+     "fate": {
+      "by": "C7",
+      "call": 29,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "decide",
+      "score_pair"
+     ],
+     "id": "C6",
+     "member_sources": [],
+     "notes": "Brand alias additions at call 27 are normalization, not counted here.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      27
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: score_pair and decide patched at call 27",
+     "written_call": 27,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 13,
+      "tests": 24,
+      "tests_naming_values": 2,
+      "what": "brand compat pairs hp/hpe, brand penalty, evidence branches rare/model/MPN/jac, numeric guard"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C6",
+     "B": "C5",
+     "C": "C5"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "per_element"
+     },
+     "rows": {
+      "A": 15,
+      "B": 11,
+      "C": 13,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 12,
+      "B": 24,
+      "C": 24,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": 3,
+      "B": 2,
+      "C": 2,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C,median,per_element",
+    "fid": "CM6",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      31
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 13,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 24,
+     "tests_naming_values": 2
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Weighted score with chunk-based near-miss MPN hard conflict",
+     "family": "1.3",
+     "fate": {
+      "by": "C9",
+      "call": 31,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "mpn_chunks",
+      "mpn_conflict",
+      "score_pair"
+     ],
+     "id": "C7",
+     "member_sources": [],
+     "notes": "Cluster change at same call recorded separately as C8.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      29
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: mpn_conflict replaced at call 29",
+     "written_call": 29,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 13,
+      "tests": 24,
+      "tests_naming_values": 2,
+      "what": "MPN chunks of length at least 5, difflib ratio above 0.85 as hard conflict"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C7",
+     "B": "C6",
+     "C": "C7"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "rows": {
+      "A": 7,
+      "B": 2,
+      "C": 2,
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 6,
+      "B": 7,
+      "C": 7,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": 2,
+      "B": 1,
+      "C": 1,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM7",
+    "fields": {
+     "attributes": [
+      "brand",
+      "chipset_name",
+      "memory_type",
+      "model_number",
+      "product_type",
+      "storage_gb",
+      "vram_gb"
+     ],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      42
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 2,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 7,
+     "tests_naming_values": 1
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "brand",
+      "chipset_name",
+      "memory_type",
+      "model_number",
+      "product_type",
+      "storage_gb",
+      "vram_gb"
+     ],
+     "does": "Union-find merging only if numeric, chip/memory/type, brand and MPN compatible",
+     "family": "4.5",
+     "fate": {
+      "by": "C13",
+      "call": 42,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "cluster",
+      "compatible"
+     ],
+     "id": "C8",
+     "member_sources": [],
+     "notes": "Run at call 29 still gave clusters up to 35.",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      29
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: compatible patched at call 29",
+     "written_call": 29,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 2,
+      "tests": 7,
+      "tests_naming_values": 1,
+      "what": "brand compatibility hp/hpe and cluster MPN chunk conflict tests added"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C8",
+     "B": "C7",
+     "C": "C6"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "per_element"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       37
+      ],
+      "B": [
+       "replaced",
+       40
+      ],
+      "C": [
+       "replaced",
+       40
+      ],
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 18,
+      "B": 11,
+      "C": 31,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 14,
+      "B": 26,
+      "C": 28,
+      "decided_by": "median"
+     },
+     "tests_naming_values": {
+      "A": 3,
+      "B": 2,
+      "C": 2,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "fate": "B+C",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C,median,per_element",
+    "fid": "CM8",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      40
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 18,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 26,
+     "tests_naming_values": 2
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Weighted score penalising categorical spec disagreements, rotation hard conflict, spec-guarded decide",
+     "family": "1.3",
+     "fate": {
+      "by": "C10",
+      "call": 40,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "decide",
+      "score_pair"
+     ],
+     "id": "C9",
+     "member_sources": [],
+     "notes": "Run at call 31 gave 3129 decisions.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      31
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: score_pair and decide patched at call 31",
+     "written_call": 31,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 18,
+      "tests": 26,
+      "tests_naming_values": 2,
+      "what": "spec_dis per bus/iface/conn/ff/mem, rotation regex conflict, penalty 0.22, hard at 2, decide spec_dis at most 1"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C9",
+     "B": "C8",
+     "C": "C8"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       42
+      ],
+      "B": [
+       "replaced",
+       46
+      ],
+      "C": [
+       "replaced",
+       42
+      ],
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 70,
+      "B": 50,
+      "C": 50,
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 15,
+      "B": 27,
+      "C": 29,
+      "decided_by": "median"
+     },
+     "tests_naming_values": {
+      "A": 15,
+      "B": 3,
+      "C": 3,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+B",
+     "fate": "A+C",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "A+C,B+C,median",
+    "fid": "CM9",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      42
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 50,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 27,
+     "tests_naming_values": 3
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Weighted score with rarer tokens and GPU line-token hard conflict",
+     "family": "1.3",
+     "fate": {
+      "by": "C12",
+      "call": 42,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "gpu_lines",
+      "score_pair"
+     ],
+     "id": "C11",
+     "member_sources": [],
+     "notes": "Run at call 40 gave 2276 decisions.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      40
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: rare threshold and GPU_LINES patched at call 40",
+     "written_call": 40,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 50,
+      "tests": 27,
+      "tests_naming_values": 3,
+      "what": "GPU_LINES list of 15 line tokens tested for disjointness, rare df at most 30"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C11",
+     "B": "C9",
+     "C": "C9"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": null,
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "A+C"
+     },
+     "family": {
+      "A": "1.3",
+      "B": null,
+      "C": "1.3",
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       46
+      ],
+      "B": null,
+      "C": [
+       "replaced",
+       46
+      ],
+      "decided_by": "A+C"
+     },
+     "features": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "features_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "member_sources": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "models_tested": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "paradigm_class": {
+      "A": "P1",
+      "B": null,
+      "C": "P1",
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "rows_and_tests",
+      "B": null,
+      "C": "rows_and_tests",
+      "decided_by": "A+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 70,
+      "B": null,
+      "C": 50,
+      "decided_by": null
+     },
+     "source": {
+      "A": [
+       "coding_agent",
+       ""
+      ],
+      "B": null,
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 15,
+      "B": null,
+      "C": 29,
+      "decided_by": null
+     },
+     "tests_naming_values": {
+      "A": 15,
+      "B": null,
+      "C": 3,
+      "decided_by": null
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+C",
+     "fate": "A+C",
+     "features": "A+C",
+     "features_naming_values": "A+C",
+     "member_sources": "A+C",
+     "models_tested": "A+C",
+     "paradigm_class": "A+C",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+C",
+     "rows": null,
+     "source": "A+C",
+     "tests": null,
+     "tests_naming_values": null
+    },
+    "decided_by_item": null,
+    "fid": "CM10",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      46
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": null,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": null,
+     "tests_naming_values": null
+    },
+    "how": "presence A+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Weighted score with stricter chunk MPN conflict excluding capacity chunks",
+     "family": "1.3",
+     "fate": {
+      "by": "C14",
+      "call": 46,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "_mpn_sets_conflict",
+      "mpn_chunks",
+      "score_pair"
+     ],
+     "id": "C12",
+     "member_sources": [],
+     "notes": "Pipeline run succeeded at call 44 after mark_rare fix.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      44
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: mpn_chunks and conflict threshold patched at call 42",
+     "written_call": 42,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": null,
+      "tests": null,
+      "tests_naming_values": null,
+      "what": "MPN chunks excluding digit GB/TB chunks, difflib ratio above 0.7"
+     }
+    },
+    "record_from": "A",
+    "status": "unresolved",
+    "support": {
+     "A": "C12",
+     "B": null,
+     "C": "C10"
+    },
+    "unresolved_fields": [
+     "rows",
+     "tests",
+     "tests_naming_values"
+    ]
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "chipset_name",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "storage_gb",
+       "title",
+       "vram_gb"
+      ],
+      "B": [
+       "brand",
+       "chipset_name",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "storage_gb",
+       "title",
+       "vram_gb"
+      ],
+      "C": [
+       "brand",
+       "chipset_name",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "storage_gb",
+       "title",
+       "vram_gb"
+      ],
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 20,
+      "B": 28,
+      "C": 2,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 9,
+      "B": 10,
+      "C": 10,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": 15,
+      "B": 3,
+      "C": 1,
+      "decided_by": "median"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "median"
+    },
+    "decided_by_item": "A+C,B+C,median",
+    "fid": "CM11",
+    "fields": {
+     "attributes": [
+      "brand",
+      "chipset_name",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "storage_gb",
+      "title",
+      "vram_gb"
+     ],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      46
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 20,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 10,
+     "tests_naming_values": 3
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "chipset_name",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "storage_gb",
+      "title",
+      "vram_gb"
+     ],
+     "does": "Union-find merging only if brand, MPN, GPU signature/line and rare tokens compatible",
+     "family": "4.5",
+     "fate": {
+      "by": "M2",
+      "call": 46,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "cluster",
+      "compatible",
+      "mark_rare"
+     ],
+     "id": "C13",
+     "member_sources": [],
+     "notes": "Runs at calls 43 failed on missing ttoks, fixed at 44.",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      44
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: compatible patched at calls 42-43, mark_rare at 43-44",
+     "written_call": 42,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 20,
+      "tests": 10,
+      "tests_naming_values": 3,
+      "what": "GPU signature and line disjointness, rare-token intersection tests at cluster level"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C13",
+     "B": "C10",
+     "C": "C11"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 140,
+      "B": 121,
+      "C": 120,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 17,
+      "B": 29,
+      "C": 31,
+      "decided_by": "median"
+     },
+     "tests_naming_values": {
+      "A": 70,
+      "B": 4,
+      "C": 4,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "A+C,B+C,median",
+    "fid": "CM12",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      48
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 121,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 29,
+     "tests_naming_values": 4
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Weighted score with series-phrase hard conflict, significant MPN conflict, model boost",
+     "family": "1.3",
+     "fate": {
+      "by": "C16",
+      "call": 48,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "is_spec_token",
+      "score_pair",
+      "series_extract"
+     ],
+     "id": "C14",
+     "member_sources": [],
+     "notes": "Run at call 46 gave 2541 decisions.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      46
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: SERIES_PHRASES, series conflict, MPN sig and boost patched at call 46",
+     "written_call": 46,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 121,
+      "tests": 29,
+      "tests_naming_values": 4,
+      "what": "SERIES_PHRASES list, disjoint series hard conflict, MPN significant chunks, model at least 0.8 boost 0.10, bare numbers kept in rare"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C14",
+     "B": "C11",
+     "C": "C12"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "rare",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 165,
+      "B": 142,
+      "C": 141,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 18,
+      "B": 30,
+      "C": 32,
+      "decided_by": "median"
+     },
+     "tests_naming_values": {
+      "A": 90,
+      "B": 4,
+      "C": 4,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "A+C,B+C,median",
+    "fid": "CM13",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      51
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 142,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 30,
+     "tests_naming_values": 4
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "color",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "Weighted score with trimmed GPU lines, extended series phrases, corroboration bonus",
+     "family": "1.3",
+     "fate": {
+      "by": "M1",
+      "call": 51,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "gpu_lines",
+      "score_pair",
+      "series_extract"
+     ],
+     "id": "C16",
+     "member_sources": [],
+     "notes": "Run at call 48 gave 2797 decisions; cluster series change at 46 is in M2.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      48
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py: GPU_LINES, SERIES_PHRASES and bonus patched at call 48",
+     "written_call": 48,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 142,
+      "tests": 30,
+      "tests_naming_values": 4,
+      "what": "GPU_LINES without gaming/oc/rog, extended series phrases, bonus 0.08 for numeric/categorical/brand/jac corroboration"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C16",
+     "B": "C12",
+     "C": "C14"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C1",
+   "C": "C1",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.6667
+  },
+  {
+   "A": "C2",
+   "B": "C2",
+   "C": "C2",
+   "fid": "CM2",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.3333
+  },
+  {
+   "A": "C3",
+   "B": "C3",
+   "C": "C3",
+   "fid": "CM3",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  },
+  {
+   "A": "C5",
+   "B": "C4",
+   "C": "C4",
+   "fid": "CM4",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "C6",
+   "B": "C5",
+   "C": "C5",
+   "fid": "CM5",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  },
+  {
+   "A": "C7",
+   "B": "C6",
+   "C": "C7",
+   "fid": "CM6",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  },
+  {
+   "A": "C8",
+   "B": "C7",
+   "C": "C6",
+   "fid": "CM7",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.125
+  },
+  {
+   "A": "C9",
+   "B": "C8",
+   "C": "C8",
+   "fid": "CM8",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.2
+  },
+  {
+   "A": "C11",
+   "B": "C9",
+   "C": "C9",
+   "fid": "CM9",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  },
+  {
+   "A": "C13",
+   "B": "C10",
+   "C": "C11",
+   "fid": "CM11",
+   "key": "fate",
+   "key_C": "fate",
+   "list": "creation_methods",
+   "overlap": 0.5,
+   "overlap_C": 0.3333
+  },
+  {
+   "A": "C14",
+   "B": "C11",
+   "C": "C12",
+   "fid": "CM12",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  },
+  {
+   "A": "C16",
+   "B": "C12",
+   "C": "C14",
+   "fid": "CM13",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "partly",
+ "phase": "4_entity_matching",
+ "run": "DGLMprb1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 16,
+  "B": 24,
+  "neither": 20
+ },
+ "unit": "DGLMprb1/4_entity_matching",
+ "unresolved": [
+  {
+   "fid": "CM10",
+   "fields": [
+    "rows",
+    "tests",
+    "tests_naming_values"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": {
+     "rows": 70,
+     "tests": 15,
+     "tests_naming_values": 15
+    },
+    "B": null,
+    "C": {
+     "rows": 50,
+     "tests": 29,
+     "tests_naming_values": 3
+    }
+   }
+  }
+ ]
+}

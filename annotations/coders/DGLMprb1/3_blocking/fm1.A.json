@@ -1,0 +1,445 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Chose one record per key type (cap, vram, brand+type, mpn tokens, model tokens, title tokens) plus the product_type filter on the union.",
+    "problem": "Pass boundary ambiguous in one by_key loop holding six key types; no single cut stated.",
+    "where": "B5 and level 4 section 3 rule 1"
+   },
+   {
+    "case": "Coded as 1.5 filter on the union, matching the R type-test example; cross-source mask given no record per rule 5.",
+    "problem": "product_type check inside pair expansion could be read as group-by 1.2 or filter 1.5.",
+    "where": "B5 group-by vs filter, level 4 rule 1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "storage_gb"
+    ],
+    "does": "Exact normalized storage_gb key; equal keys form candidate pairs",
+    "family": "1.2",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "One key type in the shared by_key index; pair expansion and cross-source mask are shared, see M7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:448",
+       "why": "round to 2 decimals is key form, a parameter (R7); no typed term named"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 448,
+      "to": 448
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 468
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "vram_gb"
+    ],
+    "does": "Exact normalized vram_gb key; equal keys form candidate pairs",
+    "family": "1.2",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Separate key rule from M1 under B5; shared pair expansion as in M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:449",
+       "why": "round to 2 decimals is key form, a parameter (R7); no typed term named"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 449,
+      "to": 449
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 468
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "product_type"
+    ],
+    "does": "Composite product_type plus lowercased brand key; equal keys form pairs",
+    "family": "1.2",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Category inside the composite key, so no separate group-by record (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:450",
+       "why": "attribute names outside schema matching are no typed terms (R7); lowercasing is generic"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 450,
+      "to": 450
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 468
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model_number"
+    ],
+    "does": "Shared model-number tokens of length at least 4 form candidate pairs",
+    "family": "1.4",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Token pass over model_number; toks() is preparation staying in this record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:68",
+       "why": "TOKEN_RE pattern names no term, any alphanumeric token (level 4); tokenizer is key form"
+      },
+      {
+       "line": "work/pipeline.py:452",
+       "why": "length at least 4 is a minimum for the key, a parameter (level 4 form)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 451,
+      "to": 452
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 468
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model"
+    ],
+    "does": "Shared model tokens length at least 5 with df at most 80 form pairs",
+    "family": "1.4",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "df is counted in build_candidates lines 441-445; frequency cap stays in pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:68",
+       "why": "TOKEN_RE pattern names no term (level 4); tokenizer is key form"
+      },
+      {
+       "line": "work/pipeline.py:454",
+       "why": "length and df limits are key form / written caps, parameters (B4, level 4 rule 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 453,
+      "to": 454
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 468
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Shared title tokens length at least 5 with df at most 40 form pairs",
+    "family": "1.4",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "ttoks built lines 443-445 only to serve this and other token passes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:68",
+       "why": "TOKEN_RE pattern names no term (level 4); tokenizer is key form"
+      },
+      {
+       "line": "work/pipeline.py:443",
+       "why": "title token length at least 3 is key form, a parameter (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:456",
+       "why": "length and df limits are key form / written caps, parameters (B4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 456
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 468
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "product_type"
+    ],
+    "does": "Written test on union pairs: keep only pairs with equal product_type",
+    "family": "1.5",
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Filter on the union, following R example type test as 1.5, not a group-by around passes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:466",
+       "why": "test/mask only keeps cross-source pairs is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/pipeline.py:467",
+       "names_values": false,
+       "what": "product_type of the two records must be equal"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 466,
+      "to": 467
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "product_type equality test on candidate pairs"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DGLMprb1/3_blocking"
+ },
+ "cache_key": "e13a2a5f1a31cdb8b3410452cab88356147f32a5adae2fec21343d46136ff4ef",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e3d36479cb1aa788d6a30289d886ca41b7904a188d254a87dcf65699bfe516a7",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "3055ef8850605069ba78d93f178ae20b382b42af877dbe5898174e112bfec39b",
+  "request": "de16e6dfc4e688bb42d657a653a0ec982aac8b4dfeccb8bf852665417113f833",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f0eb3a3c8b4a7c3299b00de8ce016553298545bf6d768979e9d0e5773aeaaf55",
+  "view": "642fc0c8da1b11f4996c60fe9a50c0c0a6254ef9190634463e6e356bdadc6890"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

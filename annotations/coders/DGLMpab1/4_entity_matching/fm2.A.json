@@ -1,0 +1,300 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Added missing typed term 'retracted' from title_tokens in common.py, which builds _ttoks feeding title_sim (B3: column feeding matcher belongs to both phases); removed its not_counted entry.",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 218,
+      "to": 223
+     }
+    ],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Scores title, author and year similarities and accepts pairs through decision-list branches",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "author_sim",
+     "decide",
+     "jaccard",
+     "name_key",
+     "names_compat",
+     "score_pair",
+     "title_sim",
+     "title_tokens",
+     "translit",
+     "year_sim"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Score at line 140 does not decide; decide() branches decide, so 1.2 fits better than 1.3 under E2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step2_match.py:42-46",
+       "why": "CYR transliteration table is a table of general facts, a parameter under R7"
+      },
+      {
+       "line": "work/scripts/step2_match.py:40",
+       "why": "WORD character class adds no typed term under level 4 pattern rules"
+      },
+      {
+       "line": "work/scripts/step2_match.py:140",
+       "why": "Weighted score only orders pairs for clustering and does not decide acceptance; weights and thresholds are parameters"
+      },
+      {
+       "line": "work/scripts/step2_match.py:128-132",
+       "why": "Year and similarity thresholds are numbers a quantity is compared with, parameters under R7"
+      },
+      {
+       "line": "work/scripts/common.py:77-98",
+       "why": "fold/TRANS character folding is generic character operations and general-fact mappings, no counted typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/common.py:104-110",
+       "n": 1,
+       "what": "'retracted' token dropped from title tokens"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:144",
+       "names_values": false,
+       "what": "ts>=0.97 and aus>=0.50"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:146",
+       "names_values": false,
+       "what": "ts>=0.88 and aus>=0.70 and ys>=0.5"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:148",
+       "names_values": false,
+       "what": "ts>=0.84 and aus>=0.90 and ys>=0.5"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:150",
+       "names_values": false,
+       "what": "cont>=0.85 and aus>=0.85 and ys==1.0"
+      },
+      {
+       "attributes": [
+        "authors",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:152",
+       "names_values": false,
+       "what": "ts>=0.98 and aus>=0.85"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:154",
+       "names_values": false,
+       "what": "ts>=0.96 and ys==1.0 and aus>=0.45"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:156",
+       "names_values": false,
+       "what": "ts>=0.99 and ys==1.0 and aus>=0.30"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/scripts/step2_match.py:158",
+       "names_values": false,
+       "what": "ts>=0.82 and aus>=0.95 and ys==1.0"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 40,
+      "to": 160
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 104,
+      "to": 110
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 8,
+     "tests_naming_values": 0,
+     "what": "Eight decision-list branches on title, author and year similarities; one counted typed term 'retracted'"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 232,
+      "to": 233
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Greedy union-find merges accepted pairs by descending score unless a source is duplicated",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Constrained clustering with one-record-per-source test before each merge, family 4.5.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step2_match.py:175",
+       "why": "Sorting accepted pairs by score is an ordering parameter, not a test"
+      },
+      {
+       "line": "work/scripts/step2_match.py:177",
+       "why": "Same-root check is an internal guard, not an attribute test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/scripts/step2_match.py:181",
+       "names_values": false,
+       "what": "Refuse merge if clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 163,
+      "to": 187
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One merge test: no source duplicated in merged cluster"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DGLMpab1/4_entity_matching"
+ },
+ "cache_key": "e4af111d284ccf486cf02df7505b27755b137153a9899ade0235f0d8a6a59e2a",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "5fbe4ff92efe53527493e9ece540815f729d4f1bbed8a013709b48d4e3605a51",
+  "files_block": "99945429bae6c3a84e4bfad50ccceddb964f2f1a85320386ad2d272f661bff93",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a11c5bd9133bd896be9520c655098bf2bd495ef6b812db301b5cda903c7c3f11",
+  "request": "88b5f24b58f519dc6751f99c9ca6e78702fb5d83ff0fff4b061a3a9823f1256b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d580cb654bfe69d83e3fc1c81b59302446a000146c6c044df512f7620d5b7fc5",
+  "view": "4c3855fcd504d5a338d0913ec707fec5cddd856ea1032b4951c00625a55da199"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

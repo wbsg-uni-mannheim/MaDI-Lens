@@ -1,0 +1,124 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {},
+  "dropped": 1,
+  "final": 0,
+  "items": 0,
+  "outcomes": {},
+  "presence": 1,
+  "unresolved": 0
+ },
+ "dispute": "1 differing items",
+ "document_problems": [
+  {
+   "case": "work/block_match.py track pass, calls 35-36",
+   "from": "A",
+   "problem": "Untitled exclusion is both a key-form change (no record) and an added branch/test refining the token pass (record); treated as tests because it adds a named pattern condition to the pass.",
+   "where": "level 4 section 3 rule 1, creation process"
+  },
+  {
+   "case": "Calls 35-36 added the UNTITLED pattern/is_untitled filter to the track-set key of the pass that is now M1 (candidate count fell 80093 -> 65598 at call 38). Read as a key-form change, so M1 gets no creation record; the rare-token pass M2 never changed at all. This is why the list is empty.",
+   "from": "B",
+   "problem": "Borderline: adding a keyword test inside a key function can be read as a key-form change (no record) or as a test added (record).",
+   "where": "level 4 [level 4 9] record criterion; level 4 [level 4 7] 'A keyword whose match sets a value that the text does not hold as such ... are form in a key or feature function'"
+  },
+  {
+   "case": "The embedding pass (M3) was added at calls 56/57 and first run at 59, where it returned nothing (missing file map, diagnosed calls 60-62); call 58 switched the top-k loop from per-left to per-right record; calls 63/65 fixed the .npy/.csv name maps. All read as parameter/bug fixes -> notes, no creation record.",
+   "from": "B",
+   "problem": "No single answer on whether a pass that was added broken and then fixed in place, and had its top-k direction switched, counts as an earlier version with its own record.",
+   "where": "B5 [master 869] 'Both directions of a top k ... stay in the pass'; level 4 [level 4 9] (parameter changes are notes)"
+  },
+  {
+   "case": "block_match.py's heuristic_score and its >=0.55 decision cut (written call 15, penalty branch added call 37, reweighted call 55) produce scored_pairs.csv, not a pruned candidate set -> no blocking creation records; candidates.csv keeps every pair.",
+   "from": "B",
+   "problem": "The heuristic scorer sits in the blocking file but decides matches, so its version changes fall to the entity-matching list; the boundary is file-level only.",
+   "where": "B2 [master 866] (blocking ends with a candidate set; the pair function is entity matching)"
+  },
+  {
+   "case": "Calls 50-53, 59, 64 measured how many labeled positives the candidate set keeps (32 of 300 missing before M3, 0 after) and call 19/33 inspected score bands; these are blocking evaluation/inspection, and they led to adding M3.",
+   "from": "B",
+   "problem": "None; recording the reads that shaped blocking so they are not mistaken for steps.",
+   "where": "level 4 [level 4 9] rule 5 (no record: evaluation against a validation set, pair completeness)"
+  },
+  {
+   "case": "Call 15's rare-token block inside block() referenced an undefined idx_title and was deleted at call 16 before any run; the by_tracks helper was likewise never called.",
+   "from": "B",
+   "problem": "None.",
+   "where": "level 4 [level 4 9] (dead code gets no record)"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Candidates sharing at least 2 normalized track names, 1 if fewer than 4 tracks, including untitled tracks",
+    "family": "1.6",
+    "fate": {
+     "by": "M2",
+     "call": 36,
+     "kind": "replaced",
+     "what": "added untitled-track exclusion to track signatures",
+     "why": "tests"
+    },
+    "file": "work/block_match.py",
+    "function": [
+     "block"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Spurious untitled-track matches inspected at calls 33-34; exclusion added at calls 35-36. Other later blocking changes were key-form, filename or bug fixes with no family, source, test or feature change, so get no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     18,
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "block() track-signature pass as written at call 15 and run at calls 18 and 32, before untitled exclusion",
+    "written_call": 15,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  }
+ ],
+ "items": {},
+ "list_id": "cm",
+ "matching": [],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "3_blocking",
+ "run": "GGLMmub3",
+ "schema": "madilens-method-vote",
+ "sided": {},
+ "unit": "GGLMmub3/3_blocking",
+ "unresolved": []
+}

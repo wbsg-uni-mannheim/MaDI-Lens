@@ -1,0 +1,584 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/src/fuse.py:9-16 defines PRIO mapping 7 attribute keys to lists of 1-3 source names. Counted each (attribute, source) rank (2 in M3, 5 in M6, 9 in M8), analogous to a per-attribute source-rank table and R7's rule counting each entry in a multi-item row.",
+    "problem": "Counting rows of a per-attribute source-priority dictionary (where each attribute key maps to a list of ranked source names): unclear whether each attribute entry counts as 1 row or each (attribute, source) rank counts as 1 row.",
+    "where": "R7 [master 837] and Level 4 [level 4 7]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Selects the release-date candidate with the highest date precision (_date_prec: day > month > year).",
+    "family": "1.5",
+    "function": [
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "First level of c.sort (-t[3]); ties in date precision are passed to M2. _date_prec is computed in work/src/normalize.py:162.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:42",
+       "why": "branch on attribute name (choice of method, R1 / level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:43",
+       "why": "empty-value guard (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:44",
+       "why": "empty-list guard / trigger of fallback (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:46",
+       "why": "-t[3] is the value property named by family 1.5 (parameter, level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:48",
+       "why": "provenance collection only (level 4 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 42,
+      "to": 48
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Breaks date-precision ties for release-date using a written source priority order (musicbrainz > discogs).",
+    "family": "1.2",
+    "function": [
+     "main",
+     "order"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Second level of c.sort after M1. Cannot tie because work/src/cluster.py:29 prevents two records from one source in a cluster (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:46",
+       "why": "order.get(t[0], 2) applies the source rank table in r7_items.rows"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:45",
+       "n": 2,
+       "what": "source rank dict order: musicbrainz -> 0, discogs -> 1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 45,
+      "to": 47
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "2-entry source priority map for release-date (musicbrainz, discogs)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre",
+     "label"
+    ],
+    "does": "Filters candidates for label and genre to the single allowed source (discogs).",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Because cluster.py:29 allows at most one record per source per cluster, filtering to discogs leaves at most one value, so vote at lines 66-68 never resolves a conflict (level 4 section 5 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:52",
+       "why": "x[a] is an empty-value guard (level 4); s in PRIO[a] applies the source list in r7_items.rows"
+      },
+      {
+       "line": "work/src/fuse.py:53",
+       "why": "empty-list guard / trigger of fallback (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:66-68",
+       "why": "calls vote on at most one remaining candidate, so the source filter already decides (level 4 section 5 rule 1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:15",
+       "n": 2,
+       "what": "allowed source entries in PRIO for label (discogs) and genre (discogs)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 15,
+      "to": 15
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 52,
+      "to": 52
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source filter list for label and genre (discogs only)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Selects the duration value supported by the most cluster candidates within a +/- 5 second tolerance.",
+    "family": "1.13",
+    "function": [
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Branch of lines 56-65 for duration (tolerance <= 5 s); ties in support count are broken by M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:52",
+       "why": "x[a] is an empty-value guard; s in PRIO['duration'] includes all 3 sources and filters none"
+      },
+      {
+       "line": "work/src/fuse.py:53",
+       "why": "empty-list guard / trigger of fallback (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:56",
+       "why": "branch on attribute name (choice of method, R1 / level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:60",
+       "why": "if a == 'duration' is an attribute-name branch; abs(int(u) - int(v)) <= 5 is the tolerance parameter of family 1.13 (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:61-62",
+       "why": "support count sup[k] is the vote mechanism of family 1.13"
+      },
+      {
+       "line": "work/src/fuse.py:64",
+       "why": "provenance collection only (level 4 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 56,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Selects the release-country value supported by the most cluster candidates using exact equality.",
+    "family": "1.3",
+    "function": [
+     "main"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Branch of lines 56-65 for release-country (exact equality support sum, level 4 rule 5); ties are broken by M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:52",
+       "why": "x[a] is an empty-value guard; s in PRIO['release-country'] matches musicbrainz and discogs (lastfm has empty release-country)"
+      },
+      {
+       "line": "work/src/fuse.py:53",
+       "why": "empty-list guard / trigger of fallback (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:56",
+       "why": "branch on attribute name (choice of method, R1 / level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:60",
+       "why": "u == v is exact equality comparison of family 1.3 (parameter, R7)"
+      },
+      {
+       "line": "work/src/fuse.py:61-62",
+       "why": "support count sup[k] is the vote mechanism of family 1.3"
+      },
+      {
+       "line": "work/src/fuse.py:64",
+       "why": "provenance collection only (level 4 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 56,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration",
+     "release-country"
+    ],
+    "does": "Breaks support-count ties for duration and release-country by sorting candidates in written PRIO source order and taking the first.",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "main"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Tie-break for M4 and M5. Cannot tie because cluster.py:29 guarantees at most one record per source per cluster (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:59",
+       "why": "c.sort by pr.index applies the PRIO table in r7_items.rows"
+      },
+      {
+       "line": "work/src/fuse.py:62",
+       "why": "-k in max key selects the earliest sorted index (highest PRIO source) on ties"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:13-14",
+       "n": 5,
+       "what": "source priority ranks in PRIO: release-country (2 sources) and duration (3 sources)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 13,
+      "to": 14
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 58,
+      "to": 63
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority lists for release-country (2 sources) and duration (3 sources)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 66,
+      "to": 68
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Votes on normalized keys (sorted lowercase word tokens for name/artist; sorted lowercase track list for tracks) and picks representative spelling.",
+    "family": "1.3",
+    "function": [
+     "KEYF",
+     "tok",
+     "vote"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Ties in group vote size are broken by M8. Same vote function with per-attribute key in KEYF stays one record (level 4 section 5 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:17",
+       "why": "form of a key: generic lowercasing, \\w+ tokenization, sorting (parameter, R7 / level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:18",
+       "why": "attribute-name dispatch to key functions and track-list key form (parameter, R7 / level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:22",
+       "why": "attribute-name lookup in KEYF (parameter, R7)"
+      },
+      {
+       "line": "work/src/fuse.py:28",
+       "why": "-len(g) is the majority vote count of family 1.3"
+      },
+      {
+       "line": "work/src/fuse.py:30",
+       "why": "picks representative spelling within the winning group (stays in vote step, level 4 rule 1)"
+      },
+      {
+       "line": "work/src/fuse.py:52-53",
+       "why": "empty-value guard x[a] and empty-list guard; PRIO includes all 3 sources for these attributes"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 17,
+      "to": 31
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 66,
+      "to": 68
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Breaks vote ties between candidate groups for name, artist, and tracks by lowest PRIO source rank.",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "vote"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Second level of rank(g) after M7. Cannot tie across disjoint groups because cluster.py:29 allows at most one record per source per cluster (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:28",
+       "why": "min(pr.index(s)...) applies the PRIO table in r7_items.rows"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:10-12",
+       "n": 9,
+       "what": "source priority ranks in PRIO for name (3), artist (3), and tracks (3)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 10,
+      "to": 12
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 26,
+      "to": 29
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority lists for name, artist, and tracks (3 sources each)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSmub1/5_data_fusion"
+ },
+ "cache_key": "c4e0d07304e82fa12bc75608a1c16ea6ac56a43d95ef6273e31153735baf495a",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "9660b6bceadc036d212b65eea0741d116312da388a32087b8c3067b4e0345fe5",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "998ec8c5f4c6631fbf0329a2f374efbffa7dcc587c7bb77a9b904504bd67c19e",
+  "request": "9bbd869bdb87ff7d47b725355babd9e6856b20cb4219ae0ee725b978f252c168",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2412580db4695e4c02728b9327eba7e26d6ede03f6b88ac30fa41f4e6e65944d",
+  "view": "2a631365b3f5022cf4385f4853e4dd3cf16cf08904284776c7304d1f8e9e6a27"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

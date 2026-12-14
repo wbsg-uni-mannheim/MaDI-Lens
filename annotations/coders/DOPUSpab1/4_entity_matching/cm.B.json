@@ -1,0 +1,215 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "LightGBM trained on weak labels scores candidate pairs.",
+    "family": "2.1",
+    "fate": {
+     "by": "C2",
+     "call": 24,
+     "kind": "replaced",
+     "what": "Replaced self-supervised model with a hand-written log-odds rule.",
+     "why": "family"
+    },
+    "file": "work/src/matching.py",
+    "function": [],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "No judged labels; weak labels are rule-made. OOF evaluation is not a method record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     20
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 20: work/src/matching.py (LightGBM self-supervised matcher over pair features)",
+    "written_call": 20,
+    "written_content": {
+     "features": 36,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "LightGBM over 36 pair features; weak-label rules make targets, not final decisions."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "last_page",
+     "publication_year",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Hand-written log-odds rule scores candidate pairs and thresholds them.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 31,
+     "kind": "replaced",
+     "what": "Added venue-kind conflict penalty and prefix2 title branch; changed title blend.",
+     "why": "tests"
+    },
+    "file": "work/src/matching.py",
+    "function": [
+     "main",
+     "score_pairs"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Used features from call 19; no venue-kind or retraction features yet.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     24
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 24: work/src/matching.py (rule v1: additive log-odds score)",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 8,
+     "tests_naming_values": 0,
+     "what": "Title, author, volume/issue/page, year, and type terms; threshold 2.5."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Adds venue-kind conflict penalty and prefix2 title branches.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added prefix_kind 1/3 branches and changed prefix scoring.",
+     "why": "tests"
+    },
+    "file": "work/src/matching.py",
+    "function": [
+     "main",
+     "score_pairs"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 34 RETR/clip and call 36 average are parameter notes; rows count PROC plus RETR terms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     31,
+     34,
+     36
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "calls 31-36: work/src/matching.py score_pairs with work/src/features.py helpers",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 24,
+     "tests": 9,
+     "tests_naming_values": 0,
+     "what": "Title, author, volume/issue/page, year, type, and kind-conflict terms; PROC/RETR lists."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "I treated call 36's average title blend as a parameter note and gave no separate record.",
+    "problem": "Unclear whether changing a weighted term's combination (max to average) is a parameter note or a rewritten test.",
+    "where": "Level 4 creation process [level 4 9]"
+   },
+   {
+    "case": "I counted C1 features only, with tests=0.",
+    "problem": "Unclear whether weak-label rules inside a self-supervised matcher count as tests or only label-making targets.",
+    "where": "R7 [master 837], E4 [master 885]"
+   },
+   {
+    "case": "I counted them in C3 rows; call 39 JOUR terms are a note on M1.",
+    "problem": "Whether PROC/RETR terms in features.py belong to the pair-function record's hard-coded values.",
+    "where": "R7 [master 837], level 4 pattern terms [level 4 7]"
+   },
+   {
+    "case": "I kept C3 written_call 31 and listed call 34/36 as run calls/notes.",
+    "problem": "Unclear whether parameter changes should update written_call of a version.",
+    "where": "Level 4 creation process written_call [level 4 9]"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUSpab1/4_entity_matching"
+ },
+ "cache_key": "4dd0103ad7cb7dc21ad6f73a6cbe0112c4ce55c0989cd87d5c879aa1574bd4cb",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "687c51bd671c38ad99a6d655e087b4bd6950ef142a584265b10c04d98faed945",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "9892ac8a5b8b1eda25d670b96317bb380b783839e6876ce34708fc45b032f395",
+  "request": "cdfb0bcc242f34095fcca474652c3e13a86ecb4defdbe12ea788f88f66f6b975",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9db1b3b1562c6fb7ad28d12a0023c9d7c7ff991e7494b7198a752f02e025461c",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

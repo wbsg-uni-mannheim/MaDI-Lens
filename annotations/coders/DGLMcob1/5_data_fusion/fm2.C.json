@@ -1,0 +1,224 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Parts that only prepare or carry out the decision stay in its record: the key function, dropping empty values, the choice of the winner's spelling or of a representative of the winning group, also by a source order.",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:725-734",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 766,
+      "to": 766
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "name",
+     "revenue"
+    ],
+    "does": "Selects first non-empty value according to a written per-attribute source priority table.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PRIORITY",
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cannot tie because match() enforces at most one record per source per cluster (lines 656-659); hence no tie-break or 1.1 fallback step (D5). Output id (lines 716-721) and provenance (lines 742, 770-777) get no record (level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:705",
+       "why": "level 4: \"keypeople\": None in PRIORITY is not applied by this step (handled by M2)"
+      },
+      {
+       "line": "work/pipeline.py:740",
+       "why": "level 4: guard checking whether a member record and its value are non-empty is no test"
+      },
+      {
+       "line": "work/pipeline.py:744-745",
+       "why": "level 4: default return setting empty string when no source has a value is no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:698-704",
+       "n": 7,
+       "what": "per-attribute source priority orders in PRIORITY (7 attributes)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 697,
+      "to": 706
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 738,
+      "to": 746
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "7-row per-attribute source priority table (PRIORITY)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 766,
+      "to": 766
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Combines pipe-separated key people lists by case-insensitive union in a fixed source order.",
+    "family": "1.9",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Source order only selects representative spelling and output order within the union (level 4 rule 1); splitting on | and JSON serialization carry out the union/output format.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:722",
+       "why": "level 4: branch on attribute name (attr == \"keypeople\") is a choice of method, no test"
+      },
+      {
+       "line": "work/pipeline.py:725",
+       "why": "R7: list of source names (order = [\"fullcontact\", \"dbpedia\", \"forbes\"]) is not a typed term"
+      },
+      {
+       "line": "work/pipeline.py:728",
+       "why": "level 4: guard checking whether a member record and its value are non-empty is no test"
+      },
+      {
+       "line": "work/pipeline.py:730",
+       "why": "R7: separator \"|\" passed to split() is no term"
+      },
+      {
+       "line": "work/pipeline.py:731-732",
+       "why": "level 4: generic character operations (strip, lower) and set-union deduplication guard are no tests"
+      },
+      {
+       "line": "work/pipeline.py:735",
+       "why": "level 4: guard for empty list / default return and JSON output formatting are no tests"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 722,
+      "to": 737
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DGLMcob1/5_data_fusion"
+ },
+ "cache_key": "f6e2143692b79599e415c96b9d8e21f9a0740a54d2045315108faa708ff995ff",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "d05382435a0153bdcefcc79712a1108b422376bee1504d8b4205d99e5adcfc1a",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "87b1373f2ff1fd04a6702520c0b6f0b06d64fb10a34399656da5b422e0bf17f3",
+  "request": "7589fefdc15ca32bfc674efdcddc52aea8750c50d2f6b1fd5464e7175e3ad8f4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f4e66a2dee0fa372a1a58911e39882375a53f461f4a41ba087a0686eec2bbbba",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

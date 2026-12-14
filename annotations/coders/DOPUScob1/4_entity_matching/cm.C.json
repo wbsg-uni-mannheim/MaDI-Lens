@@ -1,0 +1,277 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Scores candidate pairs using a hand-weighted logistic sum of 11 similarity and attribute terms with threshold 0.5.",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 24,
+     "kind": "replaced",
+     "what": "Dropped tfidf, idf_min, idf_max, jw and added cov_small, cov_large, acro, ratio weighted terms.",
+     "why": "tests"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "paren_geo",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Calls norm_country from normalize.py inside paren_geo (norm_country's COUNTRY_EXTRA belongs to normalization). Two terms directly read GEO (extra_geo, pgeo) and six more read key().",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline/match.py:7-34,50-51 (call 22 version; helpers common.py:key, features.py:build)",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 91,
+     "tests": 11,
+     "tests_naming_values": 8,
+     "what": "50 LEGAL terms and 'the' in key(), 40 non-country geographic words in GEO; 11 weighted terms over name, country, founded, and city."
+    }
+   },
+   {
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Scores candidate pairs using a revised hand-weighted logistic sum with token coverage, acronym, ratio, embedding, and attribute terms at threshold 0.5.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 30,
+     "kind": "replaced",
+     "what": "Replaced hand-weighted scoring rule (1.3) with trained stage-1 logistic regression (3.2) over 23 features.",
+     "why": "family"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "paren_geo",
+     "score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 23 updated features.py (GENERIC, acronym, refined GEO) before call 24 rewrote score. Renamed to score_hand at call 30 and evaluated on labels in train_matcher.py at calls 30, 33, 37, 38.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     24,
+     25,
+     30,
+     33,
+     37,
+     38
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline/match.py:7-36,52-53 (call 24 version; helpers common.py:key, features.py:build)",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 134,
+     "tests": 11,
+     "tests_naming_values": 8,
+     "what": "51 name-key terms (LEGAL and 'the'), 36 non-country GEO terms, 43 GENERIC terms, 4 acronym stop words; 11 weighted terms."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Scores candidate pairs with a single-stage logistic regression classifier trained on agent-labelled pairs over 23 features and accepts at 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 38,
+     "kind": "replaced",
+     "what": "Added stage-2 logistic regression over stage-1 logit and 5 rank-context features (context/matcher_lr2.json).",
+     "why": "features"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "design",
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 30 ran CV over C values and fit C=1 in train_matcher.py; call 31 changed C=3 (parameter change) and ran match.py; call 33 retrained on 672 labels; call 36-37 reran after normalization updates. Eight features directly use GEO/GENERIC/acronym; six more call key().",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     30,
+     31,
+     33,
+     36,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline/match.py:22-46,85-86 (call 30 version; trained by work/pipeline/train_matcher.py)",
+    "written_call": 30,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 14,
+     "models_tested": [],
+     "rows": 134,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "51 name-key terms, 36 non-country GEO terms, 43 GENERIC terms, 4 acronym stop words; 23 features over name, country, founded, city, revenue, assets."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Evaluates a HistGradientBoostingClassifier via 5-fold cross-validation on the 23 design features and 672 agent-labelled pairs.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 34,
+     "kind": "dropped",
+     "what": "Achieved lower 5-fold CV AUC (0.905) than logistic regression (0.916), so not adopted.",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Evaluated thresholds 0.3, 0.4, 0.5, 0.6 in cross-validation.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     34
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "inline python -c at call 34 (HistGradientBoostingClassifier on work/pipeline/match.py:design)",
+    "written_call": 34,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 14,
+     "models_tested": [],
+     "rows": 134,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Same 134 typed terms and 23 features from match.design as C3, evaluated with HistGradientBoostingClassifier."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Evaluates a 500-tree RandomForestClassifier via 5-fold cross-validation on the 23 design features and 672 agent-labelled pairs.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 34,
+     "kind": "dropped",
+     "what": "Achieved lower 5-fold CV AUC (0.903) and F1 than logistic regression, so not adopted.",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Evaluated thresholds 0.3, 0.4, 0.5, 0.6 in cross-validation.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     34
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "inline python -c at call 34 (RandomForestClassifier on work/pipeline/match.py:design)",
+    "written_call": 34,
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 14,
+     "models_tested": [],
+     "rows": 134,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Same 134 typed terms and 23 features from match.design as C3, evaluated with RandomForestClassifier."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUScob1/4_entity_matching"
+ },
+ "cache_key": "faf0fa9f849b6de7dc0b26ab7eb09506cc45627063c3668d067d10b57b0eeadc",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "2d84a18f785020d23774ed6b598abe331c9a06f261107c65bddbf4a6de693065",
+  "files_block": "e1b71abc84ebbf21578522700cb1f5c72cfe0c613df7b3f061bf1f72a6f8c889",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "457b5f899b4cd28c6e225151ab55b0d6e800d32ecd978465ad88313c5ca067f2",
+  "request": "5b5a795c7da014d96c933bf938b33f5514c58822053fc4b59c1e74a435e13a21",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f663447f2b3bc9b547d76f8c1b88fd4d16d5045e210acc3b829ece8fe512d4d1",
+  "view": "77e9d3295b24854fcef1e2ccb0fcc3cc178154e76bfa8c8127c0ac12582d2526"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

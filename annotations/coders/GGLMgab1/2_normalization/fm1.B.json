@@ -1,0 +1,711 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "PLATFORM_MAP, ESRB_MAP and genre manual aliases contain many terms also present in given taxonomies or target schema; I counted the typed table rows applied by the step.",
+    "problem": "The text does not fully decide whether alias-table rows that duplicate taxonomy mappings are counted as hard-coded rows or as task-copy parameters.",
+    "where": "R7 given-by-task rows, master lines 837; level 4 section 2 rule 1"
+   },
+   {
+    "case": "I split norm_platform cleanup and norm_genres disallowed-list handling into separate records M5 and M8, while treating norm_esrb raw fallback as mapping default.",
+    "problem": "It is unclear where a mapping default ends and a fallback step begins when unmapped values are cleaned or kept.",
+    "where": "level 4 section 2 rule 1 fallback and N3 mapping default"
+   },
+   {
+    "case": "I kept metacritic genre-string splitting inside the genre mapping record M7 as preparation.",
+    "problem": "The phase file does not explicitly say whether list splitting before genre mapping is its own 1.2 record.",
+    "where": "level 4 section 2 rule 1 parts that prepare a decision"
+   },
+   {
+    "case": "norm_str, ROMAN and STOP were treated as preparation for mapping/matching features, not separate normalization steps.",
+    "problem": "The rules do not explicitly say whether internal string helpers used only for lookup keys get normalization records.",
+    "where": "level 4 section 2 rule 5 no record"
+   },
+   {
+    "case": "PLATFORM_MAP has duplicate literal keys; I counted unique applied rows (171). Genre manual list duplicates were counted after setdefault behavior (223).",
+    "problem": "The counting of duplicate keys in a Python dict literal is not explicit.",
+    "where": "R7 table rows and duplicate keys"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 382,
+      "to": 382
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 393,
+      "to": 393
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 343,
+      "to": 343
+     }
+    ],
+    "attributes": [
+     "genres",
+     "name",
+     "series"
+    ],
+    "does": "Removes year and video-game qualifier parentheses from names, series, and unmapped genre strings.",
+    "family": "1.1",
+    "function": [
+     "clean_name"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Also called by genre fallback; helper terms count here only (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:42",
+       "why": "(19|20)\\d\\d is a digit pattern; numbers name no term (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:43-44",
+       "why": "Parentheses and wildcard symbols are not typed terms (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:43-44",
+       "n": 2,
+       "what": "Bracketed qualifier terms removed: video game, game."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 41,
+      "to": 46
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Two typed phrases removed; year pattern not counted."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 385,
+      "to": 385
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 389,
+      "to": 389
+     }
+    ],
+    "attributes": [
+     "developer",
+     "publisher"
+    ],
+    "does": "Removes parenthetical company, developer, publisher, or studio qualifiers from company names.",
+    "family": "1.1",
+    "function": [
+     "clean_company"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Applies to developer and publisher; same function on several attributes is one record (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:49",
+       "why": "Parentheses and optional s are symbols or absent parts, not counted terms (R7, level 4)."
+      },
+      {
+       "line": "work/pipeline.py:51",
+       "why": "Whitespace collapse is generic character operation (level 4)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:49-50",
+       "n": 7,
+       "what": "Pattern alternatives removed: company, video game developer, video game publisher, video game company, developer, publisher, studio."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 52
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Seven typed qualifier phrases in one removal pattern."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 390,
+      "to": 391
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "userscore"
+    ],
+    "does": "Writes critic scores as integers without .0 and user scores as one-decimal floats; empties unparseable user scores.",
+    "family": "1.2",
+    "function": [
+     "fmt_float",
+     "fmt_int"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Numeric writer for two attributes; plain casts feed it (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:57",
+       "why": "f == int(f) is form of numeric conversion, not a hard-coded test (R7, level 4)."
+      },
+      {
+       "line": "work/pipeline.py:67",
+       "why": "Emptying a value that does not parse belongs to the parsing step (N3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 54,
+      "to": 68
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 387,
+      "to": 387
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Maps raw platform aliases through a hard-coded table to canonical platform names.",
+    "family": "1.6",
+    "function": [
+     "PLATFORM_MAP",
+     "norm_platform"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Table maps onto taxonomy names; unmapped cleanup is a separate fallback record M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:88",
+       "why": "Duplicate key 'os x' collapses in the applied dict (R7)."
+      },
+      {
+       "line": "work/pipeline.py:112",
+       "why": "Duplicate key 'playstation vita' collapses in the applied dict (R7)."
+      },
+      {
+       "line": "work/pipeline.py:166",
+       "why": "Exact lookup condition is table application, not a separate test (R1)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:71-159",
+       "n": 171,
+       "what": "Alias-table rows applied by norm_platform; duplicate literal keys collapse in the dict."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 71,
+      "to": 167
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 171,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Large hard-coded platform alias table; mapped values are canonical names."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 387,
+      "to": 387
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "For platforms not in the alias table, strips trailing wiki qualifier parentheses and keeps the cleaned raw value.",
+    "family": "1.1",
+    "function": [
+     "norm_platform"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Fallback after alias table gets its own record (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:163",
+       "why": "Empty-value guard is not a test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:166",
+       "why": "Lookup failure is the fallback trigger, not a separate test (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:169",
+       "n": 9,
+       "what": "Trailing qualifier terms removed: operating system, OS, Apple, console, system, computer, device, service, company."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 168,
+      "to": 171
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Fallback cleanup pattern with nine typed qualifier terms."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 392,
+      "to": 392
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Maps ESRB aliases and case variants to rating codes; keeps unmapped raw values.",
+    "family": "1.6",
+    "function": [
+     "ESRB_MAP",
+     "norm_esrb"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Some keys overlap given ESRB terms, but the table is typed and applied by the step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:179",
+       "why": "Empty-value guard is not a test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:182",
+       "why": "Lowercase lookup is the same table tried again, not a new step (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:182",
+       "why": "Returning raw when unmapped is the mapping default (N3)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:174-176",
+       "n": 14,
+       "what": "Alias-table rows: k-a, ka, e, everyone, e10+, e10, t, teen, m, mature, ao, adults only, rp, rating pending."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 173,
+      "to": 182
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 14,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Hard-coded ESRB alias table applied with exact and lowercase lookups."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 388,
+      "to": 388
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Splits genre strings and maps parts to taxonomy genres using a built alias table and substring rules.",
+    "family": "1.6",
+    "function": [
+     "GENRE_ALIASES",
+     "build_genre_alias",
+     "norm_genres"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Unmapped genre cleanup and dropping generic terms is separate validation record M8.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:189-195",
+       "why": "Taxonomy-derived alias rows are computed from the given vocabulary and do not count (R7)."
+      },
+      {
+       "line": "work/pipeline.py:196-209",
+       "why": "Top-level genre terms are copied from the given taxonomy (R7)."
+      },
+      {
+       "line": "work/pipeline.py:327",
+       "why": "Split separator is a symbol and part of list parsing form (R7)."
+      },
+      {
+       "line": "work/pipeline.py:336",
+       "why": "Exact key equality is table application, not a separate test (R1)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:211-315",
+       "n": 223,
+       "what": "Manual genre alias rows applied by norm_genres; duplicate keys are not counted after setdefault."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:337",
+       "names_values": false,
+       "what": "Substring alias match branch for patterns longer than four characters."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 185,
+      "to": 341
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 223,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Manual alias table plus one substring branch; taxonomy-derived rows are not counted."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 388,
+      "to": 388
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "For unmapped genre parts, cleans the value and drops a typed list of non-genre descriptors; otherwise keeps the cleaned raw value.",
+    "family": "1.9",
+    "function": [
+     "norm_genres"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Fallback after genre mapping; emptying by allowed/disallowed list is 1.9 (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:343",
+       "why": "clean_name helper is counted in its own record M1 (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:343",
+       "why": "Empty-value guard is not a test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:353",
+       "why": "Duplicate removal in the genre list is list handling, not a validation test (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:345-352",
+       "n": 30,
+       "what": "Disallowed genre descriptor terms: general, misc, miscellaneous, modern, alternative, linear, abstract, fantasy, science fiction, sci fi, horror theme, military, historical, contemporary, anime, retro, adult, comedy, crime, hentai, video game, game, arcade, downloadable, dlc, 2d, 3d, arcade game, arcade video game, video arcade."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:345",
+       "names_values": true,
+       "what": "Emptying branch when the cleaned genre is on the disallowed list."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 342,
+      "to": 355
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 30,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Typed disallowed-term list and one emptying test."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 377,
+      "to": 379
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 450,
+      "to": 450
+     }
+    ],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Extracts the leading year from source dates and writes releaseYear as YYYY-01-01.",
+    "family": "1.2",
+    "function": [
+     "load_sources",
+     "write_normalization"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Date reduction and completion are type parsing/conversion (1.2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:378",
+       "why": "(19|20)\\d\\d is a digit pattern; numbers name no term (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:450",
+       "why": "01-01 is a date filler, not a counted number (R7)."
+      },
+      {
+       "line": "work/pipeline.py:379",
+       "why": "Emptying when no year matches belongs to the parsing step (N3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 377,
+      "to": 379
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 450,
+      "to": 450
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMgab1/2_normalization"
+ },
+ "cache_key": "1c12c77ea63ff45a3038a43ad9fa4d0ea47916fb4a2931d0e90955bb023c5190",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "c93f4bf87092249eddef8ea6bd03dbc37e17263626fb880183a2dffabc6b0df2",
+  "request": "01a719f7e6ba7b52a95ecd4d0c50c35964e8526083500a2e7cfed8c48080e880",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

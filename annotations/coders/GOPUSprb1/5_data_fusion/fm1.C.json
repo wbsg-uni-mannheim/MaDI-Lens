@@ -1,0 +1,448 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 57,
+      "to": 57
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 62,
+      "to": 62
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "pricecurrency",
+     "product_type",
+     "storage_connection_type",
+     "title",
+     "url"
+    ],
+    "does": "Majority vote over canonical keys (stripped lowercased, plus non-alphanumeric stripped for model/model_number), picking most frequent spelling in winning group.",
+    "family": "1.3",
+    "function": [
+     "key",
+     "vote_cat"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "For title and description (line 57), vote_cat decides only when at least 2 members agree; single-support results fall back to M5 (lines 58-59).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:13-14",
+       "why": "empty() guard dropping empty values before voting (level 4: guard is no test, section 5 rule 1)"
+      },
+      {
+       "line": "work/fusion.py:17",
+       "why": "attr in ('model', 'model_number') is a branch on attribute names / key form (level 4, R7: column names are no terms)"
+      },
+      {
+       "line": "work/fusion.py:17-18",
+       "why": "re.sub/strip/lower are character operations naming no token and form of a key (R7, level 4)"
+      },
+      {
+       "line": "work/fusion.py:25-27",
+       "why": "spell/rep picks representative spelling within winning group using load/row order (section 5 rule 1, D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 16,
+      "to": 28
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 57,
+      "to": 57
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 62,
+      "to": 62
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "pricecurrency",
+     "product_type",
+     "storage_connection_type",
+     "title",
+     "url"
+    ],
+    "does": "Tie-break for vote_cat selecting the group with the longest first string value, then earliest load/row order.",
+    "family": "1.5",
+    "function": [
+     "vote_cat"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "For title and description, this tie-break only applies when two or more groups tie with size >= 2; size-1 results fall back to M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:24",
+       "why": "len(str(g[0][0])) is the length property named by family 1.5, a parameter (level 4)"
+      },
+      {
+       "line": "work/fusion.py:24",
+       "why": "-min(x[2] for x in g) is load/row order after another tie-break (1.5), so no step (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 24,
+      "to": 24
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 55,
+      "to": 55
+     }
+    ],
+    "attributes": [
+     "height_mm",
+     "length_mm",
+     "price",
+     "read_speed_mb_s",
+     "storage_gb",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Select numeric candidate with largest support count within 2% relative tolerance.",
+    "family": "1.13",
+    "function": [
+     "vote_num"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Line 55 calls normalize.fmt(v) to format floats without .0 for output; by D6 and section 5 rule 5 this is normalization 1.2 (no record here).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:30",
+       "why": "tol=0.02 is the tolerance parameter of similarity vote (R7)"
+      },
+      {
+       "line": "work/fusion.py:54",
+       "why": "if attr in NUM: is a branch on attribute names / method choice (R1, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 30,
+      "to": 37
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 55,
+      "to": 55
+     }
+    ],
+    "attributes": [
+     "height_mm",
+     "length_mm",
+     "price",
+     "read_speed_mb_s",
+     "storage_gb",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Tie-break for vote_num choosing the candidate with smallest load/row order index.",
+    "family": "1.1",
+    "function": [
+     "vote_num"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Order o = i * 10000 + row_idx (lines 41-44, 48) comes from load list SRC in source-name order; docstrings/report call this source order (level 4 rule 5: 1.1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:8",
+       "why": "SRC = [f'dataset_{i}' for i in range(1, 5)] is source names in name order for loading (R7, section 5 rule 5)"
+      },
+      {
+       "line": "work/fusion.py:35",
+       "why": "if best is None is an initial-iteration guard (level 4: guard is no test)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 34,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "description",
+     "title"
+    ],
+    "does": "Fallback when vote_cat finds no agreement (len(src) == 1), taking the first non-empty value in load/row order.",
+    "family": "1.1",
+    "function": [],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Cascade stage after M1 when no two cluster members agree on title or description; vals[0] follows lines 41-44, 48 load/row order.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:8",
+       "why": "SRC list in source-name order sets load order only (R7, section 5 rule 5)"
+      },
+      {
+       "line": "work/fusion.py:58",
+       "why": "if len(src) == 1: is the trigger of a fallback after no agreement (level 4: fallback trigger is no test)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 58,
+      "to": 59
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "chipset_name",
+     "memory_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Empty fused type-restricted attributes when fused product_type does not match target schema applicability.",
+    "family": "1.10",
+    "function": [],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Reads fused product_type (line 64) to empty inapplicable fused attributes; line 49 sets _id and id (no record, section 5 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:9-11",
+       "why": "TYPE_ATTRS copies x-pydi-consistency.appliesToProductTypes from target_schema.json as it stands (R7: parameter)"
+      },
+      {
+       "line": "work/fusion.py:66",
+       "why": "Condition only applies target schema field_applicability rule and guards non-empty values (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 9,
+      "to": 11
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 64,
+      "to": 68
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSprb1/5_data_fusion"
+ },
+ "cache_key": "503bc77b71bd845a91fee7bd10f776df24a81764fd60f169370ac048e346e2bb",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "c6796e13d7a4dc022f0a9036ba9f60e86f26922e71c7b7d25496310a3d01c20a",
+  "request": "52b26f10e4e6c01854817dd3e4204ec1ae81661e089c9d831d1b97685f3f1b10",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "59ff69776b98422716e83887f305d421981e9efb705f8d05ace457902259993d",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

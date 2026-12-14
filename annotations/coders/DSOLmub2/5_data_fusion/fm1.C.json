@@ -1,0 +1,574 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 624
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Selects the non-empty candidate from the highest-ranked source per attribute using a written source-priority table.",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "No tie-break step because refine() builds at most one record per source via bipartite assignment and each source has a distinct rank (D5). Output id (line 582), provenance (583, 600, 605), and membership (602-603) get no record (rule 6); cross-record artist expansion (208-239) is normalization before clustering (D6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:587",
+       "why": "emptiness filter dropping blank values (level 4 section 5 rule 1)"
+      },
+      {
+       "line": "work/pipeline.py:588",
+       "why": "emptiness guard when no candidate is available (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:592",
+       "why": "applies the priorities table rather than adding a test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:570-571,573,575-577",
+       "n": 6,
+       "what": "6 source-priority rows in priorities (name, artist, release-country, tracks, label, genre)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 569,
+      "to": 578
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 587,
+      "to": 592
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "6 source-priority rows in priorities for name, artist, release-country, tracks, label, and genre"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 624
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefers specific release dates that do not end with the padded '-01-01' filler over padded dates.",
+    "family": "1.5",
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Overwrites the initial priority pick from line 592 whenever at least one candidate does not end in '-01-01'; R7 explicitly counts '01-01' as a typed term.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:593",
+       "why": "branch on attribute name is a choice of method (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:595",
+       "why": "emptiness guard / fallback trigger checking if specific is non-empty (level 4 R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:594",
+       "n": 1,
+       "what": "'-01-01' date-filler suffix"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:594",
+       "names_values": true,
+       "what": "test whether release-date does not end with '-01-01'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 593,
+      "to": 596
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 value-naming test checking for the '-01-01' padded date suffix"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 624
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Breaks ties among specific release dates, or selects among padded dates when none are specific, by source priority.",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cannot tie because clusters have at most one record per source and ranks in priorities['release-date'] are distinct (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:592",
+       "why": "applies the priorities table rather than adding a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:596",
+       "why": "applies the priorities table rather than adding a test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:572",
+       "n": 1,
+       "what": "priorities['release-date'] source order"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 572,
+      "to": 572
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 591,
+      "to": 596
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "1 source-priority row in priorities for release-date"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 598,
+      "to": 598
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 624
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Selects the duration value supported by the most cluster members within 5 seconds when at least two agree.",
+    "family": "1.13",
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Ties in support counts are broken by M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:552",
+       "why": "5-second tolerance is the similarity-vote parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:597",
+       "why": "branch on attribute name is a choice of method (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:553",
+       "names_values": false,
+       "what": "require at least 2 members agreeing within tolerance"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 552,
+      "to": 554
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 quorum test requiring at least 2 agreeing duration values"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 598,
+      "to": 598
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 624
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Breaks ties among equally supported duration values in M4 using the written duration source priority.",
+    "family": "1.2",
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Tie-break level inside max() on line 554; cannot tie further because each cluster holds at most one record per source (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:554",
+       "why": "sort-key level applying the priorities table rather than adding a test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:574",
+       "n": 1,
+       "what": "priorities['duration'] source order"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 574,
+      "to": 574
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 554,
+      "to": 554
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "1 source-priority row in priorities for duration"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 598,
+      "to": 598
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 624
+     }
+    ],
+    "attributes": [
+     "duration",
+     "tracks"
+    ],
+    "does": "Selects Discogs duration over a much shorter MusicBrainz total when track counts and average track durations indicate an incomplete-disc MusicBrainz total.",
+    "family": "1.6",
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Runs only when M4 finds fewer than 2 agreeing durations; checks candidate durations against the cluster's tracklist counts to detect defective single-disc totals (D6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:556",
+       "why": "discogs and musicbrainz are source names (R7)"
+      },
+      {
+       "line": "work/pipeline.py:560",
+       "why": "numeric thresholds 0.8 and 0.67 compared with quantities (R7)"
+      },
+      {
+       "line": "work/pipeline.py:562",
+       "why": "numeric thresholds 100, 650, 180, 18, 0.40, 0.61 compared with quantities (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:556",
+       "names_values": false,
+       "what": "both discogs and musicbrainz have non-empty duration"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:560",
+       "names_values": false,
+       "what": "comparable tracklist counts and musicbrainz duration under 0.67 of discogs"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:562",
+       "names_values": false,
+       "what": "plausible average track duration for discogs and short/multi-disc indicator for musicbrainz"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 555,
+      "to": 563
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "3 branch conditions checking discogs/musicbrainz presence, track-count/duration ratios, and average track-duration bounds"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 598,
+      "to": 598
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 624
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Falls back to source priority for duration when neither M4 agreement nor M6 plausibility check decides.",
+    "family": "1.2",
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Computed on line 551 and returned on line 564 when M4 and M6 do not override it; cannot tie because each cluster holds at most one record per source (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:551",
+       "why": "applies the priorities table rather than adding a test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:574",
+       "n": 1,
+       "what": "priorities['duration'] source order"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 574,
+      "to": 574
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 551,
+      "to": 551
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 564,
+      "to": 564
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "1 source-priority row in priorities for duration"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DSOLmub2/5_data_fusion"
+ },
+ "cache_key": "b6cfc33f15247faab28067b8062f77dcd9a0277e9450ae6e0bdcff48bbc71974",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "bb4ef5b85595060274640ac76de9063b9d5fb9d68f44b6d9acbc43df08b914e8",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "56ad4dafb25be847523153fe35bff73d1427126ed993af70ec47b90a5d16a3fd",
+  "request": "bd744fd0160f71be689d89448f85e2489b5c176edce55d47b866ce54f81a9799",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "5bb3b57edab4bc24291aa962e1ccbd4f4158e0a751f55e08c37597297a2960cd",
+  "view": "9b81713468e55d30d9e950cf00cd1823c2f667e4f4ba6ec2508c90379c417402"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:570-571,573,575-577' is not file:lines"
+ ]
+}

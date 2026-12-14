@@ -1,0 +1,187 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Hand-weighted logistic score over tfidf, embedding, idf coverage, jw, name equality, country, year, city, geo and parenthetical-geo terms, threshold 0.5",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 24,
+     "kind": "replaced",
+     "what": "Rewrote weighted total: dropped tfidf/idf terms, added cov_small/cov_large, acro, ratio, emb-0.5",
+     "why": "tests"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "one_to_one",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Features v1 at call 19; v2 features at call 23 belong to next version. Threshold change at call 40 is parameter only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline/match.py score function; work/pipeline/features.py build",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 52,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "GEO word list; weighted terms for tfidf, emb, idf_min, idf_max, jw, name_eq, country, year, city, extra_geo, pgeo"
+    }
+   },
+   {
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Revised hand-weighted score using token-coverage, acronym and ratio terms",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 30,
+     "kind": "replaced",
+     "what": "Hand rule replaced by logistic regression fitted on labelled pairs (3.2); design features added including res and fin",
+     "why": "family"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "score",
+     "score_hand"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 25 added res_n/res_both/res_none and fin features, used by C3 design. Hand score retained as score_hand but not final.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     24,
+     25
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline/match.py score function; work/pipeline/features.py build, align, acronym, tok_weights",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 80,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "GEO and GENERIC word lists; weighted terms for cov_small, cov_large, name_eq, acro, emb, ratio, country, year, city, extra_geo, pgeo"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Single-stage logistic regression over 22 pair features, threshold 0.5 then 0.4",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 38,
+     "kind": "replaced",
+     "what": "Added stage-2 context features logit1, mutual, gap and forbes-fullcontact interactions",
+     "why": "features"
+    },
+    "file": "work/pipeline/match.py",
+    "function": [
+     "design",
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Retrained at calls 31, 33, 37 with C=3; threshold 0.5 to 0.4 at call 40 is parameter only, no record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline/match.py design and score; work/pipeline/train_matcher.py; work/cache/matcher_lr.json",
+    "written_call": 30,
+    "written_content": {
+     "features": 22,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 80,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "GEO and GENERIC lists for pgeo/extra_geo features; 22 design features emb, tfidf, name_eq, jw, ratio, cov, acro, prefix, extra_geo, country, year, city, res, fin, pgeo, has_fc, df"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Rows counts for C1-C3 are approximate; family, fate and feature counts are unaffected",
+    "problem": "Country-name terms in GEO are general-fact parameters, other GEO/GENERIC terms count, but phase file gives no exact split for this mixed list",
+    "where": "R7 GEO/GENERIC lists in features.py"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUScob1/4_entity_matching"
+ },
+ "cache_key": "7843e150bc7bb14bbc1c710d4675d10b183e89fc1ff6106908a5cd1b2c7cec1e",
+ "coder": "A",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a2a9a9676ed57392304e2467c35ff6c5cded405547193921b907c4860da983e4",
+  "files_block": "e1b71abc84ebbf21578522700cb1f5c72cfe0c613df7b3f061bf1f72a6f8c889",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "457b5f899b4cd28c6e225151ab55b0d6e800d32ecd978465ad88313c5ca067f2",
+  "request": "6750785d333b745c468240ae986aa4b51e1dc57bd1c9a94e5374ad273ba82686",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f663447f2b3bc9b547d76f8c1b88fd4d16d5045e210acc3b829ece8fe512d4d1",
+  "view": "77e9d3295b24854fcef1e2ccb0fcc3cc178154e76bfa8c8127c0ac12582d2526"
+ },
+ "list": "cm",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,223 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores cross-source candidate pairs and decides matches via two Boolean branches requiring year agreement, digits compatibility, and platform+JW>=0.90 or JW=1.0.",
+    "family": "1.2",
+    "fate": {
+     "by": "C3",
+     "call": 25,
+     "kind": "replaced",
+     "what": "dropped year-agreement requirement and exact-JW=1.0 fallback branch, leaving single platform+JW>=0.90+digits_ok condition",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "year_score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Initial matcher version (M1 v1). Weighted score is computed for scored_pairs.csv and merge ordering, while two Boolean branches decide matches.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:58-64, 71-113, 621-652",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "7 stop/generic words removed in norm_title; 3 weighted terms in score (title JW, year agreement, developer JW) and 2 Boolean accept branches"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily merges accepted cross-source pairs in descending score order under cluster size <= 3 and at most 1 record per source constraints.",
+    "family": "4.5",
+    "fate": {
+     "by": "M4",
+     "call": 26,
+     "kind": "replaced",
+     "what": "relaxed constraints to cluster size <= 4 and <= 2 records per source (after adding same-source dbpedia pre-merge M2 and M3)",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster_members",
+     "find"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Initial clustering version (M4 v1). Call 22 also counted intra-source dbpedia duplicate cluster sizes using raw fields and union-find before M2/M3 were added at call 26.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:657-697",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 merge tests: total cluster size <= 3 and at most 1 record per source"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores cross-source candidate pairs and decides matches via a single Boolean rule requiring same platform, title JW>=0.90, and compatible digits.",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 31,
+     "kind": "replaced",
+     "what": "replaced single JW>=0.90 rule with exact normalized title branch and two stricter fuzzy branches requiring year and/or developer corroboration",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "year_score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Second matcher version (M1 v2); removed ys > 0.0 requirement because dbpedia often carries original release years.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     29
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:58-64, 71-113, 621-651",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "7 stop/generic words removed in norm_title; 3 weighted terms in score and 1 Boolean accept condition (same platform, title JW>=0.90, compatible digits)"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores cross-source candidate pairs and decides matches via a platform/digit gate and three Boolean branches on exact title, JW, year, and developer.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 34,
+     "kind": "replaced",
+     "what": "tightened digits_ok to require both empty or matching digits and rewrote fuzzy branches to require sorted token equality or token-count difference <= 1",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "year_score"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Third matcher version (M1 v3). Call 33 also edited norm_title (Roman numerals and philosopher's->sorcerers) without running before call 34 produced final M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:58-64, 71-113, 621-658",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "7 stop/generic words removed in norm_title; 3 weighted terms in score and 3 accept branches under platform+digits gate"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMgab1/4_entity_matching"
+ },
+ "cache_key": "c6960d9ab9763671cafc0b6c2688d38f7917c3ac539a814a9012bbcf70d76db9",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "87d0948d6108d40aaa7edfb33532309dd8ba3c193cbb7b57b32f82c0e2606f92",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "6056b64b6c55cfe64cdd5961139a0951606cee288b01d81f3486ca5f1a22d778",
+  "request": "78f1ccc3ebab541d5b97dab31b4901567ae80c8359315d03819dc73cec2fea87",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6b27b25c9ab626d6309f7dd2ef10faf1745c490a4b0002ff0068458920d25b59",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

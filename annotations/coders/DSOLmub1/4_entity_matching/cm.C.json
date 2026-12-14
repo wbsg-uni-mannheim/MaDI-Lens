@@ -1,0 +1,241 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using weighted title, artist, and track similarities with duration, date, and country adjustments, accepting at threshold 0.85.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 39,
+     "kind": "replaced",
+     "what": "Added track_key/soft_track_similarity, multi-artist component matching, linear track adjustment, title number-mismatch penalty, and unsaturated score rescaling.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_key",
+     "artist_similarity",
+     "clean",
+     "features",
+     "key",
+     "prepare",
+     "score_pair"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 18 failed on import ftfy before reaching entity matching; call 21 only added sys.path.insert without changing EM code, so call 15 is written_call and call 22 is run_calls. Calls 35, 37, 38, and 39 built C3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:43-53, 121-153, 197-247, 327-332 (version written at call 15; sys.path added at call 21 before first successful run at call 22)",
+    "written_call": 15,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 18,
+     "tests_naming_values": 0,
+     "what": "13 stop/generic terms in artist_key (7) and prepare (6); 18 weighted terms, vetoes, and adjustment branches in score_pair; threshold 0.85."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Performs single-phase greedy union-find clustering in descending pair-score order, enforcing at most one record per source.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 40,
+     "kind": "replaced",
+     "what": "Split clustering into two phases (Discogs-MusicBrainz first, then Last.fm ranked by combined cluster score) and accepted all threshold-positive internal edges.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Version written at call 15 did not execute at call 18 due to import error and first ran at call 22; replaced directly by final step M2 at call 40.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     22
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:250-267 (version written at call 15)",
+    "written_call": 15,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 merge constraint enforcing disjoint source sets per cluster."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs adding soft track alignment, multi-artist component comparison, title volume-number conflict penalty, and unsaturated score ranking.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 53,
+     "kind": "replaced",
+     "what": "Added track version-tag penalty, spaceless artist ratio, title edition-word mismatch penalty, core-source date/country penalties, and low-title/track penalty.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_key",
+     "artist_similarity",
+     "clean",
+     "features",
+     "key",
+     "prepare",
+     "score_pair",
+     "soft_track_similarity",
+     "track_key"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Roman numerals (ii..ix) in score_pair's title-number regex are general facts (R7) and not counted as typed terms. Built by edits at calls 35, 37, 38, and 39.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "artist_key/clean/key, track_key (call 35), prepare (call 37), artist_similarity, features, soft_track_similarity (call 38), score_pair (calls 38-39), main scoring loop",
+    "written_call": 39,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 26,
+     "tests": 20,
+     "tests_naming_values": 0,
+     "what": "26 terms (13 from C1 + 9 regex terms in track_key + 4 in soft_track_similarity); 20 weighted terms/branches including soft-track gate and title-number conflict."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs adding track version-marker checks, explicit title edition-descriptor penalties, and stricter date/country conflict penalties for catalogued sources.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 63,
+     "kind": "replaced",
+     "what": "Rewrote the token-set title containment branch to also trigger when artist similarity >= 0.9 and track similarity >= 0.55.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_key",
+     "artist_similarity",
+     "clean",
+     "features",
+     "key",
+     "prepare",
+     "score_pair",
+     "soft_track_similarity",
+     "track_key"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Built by edits at calls 51, 52, and 53. Source-name checks ('lastfm') are not typed terms under R7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     57
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "artist_similarity (call 52), soft_track_similarity (call 51), score_pair (call 53), plus unchanged helpers and main scoring loop",
+    "written_call": 53,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 41,
+     "tests": 25,
+     "tests_naming_values": 1,
+     "what": "41 terms (26 from C3 + 6 track version words + 9 title edition words); 25 weighted terms/branches (1 naming edition_words values)."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DSOLmub1/4_entity_matching"
+ },
+ "cache_key": "378c49dbe85892b0a266f073fdaeb99faea01f7fb0b23ed18abd74f57fe25071",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "c9a69a1a2a2b2fe61565396efe80fb90682c63abf43743fe4a60f44cbe1d0b26",
+  "files_block": "1dca423e40e081a6b31da39e33200bcce10023df5efd111fd8dca38b9a01ff17",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "9b98f9a0050cc5347179c2cc391ddb71ad92d5afaca54cf81d681eba80b22dd2",
+  "request": "d717733e9276213a183d4c940a016c81e2944efc64f2cf679f1384589bf84b56",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a8156fb064a48fcfbb5e13d2e8986665923aa21eadf833b8448e6706374dbc6b",
+  "view": "699a77a8ff050003b66c2acf3aacd88a9036d8f7615eb10bf8653fd57f559844"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

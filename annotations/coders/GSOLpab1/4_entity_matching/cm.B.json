@@ -1,0 +1,249 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "Initial active pair scorer: weighted title/author total plus exact/fuzzy/truncated/missing rescue branches, threshold 0.8.",
+    "family": "1.3",
+    "fate": {
+     "by": "M2",
+     "call": 108,
+     "kind": "replaced",
+     "what": "Self-labeled CatBoost artifact made and used; rescue branches had been added at call 107.",
+     "why": "family"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "baseline",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Baseline code itself unchanged in final M1; this record covers the version that ran as the whole matcher before matcher.cbm existed.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     40,
+     85
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/resolve.py:14-28', 'work/resolve.py:57']",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 7,
+     "tests_naming_values": 0,
+     "what": "Two weighted title/author terms and five rescue branches on title, author, year, page features."
+    }
+   },
+   {
+    "attributes": [
+     "source"
+    ],
+    "does": "Initial constrained union-find: accepted pairs sorted by score, merge only disjoint source masks.",
+    "family": "4.5",
+    "fate": {
+     "by": "M4",
+     "call": 114,
+     "kind": "replaced",
+     "what": "Added publication-coordinate ranking bonuses and penalties to edge order.",
+     "why": "tests"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "produce"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Same clustering step before final lines 128-131.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     40,
+     85
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/resolve.py:122-127', 'work/resolve.py:132-137']",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Source-disjoint merge test."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "embedding",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Trained CatBoost matcher from rule-made bibliographic anchor labels and saved model/config.",
+    "family": "2.1",
+    "fate": {
+     "by": "",
+     "call": 108,
+     "kind": "dropped",
+     "what": "One-off training run; rebuild reads saved matcher.cbm rather than rerunning this script.",
+     "why": ""
+    },
+    "file": "work/train_self.py",
+    "function": [
+     "main"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Teacher-label training script train_matcher.py was written but never ran, so no record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/train_self.py:17-47']",
+    "written_call": 105,
+    "written_content": {
+     "features": 50,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "CatBoost over 50 computed pair features; anchor rules only made training labels."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "First rescue/veto version beside trained model: accept year/short-title rescue, veto sparse and publication conflicts.",
+    "family": "1.2",
+    "fate": {
+     "by": "M3",
+     "call": 112,
+     "kind": "replaced",
+     "what": "Added misleading_short_title and broadened sparse_exact/publication_conflict conditions.",
+     "why": "tests"
+    },
+    "file": "work/resolve.py",
+    "function": [
+     "score"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Ran once in call 108 score inspection; final M3 includes later branch edits.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/resolve.py:39-56']",
+    "written_call": 107,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Accept rescue branch, sparse veto branch, conflict/year/unrelated veto branch."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "train_self.py ran once and its model is read by final M2; recorded as dropped at call 108.",
+    "problem": "Unclear fate for a one-off training script that produced a final artifact but was not a later version of a final pipeline step.",
+    "where": "level 4, creation process, fate rules"
+   },
+   {
+    "case": "train_matcher.py was written at call 42 and waited for labels, but was killed before running; no creation record given.",
+    "problem": "No explicit rule for an alternative script written and scheduled but never run.",
+    "where": "level 4, creation process, 'step that ran'"
+   },
+   {
+    "case": "Creation records follow the supplied final cut.",
+    "problem": "Final score combines trained model and baseline via np.maximum, which could be read as ensemble 2.4, but the supplied final steps cut it as M2 2.1 plus M1 baseline.",
+    "where": "R1 ensemble and final M2"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLpab1/4_entity_matching"
+ },
+ "cache_key": "9b8a969d77f5b457abd0fee2a1705a4d57d7aad93ef04f47f16883f95f41ebad",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "efa20958aeba750fab0e4a71fc6cbc65418a55c77968ff925f107f6616dbb1ce",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "0c37bc26e8675b2d31454a96e39d0e29d53e6899cb47a2f7090c6e648701be75",
+  "request": "1bfa85f691de716ad740c206d1cf40d93bb1c4117307633ecbc5819a15f14360",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "efa646dc535b384e38784007105b8ca8ac100d841e9c162233426c00587608c8",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

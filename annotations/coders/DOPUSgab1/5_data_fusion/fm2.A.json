@@ -1,0 +1,218 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A tie-break for a written source order that cannot tie (e.g. a further level of the key, the first maximum that a loop or a call keeps, the order that a stable sort or an inner loop leaves) decides nothing: it is no step and counts with the order's step.",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:334-339",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides, and neither is a tie-break inside one library call (not plain Python with its standard library, pandas or numpy, R6) or an order, also a source order, that only picks the value written for the winning key or group.",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:311",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 366,
+      "to": 366
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "First source in PRI order with a non-empty value wins per attribute",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PRI",
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "dbpedia min/Counter and vals[0] are tie-breaks after PRI; cluster allows one record per source, so they cannot tie (D5). Output id and provenance excluded (level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:289-297",
+       "why": "source and attribute names are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:334-337",
+       "why": "dbpedia min/Counter after source order cannot tie, counts with M1 (D5)"
+      },
+      {
+       "line": "work/pipeline.py:332",
+       "why": "empty-value guard is no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:289-297",
+       "n": 9,
+       "what": "PRI per-attribute source order, 9 attributes"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 289,
+      "to": 297
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 341
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRI source order per attribute"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 366,
+      "to": 366
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union of member genre lists, deduplicated preserving member order",
+    "family": "1.9",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Genres branch of fuse; no source order, vote or cap decides. Provenance writing for genres is no record (level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:311",
+       "why": "source names and member load order are not typed terms and make no source-preference decision (R7, D5)"
+      },
+      {
+       "line": "work/pipeline.py:319-322",
+       "why": "empty guard and deduplication are part of union, no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 315,
+      "to": 327
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSgab1/5_data_fusion"
+ },
+ "cache_key": "479df6ac481295dc1222298472369c4585e7750436587a5fcf477835c8d31edd",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "420d5ca7992e3853dedcecff5393ad3a6f444daaa5e74b5454535ac1d49c8f9a",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "edf5758a01520e9effcb22028cb5017288da86952933c409f3c6d7e2ceff8bd4",
+  "request": "3b98ecb8ea0ee03a24f797c7fc507c536a73c3bf3934837b10bebff0bbab9b5e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

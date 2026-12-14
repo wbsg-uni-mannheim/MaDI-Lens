@@ -1,0 +1,296 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 550,
+      "to": 555
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "First non-empty value by written source priority discogs>musicbrainz>lastfm",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "pick_by_record"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Dead pick() at 505-512 is not called and gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:521",
+       "why": "record-id sort after PRIO decides nothing: clusters hold at most one record per source, so source order cannot tie (D5)"
+      },
+      {
+       "line": "work/pipeline.py:525",
+       "why": "empty-value guard is no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:497",
+       "why": "source names as table keys are no typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:497-497",
+       "n": 3,
+       "what": "PRIO source ranks discogs 0, musicbrainz 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 497,
+      "to": 497
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 519,
+      "to": 527
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO table with 3 source ranks"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 556,
+      "to": 556
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Member track list with most non-empty tracks wins",
+    "family": "1.5",
+    "function": [
+     "tracks_pick"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Primary level of tracks chain; source order is its tie-break M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:534",
+       "why": "length is the property the family names, a parameter not a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:534",
+       "why": "non-empty track check is an empty guard, no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 530,
+      "to": 536
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 556,
+      "to": 556
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Tie-break for equal track counts by written source priority",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "tracks_pick"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Tie-break step of M2 chain (D5); first maximum in PRIO order wins ties.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:532",
+       "why": "record-id sort after PRIO decides nothing where source order cannot tie (D5)"
+      },
+      {
+       "line": "work/pipeline.py:497",
+       "why": "source names as table keys are no typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:497-497",
+       "n": 3,
+       "what": "PRIO source ranks discogs 0, musicbrainz 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 497,
+      "to": 497
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 532,
+      "to": 534
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO table with 3 source ranks"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Mean of available member durations, rounded to integer",
+    "family": "1.8",
+    "function": [],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:558",
+       "why": "empty-list guard is no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:558",
+       "why": "rounding and integer conversion are porting, no hard-coded values (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 557,
+      "to": 558
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DGLMmub3/5_data_fusion"
+ },
+ "cache_key": "e1f757eee62dd549e7b31b77306e7bc32648916be68ba4659c872b1800456da2",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "5d5dffd50cb3cfa0c2987ee314c1e39683524d281bf96b972bb8d3a18a976ad0",
+  "request": "2a3bd9ffae0c504a51206b4493b16d26d8c22d668d6151a765ba0420f664d323",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "06edd0c0fcd3445cd8aaa8898cd3cd30e780f104a5d8b047b3c40e9871bf0224",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,494 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides",
+      "kind": "sort_level",
+      "lines": "work/fuse.py:54-54",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "source_order",
+      "lines": "work/fuse.py:73-73",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A tie-break for a written source order that cannot tie decides nothing: it is no step and counts with the order's step",
+      "kind": "sort_level",
+      "lines": "work/fuse.py:73-73",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/fuse.py:81-81",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A cascade gives one record per stage, and stages of the same family one record",
+      "kind": "cascade_stage",
+      "lines": "work/fuse.py:84-85",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A tie-break for a written source order that cannot tie decides nothing: it is no step and counts with the order's step",
+      "kind": "sort_level",
+      "lines": "work/fuse.py:81-85",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/fuse.py",
+      "from": 108,
+      "to": 108
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Pick first non-empty value by written source priority discogs>musicbrainz>lastfm",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse_cluster",
+     "pick"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "cluster() work/fuse.py:26-49 is entity-matching group 4, provenance and _id are no record (level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:61",
+       "why": "empty-value guard is no test; attribute names are target-schema parameters"
+      },
+      {
+       "line": "work/fuse.py:64-65",
+       "why": "provenance key comparison only carries out the pick, no separate test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:11-11",
+       "n": 3,
+       "what": "PRIO source ranks discogs 0, musicbrainz 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 11,
+      "to": 12
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 52,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO table with 3 source ranks; no tests or features"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fuse.py",
+      "from": 108,
+      "to": 108
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Rank dates by precision, preferring full non-Jan-01 date over full then year-only",
+    "family": "1.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First level of release-date cascade; source order is next stage M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:72-73",
+       "why": "10 is a number a quantity is compared with, a parameter"
+      },
+      {
+       "line": "work/fuse.py:73",
+       "why": "source-priority level counted in M3, not here"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:72-72",
+       "n": 1,
+       "what": "Jan-01 placeholder suffix '-01-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "date_prec",
+        "release-date"
+       ],
+       "line": "work/fuse.py:72",
+       "names_values": true,
+       "what": "full precision and not Jan-01 placeholder"
+      },
+      {
+       "attributes": [
+        "date_prec"
+       ],
+       "line": "work/fuse.py:73",
+       "names_values": false,
+       "what": "full precision date_prec==10"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 66,
+      "to": 76
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "Jan-01 suffix term; precision tests on release-date/date_prec"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fuse.py",
+      "from": 108,
+      "to": 108
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Break release-date precision ties by written source priority PRIO",
+    "family": "1.2",
+    "from": [
+     "M2",
+     "M3"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Tie-break stage after M2; one-per-source test at work/fuse.py:45-47 makes PRIO tie-free.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:73",
+       "why": "record-id final sort level is no step: source order cannot tie as cluster() keeps one record per source, counts with this step"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:11-11",
+       "n": 3,
+       "what": "PRIO source ranks discogs 0, musicbrainz 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 70,
+      "to": 76
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO table with 3 source ranks; no tests or features"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fuse.py",
+      "from": 108,
+      "to": 108
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Prefer duration supported within 5s by at least two members",
+    "family": "1.13",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Similarity vote stage of duration cascade; priority stage is M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:82",
+       "why": "5 and 2 are numbers quantities are compared with, parameters"
+      },
+      {
+       "line": "work/fuse.py:78",
+       "why": "empty-value guard is no test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/fuse.py:82",
+       "names_values": false,
+       "what": "at least two durations within 5 seconds"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 77,
+      "to": 83
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Tolerance support test on duration; no typed terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fuse.py",
+      "from": 108,
+      "to": 108
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Order supported durations and fallback by written source priority DUR_PRIO",
+    "family": "1.2",
+    "from": [
+     "M4",
+     "M5"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Same family for tie-break among supported and fallback, one record per D5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:87",
+       "why": "provenance support listing only carries out the pick"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:12-12",
+       "n": 3,
+       "what": "DUR_PRIO source ranks discogs 0, musicbrainz 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 81,
+      "to": 85
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "DUR_PRIO table with 3 source ranks; no tests or features"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSmub2/5_data_fusion"
+ },
+ "cache_key": "abcdc6b7737eaed1d5a1bcd3e26f20096d9c01f7338a5121aadce67d941c31ea",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "6cfdb82db9d9e6bd5c8a559a7234de3e91051f35cc059d719f561806f5cccaf1",
+  "files_block": "3ebf0636876b5f60e4f6cc442606366e34b9e3b6b37d6ccf7459b8627e8d8bb8",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "2790a5fee87851b11357595f82d160ba83d79aea14bd25e48a76c506d0d0ad20",
+  "request": "19c71465598ddae83e47b7dca4b2ab713c8365197bcf86712200f95e7d427d6b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d95a0f850bf1302b02e3b7383410271ecf5b441a5337cca07b90c5248e063da8",
+  "view": "82ce734625fd617feb2b1a455f5e69189119832e0846d3d5fecb5993878f481d"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "GOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": [
+  "final_methods[2] (M3): r7_items lines 'work/fuse.py:11-11' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[4] (M5): r7_items lines 'work/fuse.py:12-12' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

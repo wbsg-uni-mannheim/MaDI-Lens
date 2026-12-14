@@ -1,0 +1,449 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {},
+  "dropped": 2,
+  "final": 0,
+  "items": 1,
+  "outcomes": {
+   "partly": 1
+  },
+  "presence": 2,
+  "unresolved": 1
+ },
+ "dispute": "3 differing items",
+ "document_problems": [
+  {
+   "case": "relabel.py written call 43, rewritten call 47, applied in train.py call 47 and final training call 51; coded here as tests change to M1 rather than a separate creation record.",
+   "from": "A",
+   "problem": "Boundary unclear whether relabel strong() is a separate 1.2 veto-beside-model step or part of M1 training; it overrides teacher labels for training, not model scores at inference, and is absent from final M1 where.",
+   "where": "level 4 section 4 rule 1, E3, relabel.py"
+  },
+  {
+   "case": "C1/C2 name features.py (calls 21/42) as file, with train.py and match.py runs listed in where/run_calls.",
+   "from": "A",
+   "problem": "M1 spans features.py, train.py and match.py but record allows one file/written_call; no single answer for which file/call to name.",
+   "where": "level 4 creation process, written_call for multi-file step"
+  },
+  {
+   "case": "M2 (4.1) and M3 (4.5) in match.py written call 32 never changed except threshold at call 51, hence no creation records for them.",
+   "from": "A",
+   "problem": "Final model retrained on all labels at call 51 and threshold changed 0.5 to 0.3; both are parameter/training-data changes with no family, source, test or feature change, so no creation record is created for M1/M2/M3.",
+   "where": "level 4 creation process, final retrain"
+  },
+  {
+   "case": "Recorded the match.py version written at call 32.",
+   "from": "B",
+   "problem": "Unclear which file identifies a pair-function version when the decision ran in match.py but the later change was in features.py.",
+   "where": "Level 4 creation process [level 4 9]"
+  },
+  {
+   "case": "d_full_a/d_full_b name '-01-01'; counted only as features naming values.",
+   "from": "B",
+   "problem": "Unclear whether typed terms inside model features count as hard-coded rows or only via features_naming_values.",
+   "where": "R7 [master 837]"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "LightGBM over 32 pair features trained on teacher labels only, before label correction",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 47,
+     "kind": "replaced",
+     "what": "added relabel strong rule forcing training labels to 1",
+     "why": "tests"
+    },
+    "file": "work/scripts/features.py",
+    "function": [
+     "abbr_compat",
+     "akey",
+     "build",
+     "key",
+     "main",
+     "prep",
+     "tkey"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Relabel rule at call 43 first allowed pair 1 or 2, rewritten at call 47 to pair 1 only; treated as test change to M1 training, not a separate inference veto.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     42,
+     44,
+     45,
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scripts/features.py:15-75 (32-feature version with a_abbr); work/scripts/train.py as run at call 40 with new features.pkl",
+    "written_call": 42,
+    "written_content": {
+     "features": 32,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "record_id",
+     "release-country",
+     "release-date",
+     "source_pair",
+     "tracks"
+    ],
+    "does": "LightGBM pair decision on 31 features; threshold 0.5; no a_abbr feature.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 42,
+     "kind": "replaced",
+     "what": "added a_abbr artist-initial compatibility feature.",
+     "why": "features"
+    },
+    "file": "work/scripts/match.py",
+    "function": [
+     "predict; threshold"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Version ran via match.py call 32; threshold 0.5 later parameter change only; feature addition at call 42 ended it.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['14-16']",
+    "written_call": 32,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 pair features; threshold parameter; no hard-coded rows or tests."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "artist",
+       "duration",
+       "name",
+       "release-country",
+       "release-date",
+       "tracks"
+      ],
+      "B": null,
+      "C": [
+       "artist",
+       "duration",
+       "name",
+       "release-country",
+       "release-date",
+       "tracks"
+      ],
+      "decided_by": "A+C"
+     },
+     "family": {
+      "A": "3.2",
+      "B": null,
+      "C": "3.2",
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       42
+      ],
+      "B": null,
+      "C": [
+       "replaced",
+       42
+      ],
+      "decided_by": "A+C"
+     },
+     "features": {
+      "A": 31,
+      "B": null,
+      "C": 31,
+      "decided_by": "A+C"
+     },
+     "features_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 2,
+      "decided_by": null
+     },
+     "member_sources": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "models_tested": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "paradigm_class": {
+      "A": "P3",
+      "B": null,
+      "C": "P3",
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "features",
+      "B": null,
+      "C": "rows_and_features",
+      "decided_by": null
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 0,
+      "B": null,
+      "C": 2,
+      "decided_by": null
+     },
+     "source": {
+      "A": [
+       "coding_agent",
+       ""
+      ],
+      "B": null,
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "tests_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+C",
+     "fate": "A+C",
+     "features": "A+C",
+     "features_naming_values": null,
+     "member_sources": "A+C",
+     "models_tested": "A+C",
+     "paradigm_class": "A+C",
+     "r7_kind": null,
+     "residual_nearest": "A+C",
+     "rows": null,
+     "source": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": null,
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "artist",
+      "duration",
+      "name",
+      "release-country",
+      "release-date",
+      "tracks"
+     ],
+     "family": "3.2",
+     "fate": [
+      "replaced",
+      42
+     ],
+     "features": 31,
+     "features_naming_values": null,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P3",
+     "r7_kind": null,
+     "residual_nearest": null,
+     "rows": null,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "presence A+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "artist",
+      "duration",
+      "name",
+      "release-country",
+      "release-date",
+      "tracks"
+     ],
+     "does": "LightGBM over 31 pair features trained on teacher labels only, threshold decision",
+     "family": "3.2",
+     "fate": {
+      "by": "C2",
+      "call": 42,
+      "kind": "replaced"
+     },
+     "file": "work/scripts/features.py",
+     "function": [
+      "abbr_compat",
+      "akey",
+      "build",
+      "key",
+      "main",
+      "prep",
+      "tkey"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Threshold 0.5 at call 32 later changed to 0.3 at call 51 is a parameter change only, no record.",
+     "paradigm": 3,
+     "paradigm_class": "P3",
+     "residual": null,
+     "run_calls": [
+      21,
+      30,
+      32,
+      40
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/scripts/features.py:7-105 (31-feature version); work/scripts/train.py:1-37 as run at call 30; work/scripts/match.py:12-18 as run at call 32",
+     "written_call": 21,
+     "written_content": {
+      "features": 31,
+      "features_naming_values": null,
+      "models_tested": [],
+      "rows": null,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "unresolved",
+    "support": {
+     "A": "C1",
+     "B": null,
+     "C": "C1"
+    },
+    "unresolved_fields": [
+     "features_naming_values",
+     "r7_kind",
+     "rows"
+    ]
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "partly",
+ "phase": "4_entity_matching",
+ "run": "GOPUSmub3",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 11,
+  "neither": 3
+ },
+ "unit": "GOPUSmub3/4_entity_matching",
+ "unresolved": [
+  {
+   "fid": "CM1",
+   "fields": [
+    "features_naming_values",
+    "r7_kind",
+    "rows"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": {
+     "features_naming_values": 0,
+     "r7_kind": "features",
+     "rows": 0
+    },
+    "B": null,
+    "C": {
+     "features_naming_values": 2,
+     "r7_kind": "rows_and_features",
+     "rows": 2
+    }
+   }
+  }
+ ]
+}

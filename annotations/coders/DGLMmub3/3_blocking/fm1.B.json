@@ -1,0 +1,576 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Counted 11 word stop tokens and excluded the two symbols.",
+    "problem": "STOP contains symbols '&' and '-' but also says removed words stay terms and symbols/separators are no terms.",
+    "where": "R7 [master 837], work/pipeline.py:20-21"
+   },
+   {
+    "case": "Kept the cap inside each pass record per B4.",
+    "problem": "A written block cap is applied in one shared loop over all passes; the text does not say whether to repeat it in each pass record.",
+    "where": "B4 [master 868], level 4 section 3 rule 1, work/pipeline.py:348-358"
+   },
+   {
+    "case": "Treated them as key-form parameters, not counted.",
+    "problem": "Numeric length conditions in key functions could be read as tests or as key-form parameters.",
+    "where": "level 4 section 3 rule 1, work/pipeline.py:323,331,341,346"
+   },
+   {
+    "case": "Coded as 1.2 alternative composite keys.",
+    "problem": "Leave-one-out title signatures are many alternative keys but not shared individual tokens.",
+    "where": "families 1.2 and 1.4, work/pipeline.py:320-325,337"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks records with identical full sorted title-token signatures.",
+    "family": "1.2",
+    "function": [
+     "keyA",
+     "toks_title"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Shared candidate loop applies a written block cap and cross-source mask.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:351",
+       "why": "written block cap, not test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "cross-source mask, no record (level4 rule5)"
+      },
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols & and - in STOP excluded as symbols/separators"
+      },
+      {
+       "line": "work/pipeline.py:50",
+       "why": "token regex names no typed term"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "stopword tokens removed from title tokens"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 293,
+      "to": 294
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 310,
+      "to": 310
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 348,
+      "to": 358
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "title signature key with STOP list; no tests or features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Blocks on artist signature, all or first two tokens, plus first title token.",
+    "family": "1.2",
+    "function": [
+     "keyB",
+     "toks_artist",
+     "toks_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "STOP used by both title and artist helpers but counted once for the pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:351",
+       "why": "written block cap, not test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "cross-source mask, no record (level4 rule5)"
+      },
+      {
+       "line": "work/pipeline.py:312",
+       "why": "first title token is key form, parameter"
+      },
+      {
+       "line": "work/pipeline.py:313",
+       "why": "first two artist tokens are key form, parameter"
+      },
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols & and - in STOP excluded as symbols/separators"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "stopword tokens removed from artist and title tokens"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 293,
+      "to": 298
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 312,
+      "to": 314
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 348,
+      "to": 358
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "composite artist/title key with STOP list; no tests or features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration"
+    ],
+    "does": "Blocks on full artist token signature plus exact duration.",
+    "family": "1.2",
+    "function": [
+     "keyC",
+     "toks_artist"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Duration is used as an exact composite key part, not a similarity cut.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:351",
+       "why": "written block cap, not test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "cross-source mask, no record (level4 rule5)"
+      },
+      {
+       "line": "work/pipeline.py:317",
+       "why": "empty-duration guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols & and - in STOP excluded as symbols/separators"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "stopword tokens removed from artist tokens"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 298
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 316,
+      "to": 317
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 348,
+      "to": 358
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "artist-duration composite key with STOP list; no tests or features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks on full or leave-one-out sorted title-token signatures.",
+    "family": "1.2",
+    "function": [
+     "keyD",
+     "title_sigs",
+     "toks_title"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Leave-one-out signatures are alternative composite keys, coded as 1.2 rather than token sharing.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:351",
+       "why": "written block cap, not test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "cross-source mask, no record (level4 rule5)"
+      },
+      {
+       "line": "work/pipeline.py:323",
+       "why": "title length condition is key form, parameter"
+      },
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols & and - in STOP excluded as symbols/separators"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "stopword tokens removed from title tokens"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 293,
+      "to": 294
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 320,
+      "to": 325
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 337,
+      "to": 337
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 348,
+      "to": 358
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "alternative title signature keys with STOP list; no tests or features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Blocks on sorted token signatures of the first two track names.",
+    "family": "1.2",
+    "function": [
+     "keyE",
+     "norm_tokens",
+     "track_sigs"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Uses normalized track names; STOP is not applied to track tokenization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:351",
+       "why": "written block cap, not test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "cross-source mask, no record (level4 rule5)"
+      },
+      {
+       "line": "work/pipeline.py:341",
+       "why": "track-count and token-length conditions are key form, parameter"
+      },
+      {
+       "line": "work/pipeline.py:340",
+       "why": "empty-track guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:50",
+       "why": "token regex names no typed term"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 51
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 339,
+      "to": 341
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 344,
+      "to": 344
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 348,
+      "to": 358
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "first-two-track signature keys; no typed terms, tests, or features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Blocks on short full or leave-one-out artist token signatures.",
+    "family": "1.2",
+    "function": [
+     "artist_sigs",
+     "keyF",
+     "toks_artist"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Separate pass from M3: uses leave-one-out artist signatures filtered by length.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:351",
+       "why": "written block cap, not test (B4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "cross-source mask, no record (level4 rule5)"
+      },
+      {
+       "line": "work/pipeline.py:331",
+       "why": "artist length condition is key form, parameter"
+      },
+      {
+       "line": "work/pipeline.py:346",
+       "why": "signature length filter is key form, parameter"
+      },
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols & and - in STOP excluded as symbols/separators"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "stopword tokens removed from artist tokens"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 298
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 333
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 348,
+      "to": 358
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "short artist signature keys with STOP list; no tests or features."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DGLMmub3/3_blocking"
+ },
+ "cache_key": "68216963cf836a084260e25ccdd7c169f529e205b7cc6a86da10d9deea516e9a",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "c9a6c97bdbb53bd9e540887dc1472000d5d16fb48e62b7a2722a59f7738ba08b",
+  "request": "a724b5922346b5b84a28147bea6a3b7cfc552a89557a4f47206a4f871beb147f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "06edd0c0fcd3445cd8aaa8898cd3cd30e780f104a5d8b047b3c40e9871bf0224",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

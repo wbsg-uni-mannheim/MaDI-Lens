@@ -1,0 +1,383 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/fuse.py:6-9 defines PRI with 11 attribute entries each holding a 2- or 3-source priority list; counted 1 row per attribute entry (9 for M4, 8 for M3, 1 for M2).",
+    "problem": "Level 4 states that a table of trust numbers or ranks per source keeps its rows although its keys are source names, but does not state whether a per-attribute dictionary mapping each attribute to a ranked list of sources counts 1 row per attribute entry or 1 row per (attribute, source) pair.",
+    "where": "R7 [master 837] and level 4 [level 4 7]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "journal",
+     "referenced_works_count"
+    ],
+    "does": "Excludes fallback sources (dblp for journal; crossref for counts) when preferred sources are non-empty, falling back to them otherwise.",
+    "family": "1.2",
+    "function": [
+     "FALLBACK",
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "For referenced_works_count and cited_by_count, only one candidate remains after filtering (work/cluster.py allows at most one record per source), so M1 decides them completely. For journal, when crossref or open_alex is present, dblp is excluded and M3/M4 decide among the rest.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:28",
+       "why": "empty-value filter (level 4) and src in pri check where dblp is already empty for counts and all sources are in pri for others"
+      },
+      {
+       "line": "work/fuse.py:30",
+       "why": "list comprehension applying FALLBACK table (R7: table rows counted, applying the table is the method itself)"
+      },
+      {
+       "line": "work/fuse.py:31",
+       "why": "fallback trigger if main_c (level 4: trigger of a fallback is no test)"
+      },
+      {
+       "line": "work/fuse.py:32",
+       "why": "empty-candidate guard if not cand (level 4: guard is no test)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:11",
+       "n": 3,
+       "what": "FALLBACK dict mapping 3 attributes to their fallback sources"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 29,
+      "to": 31
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row FALLBACK source table (journal: dblp; referenced_works_count, cited_by_count: crossref)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Grouped vote on folded titles where prefixes of length >= 3 support longer titles; selects longest folded title in winning group.",
+    "family": "1.4",
+    "function": [
+     "KEY",
+     "fold",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Lines 36-38 join any folded title of length >= 3 that is a prefix of another member's folded title into the longest matching title's vote group (D1: 1.4). Ties between distinct vote groups are broken by M4 (1.2). Line 42 picks the winning group's representative using PRI['title'].",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:13-14",
+       "why": "key function fold using generic character normalization without typed tokens (level 4)"
+      },
+      {
+       "line": "work/fuse.py:17",
+       "why": "KEY dispatch table on attribute names (R7: column names outside schema matching, level 4: branch on attribute names)"
+      },
+      {
+       "line": "work/fuse.py:36",
+       "why": "branch on attribute name att=='title' (level 4: branch on attribute names is no test)"
+      },
+      {
+       "line": "work/fuse.py:41",
+       "why": "branch on attribute name and max(..., key=len) picking longest spelling in winning group (level 4: length is parameter, carrying out decision)"
+      },
+      {
+       "line": "work/fuse.py:42",
+       "why": "source order picking representative spelling inside winning group (D5, level 4 rule 1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:6",
+       "n": 1,
+       "what": "PRI row for title read at line 42 to pick representative of winning group"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/fuse.py:38",
+       "names_values": false,
+       "what": "strict-prefix join: len(k)>=3 and k2.startswith(k)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 12,
+      "to": 14
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 17,
+      "to": 17
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 33,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test (prefix-support join with min length 3) and 1 row of PRI (title source order for representative picking)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "type",
+     "volume"
+    ],
+    "does": "Majority vote over normalized comparison keys (folded venue, sorted folded author token sets, or stripped strings); selects representative by source priority.",
+    "family": "1.3",
+    "function": [
+     "KEY",
+     "akey",
+     "fold",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Ties between distinct vote groups are broken by M4 (1.2). Also runs trivially on the single remaining candidate for referenced_works_count/cited_by_count and for journal when falling back to dblp after M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:13-14",
+       "why": "key function fold using generic character normalization (level 4)"
+      },
+      {
+       "line": "work/fuse.py:15-16",
+       "why": "key function akey sorting folded author tokens with separator '|' (R7: symbols/separators not counted)"
+      },
+      {
+       "line": "work/fuse.py:17",
+       "why": "KEY dispatch table on attribute names (R7, level 4)"
+      },
+      {
+       "line": "work/fuse.py:33",
+       "why": "default key lambda v: v.strip() (generic whitespace strip, level 4)"
+      },
+      {
+       "line": "work/fuse.py:41",
+       "why": "branch on attribute name and equality check selecting representative in winning group (level 4 rule 1)"
+      },
+      {
+       "line": "work/fuse.py:42",
+       "why": "source order picking representative inside winning group (D5, level 4 rule 1)"
+      },
+      {
+       "line": "work/fuse.py:44",
+       "why": "if att=='authors': serializes JSON list to pipe-separated format (level 4 rule 6: porting into output format)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:6-9",
+       "n": 8,
+       "what": "PRI rows for the 8 attributes read at line 42 to pick representative of winning group"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 12,
+      "to": 17
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 33,
+      "to": 35
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 39,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "8 rows of PRI (source order for picking representative inside winning vote group)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Breaks vote ties between candidate groups using per-attribute written source priority table PRI.",
+    "family": "1.2",
+    "function": [
+     "PRI",
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Tie-break for M2 and M3. Cannot tie because work/cluster.py (lines 14-18) enforces at most one record per source in each cluster and PRI assigns distinct ranks per source (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:8-9",
+       "why": "PRI rows for referenced_works_count and cited_by_count never break ties because M1 leaves at most 1 candidate"
+      },
+      {
+       "line": "work/fuse.py:40",
+       "why": "Python max() tie-break after source priority cannot fire because cluster.py guarantees at most 1 record per source and PRI ranks are distinct (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:6-9",
+       "n": 9,
+       "what": "PRI rows for the 9 voting attributes (per-attribute source priority lists)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 6,
+      "to": 9
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 40,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "9-row PRI source priority table for the 9 voting attributes"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSpab1/5_data_fusion"
+ },
+ "cache_key": "1a759497a67ab8e45a87cfe8b18513e957b878c0f170a76da023433657c4c5bc",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "e65f87d4c3f559a2fb23beea49e93ded93889b4cd606dd800683c321d897d078",
+  "request": "68ce4eb0b8f67b73408323f482685e21fa85264c5de85b94330f6b2ea64534f1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8a0bdaa441e72e223c4b7b43a6eb8c868aaa88d2eb3835aec2242c03afad4386",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[1] (M2): r7_items lines 'work/fuse.py:6' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/fuse.py:6-9' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

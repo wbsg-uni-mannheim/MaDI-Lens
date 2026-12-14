@@ -1,0 +1,291 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/blocking.py:45 masks embedding/TF-IDF similarities by product_type; coded as 1.2 following the level 4 product-type group-by example.",
+    "problem": "Product-type compat mask could be read as group-by 1.2 or as a 1.5 filter on scorer pairs; phase file gives no single answer for a mask inside the pass loop.",
+    "where": "Level 4 section 3 rule 1, group-by"
+   },
+   {
+    "case": "M2 attributes left empty; family 2.3 follows from comparing cached embedding vectors, per level 4 rule 3.",
+    "problem": "Embedding text columns are not defined in the final blocking code; embeddings are loaded from cached work/emb/*.npy files.",
+    "where": "work/blocking.py:35-36, family 2.3"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "product_type"
+    ],
+    "does": "Restricts embedding and TF-IDF passes to equal or missing product_type pairs",
+    "family": "1.2",
+    "function": [
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Product-type group-by around the similarity passes, per level 4 section 3 rule 1; code-token pass does not use this mask.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:45",
+       "why": "product_type is a column name and the group-by category; column names outside schema matching are no typed terms"
+      },
+      {
+       "line": "work/blocking.py:45",
+       "why": "pd.isna empty-value guard is no test under level 4"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 44,
+      "to": 47
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Top-10 embedding cosine neighbours in both directions per source pair",
+    "family": "2.3",
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Cached embeddings loaded; numpy argsort over cosine matrix is author's search per level 4 rule 4.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:8",
+       "why": "K_EMB=10 is the k cut of family 2.3, a parameter not a test"
+      },
+      {
+       "line": "work/blocking.py:36",
+       "why": "Vector normalisation is generic preparation with no typed term"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 35,
+      "to": 36
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 46,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "model",
+     "model_number",
+     "title"
+    ],
+    "does": "Top-10 char TF-IDF cosine neighbours in both directions per source pair",
+    "family": "1.7",
+    "function": [
+     "block_text",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "One text view and one scorer with its own k is one pass per B5; numpy argsort is author's.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:38",
+       "why": "char_wb 3-5, min_df and sublinear_tf are TF-IDF parameters, not tests"
+      },
+      {
+       "line": "work/blocking.py:8",
+       "why": "K_TF=10 is the k cut of family 1.7, a parameter not a test"
+      },
+      {
+       "line": "work/blocking.py:31",
+       "why": "Column names in block_text are no typed terms outside schema matching"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 30,
+      "to": 31
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 37,
+      "to": 39
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 46,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model",
+     "model_number",
+     "title"
+    ],
+    "does": "Pairs sharing an extracted alphanumeric code token, capped by token frequency",
+    "family": "1.4",
+    "function": [
+     "code_tokens",
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Shared regex-selected codes via inverted index; normalised model_number added as a code token.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:24",
+       "why": "gb|tb|mb|mhz|rpm|gbps|mbs are unit names/symbols, general-fact parameters under R7"
+      },
+      {
+       "line": "work/blocking.py:24",
+       "why": "Length, digit and letter conditions are the form of the key function, a parameter under level 4"
+      },
+      {
+       "line": "work/blocking.py:61",
+       "why": "len(js)<=5 is a written cap staying in its pass under B4, not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 19,
+      "to": 28
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 55,
+      "to": 62
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSprb1/3_blocking"
+ },
+ "cache_key": "b182f03d1703824dd65e2afcba442bbcadd9519d7d74fb17d3acfee04cd18a5d",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "d8507b36830b81a2b123aee93cbbc9dbb595442dd66c2f9ea317aa58af82e376",
+  "request": "966365912d6f2f4618b86e034cbbf02506f4ac428f1ef488c40886391278389f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "59ff69776b98422716e83887f305d421981e9efb705f8d05ace457902259993d",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

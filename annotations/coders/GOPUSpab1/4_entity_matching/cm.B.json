@@ -1,0 +1,253 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "journal",
+     "publication_year",
+     "source",
+     "title"
+    ],
+    "does": "Heuristic weighted score over title, author overlap and embedding cosine with fixed threshold.",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 38,
+     "kind": "replaced",
+     "what": "Replaced by pooled XGBoost trained on teacher labels.",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "heur",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "The heuristic branch remains in final match.py as fallback but is not run because the saved model exists.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/match.py:6-10', 'work/match.py:26']",
+    "written_call": 26,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "OpenAI text-embedding-3-small"
+     ],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Three written weighted terms: title similarity, author token overlap, embedding cosine; threshold 0.8."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Applies pooled XGBoost to base pair features plus source-pair indicators; threshold from config.",
+    "family": "3.2",
+    "fate": {
+     "by": "C3",
+     "call": 40,
+     "kind": "replaced",
+     "what": "Added t_colon model feature.",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 26 trace omits a_tok from FEATS, but final cfg and call 67 imply it; counted as present from this version.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     38
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/match.py:4-5', 'work/match.py:11-18']",
+    "written_call": 38,
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "29 model features: base title/author/year/venue/page/type/embedding/rank similarities plus pair indicators."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Same pooled XGBoost matcher with the colon-prefix title feature added.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added t_colon2 model feature.",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "The t_colon form was also changed at call 46, but that is feature form, not a new feature.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/match.py:4-5', 'work/match.py:11-18']",
+    "written_call": 40,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "30 model features: C2 features plus t_colon."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Same pooled XGBoost matcher with t_colon2; later retrained on seed labels without code change.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 67,
+     "kind": "replaced",
+     "what": "Added a_str model feature; separate author veto M2 was also added.",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 58 rebuild ran this version; call 65 retrained on seed labels with the same features.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     46,
+     58,
+     65
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['work/match.py:4-5', 'work/match.py:11-18']",
+    "written_call": 46,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 model features: C3 features plus t_colon2."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "I counted a_tok as present from the first trained matcher version C2; feature counts for C2-C4 may be off if it was added later.",
+    "problem": "The trace does not show a call adding a_tok to match.py FEATS, though the final file and model cfg include it and call 67 replaces 'a_tok'.",
+    "where": "level 4, creation process, model-feature changes"
+   },
+   {
+    "case": "Calls 64, 73 and 75 changed training labels or the relabel rule but not the pair-decision family, source, tests, branches or features, so I gave them no creation records.",
+    "problem": "It is not explicit whether changes to train.py label sources or relabel rules create creation records for the matcher.",
+    "where": "level 4 section 4 rule 5, no record"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSpab1/4_entity_matching"
+ },
+ "cache_key": "6588d2d721000f3ed6901bc5c8812753fb06767b6b37197b2b7342608c775ee6",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "67168cf68ffea69f5ad61a4ea8e5b1a18aafbfc8c545ec797b7a2c8263b47ef4",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "51b0c7b8a58c7c8ea5e6c9f080e1f570eeec6555d2db37c12947d001d97407c1",
+  "request": "9db5906333337c221fe52f7c1e7fdef353670af95ce0a2194f2a359359653784",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f272d0bf863a8a0a239ee65a2a02ea4245bfbfd741ab81585a724fe2b3c11653",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

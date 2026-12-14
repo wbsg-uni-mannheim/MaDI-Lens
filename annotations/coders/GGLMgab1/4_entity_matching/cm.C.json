@@ -1,0 +1,280 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs with weighted title/platform/developer/year similarities and decides matches using Boolean vetoes and accept branches.",
+    "family": "1.2",
+    "fate": {
+     "by": "C2",
+     "call": 23,
+     "kind": "replaced",
+     "what": "Rewrote decide to veto differing non-empty platforms unconditionally and added separate branches for missing platforms.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "decide",
+     "norm_str",
+     "pair_features",
+     "title_tokens"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Written at call 16; call 17 fixed feature caching and call 19 fixed workspace paths (call 18 crashed before main).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     20
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py (version at calls 16-19): norm_str, title_tokens, ROMAN, STOP, pair_features, decide, scoring loop in main",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "11 title stop words in STOP; 6 weighted/year terms in pair_features (score for clustering) and 5 Boolean veto/accept branches in decide."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs and decides matches with an unconditional veto on differing non-empty platforms and branches for missing platforms.",
+    "family": "1.2",
+    "fate": {
+     "by": "C3",
+     "call": 42,
+     "kind": "replaced",
+     "what": "Added SEQUEL_WORDS (37 terms) and an anti-sequel superset veto branch to decide.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "decide",
+     "norm_str",
+     "pair_features",
+     "title_tokens"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 23 rewrote decide and call 24 passed r1['plat'], r2['plat'] in main(); also ran at call 34 after genre normalization edits (calls 31-33) and evaluated on seed labels at call 38.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     25,
+     34
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py (version at calls 23-24): norm_str, title_tokens, ROMAN, STOP, pair_features, decide, scoring loop in main",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 14,
+     "tests_naming_values": 0,
+     "what": "11 title stop words in STOP; 6 weighted/year terms in pair_features and 8 Boolean veto/accept branches in decide."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs and decides matches, adding an anti-sequel veto when one title strictly adds a sequel token.",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 50,
+     "kind": "replaced",
+     "what": "Rewrote anti-sequel veto in decide to reject pairs differing by at most one token per side when the difference hits SEQUEL_WORDS.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "decide",
+     "norm_str",
+     "pair_features",
+     "title_tokens"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 42 added SEQUEL_WORDS and subset veto; call 43 passed toks1/toks2 in main(). Evaluated on seed labels at call 48.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     44
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py (version at calls 42-43): norm_str, title_tokens, ROMAN, STOP, SEQUEL_WORDS, pair_features, decide, scoring loop in main",
+    "written_call": 43,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 48,
+     "tests": 15,
+     "tests_naming_values": 1,
+     "what": "11 STOP words + 37 SEQUEL_WORDS terms; 6 weighted/year terms in pair_features and 9 veto/accept branches in decide (1 naming SEQUEL_WORDS)."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs and decides matches with a generalized anti-sequel veto for single-token sequel or edition differences.",
+    "family": "1.2",
+    "fate": {
+     "by": "C5",
+     "call": 55,
+     "kind": "replaced",
+     "what": "Rewrote ydiff >= 2 veto branch in decide to require jac >= 0.9 and seq >= 0.9 and dev_sim >= 0.9.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "decide",
+     "norm_str",
+     "pair_features",
+     "title_tokens"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Evaluated against seed and active labels at calls 52-53.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     51
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py (version at call 50): norm_str, title_tokens, ROMAN, STOP, SEQUEL_WORDS, pair_features, decide, scoring loop in main",
+    "written_call": 50,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 48,
+     "tests": 15,
+     "tests_naming_values": 1,
+     "what": "11 STOP words + 37 SEQUEL_WORDS terms; 6 weighted/year terms in pair_features and 9 veto/accept branches in decide (1 naming SEQUEL_WORDS)."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs and decides matches, requiring developer similarity >= 0.9 alongside title similarity when year difference >= 2.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 63,
+     "kind": "replaced",
+     "what": "Replaced rule-based decide with trained classifier M1 (and platform veto M2) when matcher.pkl is present; decide remained as dead fallback and ran once in call 69 evaluation.",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "decide",
+     "norm_str",
+     "pair_features",
+     "title_tokens"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Ran in pipeline at call 57 and in evaluation comparison at call 69. M1 first ran with LogisticRegression (thr=0.50) at calls 64 and 67 before train_matcher.py selected RandomForest (thr=0.75) at call 73 (same family 3.2, source, and 19 features).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     57,
+     69
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py (version at call 55): norm_str, title_tokens, ROMAN, STOP, SEQUEL_WORDS, pair_features, decide, scoring loop in main",
+    "written_call": 55,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 48,
+     "tests": 15,
+     "tests_naming_values": 1,
+     "what": "11 STOP words + 37 SEQUEL_WORDS terms; 6 weighted/year terms in pair_features and 9 veto/accept branches in decide (1 naming SEQUEL_WORDS)."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GGLMgab1/4_entity_matching"
+ },
+ "cache_key": "6dbb929cef8766f568f09fc95848953f02126a114000217fbf489b4a8f457b7c",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "0f595618375eabf4f6aa013b0db69e7301bea5291ff54facf52f604317d537f9",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "51c9aaad2c1932ebd85fa5b184f898764bc1e561887167a35b51a561d962bbc5",
+  "request": "6d2e39f71d10fc29cfb0f149e765db7a1833b4db0b7dc5a7fa53287fbdcd3d8c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "3143d793130bdcfc23e56e814dc704c2b3257049d24c08a84e14c2742a8d3959",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

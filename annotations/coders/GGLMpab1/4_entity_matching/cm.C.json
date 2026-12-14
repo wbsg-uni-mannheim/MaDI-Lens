@@ -1,0 +1,249 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "Scores candidate pairs via weighted attribute similarities and year/page/volume-issue penalties, accepting pairs with score >= 0.75 and title Jaccard >= 0.7.",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 40,
+     "kind": "replaced",
+     "what": "dropped (vol>0 & iss==0 & jt<0.99) penalty and added (type_c == 0) conflict penalty",
+     "why": "tests"
+    },
+    "file": "work/matching.py",
+    "function": [
+     "fold",
+     "heuristic_scores",
+     "title_tokens"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 23 fixed a bug in work/features.py author_sets tokenization (changed feature form only, no new record). Dead trained-model else branch never ran.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     21,
+     24
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/matching.py:26-38, 52-54; work/features.py:30-118; work/blocking.py:10-22",
+    "written_call": 20,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 35,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "STOP (35 terms after excluding 3 Roman numerals ii, iii, iv); 7 positive weighted terms, 3 penalties (year mismatch, page mismatch, vol-eq/iss-neq/jt<0.99), jt>=0.7 check"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Scores candidate pairs via weighted attribute similarities and penalties for differing years, differing pages, and conflicting types, accepting score >= 0.75 and jt >= 0.7.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 56,
+     "kind": "replaced",
+     "what": "dropped (type_c == 0) penalty and added jmatch compatibility bonus and conflict penalty",
+     "why": "tests"
+    },
+    "file": "work/matching.py",
+    "function": [
+     "fold",
+     "heuristic_scores",
+     "title_tokens"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 51 re-computed the exact C2 rule inline to inspect rejected high-similarity pairs.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     42,
+     51
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/matching.py:26-37, 51-53; work/features.py:30-124; work/blocking.py:10-22",
+    "written_call": 40,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 35,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "STOP (35 terms); 7 positive weighted terms, 3 penalties (year mismatch, page mismatch, type_c==0), jt>=0.7 check"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "Scores candidate pairs via weighted similarities, year/page penalties, and abbreviation-aware journal compatibility bonus/penalty, accepting score >= 0.75 and jt >= 0.7.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 81,
+     "kind": "replaced",
+     "what": "changed year-mismatch penalty to |Δyear|>=2 and re-added (type_c == 0) conflict penalty",
+     "why": "tests"
+    },
+    "file": "work/matching.py",
+    "function": [
+     "abbrev_compatible",
+     "fold",
+     "heuristic_scores",
+     "title_tokens"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Calls 60 and 63 fixed a syntax/NameError in work/features.py before Call 64 ran. Call 79 evaluated the exact C3 rule inline on seed_labels.csv. jmatch (+0.05/-0.12) counted as 1 branched weighted term.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     64,
+     79
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/matching.py:26-37, 51-53; work/features.py:30-51, 54-154; work/blocking.py:10-22",
+    "written_call": 56,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 45,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "STOP (35) + JSTOP (10); 7 base weighted terms, 2 penalties (year, page), jmatch weighted term (2 branches), jt>=0.7 check"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Scores candidate pairs with |Δyear|>=2, page, journal-conflict, and type-conflict penalties plus journal-compatibility bonus, accepting score >= 0.75 and jt >= 0.7.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 90,
+     "kind": "replaced",
+     "what": "augmented author Jaccard with greedy pairwise name similarity (work/refine.py) on pairs with jt >= 0.5",
+     "why": "tests"
+    },
+    "file": "work/matching.py",
+    "function": [
+     "abbrev_compatible",
+     "fold",
+     "heuristic_scores",
+     "title_tokens"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 82 ran work/matching.py and evaluated the C4 rule inline on seed_labels.csv. M2 (greedy 1-1) and M3 (union-find) never changed from their first versions, and work/train.py (Call 70) never ran.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     82
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/matching.py:26-38, 52-54; work/features.py:30-51, 54-154; work/blocking.py:10-22",
+    "written_call": 81,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 45,
+     "tests": 12,
+     "tests_naming_values": 0,
+     "what": "STOP (35) + JSTOP (10); 7 base weighted terms, 3 penalties (|Δyear|>=2, page, type_c==0), jmatch weighted term (2 branches), jt>=0.7 check"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GGLMpab1/4_entity_matching"
+ },
+ "cache_key": "1706b26a05c64cd23eefefe85dbda75e9f492566f3107e9721dd5c8de52defc6",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "12e42876159fa77c2c060e1b75ff90c34cefbc335398bcfef35efafa93e03a7b",
+  "files_block": "ee7324a401bc07b3324909178570c499fcd1ea86ab6973a8fbb744684e51581f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a73d30b94fe390f230e05993de087c09bf18bd41f73073169f5231f00a2b9d3d",
+  "request": "0df287d4c6adace45bfb703e442457bcc7d9453824d33abd3f6ba09a8b4a2a95",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ef9172c1600d9c9632a6d7181757d54fa991fbc00a6ec93f3a5a6d69acbf0d1c",
+  "view": "665e9ca91d9665883d60cd39084a5e4e500e02e0a38757c08ac45c1d6cef6beb"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

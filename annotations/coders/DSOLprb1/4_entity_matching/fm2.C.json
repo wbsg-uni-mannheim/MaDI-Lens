@@ -1,0 +1,652 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Fixed count of SSD brand keys in work/identity.py:19-36 from 20 to 19 (total 132 instead of 133) and USB stick family alias rows in work/identity.py:65 from 22 to 21.",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 341,
+      "to": 341
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb"
+    ],
+    "does": "Decision list of attribute vetoes, accept branches, part-number/family/GPU extractors, and TF-IDF title similarity cut at 0.92.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "compact",
+     "compatible",
+     "family",
+     "gpu_features",
+     "identities",
+     "key",
+     "matchscore",
+     "pnkey"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "identities() builds both normalization attributes (lines 225-249) and internal matching/blocking columns (lines 219-222, 250-280); _pns and TF-IDF sims are shared with blocking (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:139-148",
+       "why": "color() and COLORS table belong to Normalization (line 201), not M1 (Level 4)"
+      },
+      {
+       "line": "work/pipeline.py:225-249",
+       "why": "fills target attributes written to normalization/*.csv at lines 342-343 (B3: normalization)"
+      },
+      {
+       "line": "work/identity.py:16,17,35,48,51,52,60",
+       "why": "GPU, SSD, ssd, nvme, HDD, USB_STICK are terms from target_schema.json (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:250,271,273,277,303,326,327",
+       "why": "GPU, M.2, USB_STICK, SSD, HDD, sas, sata are terms from target_schema.json (R7 parameter)"
+      },
+      {
+       "line": "work/identity.py:4-85",
+       "why": "regex patterns, length/digit checks, and brand/type gates building features are form (Level 4 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:219-222,250-280",
+       "why": "extraction conditions and patterns building internal features are form (Level 4 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:319,337",
+       "why": "default fallback return scores (Level 4: no test)"
+      },
+      {
+       "line": "work/pipeline.py:345-347,364-365",
+       "why": "TF-IDF vectorizer settings and threshold = 0.92 (R7 parameters)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/identity.py:6",
+       "n": 3,
+       "what": "region suffix codes stripped from part numbers (ww, am, eu)"
+      },
+      {
+       "lines": "work/identity.py:7",
+       "n": 2,
+       "what": "Samsung part-number prefix and suffix tokens (mz-, bw)"
+      },
+      {
+       "lines": "work/identity.py:8",
+       "n": 2,
+       "what": "part-number suffix tokens stripped (-wesn, -eesn)"
+      },
+      {
+       "lines": "work/identity.py:9",
+       "n": 1,
+       "what": "part-number typo token rewritten (ph-gtx1660s-06g)"
+      },
+      {
+       "lines": "work/identity.py:10",
+       "n": 1,
+       "what": "version suffix stripped from part numbers (1.0)"
+      },
+      {
+       "lines": "work/identity.py:19-36",
+       "n": 132,
+       "what": "19 SSD brand keys and 113 SSD product-family pattern terms"
+      },
+      {
+       "lines": "work/identity.py:40-51",
+       "n": 19,
+       "what": "SSD family rewrite and brand/model tokens (p34a80, extremepro, mypassp, mypassport, sx6000np, Samsung, evo, pro, qvo, Transcend, Western Digital, black, blue, 550, Gigabyte, aorus, 4.0, gen4, Gigabyte)"
+      },
+      {
+       "lines": "work/identity.py:53-59",
+       "n": 53,
+       "what": "HDD brand keys and product-family pattern terms"
+      },
+      {
+       "lines": "work/identity.py:61-64",
+       "n": 68,
+       "what": "USB stick product-family pattern terms and datatraveler/datatraveller rewrite tokens"
+      },
+      {
+       "lines": "work/identity.py:65",
+       "n": 21,
+       "what": "USB stick family alias table rows"
+      },
+      {
+       "lines": "work/identity.py:67",
+       "n": 1,
+       "what": "fallback USB stick family keyword (ultra)"
+      },
+      {
+       "lines": "work/identity.py:74-85",
+       "n": 77,
+       "what": "10 GPU brand keys and 67 board/cooler line terms"
+      },
+      {
+       "lines": "work/identity.py:90-106",
+       "n": 37,
+       "what": "GPU brand keys, clock edition tokens, and variant flag terms"
+      },
+      {
+       "lines": "work/pipeline.py:265",
+       "n": 6,
+       "what": "part-number regex prefixes/suffixes (ST, WD, WDS, -B21, HDW, MG)"
+      },
+      {
+       "lines": "work/pipeline.py:269",
+       "n": 2,
+       "what": "form-factor size numbers searched with inch units (2.5, 3.5)"
+      },
+      {
+       "lines": "work/pipeline.py:274-275",
+       "n": 13,
+       "what": "11 color words and 2 portable-product title keywords (passport, portable)"
+      },
+      {
+       "lines": "work/pipeline.py:277",
+       "n": 1,
+       "what": "HDD protocol phrase (serial ata)"
+      },
+      {
+       "lines": "work/pipeline.py:278",
+       "n": 10,
+       "what": "explicit HDD RPM values (15000, 10000, 7200, 5900, 5700, 5400, 15, 10, 7.2, 5.4)"
+      },
+      {
+       "lines": "work/pipeline.py:280",
+       "n": 3,
+       "what": "Gigabyte Aorus Gen4 SSD tokens (Gigabyte, aorus, gpasm2ne6)"
+      },
+      {
+       "lines": "work/pipeline.py:286",
+       "n": 6,
+       "what": "equivalent brand pairs (HP, HPE, Kingston, HyperX, Crucial, Micron)"
+      },
+      {
+       "lines": "work/pipeline.py:312",
+       "n": 2,
+       "what": "ASUS/MSI numeric GPU code prefixes (90yv, 912v)"
+      },
+      {
+       "lines": "work/pipeline.py:317",
+       "n": 2,
+       "what": "reference GPU brands (AMD, NVIDIA)"
+      },
+      {
+       "lines": "work/pipeline.py:327",
+       "n": 7,
+       "what": "portable/external storage family terms requiring color match"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/pipeline.py:284",
+       "names_values": false,
+       "what": "product_type equality veto"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/pipeline.py:285-286",
+       "names_values": true,
+       "what": "brand equality veto allowing 3 equivalent brand pairs"
+      },
+      {
+       "attributes": [
+        "storage_gb",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:287-290",
+       "names_values": false,
+       "what": "capacity (_cap) relative difference <= 2.5% veto"
+      },
+      {
+       "attributes": [
+        "brand",
+        "description",
+        "model_number",
+        "title",
+        "url"
+       ],
+       "line": "work/pipeline.py:298",
+       "names_values": false,
+       "what": "shared normalized part number (_pns) accept branch"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:299",
+       "names_values": false,
+       "what": "normalized title (_text) equality accept branch"
+      },
+      {
+       "attributes": [
+        "url"
+       ],
+       "line": "work/pipeline.py:300",
+       "names_values": false,
+       "what": "exact url equality accept branch"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:305",
+       "names_values": false,
+       "what": "GPU normalized chipset_name equality veto"
+      },
+      {
+       "attributes": [
+        "brand",
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:307",
+       "names_values": false,
+       "what": "GPU board/cooler line (_gpu[0]) equality veto"
+      },
+      {
+       "attributes": [
+        "brand",
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:308",
+       "names_values": false,
+       "what": "GPU clock edition (_gpu[1]) equality veto"
+      },
+      {
+       "attributes": [
+        "brand",
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:309",
+       "names_values": false,
+       "what": "GPU variant flags (_gpu[2]) equality veto"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:310",
+       "names_values": false,
+       "what": "GPU memory_type equality veto"
+      },
+      {
+       "attributes": [
+        "brand",
+        "description",
+        "model_number",
+        "title",
+        "url"
+       ],
+       "line": "work/pipeline.py:311-314",
+       "names_values": true,
+       "what": "GPU unshared part numbers with matching 90yv/912v prefix class veto"
+      },
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "model",
+        "model_number",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:315-316",
+       "names_values": false,
+       "what": "GPU accept branch on matching chipset, capacity (or sim > 0.65), and board/cooler line"
+      },
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "model",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:315,317",
+       "names_values": true,
+       "what": "GPU accept branch on matching chipset, capacity (or sim > 0.65), AMD/NVIDIA brand, and model"
+      },
+      {
+       "attributes": [
+        "chipset_name",
+        "model",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:315,318",
+       "names_values": false,
+       "what": "GPU accept branch on matching chipset, capacity (or sim > 0.65), and sim > 0.73 or model"
+      },
+      {
+       "attributes": [
+        "brand",
+        "description",
+        "model_number",
+        "title",
+        "url"
+       ],
+       "line": "work/pipeline.py:320",
+       "names_values": false,
+       "what": "non-GPU veto when both have unshared part numbers"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "title"
+       ],
+       "line": "work/pipeline.py:321-323",
+       "names_values": false,
+       "what": "HDD protocol (_protocol) mismatch veto"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "title"
+       ],
+       "line": "work/pipeline.py:321-323",
+       "names_values": false,
+       "what": "HDD RPM (_rpm) mismatch veto"
+      },
+      {
+       "attributes": [
+        "brand",
+        "description",
+        "model",
+        "product_type",
+        "read_speed_mb_s",
+        "title"
+       ],
+       "line": "work/pipeline.py:324",
+       "names_values": false,
+       "what": "product family (_family) equality veto"
+      },
+      {
+       "attributes": [
+        "form_factor",
+        "title"
+       ],
+       "line": "work/pipeline.py:325-326",
+       "names_values": false,
+       "what": "form factor (_ff) equality veto allowing M.2 variants"
+      },
+      {
+       "attributes": [
+        "brand",
+        "color",
+        "description",
+        "model",
+        "product_type",
+        "read_speed_mb_s",
+        "title"
+       ],
+       "line": "work/pipeline.py:327-328",
+       "names_values": true,
+       "what": "color (_color) equality veto for USB_STICK or portable HDD/SSD families"
+      },
+      {
+       "attributes": [
+        "brand",
+        "description",
+        "model",
+        "product_type",
+        "storage_gb",
+        "title"
+       ],
+       "line": "work/pipeline.py:329-332",
+       "names_values": false,
+       "what": "HDD accept branch on family, capacity, and sim > 0.64 or (model and sim > 0.48)"
+      },
+      {
+       "attributes": [
+        "brand",
+        "description",
+        "model",
+        "product_type",
+        "read_speed_mb_s",
+        "storage_gb",
+        "title"
+       ],
+       "line": "work/pipeline.py:329,333",
+       "names_values": false,
+       "what": "SSD accept branch on matching family and capacity"
+      },
+      {
+       "attributes": [
+        "brand",
+        "model",
+        "product_type",
+        "storage_gb",
+        "title"
+       ],
+       "line": "work/pipeline.py:329,334",
+       "names_values": false,
+       "what": "USB_STICK accept branch on matching family and capacity"
+      },
+      {
+       "attributes": [
+        "model",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:335",
+       "names_values": false,
+       "what": "accept branch on normalized model, capacity, and sim > 0.40"
+      },
+      {
+       "attributes": [
+        "model",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:336",
+       "names_values": false,
+       "what": "accept branch on sim > 0.86 and matching or missing capacity"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/identity.py",
+      "from": 1,
+      "to": 107
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 31,
+      "to": 31
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 222
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 250,
+      "to": 280
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 283,
+      "to": 337
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 347
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 363,
+      "to": 365
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 469,
+     "tests": 26,
+     "tests_naming_values": 4,
+     "what": "21 USB alias rows, 448 typed terms in extractors and rules, and 26 veto/accept tests (4 naming values)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Sorted union-find clustering on pairs >= 0.92 with a complete-link merge test requiring all cross-cluster pairs to score >= 0.90.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Walks scored pairs in descending score order; writes accepted merge and intra-cluster edges >= 0.92 to correspondences.csv.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:373",
+       "why": "threshold cut (s < threshold) belongs to pair decision M1 (E1)"
+      },
+      {
+       "line": "work/pipeline.py:375",
+       "why": "guard checking whether endpoints already belong to the same cluster (u == v)"
+      },
+      {
+       "line": "work/pipeline.py:379",
+       "why": "calls matchscore from M1; M1's tests and terms count in M1 only (Level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:379",
+       "names_values": false,
+       "what": "complete-link merge test requiring all cross-cluster pairs to have matchscore >= 0.90"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 366,
+      "to": 385
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 complete-link merge test checking matchscore >= 0.90 across clusters"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DSOLprb1/4_entity_matching"
+ },
+ "cache_key": "4719b9d877026dc878c05c8e4d23170119c1e97b34d528b5d1be0c37b7c210b9",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "b88c398d406d8e980af6af47651e1b1c707b58f933baa90e833e8c90a4b419c3",
+  "files_block": "9c0e70933965991e461614ceb306c4b95455b23894072c15edb3f412c4ae1f8a",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "fb7594e1f2a2c1143779c6070164539cd32cfa5306a632b90c8c091ad51d9e03",
+  "request": "6203dc8617d170e74a8508857187aed9d34fc9e02f70e310f8c64c22bd6a7781",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "fc2042c4924226f33c0daca55da5a8a3f95f0a4b7e192ca69e870fcfd1ac6b14",
+  "view": "0f2de191db5e942295f868f7b6d69a65bfc4222e73598fd5a1e0adefbb88d96e"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items line 'work/pipeline.py:315,317' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/pipeline.py:315,318' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/pipeline.py:329,333' is not file:lines",
+  "final_methods[0] (M1): r7_items line 'work/pipeline.py:329,334' is not file:lines"
+ ]
+}

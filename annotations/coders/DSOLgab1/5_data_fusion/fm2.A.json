@@ -1,0 +1,368 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Added 2 typed terms: GENRE_ALIASES values Miscellaneous and Sci-Fi are not whole taxonomy entries and are checked in encode_genres ordering; other alias values and GENRE_PARENTS are taxonomy parameters.",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 710,
+      "to": 712
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Pick first source in per-attribute priority with a non-empty candidate",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "choose_value"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Name disambiguator strip at 661-662 changes one picked value: normalization per D6, no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:655",
+       "why": "empty-candidate guard triggering next source is no test (level 4 rule 6/R7)"
+      },
+      {
+       "line": "work/pipeline.py:648",
+       "why": "id priority entry excluded: output id gets no record (level 4 rule 6)"
+      },
+      {
+       "line": "work/pipeline.py:639-647",
+       "why": "source names are names of sources, no typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:639-647",
+       "n": 9,
+       "what": "per-attribute source priority order, metacritic/sales/dbpedia variants"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 637,
+      "to": 655
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "9-row per-attribute source priority table"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 710,
+      "to": 712
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Most frequent candidate within preferred source wins",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "choose_value"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Vote stage of cascade after M1 source filter; tie left to M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:656-659",
+       "why": "Counter on raw values names no typed terms or tests (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 656,
+      "to": 659
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 710,
+      "to": 712
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Lexicographically smallest value breaks vote tie",
+    "family": "1.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "choose_value"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First tie-break after vote, so own step per D5; value property decides.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:659",
+       "why": "sort level by value is the step itself, not an additional test (D5/R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 659,
+      "to": 659
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 710,
+      "to": 712
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union all members' genre labels, drop descriptors, cap at ten",
+    "family": "1.9",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "choose_value",
+     "encode_genres"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "encode_genres also used in normalization; counted here where fusion reads it.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:199-199",
+       "why": "GENRE_PARENTS are whole taxonomy genre entries given by task: parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:136-196",
+       "why": "remaining GENRE_ALIASES values are whole taxonomy entries given by task: parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:205-205",
+       "why": "cap 10 and ordering by taxonomy priority stay in set combination, no test (1.9/R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:200-200",
+       "n": 27,
+       "what": "GENRE_DESCRIPTORS terms removed from genre set before union"
+      },
+      {
+       "lines": "work/pipeline.py:136-196",
+       "n": 2,
+       "what": "GENRE_ALIASES values not in taxonomy (Miscellaneous, Sci-Fi) checked for ordering priority"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 650,
+      "to": 652
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 203,
+      "to": 206
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 29,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "29 typed terms removed or checked; union capped at 10"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DSOLgab1/5_data_fusion"
+ },
+ "cache_key": "1914f842590b1235496b2d212c7e4dad72c747e614d7d1d781a953a89c3c254b",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "9ae52c093275505f83c71dc200afd463be24711c6d8e19a498dab3929e23557c",
+  "files_block": "c327f5465cf647c146c8434fc77489c19238c078b691710a4e4e8d6a32198387",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "306eee1c810dec700581a6b91b5c51a506b2dd0d4bec956d4158f38fe1fa8f96",
+  "request": "39f88eeb063c594e9d3b21df2c6663ef5c0e4b8739a691ec0a90a395661f17c5",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "3ff62dca9a778cf99f4b41db514d62382f65f1d169834e1d5b92ebc5054e6cbd",
+  "view": "fb931341148d4dbe37f386470cd5e695132b5d6c226f955167f9222a9eb514b2"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[3] (M4): r7_items lines 'work/pipeline.py:200-200' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/pipeline.py:136-196' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

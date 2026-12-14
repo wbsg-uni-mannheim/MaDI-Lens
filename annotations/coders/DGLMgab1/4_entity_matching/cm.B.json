@@ -1,0 +1,239 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Initial cross-source pair scoring and Boolean match decision on title, platform, digits, year.",
+    "family": "1.2",
+    "fate": {
+     "by": "C3",
+     "call": 25,
+     "kind": "replaced",
+     "what": "Year-required branches replaced by one platform+JW+digit branch.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "pair scoring/decision"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Score formula was kept for output but did not decide.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: initial scoring/decision loop (call 16), with jaro_winkler, digits_of, year_score",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Two accept branches: platform+JW+digit+year and exact-title+digit+year."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Initial greedy constrained clustering of accepted cross-source pairs by score.",
+    "family": "4.5",
+    "fate": {
+     "by": "M3",
+     "call": 26,
+     "kind": "replaced",
+     "what": "Size/source tests rewritten and same-source duplicate pre-merge added.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "greedy clustering"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "No separate record for later cluster-loop edits; they only carry out the merge.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: initial clustering section (call 16)",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Cluster-size cap and source-overlap veto."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Relaxed decision: platform, title similarity and digit guard only; year requirement removed.",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 31,
+     "kind": "replaced",
+     "what": "Exact-title and year/developer corroboration branches added.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "pair scoring/decision"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Inspection of false positives drove the change.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     29
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: decision loop after call 25 edit",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One accept branch: platform, JW threshold, digit guard."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Stricter decision: exact title, token-set, or fuzzy with year and developer corroboration.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 34,
+     "kind": "replaced",
+     "what": "Token-set branch, token-count guard and digit guard rewritten.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "pair scoring/decision"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 33 norm_title change treated as feature-form change, not a record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: decision loop after call 31 edit",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Three accept branches under platform and digit guard."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "I recorded only earlier versions that were replaced; final M1/M2/M3 remain in final_methods.",
+    "problem": "Ambiguous whether final unchanged versions get creation records, because fate only allows replaced or dropped.",
+    "where": "level 4 creation process; answer format fate"
+   },
+   {
+    "case": "I counted decision branches only and did not count the score formula.",
+    "problem": "Unclear whether the output score formula's weighted terms count as tests in a Boolean pair decision.",
+    "where": "R7 tests and weighted terms"
+   },
+   {
+    "case": "I followed the given M1 cut and did not count norm_title terms.",
+    "problem": "norm_title stopword list could be a pair-function feature term, but the supplied M1 cut omitted norm_title.",
+    "where": "level 4 pair-function helpers; final M1 cut"
+   },
+   {
+    "case": "I treated them as feature-form changes, so no creation record.",
+    "problem": "The norm_title ROMAN and regional-title changes could be seen as a feature change.",
+    "where": "call 33"
+   },
+   {
+    "case": "I treated it as carrying out the merge, not a family/source/test/feature change.",
+    "problem": "The cluster membership loop changed, which could be seen as a clustering-step change.",
+    "where": "calls 27-28"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMgab1/4_entity_matching"
+ },
+ "cache_key": "b533df5737ad338ce26dc47320cd828fcdfebcd7a53bde497e54128f7f583382",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "f3546fb16494a277674384daa87a84960d6a79eec523b6bf2d3d90e1dd00e922",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "6056b64b6c55cfe64cdd5961139a0951606cee288b01d81f3486ca5f1a22d778",
+  "request": "6684ab4f63f899e8c8f943a2d8eea7d96789e425ee5874fcc97881138acf884f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6b27b25c9ab626d6309f7dd2ef10faf1745c490a4b0002ff0068458920d25b59",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

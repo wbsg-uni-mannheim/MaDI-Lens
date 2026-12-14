@@ -1,0 +1,709 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Same-title artist dictionary could be either; chose 1.12 as grouping with representative, noted in M9.",
+    "problem": "Phase file gives both clustering-by-key (1.12) and copy-from-record-with-same-key (1.7) for alias expansion; no single answer stated.",
+    "where": "M9 family 1.12 vs 1.7; master lines 127-296"
+   },
+   {
+    "case": "Excluded artist_similarity terms from M9 counts; only its use as threshold/vote in M9 recorded.",
+    "problem": "Helper also used by entity-matching features; phase file does not state whether its typed terms count in normalization record or only matching record.",
+    "where": "artist_similarity helper, work/pipeline.py:143-180; level 4 helper rule"
+   },
+   {
+    "case": "No normalization record for key(); treated as blocking/matching key per B3, mentioned only via M9.",
+    "problem": "key() builds comparison keys for blocking/matching and for alias grouping, not output values; boundary between normalization and blocking unclear in file.",
+    "where": "key() work/pipeline.py:72-76; B3"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 191,
+      "to": 200
+     }
+    ],
+    "attributes": [
+     "artist",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Repairs mojibake, decodes HTML entities and collapses whitespace in text values.",
+    "family": "1.1",
+    "function": [
+     "clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "ftfy.fix_text supplies mojibake rules; html.unescape and whitespace collapse are author code in same function.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:69",
+       "why": "Whitespace/HTML operations name no typed token; generic character operations (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "ftfy"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 67,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 191,
+      "to": 191
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Removes disambiguators and trailing annotations and inverts surname-first MusicBrainz credits.",
+    "family": "1.1",
+    "function": [
+     "artist_clean"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Word-order change is 1.1 per family definition; all branches are text cleanup of artist.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:81",
+       "why": "Pattern \\(\\d+\\) names no letter/digit term (level 4 pattern rules)."
+      },
+      {
+       "line": "work/pipeline.py:82",
+       "why": "Source name is not a typed term (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:83",
+       "n": 2,
+       "what": "Removed trailing terms: and others, feat"
+      },
+      {
+       "lines": "work/pipeline.py:86",
+       "n": 3,
+       "what": "Articles triggering inversion: the, a, an"
+      },
+      {
+       "lines": "work/pipeline.py:86",
+       "n": 6,
+       "what": "Words blocking inversion: and, feat, with, orchestra, band, trio"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:82",
+       "names_values": false,
+       "what": "Apply trailing-annotation removal only for musicbrainz"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:84",
+       "names_values": true,
+       "what": "Invert only single-comma credits meeting article or short-second-part condition"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 79,
+      "to": 88
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "Removed words and others/feat; inversion triggers the/a/an; blockers and/feat/with/orchestra/band/trio."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 192,
+      "to": 192
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips MusicBrainz annotations and Last.fm prefixes and artist prefix from titles.",
+    "family": "1.1",
+    "function": [
+     "title_clean"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cutting prefixes/suffixes from own value is 1.1, not 1.7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:121",
+       "why": "' - ' is a separator, no typed term (R7)."
+      },
+      {
+       "line": "work/pipeline.py:117",
+       "why": "Source names are not typed terms (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:118",
+       "n": 3,
+       "what": "MusicBrainz annotation alternatives: orig, album, release"
+      },
+      {
+       "lines": "work/pipeline.py:120",
+       "n": 4,
+       "what": "Last.fm prefix alternatives: explicit, popular, new, album"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:117",
+       "names_values": false,
+       "what": "Apply annotation removal only for musicbrainz"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:119",
+       "names_values": false,
+       "what": "Apply prefix removal only for lastfm"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:123",
+       "names_values": false,
+       "what": "Strip title prefix only when its key equals artist key"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 115,
+      "to": 125
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Removed annotation words orig/album/release and prefix words explicit/popular/new/album."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 193,
+      "to": 193
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Parses dates to ISO, fills missing month/day with 1, empties invalid or out-of-range dates.",
+    "family": "1.2",
+    "function": [
+     "date_clean"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Emptying non-parsing values belongs to parsing step (N3); author uses int/datetime as tool.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:97",
+       "why": "1900-2016 range copied from target schema; test only applying schema is no test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:93",
+       "why": "Empty check is a guard, no test (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:100",
+       "why": "Filler 1 for missing month/day is a date filler parameter, not a counted number (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 91,
+      "to": 104
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 195,
+      "to": 195
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Rounds duration to integer seconds and empties zero, invalid or out-of-range values.",
+    "family": "1.2",
+    "function": [
+     "duration_clean"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "No unit factor applied; seconds already target unit, so 1.2 not 1.3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:110",
+       "why": "0-86400 bounds copied from target schema; number compared with quantity is parameter and schema-only test is no test (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 107,
+      "to": 112
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 199,
+      "to": 200
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses Python-literal track lists, cleans titles, deduplicates and serializes as JSON.",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "List parsing and target-notation serialization are 1.2; deduplication preserves order.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:133",
+       "why": "clean() counted in M1 only; called helper counts in holding record (level 4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 128,
+      "to": 135
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps country aliases and short names to standard long country names.",
+    "family": "1.5",
+    "function": [
+     "COUNTRIES"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Unmapped values pass through cleaned; mapping default belongs to mapping (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37-44",
+       "why": "14 table rows map country names/codes, general facts and standard names; parameters not counted (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 44
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 194,
+      "to": 194
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps Discogs category names to taxonomy genre terms, keeping first valid term.",
+    "family": "1.6",
+    "function": [
+     "GENRES",
+     "VALID_GENRES"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Mapping exists, so keeping valid taxonomy terms is part of 1.6 step, not separate 1.9.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:49",
+       "why": "Loading taxonomy vocabulary is no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/pipeline.py:198",
+       "why": "Membership in given taxonomy is parameter; test only applying it is no test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:45-48",
+       "why": "Mapped values are taxonomy terms the code only writes, not counted (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:45-48",
+       "n": 10,
+       "what": "Genre alias keys: Electronic, Hip Hop, Funk / Soul, Reggae, Folk World & Country, Stage & Screen, Non-Music, Latin, Brass & Military, Children's"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 45,
+      "to": 49
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 197,
+      "to": 198
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "10 genre alias rows mapping source categories to taxonomy terms."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Expands abbreviated Last.fm artists using unambiguous canonical artists for same title.",
+    "family": "1.12",
+    "function": [
+     "load_normalize (alias expansion)"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Dictionary counted from same-title records replaces spelling variants; nearest alternative 1.7 copy-from-same-key, but grouping/representative fits 1.12 better.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:219",
+       "why": "Similarity threshold 0.88 is a similarity threshold, not a counted test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:222",
+       "why": "Margin 0.075 on similarities is a threshold, not a counted test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:208-223",
+       "why": "Alias dictionary is computed from records, not typed rows (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:233",
+       "names_values": false,
+       "what": "Reuse alias only when all votes give one canonical artist key"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 207,
+      "to": 239
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "label"
+    ],
+    "does": "Cleans pipe-separated label parts, deduplicates them and rejoins with pipes.",
+    "family": "1.1",
+    "function": [
+     "load_normalize (label)"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Text cleanup of label list; no mapping or typed terms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:196",
+       "why": "'|' separator and clean() counted in M1; no typed term named."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 196,
+      "to": 196
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DSOLmub2/2_normalization"
+ },
+ "cache_key": "8465af6ef8ba96c88e3052837bdda31c476a44e956c43bb9a0cb73477397c214",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "bb4ef5b85595060274640ac76de9063b9d5fb9d68f44b6d9acbc43df08b914e8",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "97583688217695d2e433b7b82170de64d18949cdc4ee5833b0541aef6807fa46",
+  "request": "035d10bfb2897d5ea7fa672fbab6325c1b47ae39ee0101d09b4e7bae6ba99943",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "5bb3b57edab4bc24291aa962e1ccbd4f4158e0a751f55e08c37597297a2960cd",
+  "view": "9b81713468e55d30d9e950cf00cd1823c2f667e4f4ba6ec2508c90379c417402"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

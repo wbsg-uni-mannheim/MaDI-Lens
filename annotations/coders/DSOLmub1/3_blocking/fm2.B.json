@@ -1,0 +1,517 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function; the union of passes is no step.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:178-185",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "No record: a test or mask that only keeps cross-source pairs.",
+      "kind": "filter",
+      "lines": "work/pipeline.py:175-177",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function; the union of passes is no step.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:178-185",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "No record: a test or mask that only keeps cross-source pairs.",
+      "kind": "filter",
+      "lines": "work/pipeline.py:175-177",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one scorer with its own cut; the overlap threshold is the pass cut.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:186-197",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A minimum of two shared tokens is an overlap threshold in 1.6.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:197",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "No record: a test or mask that only keeps cross-source pairs.",
+      "kind": "filter",
+      "lines": "work/pipeline.py:195",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one text view or scorer with its own cut; top k and minimum similarity stay together.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:198-211",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A k and a minimum similarity in one pass are one step.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:211",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Both directions of a top k and all source pairs stay in the pass.",
+      "kind": "group_by",
+      "lines": "work/pipeline.py:202-204",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "No record: a test or mask that only keeps cross-source pairs.",
+      "kind": "filter",
+      "lines": "work/pipeline.py:175-177",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:403-407 loads candidates_final.npz if present; we record the passes in candidates (work/pipeline.py:173-212) as the code that computed the stored candidates.",
+    "problem": "The phase file does not say whether final_methods should record the generating passes when the final code reads a cached candidate file instead of running them.",
+    "where": "R2 [master 823-848]; level 4 section 3"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact blocks on normalized full title key; cross-source pairs.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "candidates",
+     "key"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Title branch of field loop; cap skips blocks over 800. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-50",
+       "why": "key form/parameters; '&' symbol and written 'and' are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:176",
+       "why": "cross-source mask, no record"
+      },
+      {
+       "line": "work/pipeline.py:181",
+       "why": "empty-value guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:183",
+       "why": "written block cap, parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 50
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 175,
+      "to": 185
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Exact blocks on artist key after stop-word removal; cross-source pairs.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "artist_key",
+     "candidates",
+     "key"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Artist branch of field loop; cap skips blocks over 180. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-50",
+       "why": "key form/parameters; '&' symbol and written 'and' are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:176",
+       "why": "cross-source mask, no record"
+      },
+      {
+       "line": "work/pipeline.py:181",
+       "why": "empty-value guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:183",
+       "why": "written block cap, parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:53-54",
+       "n": 7,
+       "what": "artist_key stop words removed from the artist key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 54
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 175,
+      "to": 185
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "artist key stop-word list; cap is a parameter"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Pairs sharing at least two informative track tokens, cross-source.",
+    "family": "1.6",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "candidates",
+     "key",
+     "prepare"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Counts shared track tokens; skips token blocks over 90. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:164",
+       "why": "key form via key(); no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:165",
+       "why": "empty string is not a word/name/code typed term"
+      },
+      {
+       "line": "work/pipeline.py:189",
+       "why": "minimum token length is key/token form, not a test"
+      },
+      {
+       "line": "work/pipeline.py:192",
+       "why": "written block cap, parameter"
+      },
+      {
+       "line": "work/pipeline.py:195",
+       "why": "cross-source mask, no record"
+      },
+      {
+       "line": "work/pipeline.py:197",
+       "why": "overlap threshold is the family cut, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:165",
+       "n": 6,
+       "what": "generic track tokens excluded from the track set"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 50
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 163,
+      "to": 165
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 197
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "informative-track stop list; length and overlap cuts are parameters"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Top-12 character TF-IDF cosine neighbors across sources with distance cutoff.",
+    "family": "1.7",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "artist_key",
+     "candidates",
+     "key"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "scikit-learn NearestNeighbors returns top 12; code applies cosine-distance cutoff. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-50",
+       "why": "title key form/parameters; no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:176",
+       "why": "cross-source mask, no record"
+      },
+      {
+       "line": "work/pipeline.py:199",
+       "why": "text view construction is method parameter/form"
+      },
+      {
+       "line": "work/pipeline.py:200",
+       "why": "TfidfVectorizer analyzer, ngram_range, min_df, sublinear_tf are parameters/form"
+      },
+      {
+       "line": "work/pipeline.py:204",
+       "why": "source-pair selection, no record/test"
+      },
+      {
+       "line": "work/pipeline.py:205",
+       "why": "n_neighbors is k, not a test"
+      },
+      {
+       "line": "work/pipeline.py:206",
+       "why": "query chunking is implementation, not a candidate cut"
+      },
+      {
+       "line": "work/pipeline.py:211",
+       "why": "minimum similarity threshold is the family cut, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:53-54",
+       "n": 7,
+       "what": "artist_key stop words in the artist part of the TF-IDF text"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scikit-learn"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 54
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 175,
+      "to": 177
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 198,
+      "to": 211
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "artist stop words in prepared key; TF-IDF top-k and cutoff are parameters"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DSOLmub1/3_blocking"
+ },
+ "cache_key": "a4d5101b3f90266b5f7dcfdf051cefd2a7f6a134d12848720e5aba753225c827",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "c803b6938e39d070126786c073bc8dc73c26ac2a85b1dd12723b070e274ec57c",
+  "files_block": "1dca423e40e081a6b31da39e33200bcce10023df5efd111fd8dca38b9a01ff17",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "873a10da2c25b5079bb4f027f99ac9dba56d321123275fcebeffb3b0baf71fe3",
+  "request": "60550d0f8102d87fa9a33a65a274c308a13729007c8fa6bc50be9b7c53ea7489",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "120cb996c16243c32ca0656b524b47a6cd6a2cc3b8d518831b742011ed3e2265",
+  "view": "699a77a8ff050003b66c2acf3aacd88a9036d8f7615eb10bf8653fd57f559844"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

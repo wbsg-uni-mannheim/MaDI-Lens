@@ -1,0 +1,704 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 1,
+  "decided_by": {
+   "A+B": 1,
+   "B+C": 2
+  },
+  "dropped": 3,
+  "final": 3,
+  "items": 3,
+  "outcomes": {
+   "decided": 3
+  },
+  "presence": 0,
+  "unresolved": 0
+ },
+ "dispute": "1 differing items",
+ "document_problems": [
+  {
+   "case": "cluster_fuse.py at call 22, replaced at call 41",
+   "from": "A",
+   "problem": "Version 1 branch covered six attributes with one source-preference rule, while final code splits releaseYear (M2/M3) from other attributes (M4); split chosen by final cut, other attributes treated as parameter-only change.",
+   "where": "level 4 section 5 rule 1, call 22 fusion branches"
+  },
+  {
+   "case": "C3 was replaced by M2 and M3; recorded by M2 and noted M3.",
+   "from": "B",
+   "problem": "A version can be replaced by several final steps, but fate.by accepts one id.",
+   "where": "level 4 creation fate; answer format fate.by"
+  },
+  {
+   "case": "C2 recorded as family change to M4.",
+   "from": "B",
+   "problem": "Unclear whether removing a vote stage while keeping the source-order tie-break as primary is a family change or only a cascade change.",
+   "where": "D5 and level 4 creation change categories"
+  },
+  {
+   "case": "M1 genres union unchanged, so no creation record was emitted.",
+   "from": "B",
+   "problem": "The creation_methods schema requires an ending fate, but unchanged final steps have no ended version.",
+   "where": "answer format fate; level 4 'step that never changed has its final record only'"
+  },
+  {
+   "case": "PRIO counted as 3 rows in C2 and C3.",
+   "from": "B",
+   "problem": "Row count for a source-order table is ambiguous: per source rank or per attribute list.",
+   "where": "R7 rows for source-order tables"
+  }
+ ],
+ "dropped": [
+  {
+   "gate_split": [
+    "A:C2",
+    "B:C1",
+    "B:C2"
+   ],
+   "group": "CM-L1",
+   "how": "c_extra",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Majority vote via Counter among records of the selected highest-priority source",
+    "family": "1.3",
+    "fate": {
+     "by": "M4",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Replaced within-source vote with per-attribute source priority M4 (five attributes) and cross-source year vote M2 (releaseYear)",
+     "why": "family"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "main",
+     "pick"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "In calls 22-27 dbpedia groups held multiple records so pick voted over them; from call 30 clusters held at most one record per source.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:45-52, 88-91",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (cut alike; C's record backs no pair)"
+  },
+  {
+   "gate_split": [
+    "B:C3",
+    "C:C1",
+    "C:C2",
+    "C:C3"
+   ],
+   "group": "CM-L2",
+   "how": "cut",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "platform",
+     "publisher",
+     "series"
+    ],
+    "does": "publisher, platform and series chosen by majority vote over all members",
+    "family": "1.3",
+    "fate": {
+     "by": "M4",
+     "call": 41,
+     "kind": "replaced",
+     "what": "majority vote replaced by per-attribute source preference",
+     "why": "family"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "main",
+     "pick"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Genres union branch unchanged throughout, so it has no creation record; its final record is M1 only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "fusion loop else branch calling pick() majority vote over all members",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (the cut of B and C)"
+  },
+  {
+   "gate_split": [
+    "A:C2",
+    "B:C1",
+    "B:C2"
+   ],
+   "group": "CM-L3",
+   "how": "c_only",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Row-order tie-break via min(Counter) when values within one source tie",
+    "family": "1.1",
+    "fate": {
+     "by": "M3",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Replaced by ATTR_PRIO tie-break M3 for releaseYear; within-source vote ended for other five attributes (M4)",
+     "why": "family"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "pick"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "PRIO[s] in pick is constant within a single source, so min(c, ...) keeps the first-seen value in row order on ties.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:50-51",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "generic",
+      "B": "rows",
+      "C": "rows",
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 0,
+      "B": 3,
+      "C": 3,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "B+C",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "releaseyear"
+     ],
+     "family": "1.2",
+     "fate": [
+      "replaced",
+      41
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 3,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "releaseyear"
+     ],
+     "does": "releaseYear taken from first source in global priority order holding a value",
+     "family": "1.2",
+     "fate": {
+      "by": "M2",
+      "call": 41,
+      "kind": "replaced"
+     },
+     "file": "work/src/cluster_fuse.py",
+     "function": [
+      "main"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Same branch also covered name/developer/scores/ESRB; for those family stayed 1.2 and only developer order changed, a parameter change with no record.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      22,
+      27,
+      30,
+      31,
+      37
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "fusion loop branch for releaseYear, criticScore, userScore, ESRB, name, developer: first source in PRIO order with a value",
+     "written_call": 22,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 3,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C1",
+     "B": "C3",
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "platform",
+      "publisher",
+      "series"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      41
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "platform",
+      "publisher",
+      "series"
+     ],
+     "does": "Majority vote over non-empty member values for publisher, platform, and series.",
+     "family": "1.3",
+     "fate": {
+      "by": "M4",
+      "call": 41,
+      "kind": "replaced"
+     },
+     "file": "work/src/cluster_fuse.py",
+     "function": [
+      "pick"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Initial else branch; its source-priority tie-break is C2.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      22,
+      27,
+      30,
+      31,
+      37
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "call 22 lines 58-59 (work/src/cluster_fuse.py:58-59)",
+     "written_call": 22,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": "C1",
+     "C": "C4"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "platform",
+       "publisher",
+       "series"
+      ],
+      "C": [
+       "platform",
+       "publisher",
+       "series"
+      ],
+      "decided_by": "B+C"
+     },
+     "family": {
+      "A": null,
+      "B": "1.2",
+      "C": "1.2",
+      "decided_by": "B+C"
+     },
+     "fate": {
+      "A": null,
+      "B": [
+       "replaced",
+       41
+      ],
+      "C": [
+       "replaced",
+       41
+      ],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "rows",
+      "C": "rows",
+      "decided_by": "B+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 3,
+      "C": 3,
+      "decided_by": "B+C"
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "B+C",
+     "fate": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": "B+C",
+     "residual_nearest": "B+C",
+     "rows": "B+C",
+     "source": "B+C",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM3",
+    "fields": {
+     "attributes": [
+      "platform",
+      "publisher",
+      "series"
+     ],
+     "family": "1.2",
+     "fate": [
+      "replaced",
+      41
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 3,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "platform",
+      "publisher",
+      "series"
+     ],
+     "does": "Breaks vote ties for publisher, platform, and series by global source priority.",
+     "family": "1.2",
+     "fate": {
+      "by": "M4",
+      "call": 41,
+      "kind": "replaced"
+     },
+     "file": "work/src/cluster_fuse.py",
+     "function": [
+      "pick"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Tie-break inside pick; final M4 uses ATTR_PRIO source order instead.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      22,
+      27,
+      30,
+      31,
+      37
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "call 22 line 59 (work/src/cluster_fuse.py:59)",
+     "written_call": 22,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 3,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "PRIO table: metacritic, sales, dbpedia ranks."
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": null,
+     "B": "C2",
+     "C": "C5"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C3",
+   "C": "C1",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "5_data_fusion",
+ "run": "GOPUSgab1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "B": 16
+ },
+ "unit": "GOPUSgab1/5_data_fusion",
+ "unresolved": []
+}

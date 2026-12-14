@@ -1,0 +1,557 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "GENERIC recount 43->42 (features.py:16-18); add removed word 'the' in key() common.py:64 as 1 typed term; total rows stays 145. GEO 48 retained (see document_problems).",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Pass-1 n=48 retained; recount could differ by coder judgment on constituent countries, provinces and foreign country names",
+    "problem": "GEO mixes country/language names (general-fact parameters) with region/city/state tokens; phase file gives no canonical split, so exact countable n cannot be verified from text alone",
+    "where": "R7 GEO list features.py:9-14"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/match.py",
+      "from": 106,
+      "to": 114
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name",
+     "revenue"
+    ],
+    "does": "Two-stage logistic regression over pair features decides scored pairs",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "_lr",
+     "build",
+     "context",
+     "design",
+     "key",
+     "paren_geo",
+     "score"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Stage1 matcher_lr.json and stage2 matcher_lr2.json in one score() pair function; coefficients fitted in train_matcher.py outside rebuild per level4 rule3.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:31",
+       "names_values": false,
+       "what": "embedding cosine"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:31",
+       "names_values": false,
+       "what": "char TF-IDF cosine"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:31",
+       "names_values": false,
+       "what": "name_eq max key_eq nospace_eq"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:31",
+       "names_values": false,
+       "what": "Jaro-Winkler on keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:31",
+       "names_values": false,
+       "what": "fuzz ratio on nospace keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:32",
+       "names_values": false,
+       "what": "cov_small token coverage"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:32",
+       "names_values": false,
+       "what": "cov_large token coverage"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:33",
+       "names_values": false,
+       "what": "acronym match"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:33",
+       "names_values": false,
+       "what": "prefix match"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:33",
+       "names_values": false,
+       "what": "extra_geo residual geographic token"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline/match.py:34",
+       "names_values": false,
+       "what": "country_pos"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline/match.py:34",
+       "names_values": false,
+       "what": "country_neg"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline/match.py:35",
+       "names_values": false,
+       "what": "country_neg_fc"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline/match.py:36",
+       "names_values": false,
+       "what": "year_pos"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline/match.py:36",
+       "names_values": false,
+       "what": "year_neg"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline/match.py:36",
+       "names_values": false,
+       "what": "city agreement"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:37",
+       "names_values": false,
+       "what": "res_n residual token count capped"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:37",
+       "names_values": false,
+       "what": "res_both residual both sides"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:37",
+       "names_values": false,
+       "what": "res_none no residual"
+      },
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline/match.py:37",
+       "names_values": false,
+       "what": "fin revenue/assets log agreement"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:38",
+       "names_values": false,
+       "what": "pgeo parenthetical geographic"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline/match.py:38",
+       "names_values": false,
+       "what": "has_fc fullcontact side"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline/match.py:39",
+       "names_values": false,
+       "what": "df dbpedia-forbes pair"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:64",
+       "names_values": false,
+       "what": "logit1 stage1 logit"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:64",
+       "names_values": false,
+       "what": "mutual best rank"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:64",
+       "names_values": false,
+       "what": "gap to best competitor"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:64",
+       "names_values": false,
+       "what": "fc_mutual forbes-fullcontact mutual"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:65",
+       "names_values": false,
+       "what": "fc_gap"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline/match.py:65",
+       "names_values": false,
+       "what": "fc_logit1"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/features.py:9-14",
+       "why": "country/language names in GEO are general-fact parameters R7"
+      },
+      {
+       "line": "work/pipeline/features.py:105-105",
+       "why": "Hong Kong SAR China/Macao SAR China/China are CLDR taxonomy terms given by task R7"
+      },
+      {
+       "line": "work/pipeline/match.py:7-7",
+       "why": "threshold 0.4 is a parameter R7"
+      },
+      {
+       "line": "work/pipeline/features.py:40-44",
+       "why": "0.9 alignment and length thresholds are feature form/parameters level4"
+      },
+      {
+       "line": "work/pipeline/features.py:102-108",
+       "why": "0.3/1.2/1 year/city numbers compared with quantities are parameters R7"
+      },
+      {
+       "line": "work/pipeline/common.py:44-54",
+       "why": "strip_legal belongs to normalization name step, not this pair function"
+      },
+      {
+       "line": "work/pipeline/match.py:77-91",
+       "why": "score_hand is dead code not called by main level4 rule5"
+      },
+      {
+       "line": "work/pipeline/match.py:23-39",
+       "why": "source names dbpedia/forbes/fullcontact are source names R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline/features.py:9-14",
+       "n": 48,
+       "what": "GEO geographic tokens searched in names, country/language names excluded as general facts"
+      },
+      {
+       "lines": "work/pipeline/features.py:16-18",
+       "n": 42,
+       "what": "GENERIC descriptive words down-weighted or excluded in token alignment"
+      },
+      {
+       "lines": "work/pipeline/common.py:41-41",
+       "n": 50,
+       "what": "LEGAL legal-form alternatives removed by key() feature function"
+      },
+      {
+       "lines": "work/pipeline/features.py:53-53",
+       "n": 4,
+       "what": "acronym stop words and, of, the, de"
+      },
+      {
+       "lines": "work/pipeline/common.py:64-64",
+       "n": 1,
+       "what": "removed word 'the' in key() feature function"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/match.py",
+      "from": 22,
+      "to": 74
+     },
+     {
+      "file": "work/pipeline/features.py",
+      "from": 9,
+      "to": 112
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 41,
+      "to": 41
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 57,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 145,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "GEO and GENERIC word lists, LEGAL list in key(), acronym stop words, removed 'the'; 29 model features, no written tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/match.py",
+      "from": 115,
+      "to": 116
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Greedy one-to-one per source pair by descending score",
+    "family": "4.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "one_to_one"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/match.py:99-102",
+       "why": "used-record check is the 4.1 procedure itself, no typed terms or written test R7"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/match.py",
+      "from": 94,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/fuse.py",
+      "from": 39,
+      "to": 44
+     }
+    ],
+    "attributes": [],
+    "does": "Union-find merge in score order with one-record-per-source test",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "cluster"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Writes correspondences.csv accepted edges and membership clusters; fusion priority in same file is data fusion, not here.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/fuse.py:29-29",
+       "why": "score ordering is the 4.5 procedure, no typed terms R7"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline/fuse.py:33",
+       "names_values": false,
+       "what": "merge refused if clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/fuse.py",
+      "from": 19,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source merge test, no typed values"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DOPUScob1/4_entity_matching"
+ },
+ "cache_key": "f971cbcf876a812f760bbf71fe80402e03de064082b7e3e6ca2596b4b65580da",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "8f94967ef74377d0c3397121574c804450cbb9db08224d3bc6aeedf678ed1957",
+  "files_block": "e1b71abc84ebbf21578522700cb1f5c72cfe0c613df7b3f061bf1f72a6f8c889",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "69c201e06b21b12e5c4ffcb2e22e281a2141a7019bb9dada724708f5d21199a1",
+  "request": "ab950accfb0f292467e3534874d470453b0d827101d3d199d3ef84e767176844",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6bc9d22f887204d05bdec4cc07ddb2fcb8fb4eabcd98cfdf3ce3245574483228",
+  "view": "77e9d3295b24854fcef1e2ccb0fcc3cc178154e76bfa8c8127c0ac12582d2526"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

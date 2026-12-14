@@ -1,0 +1,1106 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M5 counts 66 keys as rows as a lower-bound representation of the typed crosswalk.",
+    "problem": "The full content of industry_rules.json is not shown, so the exact number of typed source terms cannot be counted.",
+    "where": "R7 rows (master 837); work/industry_rules.json"
+   },
+   {
+    "case": "M3 LEGAL and descriptor counts use one term per spelled sequence; duplicates such as plc/as are counted as separate sequences.",
+    "problem": "Pattern alternatives with optional punctuation and repeated spellings can be counted in more than one reasonable way.",
+    "where": "R7 pattern counting (master 837); level 4 pattern rules"
+   },
+   {
+    "case": "The city phase was split into M6 cleanup, M7 gazetteer extraction, M8 alias table, and M9 key-collision fallback.",
+    "problem": "city_norm contains several cleanup, extraction, alias, and fallback mechanisms; the exact cut is not uniquely specified.",
+    "where": "level 4 section 2 rule 1 fallback/other_defect"
+   },
+   {
+    "case": "M13 and M15 were recorded as separate 1.9 validation steps following N3.",
+    "problem": "Date and numeric range checks could be treated as part of the parsing step or as separate 1.9 validation steps.",
+    "where": "N3 validation (master 855) vs level 4 1.2"
+   },
+   {
+    "case": "M6 and M11 count one null-marker branch each, with names_values false.",
+    "problem": "NULLS markers are general-fact parameters, but the branch that checks against them may or may not count as a test.",
+    "where": "R7 general facts and typed-list tests"
+   },
+   {
+    "case": "M1 records only text cleanup; the MAPPING table itself is not a normalization method record.",
+    "problem": "Applying the source-column map is schema matching, but the code also applies text() during that step.",
+    "where": "level 4 no-record rules; MAPPING application"
+   },
+   {
+    "case": "key() cleanup was kept inside M4, M5, M6, M8, M9, and M11 rather than given its own record.",
+    "problem": "The key() helper is called by several normalization records and is not a separate output-deciding step.",
+    "where": "level 4 helper counting"
+   },
+   {
+    "case": "M3 counted all LEGAL alternatives because they are not whole allowed-value entries; M4/M6 did not count CLDR country names.",
+    "problem": "Some legal suffixes and country names appear in task descriptions; whether they are parameters or counted typed terms is ambiguous.",
+    "where": "R7 task-given terms"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 210,
+      "to": 210
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 152,
+      "to": 152
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 190,
+      "to": 190
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "id",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Unescapes HTML and collapses whitespace in mapped source values.",
+    "family": "1.1",
+    "function": [
+     "text"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Column selection itself is schema matching; this record is only the text cleanup applied to mapped columns.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:62",
+       "why": "html.unescape and whitespace pattern are generic text operations with no typed terms (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Repairs corrupt DBpedia display names from the percent-encoded resource URI.",
+    "family": "1.7",
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Separate from legal-suffix stripping because it repairs another kind of defect.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:213",
+       "why": "Source name 'dbpedia' and replacement-character symbols are not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:214",
+       "why": "Parentheses pattern picks the URI tail; it is form, not a test (level 4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 213,
+      "to": 214
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 215,
+      "to": 215
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Removes terminal legal forms and listed parenthetical descriptors from company names.",
+    "family": "1.1",
+    "function": [
+     "strip_legal"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Pattern count follows one term per spelled sequence; duplicates and optional parts are counted conservatively.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:78",
+       "why": "Stripped characters are symbols/separators, not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:79",
+       "why": "Return default when empty is not a test (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37",
+       "n": 40,
+       "what": "LEGAL pattern alternatives for legal-form suffixes."
+      },
+      {
+       "lines": "work/pipeline.py:74",
+       "n": 12,
+       "what": "Parenthetical descriptor alternatives removed from names."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 52,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "LEGAL suffix pattern and descriptor list."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "country"
+    ],
+    "does": "Maps country names and aliases to CLDR canonical country names.",
+    "family": "1.5",
+    "function": [
+     "country_map",
+     "normalize"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Unmapped country values become empty as the mapping default.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "task/input/schemamatching/CLDR_Country_Taxonomy.csv",
+       "why": "Taxonomy rows are task-given terms/parameters, not typed table rows (R7)."
+      },
+      {
+       "line": "work/pipeline.py:66-69",
+       "why": "key() replacements are symbols/character operations, not typed terms (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:97-115",
+       "n": 49,
+       "what": "Typed country alias keys mapped to CLDR names."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 95,
+      "to": 96
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 116,
+      "to": 116
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 216,
+      "to": 216
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 49,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "CLDR lookup plus typed country alias table."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Maps industry and subindustry aliases to canonical GICS industry names.",
+    "family": "1.6",
+    "function": [
+     "industry_map",
+     "normalize"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "industry_rules.json content is not shown; counted by its 66 keys as a lower-bound row count.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "task/input/schemamatching/GICS_Industry_Taxonomy.csv",
+       "why": "GICS taxonomy rows are task-given terms/parameters (R7)."
+      },
+      {
+       "line": "work/pipeline.py:123",
+       "why": "Assert names target values; asserts do not count (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/industry_rules.json:1-66",
+       "n": 66,
+       "what": "Typed industry crosswalk table; exact source-term counts unavailable."
+      },
+      {
+       "lines": "work/industry_extra.json:1-65",
+       "n": 65,
+       "what": "Typed extra industry alias keys."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 117,
+      "to": 127
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 217,
+      "to": 217
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 131,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "GICS mapping plus typed industry crosswalk files."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city",
+     "country"
+    ],
+    "does": "Cleans city strings: null markers, commas, parentheses, state and country attachments.",
+    "family": "1.1",
+    "function": [
+     "city_norm"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Country fragments are derived from the country mapping; their typed alias terms are counted in M4, not again here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:39",
+       "why": "NULLS terms are words for missing values, general-fact parameters (R7)."
+      },
+      {
+       "line": "work/pipeline.py:183",
+       "why": "Country names in the fallback pattern are general-fact parameters (R7)."
+      },
+      {
+       "line": "work/pipeline.py:170",
+       "why": "Suspicious-value regex is a fallback trigger, not a counted test (level 4)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:128",
+       "n": 54,
+       "what": "US states and Canadian provinces used as removable city attachments."
+      },
+      {
+       "lines": "work/pipeline.py:131-133",
+       "n": 157,
+       "what": "Additional administrative regions used as removable city attachments."
+      },
+      {
+       "lines": "work/pipeline.py:157",
+       "n": 3,
+       "what": "Parenthetical terms district, state, Cairo suburb."
+      },
+      {
+       "lines": "work/pipeline.py:158",
+       "n": 3,
+       "what": "Prefix terms Province, State, County."
+      },
+      {
+       "lines": "work/pipeline.py:166",
+       "n": 1,
+       "what": "Exception term City when stripping regions."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:153",
+       "names_values": false,
+       "what": "Empties city values that are null markers."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 128,
+      "to": 138
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 151,
+      "to": 169
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 182,
+      "to": 185
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 218,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Typed region/state lists and city-attachment removal patterns."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city",
+     "country"
+    ],
+    "does": "Extracts a known city from suspicious concatenated location text using a source gazetteer.",
+    "family": "1.7",
+    "function": [
+     "city_norm",
+     "gazetteer"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Separate from M6 because it is a fallback that extracts a value from free text.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:141-150",
+       "why": "Gazetteer and patterns are computed from source values, not typed rows (R7)."
+      },
+      {
+       "line": "work/pipeline.py:170",
+       "why": "Suspicious-value check triggers the extraction fallback; no counted test (level 4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 139,
+      "to": 150
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 170,
+      "to": 181
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Maps typed city aliases to chosen canonical city spellings.",
+    "family": "1.6",
+    "function": [
+     "city_map",
+     "city_norm"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "This is the first table in the city lookup; the computed source-spelling fallback is M9.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:130",
+       "why": "Canonical values are what the table writes, not looked-up terms (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:129",
+       "n": 14,
+       "what": "Typed city alias keys."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 129,
+      "to": 130
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 186
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 14,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed city alias table."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Falls back to a source-supported spelling for the same normalized city key.",
+    "family": "1.12",
+    "function": [
+     "city_forms",
+     "city_norm"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Key-collision variant representative after the alias table; recorded as its own fallback step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:140-149",
+       "why": "city_forms is computed from source values; computed rows do not count (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 140,
+      "to": 149
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 186
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 219
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parses founder strings as lists and serializes the result as JSON.",
+    "family": "1.2",
+    "function": [
+     "founder_norm"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "List parsing is separated from name cleanup in M11.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:192",
+       "why": "startswith('[') is parse form/guard, not a counted test (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:203",
+       "why": "JSON serialization is the target notation, not a hard-coded value."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 191,
+      "to": 195
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 203,
+      "to": 203
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 219
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Removes titles, role-only entries, duplicate founder names, and caps the list.",
+    "family": "1.1",
+    "function": [
+     "founder_norm"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Role filtering is cleanup of list elements, not a separate validation model.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:199",
+       "why": "Parentheses removal pattern names no token (R7)."
+      },
+      {
+       "line": "work/pipeline.py:202",
+       "why": "Length 120 and cap 20 apply target-schema constraints; parameters (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:200",
+       "n": 3,
+       "what": "Title prefixes Dr, Mr, Mrs."
+      },
+      {
+       "lines": "work/pipeline.py:201",
+       "n": 6,
+       "what": "Role-only founder terms removed from the list."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:190",
+       "names_values": false,
+       "what": "Empties founder values that are null markers."
+      },
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:201",
+       "names_values": true,
+       "what": "Drops founder entries whose normalized key is in the role list."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 198,
+      "to": 202
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "Title pattern, role list, null-marker branch."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 220,
+      "to": 220
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 223,
+      "to": 223
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Parses ISO dates or four-digit years and writes ISO date notation.",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Range emptying is separated as M13 by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:224",
+       "why": "Year regex and '-01-01' filler are parse form/output notation, not counted terms (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 221,
+      "to": 221
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 224,
+      "to": 224
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Empties founded dates outside the target schema's 1700-2016 range.",
+    "family": "1.9",
+    "function": [
+     "normalize"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "Recorded separately from parsing because N3 treats range emptying as 1.9.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:222",
+       "why": "1700 and 2016 are copied from the target schema consistency rule; test only applies it (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 222,
+      "to": 222
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 225,
+      "to": 225
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 226,
+      "to": 226
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 227,
+      "to": 227
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 230,
+      "to": 230
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Parses comma-separated numeric values and writes rounded integer strings.",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M14",
+    "member_sources": [],
+    "notes": "This is the numeric writer/parse step; bound emptying is M15.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:228",
+       "why": "Comma replacement is symbol handling, not a typed term (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 228,
+      "to": 228
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Empties financial values that are non-finite or outside target bounds.",
+    "family": "1.9",
+    "function": [
+     "normalize"
+    ],
+    "id": "M15",
+    "member_sources": [],
+    "notes": "Recorded separately from numeric parsing by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:226",
+       "why": "Bounds 4e12 and 1e12 are copied from target schema maxima; parameters (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 229,
+      "to": 229
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GSOLcob1/2_normalization"
+ },
+ "cache_key": "62f60d1b9801154388c10670f48d951e0a0b36b3ddb60a4484a3a772027e4b33",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "6d067a421a9884e19549858384021b32cc7d483f92b77c494dc94c182567e053",
+  "request": "3739796bdfaaffa3128bf4ceaac68266f414bad1b17c659534782eb1bca6e8f8",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9d511ae51efb05e4608ffdff14f7739620c449673f7670d6a1ab3b59108a101f",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": [
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:37' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/pipeline.py:97-115' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[4] (M5): r7_items lines 'work/industry_rules.json:1-66' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[4] (M5): r7_items lines 'work/industry_extra.json:1-65' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[10] (M11): r7_items line 'work/pipeline.py:190' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

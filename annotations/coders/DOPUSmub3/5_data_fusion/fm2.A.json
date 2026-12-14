@@ -1,0 +1,313 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "First non-empty value by per-attribute source order wins",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PREF",
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cluster union-find at fuse.py:54-69 is entity matching, no record here. PREF duration entry is unused.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:94",
+       "why": "empty-value guard is no test (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:8-17",
+       "why": "source names are no typed terms (R7); table rows kept per R7 source-table rule"
+      },
+      {
+       "line": "work/src/fuse.py:48",
+       "why": "date format pattern is a schema format parameter, no typed term (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:79-86",
+       "why": "duration branch is M2/M3; attribute names are schema parameters (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:8-17",
+       "n": 7,
+       "what": "PREF per-attribute source order table for seven non-duration attributes"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/fuse.py:90",
+       "names_values": false,
+       "what": "discogs release-date candidate only if raw pub_dt is a full YYYY-MM-DD date"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 8,
+      "to": 17
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 47,
+      "to": 48
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 87,
+      "to": 97
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "PREF source orders per attribute; full-date requirement for discogs release-date"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 81,
+      "to": 86
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Duration with another source within 5s wins; lastfm only if tracklist longest",
+    "family": "1.13",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse_duration",
+     "ntracks"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Agreement group representative follows candidate order in same step (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:39",
+       "why": "5s tolerance is a similarity threshold parameter, not a test (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:31",
+       "why": "empty duration guard is no test (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:29",
+       "why": "source names are no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/src/fuse.py:33",
+       "names_values": false,
+       "what": "lastfm candidate dropped if its track count is below cluster maximum track count"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 24,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "lastfm tracklist-completeness filter before 5s agreement vote"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 81,
+      "to": 86
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Fallback to first candidate in lastfm-discogs-musicbrainz order",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cascade fallback for cells M2 leaves open (D5), own step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:29",
+       "why": "source names are no typed terms (R7); order rows kept per R7 source-table rule"
+      },
+      {
+       "line": "work/src/fuse.py:42",
+       "why": "fallback trigger (no agreement) is no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:29-29",
+       "n": 3,
+       "what": "fallback source order lastfm, discogs, musicbrainz"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 28,
+      "to": 29
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 42,
+      "to": 42
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "fallback source order lastfm, discogs, musicbrainz"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSmub3/5_data_fusion"
+ },
+ "cache_key": "40bb4745f25d3c11b12b3e923a79bddff7c873adb3d19e34aae6a8321b578d1c",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "caec05b1db835d3ebed364e214b265cb1797c3c7fcac90d4118c2fb8f11f3218",
+  "files_block": "ce334b40e8ede81b7bb59153a0758ef90de1190f62286027c4cf6961b9f6e63e",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "51947e74968c7566ecd003af154b856ed0bbd7b7d160df4d2f4b4a2490c1a3e8",
+  "request": "708763322d957605b07ed37a187ada322daa247512e66445dc5188e9ffdea4a4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8cd7a05710d3c1d5bd416117a16ff5fda06129d731320a7702e8046f84dd080e",
+  "view": "d9faeb4fced97ec5c8113f8d390f3c66baebc3dec1f8f752175a953c5919be4a"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

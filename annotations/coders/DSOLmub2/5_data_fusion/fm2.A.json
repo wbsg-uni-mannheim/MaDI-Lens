@@ -1,0 +1,369 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Pick first available value by per-attribute written source priority",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "choose_duration",
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Also duration fallback and source-order tie-break in choose_duration; same 1.2 table, one record per D5 same-family stages.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:569-578",
+       "why": "source names are not typed terms (R7); attribute names copied from target schema are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:588-590",
+       "why": "empty-value guard is no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:569-578",
+       "n": 8,
+       "what": "per-attribute source priority orders"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 569,
+      "to": 592
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 550,
+      "to": 551
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 564,
+      "to": 564
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Per-attribute written source priority orders; preferred source's value wins"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer specific date over first-day padded date, then source priority",
+    "family": "1.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Cascade stage after M1 for release-date only; re-pick by source priority counted in M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:593",
+       "why": "attribute name copied from target schema is a parameter (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:594-594",
+       "n": 1,
+       "what": "'-01-01' padded-date suffix"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:594",
+       "names_values": true,
+       "what": "date not ending '-01-01' is specific"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 593,
+      "to": 596
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Specific-date preference using '-01-01' filler suffix"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 597,
+      "to": 598
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Pick duration supported by most members within five seconds",
+    "family": "1.13",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Similarity vote by absolute tolerance; source-order tie-break counted in M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:552-553",
+       "why": "5 and 2 are numbers a quantity is compared with, parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:552",
+       "names_values": false,
+       "what": "durations within 5 seconds support each other"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:553",
+       "names_values": false,
+       "what": "at least two members support a duration"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 550,
+      "to": 554
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 597,
+      "to": 598
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Override to Discogs when MusicBrainz duration looks like one-disc total",
+    "family": "1.6",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "choose_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Fallback cascade after M3 fails; quality judged from duration per track and track-count ratio.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:556-562",
+       "why": "source names are not typed terms (R7); numeric bounds are numbers a quantity is compared with, parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:560",
+       "names_values": false,
+       "what": "comparable track counts and MusicBrainz duration below 0.67 of Discogs"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:562",
+       "names_values": false,
+       "what": "per-track duration plausibility bounds for Discogs and MusicBrainz"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 555,
+      "to": 563
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DSOLmub2/5_data_fusion"
+ },
+ "cache_key": "b01ca02ad9dab349f112a9778d469fd013992c89a8aa19018e16be0010a56d35",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "bcc85f510d44099509d5c6ebb33bc37e3577a0ea039cab0f0255f65824b49a7c",
+  "files_block": "bb4ef5b85595060274640ac76de9063b9d5fb9d68f44b6d9acbc43df08b914e8",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "56ad4dafb25be847523153fe35bff73d1427126ed993af70ec47b90a5d16a3fd",
+  "request": "5c9d90f89c63b76c17013974c836af1b504184974621f1221182ff1731457144",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "5bb3b57edab4bc24291aa962e1ccbd4f4158e0a751f55e08c37597297a2960cd",
+  "view": "9b81713468e55d30d9e950cf00cd1823c2f667e4f4ba6ec2508c90379c417402"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

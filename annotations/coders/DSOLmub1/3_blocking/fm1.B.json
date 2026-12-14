@@ -1,0 +1,397 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M4 counts artist_key stop words because B3 and level 4 assign keys to blocking steps that read them.",
+    "problem": "Ambiguous whether a key helper's typed stop list counts in a later blocking pass that reads only the prepared key field.",
+    "where": "R7 helper counting, master 837; level 4 helper sentence"
+   },
+   {
+    "case": "M3 treats len(t)>=5 as key form, len(ids)>90 as cap, and n>=2 as similarity cut, with no tests.",
+    "problem": "No single answer for whether token-length minimum, block cap, and overlap threshold are tests.",
+    "where": "R7 tests vs parameters, master 837; B4"
+   },
+   {
+    "case": "Recorded candidates() as the deciding code; cache load is not a separate method record.",
+    "problem": "Final code may read cached candidate pairs instead of running candidates(); the deciding code is not directly visible in the run path.",
+    "where": "R2 stored pairs, master 825; final cache branch work/pipeline.py:403-407"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact blocks on normalized full title key; cross-source pairs.",
+    "family": "1.2",
+    "function": [
+     "candidates",
+     "key"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Title branch of field loop; cap skips blocks over 800. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-50",
+       "why": "key form/parameters; '&' symbol and written 'and' are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:176",
+       "why": "cross-source mask, no record/test"
+      },
+      {
+       "line": "work/pipeline.py:181",
+       "why": "empty-value guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:183",
+       "why": "written block cap, parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 50
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 175,
+      "to": 185
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Exact blocks on artist key after stop-word removal; cross-source pairs.",
+    "family": "1.2",
+    "function": [
+     "artist_key",
+     "candidates",
+     "key"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Artist branch of field loop; cap skips blocks over 180. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-50",
+       "why": "key form/parameters; '&' symbol and written 'and' are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:176",
+       "why": "cross-source mask, no record/test"
+      },
+      {
+       "line": "work/pipeline.py:181",
+       "why": "empty-value guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:183",
+       "why": "written block cap, parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:53-54",
+       "n": 7,
+       "what": "artist_key stop words removed from the artist key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 54
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 175,
+      "to": 185
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "artist key stop-word list; cap is a parameter"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Pairs sharing at least two informative track tokens, cross-source.",
+    "family": "1.6",
+    "function": [
+     "candidates",
+     "key",
+     "prepare"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Counts shared track tokens; skips token blocks over 90. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:164",
+       "why": "key form via key(); no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:189",
+       "why": "minimum token length is key/token form, not a test"
+      },
+      {
+       "line": "work/pipeline.py:192",
+       "why": "written block cap, parameter"
+      },
+      {
+       "line": "work/pipeline.py:195",
+       "why": "cross-source mask, no record/test"
+      },
+      {
+       "line": "work/pipeline.py:197",
+       "why": "overlap threshold is the family cut, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:165",
+       "n": 6,
+       "what": "generic track tokens excluded from the track set"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 162,
+      "to": 170
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 175,
+      "to": 177
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 197
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "informative-track stop list; length and overlap cuts are parameters"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Top-12 character TF-IDF cosine neighbors across sources with distance cutoff.",
+    "family": "1.7",
+    "function": [
+     "artist_key",
+     "candidates",
+     "key",
+     "prepare"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "scikit-learn NearestNeighbors returns top 12; code applies cosine-distance cutoff. Result may be read from candidates_final.npz.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-50",
+       "why": "key form/parameters; no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:199",
+       "why": "text view construction is method parameter/form"
+      },
+      {
+       "line": "work/pipeline.py:200",
+       "why": "TfidfVectorizer analyzer, ngram_range, min_df, sublinear_tf are parameters/form"
+      },
+      {
+       "line": "work/pipeline.py:204",
+       "why": "source-pair selection, no record/test"
+      },
+      {
+       "line": "work/pipeline.py:205",
+       "why": "n_neighbors is k, not a test"
+      },
+      {
+       "line": "work/pipeline.py:206",
+       "why": "query chunking is implementation, not a candidate cut"
+      },
+      {
+       "line": "work/pipeline.py:211",
+       "why": "minimum similarity threshold is the family cut, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:53-54",
+       "n": 7,
+       "what": "artist_key stop words in the artist part of the TF-IDF text"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scikit-learn"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 54
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 162,
+      "to": 170
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 175,
+      "to": 177
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 198,
+      "to": 211
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "artist stop words in prepared key; TF-IDF top-k and cutoff are parameters"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DSOLmub1/3_blocking"
+ },
+ "cache_key": "ac65894ec645963a8fae60fc12e0568773cc53e4506a7c2e1b97500111f9102c",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dca423e40e081a6b31da39e33200bcce10023df5efd111fd8dca38b9a01ff17",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "873a10da2c25b5079bb4f027f99ac9dba56d321123275fcebeffb3b0baf71fe3",
+  "request": "f64a163d8cf1abacf1476cf99aa3ecd66adab1d378b995e530a0e7e9bba5ba1e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "120cb996c16243c32ca0656b524b47a6cd6a2cc3b8d518831b742011ed3e2265",
+  "view": "699a77a8ff050003b66c2acf3aacd88a9036d8f7615eb10bf8653fd57f559844"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

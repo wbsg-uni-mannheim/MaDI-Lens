@@ -1,0 +1,635 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Scores candidate pairs with a stacked HistGradientBoosting classifier over 35 similarity/rank features and cached RoBERTa cross-encoder scores, thresholding at 0.3.",
+    "family": "3.4",
+    "function": [
+     "clean",
+     "geo_tok",
+     "main",
+     "paren",
+     "ppl",
+     "toks"
+    ],
+    "id": "M1",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Trained in work/src/train_stack.py (outside rebuild.sh): 5-fold OOF RoBERTa-base cross-encoder (3.3) fed into HistGradientBoostingClassifier (3.2) saved to work/matcher.pkl, plus final RoBERTa scores saved to work/ce_scores.csv; threshold 0.3 in work/threshold.json.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:52",
+       "names_values": false,
+       "what": "emb: cosine similarity of OpenAI record embeddings"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:43",
+       "names_values": false,
+       "what": "tfcos: char 2-4-gram TF-IDF cosine similarity on name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:53",
+       "names_values": false,
+       "what": "jw: Jaro-Winkler similarity of cleaned name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:53",
+       "names_values": false,
+       "what": "tsr: rapidfuzz token_set_ratio on cleaned name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:53",
+       "names_values": false,
+       "what": "tsort: rapidfuzz token_sort_ratio on cleaned name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:54",
+       "names_values": false,
+       "what": "ratio: rapidfuzz ratio on cleaned name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:54",
+       "names_values": false,
+       "what": "partial: rapidfuzz partial_ratio on cleaned name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:55",
+       "names_values": true,
+       "what": "exact: equality of sorted non-stop name tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:55",
+       "names_values": true,
+       "what": "wjac: IDF-weighted Jaccard over non-stop name tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:56",
+       "names_values": true,
+       "what": "first_tok: equality of first non-stop name token"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:57",
+       "names_values": true,
+       "what": "len_diff: absolute difference in non-stop token count"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:57",
+       "names_values": false,
+       "what": "acr: acronym match between cleaned names"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/src/features.py:61",
+       "names_values": false,
+       "what": "country: equality of cleaned country (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/features.py:61",
+       "names_values": false,
+       "what": "city: equality of cleaned city (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/features.py:63",
+       "names_values": false,
+       "what": "year_diff: capped absolute difference in founding year (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "industry"
+       ],
+       "line": "work/src/features.py:65",
+       "names_values": false,
+       "what": "industry: exact equality of industry (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/src/features.py:68",
+       "names_values": false,
+       "what": "assets: capped abs log10 ratio of assets (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "revenue"
+       ],
+       "line": "work/src/features.py:68",
+       "names_values": false,
+       "what": "revenue: capped abs log10 ratio of revenue (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/src/features.py:70",
+       "names_values": false,
+       "what": "people: Jaccard overlap of keypeople (-1 if missing)"
+      },
+      {
+       "attributes": [],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "pair: source-pair category code (0, 1, 2)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:73",
+       "names_values": false,
+       "what": "paren_geo: whether either raw name has a parenthetical geographic term"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:73",
+       "names_values": false,
+       "what": "paren_any: whether either raw name has any parenthetical text"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:75",
+       "names_values": false,
+       "what": "geo_extra: whether geographic tokens in raw names differ"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:81",
+       "names_values": false,
+       "what": "tfcos_r1: rank of tfcos among id1 candidates"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:82",
+       "names_values": false,
+       "what": "tfcos_r2: rank of tfcos among id2 candidates"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:83",
+       "names_values": false,
+       "what": "tfcos_gap1: gap from max tfcos for id1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "tfcos_gap2: gap from max tfcos for id2"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:81",
+       "names_values": false,
+       "what": "emb_r1: rank of emb among id1 candidates"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:82",
+       "names_values": false,
+       "what": "emb_r2: rank of emb among id2 candidates"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:83",
+       "names_values": false,
+       "what": "emb_gap1: gap from max emb for id1"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "emb_gap2: gap from max emb for id2"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:81",
+       "names_values": false,
+       "what": "wjac_r1: rank of wjac among id1 candidates"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:82",
+       "names_values": false,
+       "what": "wjac_r2: rank of wjac among id2 candidates"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:83",
+       "names_values": false,
+       "what": "wjac_gap1: gap from max wjac for id1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "wjac_gap2: gap from max wjac for id2"
+      },
+      {
+       "attributes": [
+        "city",
+        "country",
+        "founded",
+        "industry",
+        "name"
+       ],
+       "line": "work/src/match_cluster.py:10",
+       "names_values": false,
+       "what": "ce: cached RoBERTa-base cross-encoder probability on serialized record fields"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:10",
+       "why": "R7: replaces symbol '&' with ' and '; symbol and replacement string only written are not typed terms"
+      },
+      {
+       "line": "work/src/features.py:25",
+       "why": "level 4: CMAP and REGIONS belong to normalization's records and count there only, not in entity matching"
+      },
+      {
+       "line": "work/src/features.py:27",
+       "why": "R7: source names and column names are not typed terms outside schema matching"
+      },
+      {
+       "line": "work/src/features.py:30",
+       "why": "level 4: regex extracting parenthetical text is feature form (parameter) with no typed letter/digit terms"
+      },
+      {
+       "line": "work/src/features.py:71",
+       "why": "R7: source names in pair mapping are not typed terms"
+      },
+      {
+       "line": "work/src/match_cluster.py:3",
+       "why": "R7: threshold THR (0.3 in work/threshold.json, fallback 0.5) is a parameter"
+      },
+      {
+       "line": "work/src/match_cluster.py:11",
+       "why": "level 4: assert F.ce.notna().all() stops the run and is not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:12",
+       "n": 15,
+       "what": "STOP word list (the, of, and, group, holdings, holding, international, company, corporation, inc, ltd, plc, co, sa, ag)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/features.py",
+      "from": 9,
+      "to": 86
+     },
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 3,
+      "to": 3
+     },
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 8,
+      "to": 15
+     }
+    ],
+    "written_content": {
+     "features": 36,
+     "features_naming_values": 4,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "15 STOP words in features.py; 36 features (35 pairwise similarity/rank/geo features in features.py plus cached RoBERTa cross-encoder score ce), 4 using STOP"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Pre-merges within-source duplicate groups sharing alphanumeric normalized name when country, city, and founded have no conflicts (and are identical non-empty for dbpedia/forbes).",
+    "family": "1.2",
+    "function": [
+     "find",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Groups records within each source by key k before cross-source clustering (E1) and writes disjoint group roots directly into union-find parent without forming pairs or graph closure.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match_cluster.py:24",
+       "why": "R7: source names ('fullcontact', 'dbpedia', 'forbes') are not typed terms"
+      },
+      {
+       "line": "work/src/match_cluster.py:26",
+       "why": "level 4: regex r'\\W' builds the grouping key k (form parameter) with no typed letter/digit terms"
+      },
+      {
+       "line": "work/src/match_cluster.py:27",
+       "why": "level 4: n.k != '' is an emptiness guard on the key"
+      },
+      {
+       "line": "work/src/match_cluster.py:28",
+       "why": "level 4: len(g) < 2 skips singleton key groups"
+      },
+      {
+       "line": "work/src/match_cluster.py:30",
+       "why": "R7: source name 'fullcontact' is not a typed term"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/src/match_cluster.py:29",
+       "names_values": false,
+       "what": "no conflicting non-empty country values in group"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/match_cluster.py:29",
+       "names_values": false,
+       "what": "no conflicting non-empty city values in group"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/match_cluster.py:29",
+       "names_values": false,
+       "what": "no conflicting non-empty founded values in group"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "for non-fullcontact sources, require identical country across group"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "for non-fullcontact sources, require identical city across group"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "for non-fullcontact sources, require identical founded across group"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "for non-fullcontact sources, require founded non-empty across group"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 17,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 7,
+     "tests_naming_values": 0,
+     "what": "7 Boolean conditions on country, city, and founded (no conflict for all sources; identical values and non-empty founded for dbpedia/forbes)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Greedily merges accepted pairs in descending score order via union-find only when the two clusters share no source, then outputs correspondences and membership.",
+    "family": "4.5",
+    "function": [
+     "find",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Union-find with source-consistency constraint (4.5); lines 42-44 emit every accepted cross-source edge inside final clusters (including triangle edges) to submission/correspondences.csv.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match_cluster.py:37",
+       "why": "R7: sorting accepted pairs by score descending and ids is a parameter"
+      },
+      {
+       "line": "work/src/match_cluster.py:39",
+       "why": "level 4: a == b skips pairs already in the same cluster"
+      },
+      {
+       "line": "work/src/match_cluster.py:42",
+       "why": "level 4: lines 42-44 only export accepted pairs lying inside final clusters to correspondences.csv"
+      },
+      {
+       "line": "work/src/match_cluster.py:47",
+       "why": "R7: source priority for deterministic cluster_id assignment only formats output ids after clustering"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/src/match_cluster.py:39",
+       "names_values": false,
+       "what": "refuse merge if clusters already share a source (one record/group per source)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 17,
+      "to": 21
+     },
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 36,
+      "to": 51
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 source-consistency merge test (no shared source between clusters)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GOPUScob1/4_entity_matching"
+ },
+ "cache_key": "6b6b0aca44af7b132cfea978bf0eb1da2d0bbe10a7d0503bed6d177ab33341d1",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "aff9b8edfcdc6385493169e15ccefbd22be65b6e0370c162e5c6da7bfea30c07",
+  "request": "f9ecbe64b8c6e97de7a51b7c4f2cde288c87639c82ad5904e64cc95745c80788",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "afbf62837eb5f1c66fad5b357b7b3f876509a3a9d1657d916b405e6b7782b32c",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,248 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "journal",
+     "publication_year",
+     "title"
+    ],
+    "does": "Score candidate pairs with a weighted sum of title similarity, author token overlap, and embedding cosine (threshold 0.8).",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 38,
+     "kind": "replaced",
+     "what": "Replaced heuristic weighted scoring rule with a trained pooled XGBoost classifier.",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "heur",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "match.py also included an unused branch looking for per-pair model_<pair>.json files; because none existed, score() executed heur().",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "heur() and score() heuristic fallback (threshold 0.8) reading work/cache/features.pkl computed at call 24",
+    "written_call": 26,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "3 weighted terms: title max(t_ratio, t_partial*(t_lenratio>0.5)) (0.55), author a_tok with -1->0.5 fallback (0.3), embedding cosine emb_cos (0.15); threshold 0.8."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Compute 29 pairwise/rank/source-pair similarity features and score candidate pairs with a pooled XGBoost model (threshold 0.35).",
+    "family": "3.2",
+    "fate": {
+     "by": "C3",
+     "call": 40,
+     "kind": "replaced",
+     "what": "Added colon-prefix title feature t_colon to work/features.py and work/match.py.",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "feats",
+     "lastnames",
+     "nametoks",
+     "nt",
+     "score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "work/train.py first trained this 29-feature XGBoost model at call 37 (threshold 0.20); call 38 adjusted threshold tie-breaking (to 0.35) and updated match.py to load model_pooled.json.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     38
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score() loading model_pooled.json (trained by work/train.py at call 38) over 26 features from work/features.py (call 24) and 3 pair indicators",
+    "written_call": 38,
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "29 features: 6 title similarities/flags, 6 author features, year diff, venue sim, 4 exact eq flags, 3 type flags ('inproceedings' from schema), emb_cos, 4 ranks, 3 pair flags."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Compute 30 similarity features (adding colon-prefix title match) and score candidate pairs with a pooled XGBoost model (threshold 0.30).",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added t_colon2 feature and refined t_colon in work/features.py and work/match.py.",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "feats",
+     "lastnames",
+     "nametoks",
+     "nt",
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "work/features.py ran at call 40 to recompute features.pkl; work/train.py retrained model_pooled.json (threshold 0.30) and work/match.py scored pairs at call 43.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py (t_colon added at call 40) and work/match.py:score() loading model_pooled.json (retrained at call 43) over 30 features",
+    "written_call": 40,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "29 features of C2 plus t_colon (matching colon-prefix of normalized title)."
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Compute 31 similarity features (refining t_colon and adding t_colon2) and score candidate pairs with a pooled XGBoost model.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 67,
+     "kind": "replaced",
+     "what": "Added fuzzy full-author string feature a_str (and updated nt folding; also added veto M2 beside M1).",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "feats",
+     "lastnames",
+     "nametoks",
+     "nt",
+     "score"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 46 updated relabelling in train.py and ran with threshold 0.60; call 58 ran rebuild.sh; call 64 added seed_labels.csv to train.py (threshold 0.55) and call 65 reran match.py.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     46,
+     58,
+     65
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py (t_colon refined and t_colon2 added at call 46) and work/match.py:score() loading model_pooled.json over 31 features",
+    "written_call": 46,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "30 features of C3 with t_colon restricted to one-sided prefix match plus t_colon2 (both prefixes match)."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSpab1/4_entity_matching"
+ },
+ "cache_key": "71a3bf8fdaa81b7e2fa7321261f98bbf8a5f07a880bc4b548d13a3a7916834e0",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "9cc0955a4e40c8df11aa95582d5cd80466984833f9a91e675a98a838cfeb2228",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "51b0c7b8a58c7c8ea5e6c9f080e1f570eeec6555d2db37c12947d001d97407c1",
+  "request": "898f02068c5b6c2937b46bf443f62f609a4eac86bd659f2dd7240de2143ba6ec",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f272d0bf863a8a0a239ee65a2a02ea4245bfbfd741ab81585a724fe2b3c11653",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,267 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 30 features and scores candidates with HistGradientBoostingClassifier trained on heuristic pseudo-labels at threshold 0.30.",
+    "family": "2.1",
+    "fate": {
+     "by": "M1",
+     "call": 43,
+     "kind": "replaced",
+     "what": "Replaced rule-made pseudo-labels with LLM-teacher labels (family 2.1 to 3.2) and added 4 date/country features (calls 39-43).",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "abbr_sim",
+     "feats_for",
+     "main"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Earlier LightGBM version in call 26 failed at call 32 without running (no record). Pseudo-labels created in call 32; 30-feature matrix built in calls 20-22; model trained and applied at call 33.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     33
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:11-103, work/train_matcher.py:55-79, work/match.py:9-20, call 32 pseudo-label script",
+    "written_call": 33,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "30 similarity/context features (no typed terms); 6 conditions in call 32 pseudo-labeling rule (t_tsr, a_abbr, rk_id1/2, tr_wjacc)"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains a stage-2 HistGradientBoostingClassifier on the 34 base features plus 5 stage-1 score and rival-context features.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 57,
+     "kind": "dropped",
+     "what": "Dropped after validation F1 (0.817) failed to improve over stage-1 M1 (0.821).",
+     "why": ""
+    },
+    "file": "work/exp_stage2.py",
+    "function": [],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Stage-1 HGB model m1 supplies 5-fold OOF and full p1 scores plus rank/rival features to stage-2 HGB (both family 3.2).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     57
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/exp_stage2.py:7-37",
+    "written_call": 57,
+    "written_content": {
+     "features": 39,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 22,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "39 features (34 base including cty_market with 22 MARKET terms plus 5 stage-1 score and rival-context features)"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains a stage-2 HistGradientBoostingClassifier using only pair type and the 5 stage-1 score and rival-context features.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 57,
+     "kind": "dropped",
+     "what": "Dropped after validation F1 (0.796) fell below stage-1 M1 (0.821).",
+     "why": ""
+    },
+    "file": "work/exp_stage2.py",
+    "function": [],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Upstream stage-1 HGB m1 (34 features, 22 MARKET terms) computes p1; stage-2 HGB reads only the 6 context/pair-type features.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     57
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/exp_stage2.py:7-37",
+    "written_call": 57,
+    "written_content": {
+     "features": 6,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "6 features fed to stage-2 HGB (pt, p1, c_rank_id1, c_rival_id1, c_rank_id2, c_rival_id2); p1 comes from stage-1 HGB"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains a RandomForestClassifier on the 34 candidate features and evaluates validation F1.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 58,
+     "kind": "dropped",
+     "what": "Dropped after validation F1 (0.815) fell slightly below HistGradientBoostingClassifier (0.821).",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Alternative classifier tried in call 58 inline command alongside training-size subsamples of M1; imported LogisticRegression was never run.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     58
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 58 inline script",
+    "written_call": 58,
+    "written_content": {
+     "features": 34,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 22,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "34 features from FEATS (work/features.py); cty_market tests 22 MARKET terms"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "tracks"
+    ],
+    "does": "Tests a Boolean rescue rule accepting mutual-best pairs with strong title, artist, track and duration match below threshold 0.45.",
+    "family": "1.2",
+    "fate": {
+     "by": "",
+     "call": 61,
+     "kind": "dropped",
+     "what": "Dropped after checking teacher labels showed ~95% rejection on rescued musicbrainz-discogs pairs (84-86% on other pairs).",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Tested in call 61 inline script and written to /tmp/rescued.pkl; never incorporated into match.py or rebuild.sh.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     61
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 61 inline script",
+    "written_call": 61,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "work/model.pkl"
+     ],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "5 Boolean conditions (mutual-best rank on model score plus name, artist, tracks, duration thresholds); fallback guard score < 0.45"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSmub2/4_entity_matching"
+ },
+ "cache_key": "cf21212350e985d43667310245d98bba4cedca7913cd4ea0624699c5c0497863",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "10583177c44bd48db141b813ba40136fd65456ae73a5996116303bfa02683568",
+  "files_block": "3ebf0636876b5f60e4f6cc442606366e34b9e3b6b37d6ccf7459b8627e8d8bb8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8560b86d5d86e990864ab7614447566d318b977fd98c56caf5dd8269ae4f04cf",
+  "request": "d257c783ce8ddbd195abbf9925dffc834fe8cf1e13cc7602aeaa0f65b4fbdc36",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "433de8303e0892acec8c8b2c9056f054a1029087c4ddbf0147b9158fea89fa10",
+  "view": "82ce734625fd617feb2b1a455f5e69189119832e0846d3d5fecb5993878f481d"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

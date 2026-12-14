@@ -1,0 +1,435 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "sm_mapping.csv rows are written by same file as normalization steps",
+    "problem": "Schema-mapping rows written in normalize.py belong to schema matching phase, not normalization; boundary noted in M1 notes, no record here",
+    "where": "work/normalize.py:204-228"
+   },
+   {
+    "case": "15 rows map a taxonomy term to itself in different case, 7 map to a different term",
+    "problem": "GENRE_MAP case-only rows excluded under R7 same-term-in-task-spelling exception; alternative reading counts all 22 rows",
+    "where": "work/normalize.py:20-43"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps discogs country names to canonical names via table, else keeps value",
+    "family": "1.5",
+    "function": [
+     "COUNTRY_MAP",
+     "norm_country"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied to discogs origin_loc and musicbrainz Attribute_5 in main; schema-mapping rows in main belong to schema matching, no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:46-64",
+       "why": "COUNTRY_MAP rows are country names/codes, general facts and a table of general facts: parameters under R7; canonical values are only written, not looked for"
+      },
+      {
+       "line": "work/normalize.py:68-71",
+       "why": "Empty guard and mapping default belong to the mapping under N3; lower/strip are generic operations naming no token"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 46,
+      "to": 64
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 67,
+      "to": 71
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps first discogs category token to taxonomy top-level genre via table",
+    "family": "1.6",
+    "function": [
+     "GENRE_MAP",
+     "norm_genre"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Taxonomy values themselves are task-given terms and only written, not counted beside keys.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:21-22",
+       "why": "Rows rock/pop and other case-only rows (jazz, blues, classical, gospel / christian, world music, country, folk, soundtrack / score, r&b / soul, hip hop / rap, electronic / dance, experimental / avant-garde, reggae / dub) only write the same taxonomy term in task spelling: parameter under R7"
+      },
+      {
+       "line": "work/normalize.py:78-82",
+       "why": "Empty guard and mapping default belong to mapping under N3; split on | is a separator, lower is generic"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:20-43",
+       "n": 7,
+       "what": "discogs tokens electronic, hip hop, funk / soul, reggae, folk, world, & country, latin, stage & screen mapped to different taxonomy terms"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 20,
+      "to": 43
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 74,
+      "to": 82
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "7 discogs category tokens mapped to different taxonomy genre terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses stringified Python list to list of track strings",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Result written as JSON list in main for all three sources.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:86-94",
+       "why": "Empty/type guards and parse failure emptying belong to parsing step under N3; ast.literal_eval is author's plain-Python use under level 4 rule 4"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 85,
+      "to": 94
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Keeps only full YYYY-MM-DD dates, empties others",
+    "family": "1.9",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Family 1.9 per 1.2 text: tests form by pattern, writes back tested string, empties failures.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:102",
+       "why": "Pattern digits name no term under level 4 pattern rules; date format copied from target schema is a parameter and a test only applying it is no test under R7"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 97,
+      "to": 104
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parses duration to integer seconds string, empties non-positive",
+    "family": "1.2",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Single-attribute writer stays in this 1.2 record, not a separate multi-attribute writer.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:114",
+       "why": "0 is a number a quantity is compared with, parameter under R7; zero_as_missing is a target-schema consistency rule, test only applying it is no test"
+      },
+      {
+       "line": "work/normalize.py:108-113",
+       "why": "Parse-failure emptying belongs to parsing step under N3; float/int/round are author's plain casts under level 4 rule 4"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 107,
+      "to": 116
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips leading Artist - prefix from lastfm titles when it matches band",
+    "family": "1.1",
+    "function": [
+     "clean_title"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Cutting prefix told by another attribute is 1.1 per 1.7 text.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:128",
+       "why": "Pattern form of extraction is a parameter under level 4; artist is dynamic not a typed term, hyphen is a separator/symbol naming no term"
+      },
+      {
+       "line": "work/normalize.py:124-126",
+       "why": "Empty guard is no test under level 4"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 119,
+      "to": 130
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 181,
+      "to": 181
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips MusicBrainz disambiguation suffix in parentheses from titles",
+    "family": "1.1",
+    "function": [
+     "clean_mb_title"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Defined inside main; years_*.csv writing in main is an intermediate for blocking, no normalization record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:176",
+       "why": "Pattern is form of the cut, a parameter under level 4; parentheses and whitespace are symbols/separators, only its word alternatives count as typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:176-176",
+       "n": 6,
+       "what": "suffix words album, single, EP, compilation, live, remix in pattern alternatives"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 173,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "6 disambiguation suffix words stripped from musicbrainz titles"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMmub3/2_normalization"
+ },
+ "cache_key": "553ab55e585b7fcaef9e90d9e1084ba2aa51006e421e6bdc6f1b7dbf0f0c5f9c",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "16226c06b01379456f6390bb01534966d575e7cbe6536cd65942a5997261a2a0",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "d4687b8f69e8421810718acd125b1354d3d36c5ee8ae4d023133c9200b288ca6",
+  "request": "e3c44c07ec8bbf8cf1ede87e99a058f1f0bdfeff6cc7b539dbc7514df70d5cb1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ff7fd64f8667c6b95a790f4812d87a61ce4426eb3ffc310a014dfdc6d57c8c2b",
+  "view": "b94a234e059f2dbd5b61be538d5caf98ca4062d2a82c28d0c5dbbd47a7e21431"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

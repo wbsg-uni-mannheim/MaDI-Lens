@@ -1,0 +1,352 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M1 counted each order literal as rows (17 total); alternative generic reading possible.",
+    "problem": "Source-order lists: source names are no typed terms (R7) but trust/rank tables keep rows; no single answer whether written order lists count as rows.",
+    "where": "R7 rows, master 837; level 4 section 5 rule 1"
+   },
+   {
+    "case": "Split as M2 (1.1 fallback) and M4 (1.1 first-maximum tie-break) per D5 first-maximum clause.",
+    "problem": "Whether Counter.most_common tie handling and pick fallback are separate steps or part of vote/source-order step is ambiguous in code with no explicit sort.",
+    "where": "D5 fallback/tie-break, master 905"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "series",
+     "userscore"
+    ],
+    "does": "Pick first non-empty value by written source order per attribute",
+    "family": "1.2",
+    "function": [
+     "pick"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Normalization in load_sources is another phase (D6), no record here. Clustering one-per-source at 683-684.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:717",
+       "why": "empty guard, trigger of fallback, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:718",
+       "why": "vals[0] first within source is tie-break for source order that cannot tie, one record per source per cluster at work/pipeline.py:683-684, no step (D5)"
+      },
+      {
+       "line": "work/pipeline.py:725-732",
+       "why": "attribute names are target-schema terms, parameter (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:725-725",
+       "n": 3,
+       "what": "source order metacritic,sales,dbpedia for name"
+      },
+      {
+       "lines": "work/pipeline.py:726-726",
+       "n": 3,
+       "what": "source order metacritic,sales,dbpedia for developer"
+      },
+      {
+       "lines": "work/pipeline.py:727-727",
+       "n": 3,
+       "what": "source order metacritic,sales,dbpedia for platform"
+      },
+      {
+       "lines": "work/pipeline.py:728-728",
+       "n": 2,
+       "what": "source order metacritic,sales for ESRB"
+      },
+      {
+       "lines": "work/pipeline.py:729-729",
+       "n": 2,
+       "what": "source order metacritic,sales for criticScore"
+      },
+      {
+       "lines": "work/pipeline.py:730-730",
+       "n": 2,
+       "what": "source order metacritic,sales for userScore"
+      },
+      {
+       "lines": "work/pipeline.py:731-731",
+       "n": 1,
+       "what": "source order sales for publisher"
+      },
+      {
+       "lines": "work/pipeline.py:732-732",
+       "n": 1,
+       "what": "source order dbpedia for series"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 715,
+      "to": 732
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 17,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Written source orders per attribute, metacritic>sales>dbpedia and variants"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "series",
+     "userscore"
+    ],
+    "does": "Fallback first non-empty member value in cluster order",
+    "family": "1.1",
+    "function": [
+     "pick"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Cascade fallback after M1 (R1,D5); logically redundant as orders cover sources holding values.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:722",
+       "why": "empty guard, no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 720,
+      "to": 723
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Majority vote over member years via Counter",
+    "family": "1.3",
+    "function": [],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Counter on raw year strings, most frequent wins.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:733",
+       "why": "year values are data, no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:734",
+       "why": "tie handling counted as M4, not in vote (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 733,
+      "to": 735
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Tie-break first encountered year among vote ties",
+    "family": "1.1",
+    "function": [],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "First maximum kept by plain-Python Counter.most_common, first tie-break (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:734",
+       "why": "most_common first maximum is the tie-break step itself (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 734,
+      "to": 734
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union of members normalized genre lists deduplicated",
+    "family": "1.9",
+    "function": [],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Set union over all members, order by cluster order.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:739",
+       "why": "deduplication is part of union carrying out decision (level 4 rule 1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 736,
+      "to": 741
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GGLMgab1/5_data_fusion"
+ },
+ "cache_key": "3892ff8970d387a24d3aded5c08c84833d4c90b654aaa597c7d364fb87b03f7e",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "856518535624914f206b126a7ad4ebd4dac0a93501552f4b57fee7b986012cb8",
+  "request": "ccd8b0efed4881644c80248a89764b5bef9f9648cbf8fb301ef6ced7898c6cba",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

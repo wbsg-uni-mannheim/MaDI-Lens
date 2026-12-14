@@ -1,0 +1,560 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "No final_method record was given to the heuristic weighted rule.",
+    "problem": "The final code contains a heuristic fallback branch, but the trained model file exists, so the branch is dead in the rebuild.",
+    "where": "level 4 section 4 rule 5; work/match.py:10-14"
+   },
+   {
+    "case": "Model-number suffix terms and the model-number conflict branch were not counted because ATTR_VETO selects only the color veto.",
+    "problem": "The phase file does not say whether typed terms in inactive branches should count as written content.",
+    "where": "R7; work/match.py:121,131"
+   },
+   {
+    "case": "CE serialization fields were excluded from M1 r7_items.",
+    "problem": "The final code reads cached cross-encoder scores but does not run ce.py; it is unclear whether the CE input fields count as final-code features.",
+    "where": "R7; work/ce.py:12-24"
+   },
+   {
+    "case": "No typed terms were counted from code_tokens in M1.",
+    "problem": "code_tokens is shared by blocking and entity-matching features, and its unit suffixes are general facts.",
+    "where": "B3; work/blocking.py:19-28"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Score every candidate pair with a stored GBM plus cached DeBERTa cross-encoder ensemble, then accept pairs above the stored threshold.",
+    "family": "3.4",
+    "function": [
+     "features.build",
+     "match.main",
+     "match.score"
+    ],
+    "id": "M1",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "The cross-encoder was trained outside rebuild.sh; match.py reads state/ce3_scores.pkl and state/matcher.pkl. The heuristic branch is not run.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [],
+       "line": "work/features.py:81",
+       "names_values": false,
+       "what": "embedding cosine"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:82",
+       "names_values": false,
+       "what": "title TF-IDF cosine"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:83",
+       "names_values": false,
+       "what": "token-set fuzzy ratio"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:84",
+       "names_values": false,
+       "what": "token-sort fuzzy ratio"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:86",
+       "names_values": false,
+       "what": "title token Jaccard"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:88",
+       "names_values": false,
+       "what": "numeric-token Jaccard"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:89",
+       "names_values": false,
+       "what": "numeric-token symmetric difference"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:91",
+       "names_values": true,
+       "what": "VARIANT keyword symmetric difference"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/features.py:93",
+       "names_values": false,
+       "what": "shared code-token count"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/features.py:94",
+       "names_values": false,
+       "what": "code-token conflict flag"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/features.py:96",
+       "names_values": false,
+       "what": "normalized model-number equality"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/features.py:97",
+       "names_values": false,
+       "what": "model number appears in other title"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/features.py:99",
+       "names_values": false,
+       "what": "normalized model equality"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/features.py:100",
+       "names_values": false,
+       "what": "model fuzzy ratio"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/features.py:101",
+       "names_values": false,
+       "what": "brand equality"
+      },
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/features.py:102",
+       "names_values": false,
+       "what": "product-type equality"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/features.py:103",
+       "names_values": false,
+       "what": "storage capacity relative difference"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/features.py:104",
+       "names_values": false,
+       "what": "VRAM relative difference"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s"
+       ],
+       "line": "work/features.py:105",
+       "names_values": false,
+       "what": "read-speed relative difference"
+      },
+      {
+       "attributes": [
+        "write_speed_mb_s"
+       ],
+       "line": "work/features.py:106",
+       "names_values": false,
+       "what": "write-speed relative difference"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/features.py:107",
+       "names_values": false,
+       "what": "chipset equality"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/features.py:108",
+       "names_values": false,
+       "what": "memory-type equality"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/features.py:109",
+       "names_values": false,
+       "what": "interface-type equality"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/features.py:110",
+       "names_values": false,
+       "what": "form-factor equality"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/features.py:111",
+       "names_values": false,
+       "what": "bus-type equality"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/features.py:112",
+       "names_values": false,
+       "what": "storage-connection equality"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:113",
+       "names_values": true,
+       "what": "GPU model token agreement"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/features.py:114",
+       "names_values": false,
+       "what": "RPM relative difference"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:115",
+       "names_values": true,
+       "what": "cache relative difference"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:116",
+       "names_values": false,
+       "what": "capacity parsed from title relative difference"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/features.py:117",
+       "names_values": false,
+       "what": "description TF-IDF cosine"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/match.py:16-27",
+       "why": "threshold, ce_weight and model name are parameters"
+      },
+      {
+       "line": "work/match.py:10-14",
+       "why": "heuristic fallback is dead in the final run because matcher.pkl exists"
+      },
+      {
+       "line": "work/features.py:44",
+       "why": "rpm and k are unit/scale general facts"
+      },
+      {
+       "line": "work/features.py:54",
+       "why": "TB/GB/TO/GO are unit general facts"
+      },
+      {
+       "line": "work/blocking.py:24",
+       "why": "code_tokens unit suffixes are general facts and the helper is shared with blocking"
+      },
+      {
+       "line": "work/ce.py:12-24",
+       "why": "cross-encoder serialization is not final rebuild code; only stored CE scores are read"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:9-11",
+       "n": 42,
+       "what": "VARIANT keyword list used by the var_diff feature"
+      },
+      {
+       "lines": "work/features.py:32",
+       "n": 12,
+       "what": "GPU_RE prefixes and suffixes used by the gpu_m feature"
+      },
+      {
+       "lines": "work/features.py:50",
+       "n": 2,
+       "what": "cache and buffer words named by the cache feature pattern"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/features.py",
+      "from": 62,
+      "to": 119
+     },
+     {
+      "file": "work/match.py",
+      "from": 16,
+      "to": 27
+     },
+     {
+      "file": "work/match.py",
+      "from": 162,
+      "to": 169
+     }
+    ],
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 3,
+     "models_tested": [],
+     "rows": 56,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 GBM features; VARIANT, GPU_RE and cache typed terms; no written pair tests; stored GBM and CE scores are combined."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/match.py",
+      "from": 177,
+      "to": 177
+     }
+    ],
+    "attributes": [
+     "brand",
+     "color",
+     "title"
+    ],
+    "does": "Greedy average-linkage clustering of scored pairs, merging only when the mean cross-source score clears a floor and no color conflict exists.",
+    "family": "4.5",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "The mean-score test reads matcher scores over cluster members, so it stays in the clustering step. The one-record-per-source assignment variant is not final.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "gbm+ce ensemble"
+     ],
+     "not_counted": [
+      {
+       "line": "work/match.py:97-101",
+       "why": "AVG_MIN, VETO and ATTR_VETO are thresholds or flags, parameters"
+      },
+      {
+       "line": "work/match.py:131",
+       "why": "model-number conflict branch is inactive because ATTR_VETO bit 2 is not set"
+      },
+      {
+       "line": "work/match.py:152",
+       "why": "score veto branch is inactive because VETO defaults to 0"
+      },
+      {
+       "line": "work/match.py:121",
+       "why": "regional model-number suffix terms are computed but not used by the active color veto"
+      },
+      {
+       "line": "work/match.py:29-48",
+       "why": "cluster function is not called by the final path"
+      },
+      {
+       "line": "work/match.py:54-95",
+       "why": "assign_clusters is an alternative not run because CLUSTER defaults to avg"
+      },
+      {
+       "line": "work/match.py:179",
+       "why": "correspondences export carries out the cluster decision and is not a separate deciding step"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/match.py:102",
+       "n": 18,
+       "what": "COLORS terms searched in titles and color fields"
+      },
+      {
+       "lines": "work/match.py:111-115",
+       "n": 2,
+       "what": "gray-to-grey and colbolt-to-cobalt rewrite table"
+      },
+      {
+       "lines": "work/match.py:116",
+       "n": 2,
+       "what": "wd and black terms in the WD black-color exception"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "color"
+       ],
+       "line": "work/match.py:130",
+       "names_values": true,
+       "what": "color-set conflict veto before merge"
+      },
+      {
+       "attributes": [],
+       "line": "work/match.py:156",
+       "names_values": false,
+       "what": "mean cross-source score floor before merge"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/match.py",
+      "from": 100,
+      "to": 132
+     },
+     {
+      "file": "work/match.py",
+      "from": 134,
+      "to": 160
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "gbm+ce ensemble"
+     ],
+     "rows": 22,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "color terms and rewrite table; two merge tests: color conflict and mean-score floor."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GOPUSprb1/4_entity_matching"
+ },
+ "cache_key": "fd05db748197894053c377b5e0033fe1ede126ecf7de82162c5e525dc2467100",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "4c48de2a46e12f4a2a4e6efb554b4348d9cbb8673c64fd8937833433bf8ea9f8",
+  "request": "d830575f25c415c8819691c2250eec53e2d2bdf7f6ff2348d1aa368791cbed27",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "59ff69776b98422716e83887f305d421981e9efb705f8d05ace457902259993d",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/features.py:9-11' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): r7_items lines 'work/features.py:32' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): r7_items lines 'work/features.py:50' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

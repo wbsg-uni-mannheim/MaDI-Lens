@@ -1,0 +1,500 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 345
+     }
+    ],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Rule-based pair matcher with feature preparation, decision list of accept branches, hard-conflict and domain vetoes, and tie-break scoring.",
+    "family": "1.2",
+    "function": [
+     "author_similarity",
+     "decide",
+     "feature",
+     "hard_conflict",
+     "matching",
+     "prepare"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "prepare() builds matcher-only features (_main, _numbers, _part, _asig, _venue_kind, _author_occurrences) and shared blocking/matching columns (_title, _compact, _authors, _journal, _year, aliases; B3). _tokens is unused.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:47",
+       "why": "generic character folding/punctuation regex in words()/compact() (level 4 character operation / feature form)"
+      },
+      {
+       "line": "work/pipeline.py:88",
+       "why": "_tokens is computed and never used (level 4 rule 5 dead code)"
+      },
+      {
+       "line": "work/pipeline.py:93-96",
+       "why": "extraction regexes for _main, _numbers, and _part are feature form, not tests; Roman numerals i{1,3}, iv, v and \\d+ are general facts/numbers (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:98-100",
+       "why": "conditions building _venue_kind are feature form (level 4); 'inproceedings' is in target_schema type.enum, 'dblp' is a source name, and written outputs 'conference'/'journal' are not terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:101-120",
+       "why": "computed venue aliases table (rows computed by code do not count, R7) and 'dblp' is a source name (R7)"
+      },
+      {
+       "line": "work/pipeline.py:160-193",
+       "why": "author_similarity and feature define feature comparators (feature form, level 4); column names in line 190 are not terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:201",
+       "why": "'dblp' is a source name (R7)"
+      },
+      {
+       "line": "work/pipeline.py:207-208",
+       "why": "'erratum', 'preprint', and 'posted-content' are entries of target_schema type.enum (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:240-242",
+       "why": "default reject branch (accept=False) and non-deciding diagnostic score formula (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:248",
+       "why": "'erratum' in ext is an entry of target_schema type.enum (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:258-263",
+       "why": "tie-break score computation on already-accepted pairs; does not decide match/non-match (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:95",
+       "n": 1,
+       "what": "typed term 'part' in _part extraction regex"
+      },
+      {
+       "lines": "work/pipeline.py:99",
+       "n": 5,
+       "what": "5 serial venue phrases ('proceedings of the acm on', 'proceedings of acm on', 'proceedings of the vldb', 'proc acm', 'proc vldb')"
+      },
+      {
+       "lines": "work/pipeline.py:100",
+       "n": 4,
+       "what": "4 conference venue keywords ('proceedings', 'conference', 'symposium', 'workshop')"
+      },
+      {
+       "lines": "work/pipeline.py:248",
+       "n": 7,
+       "what": "7 publication-form/correction phrases in ext ('extended abstract', 'short paper', 'demo paper', 'demonstration', 'poster abstract', 'correction to', 'corrigendum')"
+      },
+      {
+       "lines": "work/pipeline.py:256",
+       "n": 1,
+       "what": "typed term 'supplement' in issue veto (typed twice for the two records, counted once)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/pipeline.py:196",
+       "names_values": false,
+       "what": "journal similarity < 0.5 hard-conflict veto"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "last_page",
+        "volume"
+       ],
+       "line": "work/pipeline.py:198",
+       "names_values": false,
+       "what": "volume mismatch hard-conflict veto unless first_page and last_page both match"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "journal",
+        "last_page"
+       ],
+       "line": "work/pipeline.py:199",
+       "names_values": false,
+       "what": "first_page and last_page mismatch veto unless DBLP local-vs-proceedings page span matches"
+      },
+      {
+       "attributes": [
+        "journal",
+        "type"
+       ],
+       "line": "work/pipeline.py:206",
+       "names_values": false,
+       "what": "derived _venue_kind mismatch veto"
+      },
+      {
+       "attributes": [
+        "type"
+       ],
+       "line": "work/pipeline.py:207",
+       "names_values": false,
+       "what": "erratum type mismatch veto ('erratum' from target_schema)"
+      },
+      {
+       "attributes": [
+        "type"
+       ],
+       "line": "work/pipeline.py:208",
+       "names_values": false,
+       "what": "preprint/posted-content type mismatch veto (terms from target_schema)"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:218",
+       "names_values": false,
+       "what": "exact compact title (length >= 25) accept branch on author similarity and year diff"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:220",
+       "names_values": false,
+       "what": "exact compact title (length < 25) accept branch on author similarity and year diff"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:222",
+       "names_values": false,
+       "what": "short prefix or missing title with unique author group accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:224",
+       "names_values": false,
+       "what": "main-title equality with author similarity >= 0.88 and year diff <= 1 accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:226",
+       "names_values": false,
+       "what": "title ratio >= 0.93 with author similarity >= 0.45 and year diff <= 2 accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:228",
+       "names_values": false,
+       "what": "title ratio >= 0.85 with author similarity >= 0.78 and year diff <= 2 accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:230",
+       "names_values": false,
+       "what": "title token_set_ratio >= 0.96 with author similarity >= 0.8, length >= 18, year diff <= 2 accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:232",
+       "names_values": false,
+       "what": "title prefix (>= 12 chars) with author similarity >= 0.8 and year diff <= 2 accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:234",
+       "names_values": false,
+       "what": "title ratio >= 0.97 (length >= 35, year diff <= 1) with journal/field/missing-author support accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:236",
+       "names_values": false,
+       "what": "missing/short title with author similarity >= 0.93, year diff <= 1, matching volume, journal > 0.9, no mismatch accept branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:238",
+       "names_values": false,
+       "what": "missing/short title with author similarity >= 0.95, year diff <= 1, >= 2 matching bibliographic fields, journal > 0.65 accept branch"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:246",
+       "names_values": false,
+       "what": "differing numbers in non-exact/non-prefix/non-main similar-length titles veto"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:249",
+       "names_values": true,
+       "what": "asymmetric publication-form or correction phrase in ext veto"
+      },
+      {
+       "attributes": [
+        "journal",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:250",
+       "names_values": false,
+       "what": "year difference veto for tr < 0.97 without volume and journal support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:252",
+       "names_values": false,
+       "what": "missing journal and bibliographic overlap veto for tr < 0.93 without truncated-title support"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:253",
+       "names_values": false,
+       "what": "differing numbered _part veto"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "title"
+       ],
+       "line": "work/pipeline.py:254",
+       "names_values": true,
+       "what": "issue conflict veto (unless 'supplement' or substring) without first_page match"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 123
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 160,
+      "to": 274
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 18,
+     "tests": 23,
+     "tests_naming_values": 2,
+     "what": "18 typed terms (part, 9 venue keywords, 7 form/correction phrases, supplement), 11 accept branches, and 12 veto tests across title, authors, year, venue, volume, issue, pages, type."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 345
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "id",
+     "journal",
+     "last_page",
+     "type",
+     "volume"
+    ],
+    "does": "Score-ordered union-find clustering enforcing at most one record per source and no cross-component hard_conflict pairs.",
+    "family": "4.5",
+    "function": [
+     "cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Calls M1's hard_conflict and feature on cross-component pairs; internal tests of hard_conflict count in M1 only (level 4). Outputs correspondences.csv with accepted edges.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:282",
+       "why": "sorting accepted pairs by (-score, i, j) is the merge order parameter (E1)"
+      },
+      {
+       "line": "work/pipeline.py:284",
+       "why": "ri == rj check keeping already-connected accepted edges is part of union-find, not a merge veto"
+      },
+      {
+       "line": "work/pipeline.py:289",
+       "why": "internal tests of hard_conflict and feature called here count in M1 only (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:285",
+       "names_values": false,
+       "what": "one-record-per-source merge constraint checking source overlap between components"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "journal",
+        "last_page",
+        "type",
+        "volume"
+       ],
+       "line": "work/pipeline.py:289",
+       "names_values": false,
+       "what": "cross-component member pair hard_conflict veto test"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 276,
+      "to": 298
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 merge tests: one-record-per-source component constraint and cross-component member hard_conflict check."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DSOLpab1/4_entity_matching"
+ },
+ "cache_key": "2182f7ba315bc6d3c09dd75b0934ce7139b61b3603f4313a63552ecfde839c61",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3719ecb0a76183348274231847cf41475e020ad6a41a114e9c67927c0e959f87",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "11637e79021b45aaa0799e511c79ba323aa9d4302c9e22c16ffb74cc5558f2c3",
+  "request": "a852a9dbbd9f923f21800d4918df7e782d4e2566ae8bb7decac9e4250d7ce3ad",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "08f7386c250e2a32937426dce4f1bd3a84876d34820522d035a5b170bb9b6898",
+  "view": "d79d8b1d0618f7e173d119a6dc1a3c0ed2c5ca071fd062761ec231378d1128e6"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

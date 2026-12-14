@@ -1,0 +1,369 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "clusters_of recomputes clusters from accepted edges; coded as separate M3 4.4.",
+    "problem": "The phase file does not state unambiguously whether a connected-component closure after a source-consistent constrained clustering is a separate group-4 record or only carries out the earlier clustering decision.",
+    "where": "level 4 section 4 rule 1; E1; master lines 879"
+   },
+   {
+    "case": "In extra_ok, country names/codes were excluded from the counted terms; other generic descriptors were counted.",
+    "problem": "R7 does not fully decide whether country names/codes appearing inside a generic descriptor list are parameters or counted typed terms when their list is not wholly country names.",
+    "where": "R7; master lines 837; level 4 section 4 rule 1"
+   },
+   {
+    "case": "SUFFIX_TOKENS were counted in M1 because the entity-matching pair function calls norm_name.",
+    "problem": "Shared helper norm_name/SUFFIX_TOKENS is used by both blocking and entity matching; the count can be assigned to both, but the final_methods list here only shows entity matching.",
+    "where": "R7/B3; master lines 837, 861"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 759,
+      "to": 759
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Weighted pair score from name similarity and attribute bonuses/penalties; threshold 0.76 decides match.",
+    "family": "1.3",
+    "function": [
+     "match (scoring/threshold)",
+     "name_sim",
+     "score_pair"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "build_candidates is blocking and gets no entity-matching record. norm_name/SUFFIX_TOKENS are shared with blocking but used by the pair function.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:598",
+       "why": "empty normalized-name guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:602",
+       "why": "missing-country guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:605",
+       "why": "missing-founded guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:612",
+       "why": "zero/missing assets guard; 0 is parameter"
+      },
+      {
+       "line": "work/pipeline.py:617",
+       "why": "missing-city guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:628",
+       "why": "threshold parameter"
+      },
+      {
+       "line": "work/pipeline.py:631",
+       "why": "threshold application parameter"
+      },
+      {
+       "line": "work/pipeline.py:78-116",
+       "why": "Jaro-Winkler implementation conditions, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:62-71",
+       "why": "norm_name regex patterns are feature form; SUFFIX_TOKENS counted"
+      },
+      {
+       "line": "work/pipeline.py:70",
+       "why": "suffix-token filter is feature form, not a test"
+      },
+      {
+       "line": "work/pipeline.py:583-586",
+       "why": "country names/codes in extra_ok are general facts"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:50-59",
+       "n": 70,
+       "what": "legal-suffix tokens removed from normalized names"
+      },
+      {
+       "lines": "work/pipeline.py:583-586",
+       "n": 15,
+       "what": "generic descriptor terms for containment bonus; country names/codes excluded as general facts"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:573",
+       "names_values": false,
+       "what": "token Jaccard weighted term"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:579",
+       "names_values": false,
+       "what": "symmetric best-token Jaro-Winkler weighted term"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:587",
+       "names_values": true,
+       "what": "containment bonus when one name plus one generic descriptor"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:591",
+       "names_values": false,
+       "what": "whole-string Jaro-Winkler branch for single-token names"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline.py:603",
+       "names_values": false,
+       "what": "country equal/different weighted bonus/penalty"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline.py:606",
+       "names_values": false,
+       "what": "founded-year equal/different weighted bonus/penalty"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/pipeline.py:614",
+       "names_values": false,
+       "what": "assets ratio greater than 5 penalty"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:617",
+       "names_values": false,
+       "what": "city Jaro-Winkler above 0.92 bonus"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 567,
+      "to": 593
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 596,
+      "to": 619
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 624,
+      "to": 631
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 85,
+     "tests": 8,
+     "tests_naming_values": 1,
+     "what": "weighted name/attribute scoring with suffix and descriptor term lists"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 759,
+      "to": 759
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Greedy score-sorted union-find accepts an edge only if merged clusters do not share a source.",
+    "family": "4.5",
+    "function": [
+     "match (greedy source-consistent clustering)"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes correspondences accepted edges. The threshold cut is the pair-decision threshold from M1.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:649",
+       "why": "threshold cut parameter, shared with M1"
+      },
+      {
+       "line": "work/pipeline.py:652",
+       "why": "same-root guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:634-641",
+       "why": "union-find mechanics, no decision content"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:658",
+       "names_values": false,
+       "what": "merge refused if clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 632,
+      "to": 666
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "source-consistent merge test"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 760,
+      "to": 760
+     }
+    ],
+    "attributes": [],
+    "does": "Union-find transitive closure of accepted edges into final clusters.",
+    "family": "4.4",
+    "function": [
+     "clusters_of"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Separate closure step over M2 accepted edges; used by fusion and membership output.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:683",
+       "why": "same-root guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:671-693",
+       "why": "connected-component closure has no hard-coded values or tests"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 671,
+      "to": 693
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMcob1/4_entity_matching"
+ },
+ "cache_key": "48bd9841ee0d218fcfecb01ad04b40f2b56b72f9edaf4563b67d90ed0c34614d",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "9babd31d14fc00e95d21082da11f56695155dd8d9f66656306c363c510195331",
+  "request": "e09adf72da6f961ddf9f2983feed6623f9a11c902e79fe7160eac19cec4e5030",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f4e66a2dee0fa372a1a58911e39882375a53f461f4a41ba087a0686eec2bbbba",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:50-59' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

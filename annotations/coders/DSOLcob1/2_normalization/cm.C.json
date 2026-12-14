@@ -1,0 +1,394 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips five Wikipedia disambiguation parentheticals and repeated corporate legal-form suffixes from company names.",
+    "family": "1.1",
+    "fate": {
+     "by": "M2",
+     "call": 33,
+     "kind": "replaced",
+     "what": "Expanded parenthetical disambiguation regex from 5 to 114 descriptors.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "LEGAL",
+     "name_clean"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Subsequent edits at call 34 (rstrip ' &,') and call 65 (optional dots in LEGAL for S.r.l./S.p.A., keeping the same typed terms) reached M2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:33-40",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 41,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "36 legal suffixes in LEGAL; 5 Wikipedia parenthetical descriptors; 2 regex-removal tests naming those values."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "URL-unquotes cities, strips parentheticals and state suffixes, and splits concatenated DBpedia Wiki-links using CITY_VOCAB.",
+    "family": "1.1",
+    "fate": {
+     "by": "C6",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added REGIONS filter, 14 place-type exclusions, Mc/Mac/Ha split exception, and New York multi-part rule.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CITY_VOCAB",
+     "clean_city"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Calls 36 and 38 also added REGIONS and included fullcontact values in CITY_VOCAB before C6 ran at call 41.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:80-93, work/pipeline.py:95-99",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Maps eight listed city name variants to canonical names using CITY_ALIASES.",
+    "family": "1.6",
+    "fate": {
+     "by": "C7",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added a test mapping 9 Tokyo special wards to Tokyo.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CITY_ALIASES",
+     "clean_city"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 32 adjusted character folding in helper ascii_text called by key().",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:78, work/pipeline.py:94",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "7 city alias rows in CITY_ALIASES ('hong kong' excluded as CLDR Country Short Name in same spelling)."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Empties parsed assets and revenue values that are negative.",
+    "family": "1.9",
+    "fate": {
+     "by": "M13",
+     "call": 116,
+     "kind": "replaced",
+     "what": "Added upper-bound validation branch emptying values exceeding target schema maximum.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "load_normalized",
+     "number"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Both minimum 0 and schema maximum (loaded at call 115) apply target_schema.json constraints.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     41,
+     68,
+     101,
+     112
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:66, work/pipeline.py:117",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "founded"
+    ],
+    "does": "Empties year-only founding dates after 2016 while leaving full ISO dates unchecked.",
+    "family": "1.9",
+    "fate": {
+     "by": "M16",
+     "call": 88,
+     "kind": "replaced",
+     "what": "Added <=2016 check to full ISO dates and added FullContact '1000-' placeholder test.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "load_normalized"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "The <=2016 check applies target_schema.json maximumDate; call 88 added the FullContact '1000-' test.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:120-121",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Splits concatenated DBpedia city strings with Mc/Mac/Ha exceptions, filters out REGIONS and place-type words, and handles New York prefixes.",
+    "family": "1.1",
+    "fate": {
+     "by": "M7",
+     "call": 82,
+     "kind": "replaced",
+     "what": "Added city_context comma qualification to REGIONS filter and digit-boundary splitting.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CITY_VOCAB",
+     "REGIONS",
+     "clean_city"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Built across calls 36-38; call 80 additionally executed clean_city directly on 5 sample DBpedia strings.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     41,
+     68,
+     80
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:80, work/pipeline.py:82-97, work/pipeline.py:100-104",
+    "written_call": 38,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 136,
+     "tests": 3,
+     "tests_naming_values": 3,
+     "what": "117 REGIONS terms (excluding CLDR 'Georgia'); 4 split-prefix exceptions; 14 place-type regex terms; 'new york city'; 3 tests naming values."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Maps 9 Tokyo special wards to Tokyo and city aliases to canonical names.",
+    "family": "1.6",
+    "fate": {
+     "by": "M9",
+     "call": 83,
+     "kind": "replaced",
+     "what": "Added Paris arrondissement mapping test and stripped ' ku' in Tokyo ward test.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CITY_ALIASES",
+     "clean_city"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Also executed directly on 5 DBpedia city strings at call 80.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     41,
+     68,
+     80
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:79, work/pipeline.py:98-99",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 16,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "7 CITY_ALIASES rows; 9 Tokyo special ward names; 1 ward-to-Tokyo mapping test."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Empties DBpedia comma-less REGIONS strings, listed non-city buildings/countries, and numbered street addresses.",
+    "family": "1.9",
+    "fate": {
+     "by": "M8",
+     "call": 109,
+     "kind": "replaced",
+     "what": "Replaced not qualified_region with key(s) not in city_context in the REGIONS validation test.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "REGIONS",
+     "clean_city"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Assembled in calls 83-85; call 107 also tested clean_city directly on 8 sample strings, exposing the qualified_region bug.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     101,
+     107
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:81, work/pipeline.py:86, work/pipeline.py:102, work/pipeline.py:105-106",
+    "written_call": 85,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 125,
+     "tests": 3,
+     "tests_naming_values": 3,
+     "what": "117 REGIONS terms (excluding 'Georgia'); 2 building names; 6 street-type regex terms; 3 validation tests naming values."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "DSOLcob1/2_normalization"
+ },
+ "cache_key": "d247fe9fa0a27a1a883d07dbc6aa477ad86a23455907933853be50f7a6ce037b",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "5c795d163dd5200e8a65534491868b0a47df400c9657e28ad1ff45f5887275e8",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "67b8584164d270d49f2c8c5b1c5d3c5e4790ac945f2b07ebe572497ba7bcc080",
+  "request": "c8b463d313fec41e36a5d0e9e09efe7a1590b3b089164b38163e26bf321aca52",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "e79b477867c4354f1d9d58cc0c07f9fa22409db8598925e823c2c00b5030cd66",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

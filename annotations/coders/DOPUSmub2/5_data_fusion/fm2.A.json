@@ -1,0 +1,435 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort key with several levels gives one record per family in it (D5)",
+      "kind": "sort_level",
+      "lines": "work/fusion.py:25-33",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a tie-break decides what the vote left open, so it is its own step with the family of what decides",
+      "kind": "tie_break",
+      "lines": "work/fusion.py:25-33",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a tie-break decides what the vote left open, so it is its own step with the family of what decides",
+      "kind": "tie_break",
+      "lines": "work/fusion.py:36-43",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer specific day over YYYY-01-01 placeholder date",
+    "family": "1.5",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse_date",
+     "is_placeholder_date"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "First sort level of fuse_date; source-order level is M2. Cluster formation in main is entity matching, no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:27",
+       "why": "empty-value guard is no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:21-22",
+       "n": 1,
+       "what": "placeholder suffix -01-01"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/fusion.py:22",
+       "names_values": true,
+       "what": "date ends with -01-01 placeholder"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 21,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "placeholder suffix -01-01"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Tie-break placeholder-equal dates by written source order",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "PREF",
+     "fuse_date"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Second sort level of fuse_date (D5). Order can tie in fusion.py alone; one-per-source comes from matching.py.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:12",
+       "why": "source names are no typed terms (R7); row counts as trust-table row"
+      },
+      {
+       "line": "work/fusion.py:30",
+       "why": "sorting by source order is the 1.2 decision, no added test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:12-12",
+       "n": 1,
+       "what": "source order for release-date: musicbrainz, discogs"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 9,
+      "to": 18
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 25,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source order for release-date"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Pick duration with most support within 5 seconds",
+    "family": "1.13",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Similarity vote by numeric tolerance (D1); source-order tie-break is M4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:42",
+       "why": "5 is a number a quantity is compared with and a similarity threshold, parameter not test (R7, level 4)"
+      },
+      {
+       "line": "work/fusion.py:37",
+       "why": "empty-value guard is no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 36,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Tie-break equally supported durations by written source order",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "PREF",
+     "fuse_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Tie-break after 1.13 support count (D5); first maximum keeps it.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:17",
+       "why": "source names are no typed terms (R7); row counts as trust-table row"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:17-17",
+       "n": 1,
+       "what": "source order for duration: musicbrainz, discogs, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 9,
+      "to": 18
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 36,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source order for duration"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Pick first non-empty value by per-attribute source order",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "PREF",
+     "fuse_pref"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Whole-list tracks pick takes this family. Membership/provenance writing and cluster union are no fusion record (level 4 rule 6, D6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:47",
+       "why": "empty-value guard is no test (level 4)"
+      },
+      {
+       "line": "work/fusion.py:56",
+       "why": "attribute-name branch is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/fusion.py:10-16",
+       "why": "source and attribute names are no typed terms (R7); rows count as trust-table rows"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:9-18",
+       "n": 6,
+       "what": "source orders for name, artist, release-country, label, genre, tracks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 9,
+      "to": 18
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 46,
+      "to": 60
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "per-attribute source orders for six attributes"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSmub2/5_data_fusion"
+ },
+ "cache_key": "10996970671496c248652f41a1cf8a4204bdbbd41bf5052e1af0c36480aacea9",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "044db60062e38d5d479dc565f8e5a424f56258319bce07638a7530e0d5728cf5",
+  "files_block": "4741fe5f5d1ea111ef1b194e8f246f30e19c22d0897482fb490c387897116dc7",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "a98eba77fa097fbbf2dabd3f9d30f237f9e129c5b7834ebec272ffbe65534847",
+  "request": "dc4981b1d53a3fa130e54a8887f9cf974c8db2d1319fecea1630e5826be4e59e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2631b8200f6bfe6fa1ef78d4e9d7e2ddabe0162efe98486c8401f19a93e3c99b",
+  "view": "4a4f31d9b036f28e3d8bf5c60dd34627dd8ef97f790b812c984b6aaad4aa3c9f"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

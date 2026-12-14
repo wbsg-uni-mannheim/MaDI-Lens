@@ -1,0 +1,314 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "TYPE_MAP counted as 18 effective rows including identity rows.",
+    "problem": "Unclear whether identity rows mapping a target enum term to itself count as table rows.",
+    "where": "R7 [master 837], normalization family 1.6"
+   },
+   {
+    "case": "They were not recorded as normalization methods; treated as fusion selection keys.",
+    "problem": "Unclear whether parse_authors and int casts in fuse.py are normalization value steps or fusion keys made only for counting.",
+    "where": "D6 [master 907], level 4 normalization rule 1"
+   },
+   {
+    "case": "clean_str recorded as a separate text normalization step.",
+    "problem": "Shared cleanup can be either a separate 1.1 step or part of each mapping/parsing record.",
+    "where": "level 4 normalization rule 1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Maps source publication types to target enum; unmapped values empty.",
+    "family": "1.6",
+    "function": [
+     "TYPE_MAP",
+     "map_type"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "TYPE_MAP has 18 effective unique keys; duplicate proceedings-article counted once.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:15",
+       "why": "duplicate proceedings-article key counted once in effective dict"
+      },
+      {
+       "line": "work/normalize.py:57",
+       "why": "lowercase cleanup is generic character operation; clean_str is separate record"
+      },
+      {
+       "line": "work/normalize.py:58",
+       "why": "empty default belongs to mapping (N3)"
+      },
+      {
+       "line": "work/normalize.py:13-23",
+       "why": "target enum values are written values/schema terms, not counted separately (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:13-23",
+       "n": 18,
+       "what": "TYPE_MAP source-type aliases to target types"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 13,
+      "to": 23
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 56,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 18,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "TYPE_MAP alias table; no tests"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Trims strings and turns null markers into empty values.",
+    "family": "1.1",
+    "function": [
+     "clean_str"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Shared text normalizer; null-marker terms are general facts, so only the test counts.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:29",
+       "why": "None guard is not a test (level 4)"
+      },
+      {
+       "line": "work/normalize.py:30",
+       "why": "strip/lower are generic character operations (level 4)"
+      },
+      {
+       "line": "work/normalize.py:32",
+       "why": "null-marker terms are missing-value words, general facts (R7 parameters)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "title",
+        "type",
+        "volume"
+       ],
+       "line": "work/normalize.py:32",
+       "names_values": false,
+       "what": "empties null-marker strings"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 28,
+      "to": 34
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one emptying test for null markers; no counted typed terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Cleans author names, drops empties, writes JSON list.",
+    "family": "1.2",
+    "function": [
+     "norm_authors"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Writer for authors target array; clean_str counted separately.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:40",
+       "why": "clean_str applied; its null-marker test is separate record"
+      },
+      {
+       "line": "work/normalize.py:41",
+       "why": "empty-name guard is not a test (level 4)"
+      },
+      {
+       "line": "work/normalize.py:43",
+       "why": "json.dumps is target notation writer, not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 37,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "journal"
+    ],
+    "does": "Uses publisher_name for Crossref journal when container_title empty.",
+    "family": "1.7",
+    "function": [
+     "norm_crossref"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Fallback/cascade step of its own; other sources do not use this fallback.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:80",
+       "why": "empty-value guard triggering fallback is not a test (level 4)"
+      },
+      {
+       "line": "work/normalize.py:80",
+       "why": "clean_str calls are separate record"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 80,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMpab1/2_normalization"
+ },
+ "cache_key": "76553cb3ef7546abba552dd6849e214a7a233f794143e03f8f7bafa28e2fbb38",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ee7324a401bc07b3324909178570c499fcd1ea86ab6973a8fbb744684e51581f",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "c91bfc635afac82a1d896b702fd2d8dbc714f77c72dc19ee222210221e0a593a",
+  "request": "e8348947fd717738aba5b175b216b894c55d06d05b778106976acab8fbd31c63",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "88b3b32ada07f9167f3f00ce319ae50b402a425a5622a26f3bc361f96ac3b815",
+  "view": "665e9ca91d9665883d60cd39084a5e4e500e02e0a38757c08ac45c1d6cef6beb"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

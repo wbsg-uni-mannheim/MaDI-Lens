@@ -1,0 +1,1047 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I split norm_date range and money_dbpedia x<=0 into M9/M11, while keeping country post-check in M3.",
+    "problem": "The file says validation is its own record, but does not fully state how to split validation conditions embedded inside parsing functions.",
+    "where": "N3 [master 855]; level 4 section 2 rule 1 [level 4 18]"
+   },
+   {
+    "case": "I counted COUNTRY_EXTRA as 53 rows in M2 rather than treating each key as a parameter.",
+    "problem": "Country alias keys include country names, which R7 calls general-fact parameters, but alias-table rows are also said to count.",
+    "where": "R7 [master 837] general facts vs alias table rows"
+   },
+   {
+    "case": "I chose coding_agent for M5 because the agent wrote the nearest-industry comparison, while naming the cached model in models_tested.",
+    "problem": "For cached embeddings, the method source could be the embedding service or the agent code that compares vectors.",
+    "where": "R6 [master 833], R3 [master 829], level 4 section 2 rule 3 [level 4 24]"
+   },
+   {
+    "case": "I chose 1.7 for M6 because it extracts the city part among multiple place values.",
+    "problem": "dbpedia city normalization both cuts a concatenated value and selects a city-like part, leaving a doubt between text normalization and information extraction.",
+    "where": "level 4 section 2 rule 1 [level 4 18], family 1.7 vs 1.1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 199,
+      "to": 199
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 207,
+      "to": 207
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 214,
+      "to": 214
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips legal-form suffixes, DEL/DE/The tags, trailing &/and, and dbpedia trailing parentheses from company names.",
+    "family": "1.1",
+    "function": [
+     "strip_legal"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "normalize.py also writes sm_mapping.csv (schema matching), no normalization record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/common.py:49",
+       "why": "optional dot in pattern is absent part (R7)"
+      },
+      {
+       "line": "work/pipeline/common.py:50",
+       "why": "& is a symbol/separator (R7)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:199",
+       "why": "generic parenthetical removal, no typed terms"
+      },
+      {
+       "line": "work/pipeline/common.py:48",
+       "why": "loop count is a parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline/common.py:47",
+       "n": 3,
+       "what": "DEL, DE, The tags"
+      },
+      {
+       "lines": "work/pipeline/common.py:49",
+       "n": 37,
+       "what": "legal-suffix alternatives"
+      },
+      {
+       "lines": "work/pipeline/common.py:50",
+       "n": 1,
+       "what": "and"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/common.py",
+      "from": 44,
+      "to": 54
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 199,
+      "to": 199
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 41,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "41 typed legal/tag terms in name-cleaning patterns."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 200,
+      "to": 200
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 208,
+      "to": 208
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 215,
+      "to": 215
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Manual country alias table maps raw country strings to CLDR names before taxonomy lookup.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY_EXTRA",
+     "norm_country"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Fallback to CLDR taxonomy lookup M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:51",
+       "why": "ascii_fold/lower/dash cleanup prepares lookup (R1)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:52",
+       "why": "table lookup application, not separate test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline/normalize.py:25-44",
+       "n": 53,
+       "what": "manual country alias rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 25,
+      "to": 44
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 52,
+      "to": 53
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 53,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "53 typed country alias table rows."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 200,
+      "to": 200
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 208,
+      "to": 208
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 215,
+      "to": 215
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Exact lookup of CLDR taxonomy names and aliases; revalidates mapped target against taxonomy.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY",
+     "norm_country"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Uses the task-supplied CLDR taxonomy.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:19-24",
+       "why": "dict computed from given taxonomy, not typed rows (R7)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:56",
+       "why": "applies task taxonomy allowed values (R7 parameter)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 19,
+      "to": 24
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 55,
+      "to": 57
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 195,
+      "to": 195
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 201,
+      "to": 201
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 209,
+      "to": 209
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Manual override table maps frequent Forbes/DBpedia industry values to GICS industry names.",
+    "family": "1.6",
+    "function": [
+     "IND_OVERRIDE",
+     "build_industry_map"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Fallback to embedding nearest GICS M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:111",
+       "why": "fallback trigger to embedding M5 (level 4)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:64-101",
+       "why": "mapped-to GICS terms are values the rule writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline/normalize.py:64-101",
+       "n": 97,
+       "what": "industry override rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 64,
+      "to": 101
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 111,
+      "to": 111
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 97,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "97 typed industry override rows."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 195,
+      "to": 195
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Embedding nearest GICS industry for values not decided by the override table.",
+    "family": "2.3",
+    "function": [
+     "build_industry_map",
+     "emb"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Embeddings are read from work/cache/emb.npy; no network call in rebuild.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "text-embedding-3-large"
+     ],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:106",
+       "why": "GICS names/sub-industry descriptions copied from task taxonomy (R7)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:111",
+       "why": "argmax is the embedding method, not a separate feature"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 105,
+      "to": 112
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 29,
+      "to": 38
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "text-embedding-3-large"
+     ],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; uses cached OpenAI embeddings."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 200,
+      "to": 200
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Splits concatenated dbpedia headquarters strings and selects first city-like part, skipping regions, countries, buildings.",
+    "family": "1.7",
+    "function": [
+     "REGIONS",
+     "norm_city"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "FullContact city split is separate M7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:124",
+       "why": "character classes add nothing (R7)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:128",
+       "why": "comma is a separator (R7)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:135",
+       "why": "norm_country terms counted in M2/M3 (R7 helper)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:137",
+       "why": "\\d names no term (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline/normalize.py:115",
+       "n": 124,
+       "what": "REGIONS terms"
+      },
+      {
+       "lines": "work/pipeline/normalize.py:124",
+       "n": 2,
+       "what": "Mc, Mac in split lookbehinds"
+      },
+      {
+       "lines": "work/pipeline/normalize.py:137",
+       "n": 11,
+       "what": "building/street words"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline/normalize.py:135",
+       "names_values": true,
+       "what": "skip part if region or country"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline/normalize.py:137",
+       "names_values": true,
+       "what": "skip part if digit or building/street word"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 115,
+      "to": 140
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 137,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "137 typed region/building/Mc-Mac terms; two skip tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 215,
+      "to": 215
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Takes the first comma-separated part as FullContact city.",
+    "family": "1.1",
+    "function": [],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:215",
+       "why": "comma is a separator (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 215,
+      "to": 215
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 199,
+      "to": 199
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 214,
+      "to": 214
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Parses year/month/day and writes ISO date with 01 fillers.",
+    "family": "1.2",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Range check is separate M9.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:169",
+       "why": "digit pattern names no term (R7)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:175",
+       "why": "'01' is a date filler (R7)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:170-171",
+       "why": "emptying non-parsing value belongs to parsing (N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 167,
+      "to": 172
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 175,
+      "to": 175
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 199,
+      "to": 199
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 214,
+      "to": 214
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Empties founded dates outside the target schema range 1700-2016.",
+    "family": "1.9",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Validation split from date parsing by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:173",
+       "why": "1700/2016 are target-schema consistency values (R7 parameter)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 173,
+      "to": 174
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 202,
+      "to": 202
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 203,
+      "to": 203
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Scales DBpedia money by value size: below 100 as billions, below 100000 as millions.",
+    "family": "1.4",
+    "function": [
+     "money_dbpedia"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:156",
+       "why": "1e9 scale factor is a parameter"
+      },
+      {
+       "line": "work/pipeline/normalize.py:158",
+       "why": "1e6 scale factor is a parameter"
+      },
+      {
+       "line": "work/pipeline/normalize.py:153",
+       "why": "non-positive validation is M11"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline/normalize.py:155",
+       "names_values": false,
+       "what": "x < 100 chooses billion scale"
+      },
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline/normalize.py:157",
+       "names_values": false,
+       "what": "x < 100000 chooses million scale"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 155,
+      "to": 158
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two scale-selection numeric branches."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 202,
+      "to": 202
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 203,
+      "to": 203
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Empties non-positive DBpedia money values before scaling.",
+    "family": "1.9",
+    "function": [
+     "money_dbpedia"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Validation split from scale conversion by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:153",
+       "why": "0 is target-schema minimum (R7 parameter)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 153,
+      "to": 154
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 202,
+      "to": 202
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 203,
+      "to": 203
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 210,
+      "to": 210
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 211,
+      "to": 211
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Casts Forbes money and rounds all money to integer strings without .0.",
+    "family": "1.2",
+    "function": [
+     "fmt_int",
+     "money_plain"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/normalize.py:164",
+       "why": "plain float cast feeds the writer (level 4)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:144",
+       "why": "round/int/str are target notation, no typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 143,
+      "to": 144
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 162,
+      "to": 164
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 204,
+      "to": 204
+     },
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 216,
+      "to": 216
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parses python-list or single person strings, dedupes, and writes a JSON list.",
+    "family": "1.2",
+    "function": [
+     "norm_people",
+     "parse_list"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/common.py:72",
+       "why": "list parse form, no typed terms (level 4)"
+      },
+      {
+       "line": "work/pipeline/normalize.py:182",
+       "why": "dedupe is part of list parsing"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/normalize.py",
+      "from": 178,
+      "to": 184
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 68,
+      "to": 77
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DOPUScob1/2_normalization"
+ },
+ "cache_key": "63dd80d5bc36b972224a47a653840bc168b7335b8bf80a571731ad02dac518bb",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e1b71abc84ebbf21578522700cb1f5c72cfe0c613df7b3f061bf1f72a6f8c889",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "e9c2b951b6fe3f6ac31a4be2ce1931fed242171200b64c2db70e11acd93059a7",
+  "request": "a6024c3683b787367e74028ac9c5ab791de9ea36e2ea0e09abf2914a0c944b9b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6bc9d22f887204d05bdec4cc07ddb2fcb8fb4eabcd98cfdf3ce3245574483228",
+  "view": "77e9d3295b24854fcef1e2ccb0fcc3cc178154e76bfa8c8127c0ac12582d2526"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,349 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/src/blocking.py:19-45",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a key function gives each record one key or a few alternatives",
+      "kind": "pass",
+      "lines": "work/src/blocking.py:54-58",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A test without a similarity that refines one key or token pass stays in it",
+      "kind": "filter",
+      "lines": "work/src/blocking.py:51",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "",
+      "kind": "filter",
+      "lines": "work/src/blocking.py:59",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "Moved line 59 source/year condition to filter record M3; kept line 51 short-title test in M2."
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "The fa/la loop is kept as one 1.2 pass; if treated as two key rules, M2 would split.",
+    "problem": "Ambiguity whether first-author and last-author key rules are one key pass with alternatives or two OR key passes.",
+    "where": "3.1 family 1.2; B5 [master 869]"
+   },
+   {
+    "case": "Line 59 is recorded as one 1.5 filter test with source and year.",
+    "problem": "A cross-source mask alone gets no record, but a cross-source condition joined with year is a multi-condition pair filter; unclear whether the cross-source part counts.",
+    "where": "B5 [master 869]; level 4 rule 5"
+   },
+   {
+    "case": "Short-title line 51 stays in M2; source/year line 59 is split to M3.",
+    "problem": "A test without similarity that refines one key pass stays in it, but a written test with several conditions on a pass's pairs is 1.5.",
+    "where": "B5 [master 869]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "source",
+     "title"
+    ],
+    "does": "TF-IDF char 3-gram cosine top-8 neighbours per source pair, both directions, min similarity 0.25.",
+    "family": "1.7",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "topk"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Both directions and all source pairs stay in the pass (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:7",
+       "why": "k is a parameter (R7)."
+      },
+      {
+       "line": "work/src/blocking.py:8",
+       "why": "minimum similarity is a parameter (R7)."
+      },
+      {
+       "line": "work/src/blocking.py:19",
+       "why": "tokenization regex is key form, no typed terms."
+      },
+      {
+       "line": "work/src/blocking.py:20",
+       "why": "char_wb/ngram_range/min_df/sublinear_tf are vectorizer form/parameters."
+      },
+      {
+       "line": "work/src/blocking.py:39",
+       "why": "choice of source pairs gets no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/src/blocking.py:32-33",
+       "why": "topk is author's own search over the score matrix (B1)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 7,
+      "to": 8
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic TF-IDF top-k; only k, similarity threshold and vectorizer form."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "source",
+     "title"
+    ],
+    "does": "Author-key blocking for short titles: first or last author surname+initial key, blocks capped at 600.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "author_key"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First/last author keys kept as one key pass with alternatives; source/year pair filter split to M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:10-14",
+       "why": "author key form; '_' is a separator, not a typed term."
+      },
+      {
+       "line": "work/src/blocking.py:48-49",
+       "why": "fa/la are column names, not typed terms."
+      },
+      {
+       "line": "work/src/blocking.py:50",
+       "why": "yr is a column name, not a typed term."
+      },
+      {
+       "line": "work/src/blocking.py:54",
+       "why": "loop over first/last author alternatives; kept as one key pass."
+      },
+      {
+       "line": "work/src/blocking.py:55",
+       "why": "dropna is an empty-key guard, not a test."
+      },
+      {
+       "line": "work/src/blocking.py:56-57",
+       "why": "written block-size cap 600 (B4)."
+      },
+      {
+       "line": "work/src/blocking.py:58",
+       "why": "merge on equal author key is the key-based method, not a test."
+      },
+      {
+       "line": "work/src/blocking.py:59",
+       "why": "moved to filter record M3 (B5)."
+      },
+      {
+       "line": "work/src/blocking.py:60-61",
+       "why": "carry-out pair ordering/union, no record."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/blocking.py:51",
+       "names_values": false,
+       "what": "Keep records with <=3 title tokens for this pass."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 10,
+      "to": 14
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 47,
+      "to": 51
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 54,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one test: short-title token limit; caps and key form not counted."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "publication_year",
+     "source"
+    ],
+    "does": "Filter author-key candidate pairs: require different sources and year difference <=1.",
+    "family": "1.5",
+    "from": [
+     "M2"
+    ],
+    "function": [],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Written test with several conditions on a pass's pairs is a separate 1.5 step (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:59",
+       "why": "source names are not typed terms; year difference number is a parameter."
+      },
+      {
+       "line": "work/src/blocking.py:60-61",
+       "why": "carry-out adding filtered pairs, no record."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "publication_year",
+        "source"
+       ],
+       "line": "work/src/blocking.py:59",
+       "names_values": false,
+       "what": "Require different sources and absolute year difference <=1."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 59,
+      "to": 59
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one joined source/year filter test; no typed terms counted."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DOPUSpab1/3_blocking"
+ },
+ "cache_key": "7205cd05882990e77473303f3a256830ec419296d1dd92a73e9a09fd54a34f82",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "73e5443fdc4ed22320519484964c48f9796c76de6dcc98b3e5cccc6761c9678d",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "f19ab09c6ed1ce01290c5fed6e0c854035b8be6c88d3f227cc879e4a7c824811",
+  "request": "37e3cf24bea7ac0ea29b33ca37cbb68d916ef900fe904688ebe338d5459e3155",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

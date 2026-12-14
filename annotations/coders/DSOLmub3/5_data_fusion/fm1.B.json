@@ -1,0 +1,712 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "priority at work/pipeline.py:570 is used in artist, release-date, duration, tracks, and generic branches; we recorded one source-preference step per branch.",
+    "problem": "The text does not say whether one written source-order table used as a tie-break in several branches of one resolver is one record or one record per branch.",
+    "where": "level 4 section 5 rule 1, sort_level; D5"
+   },
+   {
+    "case": "work/pipeline.py:52-57 replaces '&' and 'ß'; we treated them as form/symbols and did not count them for M10.",
+    "problem": "It is unclear whether terms in a general key function called by a fusion vote count as typed terms of the fusion record.",
+    "where": "R7 typed terms; level 4 key/feature form"
+   },
+   {
+    "case": "resolve_value max calls leave row order unrecorded after priority.",
+    "problem": "Python max's first maximum after a written priority could be read as a 1.1 row-order step, but D5 also says value after another tie-break is no step.",
+    "where": "D5 first maximum / row order"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Prefers non-abbreviated artist credits.",
+    "family": "1.6",
+    "function": [
+     "resolve_value"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "First level of artist sort key.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:567",
+       "why": "empty-value guard, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:575",
+       "why": "branch on attribute name, choice of method (R7)"
+      },
+      {
+       "line": "work/pipeline.py:576",
+       "why": "regex form and symbol, no typed term (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:576",
+       "names_values": false,
+       "what": "artist has no single-letter abbreviation"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 576,
+      "to": 576
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "test: artist abbreviation flag"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Tie-breaks artist by written source priority.",
+    "family": "1.2",
+    "function": [
+     "resolve_value"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Tie-break after M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:576",
+       "why": "length after another tie-break, no step (D5)"
+      },
+      {
+       "line": "work/pipeline.py:576",
+       "why": "Python max row order after priority, no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:570",
+       "n": 3,
+       "what": "discogs/musicbrainz/lastfm ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 570,
+      "to": 570
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 576,
+      "to": 576
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority table"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefers more precise release-date values.",
+    "family": "1.5",
+    "function": [
+     "resolve_value"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First level of release-date sort key.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:567",
+       "why": "empty-value guard, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:577",
+       "why": "branch on attribute name, choice of method (R7)"
+      },
+      {
+       "line": "work/pipeline.py:578",
+       "why": "date_precision is value property parameter (1.5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 578,
+      "to": 578
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "date precision property"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Votes distinct sources with equal release-date.",
+    "family": "1.3",
+    "function": [
+     "resolve_value",
+     "votes"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Tie-break after M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:578",
+       "why": "exact equality is vote key, parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:571",
+       "why": "distinct-source counting is vote method, no typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 571,
+      "to": 571
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 578,
+      "to": 578
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Tie-breaks release-date by written source priority.",
+    "family": "1.2",
+    "function": [
+     "resolve_value"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Tie-break after M4; source order is a step in every position (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:578",
+       "why": "Python max row order after priority, no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:570",
+       "n": 3,
+       "what": "discogs/musicbrainz/lastfm ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 570,
+      "to": 570
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 578,
+      "to": 578
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority table"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Votes distinct sources within duration tolerance.",
+    "family": "1.13",
+    "function": [
+     "resolve_value",
+     "votes"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "First level of duration sort key.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:580",
+       "why": "tolerance numbers are similarity threshold parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 571,
+      "to": 571
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 580,
+      "to": 580
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Tie-breaks duration by written source priority.",
+    "family": "1.2",
+    "function": [
+     "resolve_value"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Tie-break after M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:580",
+       "why": "Python max row order after priority, no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:570",
+       "n": 3,
+       "what": "discogs/musicbrainz/lastfm ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 570,
+      "to": 570
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 580,
+      "to": 580
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority table"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Votes distinct sources with equal casefolded track sets.",
+    "family": "1.3",
+    "function": [
+     "resolve_value",
+     "votes"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "First level of tracks sort key.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:582",
+       "why": "casefold set equality is vote key, parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 571,
+      "to": 571
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 582,
+      "to": 582
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Tie-breaks tracks by written source priority.",
+    "family": "1.2",
+    "function": [
+     "resolve_value"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Tie-break after M8.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:582",
+       "why": "Python max row order after priority, no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:570",
+       "n": 3,
+       "what": "discogs/musicbrainz/lastfm ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 570,
+      "to": 570
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 582,
+      "to": 582
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority table"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre",
+     "label",
+     "name",
+     "release-country"
+    ],
+    "does": "Votes distinct sources with equal normalized key.",
+    "family": "1.3",
+    "function": [
+     "resolve_value",
+     "votes"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "First level for name, release-country, label, genre.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:584",
+       "why": "key equality is vote key, parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:52-57",
+       "why": "key function replacements are form/symbols, not typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 571,
+      "to": 571
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 584,
+      "to": 584
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre",
+     "label",
+     "name",
+     "release-country"
+    ],
+    "does": "Tie-breaks generic attributes by written source priority.",
+    "family": "1.2",
+    "function": [
+     "resolve_value"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Tie-break after M10.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:584",
+       "why": "Python max row order after priority, no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:570",
+       "n": 3,
+       "what": "discogs/musicbrainz/lastfm ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 570,
+      "to": 570
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 584,
+      "to": 584
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source priority table"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DSOLmub3/5_data_fusion"
+ },
+ "cache_key": "e9a98d42ee078f7888fc3622d525a1034d739a24941d66a3417544b860685ed0",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "95d3e76d2af91335e2b6a51bdc83ba6e1e56070f40944d90386494dd962ae358",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "b0f8c289736e7406b7d0fe914c46a97ca96e1899721ee4b1f16f78d122849254",
+  "request": "fdff2ec6bffc6427e4d1715d12ce560628e94bb3a413ca770a48a22357337a06",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "387127440263aff5177594f44cc21534820a19188c2928d024b8ee4e93645fc1",
+  "view": "14870fa6e7b7da76816980519d50ee08ef190176fed0676f95b85f611a0e8f97"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

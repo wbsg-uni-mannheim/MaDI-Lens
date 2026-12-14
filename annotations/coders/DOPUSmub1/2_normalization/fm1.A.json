@@ -1,0 +1,650 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Kept as one 1.2 record each, schema range in not_counted.",
+    "problem": "Range emptying in norm_date/norm_duration could be split as 1.9 validation record; file gives no single cut for range inside a parser.",
+    "where": "N3 / level 4 section 2 rule 1, master lines 855"
+   },
+   {
+    "case": "COUNTRY 5 rows put in not_counted, rows empty.",
+    "problem": "Country table rows are general facts (parameter) vs typed table rows; no single count stated.",
+    "where": "R7, master line 837"
+   },
+   {
+    "case": "Coded 1.1 as same-attribute cleanup.",
+    "problem": "Reordering 'Last, First' could be text normalization, alias mapping or extraction; phase file gives no single answer.",
+    "where": "Family 1.1 vs 1.6/1.7 for norm_artist_mb"
+   },
+   {
+    "case": "Coded source library ftfy for M1.",
+    "problem": "ftfy.fix_text could be library source or author tool; phase file examples do not name ftfy source.",
+    "where": "R6/N1 source for fix"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 140,
+      "to": 165
+     }
+    ],
+    "attributes": [
+     "artist",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Repairs mojibake with ftfy and collapses whitespace in text values.",
+    "family": "1.1",
+    "function": [
+     "fix"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied in normalize and parse_tracks; COLMAP renaming in same file is schema matching, no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:46",
+       "why": "whitespace operation names no token; generic character operation"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "ftfy"
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 44,
+      "to": 46
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 156,
+      "to": 157
+     }
+    ],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps five country name variants to standard country names.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Table applied via COUNTRY.get in normalize; default is mapping default, no test.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:50-56",
+       "why": "country names and codes are general facts, a parameter under R7; mapped values are only written"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 50,
+      "to": 56
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 161,
+      "to": 161
+     }
+    ],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps first Discogs category to a taxonomy genre term.",
+    "family": "1.6",
+    "function": [
+     "GENRE",
+     "norm_genre"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First mapped category wins; empty default belongs to mapping.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:60-66",
+       "why": "mapped values are taxonomy terms given by the task, a parameter; code only writes them"
+      },
+      {
+       "line": "work/common.py:70",
+       "why": "'|' is a separator, no typed term; empty guard is no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:59-66",
+       "n": 15,
+       "what": "Discogs category keys mapped to taxonomy terms"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 59,
+      "to": 74
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "15 genre category keys to taxonomy terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 154,
+      "to": 155
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Parses dates, pads year and year-month, empties invalid or out-of-range dates.",
+    "family": "1.2",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Emptying unparseable values belongs to parsing step (N3); range kept in same record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:79-85",
+       "why": "date patterns are form of the parse and name no term; 1900-2016 range is copied from target schema, a parameter, and a test only applying it is no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 77,
+      "to": 87
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 164,
+      "to": 164
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parses duration to integer seconds, empties invalid or out-of-range values.",
+    "family": "1.2",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Zero treated as missing via range; no separate validation record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:95",
+       "why": "1-86400 bounds copied from target schema, a parameter; number compared with is test parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 90,
+      "to": 95
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 162,
+      "to": 163
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses track list literal and cleans each track name.",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Output written as JSON list in normalize.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:100-103",
+       "why": "list parsing form; cleaning delegated to fix, counted in M1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 98,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 145,
+      "to": 145
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Removes Discogs disambiguation suffix and joins pipe-separated artists.",
+    "family": "1.1",
+    "function": [
+     "DISC_SUFFIX",
+     "norm_artist_discogs"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Discogs artist only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:106",
+       "why": "pattern for any number names no typed term"
+      },
+      {
+       "line": "work/common.py:110",
+       "why": "'|' is a separator, no typed term"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 106,
+      "to": 111
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 149,
+      "to": 149
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Removes '(and others)' and reorders MusicBrainz 'Last, First' artist names.",
+    "family": "1.1",
+    "function": [
+     "norm_artist_mb"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "MusicBrainz artist only; family 1.1 chosen over 1.6/1.7 as same-attribute text cleanup.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:117-122",
+       "why": "reordering patterns are form of the text normalization, not tests"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:116",
+       "n": 1,
+       "what": "'and others' suffix phrase"
+      },
+      {
+       "lines": "work/common.py:117",
+       "n": 10,
+       "what": "articles The A An Die Les Le La Los El Il"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 114,
+      "to": 123
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "'and others' and 10 article terms in reordering patterns"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 151,
+      "to": 152
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips Last.fm noise prefixes and leading artist prefix from titles.",
+    "family": "1.1",
+    "function": [
+     "LFM_PREFIX",
+     "norm_title_lastfm"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Last.fm name only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:135-136",
+       "why": "artist-prefix condition is form of extraction, names no typed term beyond separator"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:126-127",
+       "n": 4,
+       "what": "prefix terms album, popular, explicit, new"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 126,
+      "to": 137
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "4 Last.fm prefix terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/common.py",
+      "from": 147,
+      "to": 148
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Removes MusicBrainz injected title suffixes orig., album, release.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "MusicBrainz name only, inside normalize lambda.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:148",
+       "why": "suffix pattern is form of text normalization, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:148",
+       "n": 3,
+       "what": "suffix terms orig, album, release"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 147,
+      "to": 148
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3 MusicBrainz title suffix terms"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DOPUSmub1/2_normalization"
+ },
+ "cache_key": "b86e1e79f2ec4b292e8b07fd331de1f5692e4afdcd47402f89f139ffc1baff41",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ff2b3a120d92f21f1a05aafe04a899b43dabc4332c63dcf5dc2e253cf6d579cc",
+  "phase_file": "fc177a1364747702e5f70d3c136ed596026c9b7964df95334eb5a7a103dbdabf",
+  "prefix": "2ae0b7ee7ef2fd66895acedff874d35258eccf982782514463e46d18cd8da172",
+  "request": "5d8ca6f5b2a62c640081c632957d432595e6535cb24b02f0524b2e87a0e7c55a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2fe941799f05dc9e2e12ba093e21ab7ba66238f7d473410f8f5ea90a77c2ac29",
+  "view": "a960de9e00c23860111943b7b2aea6651d2f1df6caef36478a060904e201ed2b"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,501 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 614,
+      "to": 614
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 615,
+      "to": 615
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 621,
+      "to": 621
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 622,
+      "to": 622
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 35 pairwise similarity and conflict features and sums weighted terms, bonuses, and penalties into a logistic pair score.",
+    "family": "1.3",
+    "function": [
+     "artist_similarity",
+     "calculate_features",
+     "features_for",
+     "heuristic_scores",
+     "market_set",
+     "title_modifiers"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Rebuild runs with --reuse-features loading work/features.npz computed by calculate_features/features_for; artist_similarity is also called by load_normalize and belongs here per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37-44",
+       "why": "R7: COUNTRIES is a table of general facts (country names and codes)"
+      },
+      {
+       "line": "work/pipeline.py:147",
+       "why": "level 4: character/spacing replacement, generic"
+      },
+      {
+       "line": "work/pipeline.py:164-179",
+       "why": "R7, level 4: length bounds and similarity thresholds inside artist_similarity are form/parameters of the feature"
+      },
+      {
+       "line": "work/pipeline.py:319-322",
+       "why": "R7: EUROPE set contains only country names (general facts)"
+      },
+      {
+       "line": "work/pipeline.py:331-339",
+       "why": "R7: country sets returned by market_set are what the rule maps to and general facts (country names)"
+      },
+      {
+       "line": "work/pipeline.py:340-341",
+       "why": "R7: '&' and regex split separators are symbols/separators, and 'USA,'/'UK,' prefix checks use country codes (general facts)"
+      },
+      {
+       "line": "work/pipeline.py:373-388",
+       "why": "R7, level 4: thresholds, caps, and sentinel 1e6 in features_for are form/parameters"
+      },
+      {
+       "line": "work/pipeline.py:394",
+       "why": "R7: 'lastfm' and 'discogs' are source names, not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:431",
+       "why": "R7: -12.0 is a constant intercept parameter"
+      },
+      {
+       "line": "work/pipeline.py:445",
+       "why": "R7: sigmoid clipping/transform of the total score"
+      },
+      {
+       "line": "work/pipeline.py:622",
+       "why": "R7: 0.80 is the decision threshold parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:151-151",
+       "n": 6,
+       "what": "artist stop words removed for left record (the, and, feat, featuring, presents, vs)"
+      },
+      {
+       "lines": "work/pipeline.py:152-152",
+       "n": 6,
+       "what": "artist stop words removed for right record (the, and, feat, featuring, presents, vs)"
+      },
+      {
+       "lines": "work/pipeline.py:328-338",
+       "n": 6,
+       "what": "release-market region labels checked in market_set (Europe, Scandinavia, Benelux, Australasia, North America (inc Mexico), South America)"
+      },
+      {
+       "lines": "work/pipeline.py:351-352",
+       "n": 7,
+       "what": "title modifier normalization rewrite table (remixes, mixes, instrumentals, demos, remastered, remasters, remastering)"
+      },
+      {
+       "lines": "work/pipeline.py:353-353",
+       "n": 12,
+       "what": "title modifier vocabulary list (live, remix, instrumental, karaoke, demo, unplugged, acoustic, deluxe, expanded, bonus, sampler, remaster)"
+      },
+      {
+       "lines": "work/pipeline.py:391-391",
+       "n": 1,
+       "what": "date filler suffix checked in date_specific_equal (-01-01)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "conditional title score override to 0.94 when title words are a compatible subset without modifier or number conflict"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:429",
+       "names_values": false,
+       "what": "conditional track containment override for Last.fm pairs with at least 4 shared tracks and count ratio >= 0.4"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:431",
+       "names_values": false,
+       "what": "weighted term 7.5 * t for title similarity"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:431",
+       "names_values": false,
+       "what": "weighted term 7.5 * a for artist similarity"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:432",
+       "names_values": false,
+       "what": "conditional weighted term for track similarity scaled by track count when both have tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:433",
+       "names_values": false,
+       "what": "bonus 0.6 when track similarity >= 0.97 and track_nmin >= 3"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:434",
+       "names_values": false,
+       "what": "weighted term 0.8 * duration_close"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:434",
+       "names_values": false,
+       "what": "weighted term 0.4 * duration_5"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:435",
+       "names_values": false,
+       "what": "weighted term 1.0 * year_equal"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:435",
+       "names_values": false,
+       "what": "weighted term 0.6 * date_specific_equal"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:435",
+       "names_values": false,
+       "what": "weighted term 0.7 * country_overlap"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:436",
+       "names_values": false,
+       "what": "weighted penalty for country_conflict without country_overlap"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:437",
+       "names_values": false,
+       "what": "weighted penalty for year_delta when both have years"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:438",
+       "names_values": false,
+       "what": "weighted penalty when duration_ratio < 0.88 and both have durations"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:439",
+       "names_values": false,
+       "what": "weighted penalty when track similarity < 0.6 and both have tracks"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:440",
+       "names_values": false,
+       "what": "weighted penalty for title_modifier_conflict conditioned on track similarity"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:441",
+       "names_values": false,
+       "what": "weighted penalty for title_number_conflict conditioned on track similarity"
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:443",
+       "names_values": false,
+       "what": "weighted penalty when artist similarity < 0.88 conditioned on track similarity"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:444",
+       "names_values": false,
+       "what": "weighted penalty when title similarity < 0.65 and track similarity < 0.8"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 143,
+      "to": 180
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 312,
+      "to": 445
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 38,
+     "tests": 19,
+     "tests_naming_values": 0,
+     "what": "19 weighted terms/conditional overrides across 6 attributes; 38 hard-coded terms/rows (artist stop words in two statements, 6 release-market labels, 7 modifier rewrites, 12 modifier words, -01-01 date filler)."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 621,
+      "to": 621
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 622,
+      "to": 622
+     }
+    ],
+    "attributes": [],
+    "does": "Penalizes a pair's logit score when either record has a stronger rival in the other record's source before applying the 0.80 cut.",
+    "family": "4.3",
+    "function": [
+     "contextual_scores"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Subtracts >= 0 from logits based on rival scores of each endpoint in the opposite source, then cuts at 0.80; thus acts as a group-4 best-match margin filter.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:450",
+       "why": "R7: 1e-12 clipping is a numerical parameter"
+      },
+      {
+       "line": "work/pipeline.py:458",
+       "why": "R7: 1.0 margin and 1.15 penalty slope are parameters of best-match filtering"
+      },
+      {
+       "line": "work/pipeline.py:622",
+       "why": "R7: 0.80 is the cut threshold parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 448,
+      "to": 459
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 623,
+      "to": 623
+     }
+    ],
+    "attributes": [],
+    "does": "Assigns Discogs-MusicBrainz pairs then Last.fm records to existing clusters via scipy linear_sum_assignment with a 0.22 cluster-pair floor.",
+    "family": "4.2",
+    "function": [
+     "maximum_weight_links",
+     "refine"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Two rounds of maximum_weight_links (Discogs-MusicBrainz, then Last.fm to clusters) form one 4.2 chain (E3); source is scipy per level 4 rule 4.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:490",
+       "why": "R7: -1e6 non-edge sentinel in assignment matrix is a parameter"
+      },
+      {
+       "line": "work/pipeline.py:496",
+       "why": "R7: matrix[i, j] > 0 is the unmatched-option threshold of the assignment"
+      },
+      {
+       "line": "work/pipeline.py:508",
+       "why": "R7: log-odds weight conversion around 0.80 threshold is a parameter"
+      },
+      {
+       "line": "work/pipeline.py:511",
+       "why": "R7: 'discogs' and 'musicbrainz' are source names, and round partitioning is part of the chain"
+      },
+      {
+       "line": "work/pipeline.py:520-522",
+       "why": "R7: 'lastfm' is a source name"
+      },
+      {
+       "line": "work/pipeline.py:534",
+       "why": "R7: 0.35 second-edge support weight is an edge-weight parameter"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:530",
+       "names_values": false,
+       "what": "vetoes a Last.fm-to-cluster link if the minimum score between the Last.fm record and all cluster members is below 0.22"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 462,
+      "to": 547
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 cluster-consistency floor test (min score against cluster members < 0.22)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DSOLmub2/4_entity_matching"
+ },
+ "cache_key": "4e68a6448b97079f26d144fe1c923eede5c7ffa1907f8e55bbd03c3ae531bd33",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "bb4ef5b85595060274640ac76de9063b9d5fb9d68f44b6d9acbc43df08b914e8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "c8793ab1fe4f595ef4a7df758e88616edbf57f734d7f97a64545c8c6cbc7a35b",
+  "request": "dcc082f6a4c080b5a211c1dbcd00c062f71184de41e45c8a585561038f534d30",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "5bb3b57edab4bc24291aa962e1ccbd4f4158e0a751f55e08c37597297a2960cd",
+  "view": "9b81713468e55d30d9e950cf00cd1823c2f667e4f4ba6ec2508c90379c417402"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

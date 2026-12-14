@@ -1,0 +1,306 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Selects the first non-empty candidate value in a per-attribute written source priority order, prioritizing unpadded Discogs dates over MusicBrainz and padded Discogs dates.",
+    "family": "1.2",
+    "function": [
+     "PREF",
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Source order cannot tie (D5): match.py lines 46-55 enforce at most one record per source per cluster, and each record gives one candidate. Lines 54-69 build clusters (EM 4.4, no record here). Lines 73, 78 assign _id and lines 99-101 write membership, fused and provenance (no record, rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:16",
+       "why": "dead code: PREF['duration'] is never read because lines 81-86 handle duration and continue"
+      },
+      {
+       "line": "work/src/fuse.py:48",
+       "why": "regex r'\\d{4}-\\d{2}-\\d{2}' names only digits and '-' separators, so no typed terms (Level 4, R7)"
+      },
+      {
+       "line": "work/src/fuse.py:88",
+       "why": "p == 'discogs_full' tests an internal key in PREF, not a record value (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:94",
+       "why": "r is not None and r[a] is an empty/missing guard, not a test (Level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:9-15",
+       "n": 7,
+       "what": "per-attribute source preference lists in PREF for 7 active attributes (name, artist, release-date, release-country, label, genre, tracks)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/fuse.py:48,88-91",
+       "names_values": false,
+       "what": "prioritize discogs release-date at rank 1 (discogs_full) only when raw discogs pub_dt matches full YYYY-MM-DD pattern"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 8,
+      "to": 15
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 17,
+      "to": 17
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 47,
+      "to": 48
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 87,
+      "to": 97
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "7 per-attribute source order rows in PREF; raw YYYY-MM-DD check on discogs pub_dt for discogs_full tier"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 81,
+      "to": 86
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Accepts a duration agreed upon within 5 seconds by at least two sources, excluding partial lastfm tracklists and picking by source order.",
+    "family": "1.13",
+    "function": [
+     "fuse_duration",
+     "ntracks"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Stage 1 of duration cascade (D5): requires >=2 sources within 5s tolerance, using source order only to pick the agreeing representative. Shares cand filtering (lines 20-21, 27-35) with M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:29",
+       "why": "source names ['lastfm', 'discogs', 'musicbrainz'] are not typed terms (R7) and only order the agreeing representative here; counted in M3"
+      },
+      {
+       "line": "work/src/fuse.py:31",
+       "why": "r is None or not r['duration'] is an empty/missing guard (Level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:36",
+       "why": "if not cand is an empty guard (Level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:39",
+       "why": "abs(v1 - v2) <= 5 is the 5s tolerance parameter of family 1.13 (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:40",
+       "why": "if agree checks whether >=2 sources agree within tolerance as stage 1 of the cascade (R7, Level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/fuse.py:33-34",
+       "names_values": false,
+       "what": "exclude lastfm duration when cluster has multiple sources and lastfm has fewer tracks than nmax"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 27,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "conditional exclusion of partial-tracklist lastfm records"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 81,
+      "to": 86
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Falls back to the first remaining duration candidate in written source order lastfm > discogs > musicbrainz when no two sources agree.",
+    "family": "1.2",
+    "function": [
+     "fuse_duration",
+     "ntracks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Stage 2 fallback of duration cascade (D5) when no two sources agree within 5s. Source order cannot tie (match.py lines 46-55 enforce <=1 record per source per cluster). Shares cand filtering (lines 20-21, 27-35) with M2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:31",
+       "why": "r is None or not r['duration'] is an empty/missing guard (Level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:36",
+       "why": "if not cand is an empty guard (Level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:29",
+       "n": 1,
+       "what": "written source preference order ['lastfm', 'discogs', 'musicbrainz'] for duration fallback"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/fuse.py:33-34",
+       "names_values": false,
+       "what": "exclude lastfm duration when cluster has multiple sources and lastfm has fewer tracks than nmax"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 20,
+      "to": 21
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 27,
+      "to": 37
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 42,
+      "to": 42
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 source order list ['lastfm', 'discogs', 'musicbrainz']; conditional exclusion of partial-tracklist lastfm records"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSmub3/5_data_fusion"
+ },
+ "cache_key": "444c16c21f23450d5a9e10a81759a85971fff10784f89f666af8cc869f3b5d0b",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ce334b40e8ede81b7bb59153a0758ef90de1190f62286027c4cf6961b9f6e63e",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "51947e74968c7566ecd003af154b856ed0bbd7b7d160df4d2f4b4a2490c1a3e8",
+  "request": "db00c4ae72dc1a810d85d0bd7fdb07196f107d49e9fa9083597cd93ab86db0a0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8cd7a05710d3c1d5bd416117a16ff5fda06129d731320a7702e8046f84dd080e",
+  "view": "d9faeb4fced97ec5c8113f8d390f3c66baebc3dec1f8f752175a953c5919be4a"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items line 'work/src/fuse.py:48,88-91' is not file:lines"
+ ]
+}

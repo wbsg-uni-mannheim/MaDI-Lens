@@ -1,0 +1,463 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 69,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Majority vote over normalized keys of non-empty candidate values for 7 attributes.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "vote"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "title uses title_key (common.py:25-26) and the other 6 attributes use strip().lower(); same vote resolver so one 1.3 step (level 4 rule 1). Ties go to M2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fusion.py:25-27",
+       "why": "empty-value filter, guard and default return (level 4)"
+      },
+      {
+       "line": "work/src/fusion.py:31-32",
+       "why": "provenance collection has no record or count (level 4 rule 6)"
+      },
+      {
+       "line": "work/src/fusion.py:69-72",
+       "why": "branch on attribute names is method dispatch (R1, level 4); title_key (work/src/common.py:18-26) and strip().lower() are key form parameters and generic character operations (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 23,
+      "to": 32
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 69,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Breaks majority-vote ties using per-attribute written source priority orders in PRIO.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "PRIO",
+     "vote"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "PRIO gives distinct source ranks and cluster.py:27 enforces at most one record per source per cluster, so min's list-order fallback cannot tie (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fusion.py:8-9,11-15",
+       "why": "source names and column names are not typed terms (R7); each dict entry counts once as a table row"
+      },
+      {
+       "line": "work/src/fusion.py:30",
+       "why": "min list-order fallback cannot tie due to distinct source ranks and work/src/cluster.py:27 one-record-per-source test (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fusion.py:8-9",
+       "n": 2,
+       "what": "source priority orders for type and title in PRIO"
+      },
+      {
+       "lines": "work/src/fusion.py:11-15",
+       "n": 5,
+       "what": "source priority orders for publication_year, volume, issue, first_page, last_page in PRIO"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 7,
+      "to": 9
+     },
+     {
+      "file": "work/src/fusion.py",
+      "from": 11,
+      "to": 16
+     },
+     {
+      "file": "work/src/fusion.py",
+      "from": 29,
+      "to": 30
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "7 rows in PRIO (per-attribute source priority orders for type, title, publication_year, volume, issue, first_page, last_page)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 67,
+      "to": 68
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Selects the medoid author list maximizing summed pairwise surname-plus-initial overlap across cluster members.",
+    "family": "1.13",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "author_sim",
+     "fuse_authors",
+     "name_key"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Uses name_key (tokens via common.py:18-29) and author_sim; ties occur whenever two candidates disagree symmetrically and pass to M4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fusion.py:35-36",
+       "why": "name_key (with tokens/fold in work/src/common.py:18-29) is key form parameter and generic character operations (level 4)"
+      },
+      {
+       "line": "work/src/fusion.py:41-42",
+       "why": "empty-set guard (level 4)"
+      },
+      {
+       "line": "work/src/fusion.py:46-48",
+       "why": "empty-value filter, guard and default return (level 4)"
+      },
+      {
+       "line": "work/src/fusion.py:54",
+       "why": "provenance collection has no record or count (level 4 rule 6)"
+      },
+      {
+       "line": "work/src/fusion.py:67",
+       "why": "branch on attribute name is method dispatch (R1, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 34,
+      "to": 55
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 67,
+      "to": 68
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Breaks author medoid ties using the written source priority order in PRIO['authors'].",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "PRIO",
+     "fuse_authors"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "PRIO['authors'] gives distinct source ranks and cluster.py:27 enforces at most one record per source per cluster, so min's list-order fallback cannot tie (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fusion.py:10",
+       "why": "source names and column name are not typed terms (R7); the PRIO['authors'] entry counts as one table row"
+      },
+      {
+       "line": "work/src/fusion.py:53",
+       "why": "min list-order fallback cannot tie due to distinct source ranks and work/src/cluster.py:27 one-record-per-source test (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fusion.py:10-10",
+       "n": 1,
+       "what": "source priority order for authors in PRIO"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 10,
+      "to": 10
+     },
+     {
+      "file": "work/src/fusion.py",
+      "from": 49,
+      "to": 53
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "1 row in PRIO (source priority order for authors)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "journal",
+     "referenced_works_count"
+    ],
+    "does": "Picks the first non-empty candidate in written source priority order (FIRST) for journal and count attributes.",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "FIRST"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "FIRST excludes dblp for the two count attributes. cluster.py:27 enforces at most one record per source per cluster, so hit[0][1] cannot tie (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fusion.py:18-20",
+       "why": "source names and column names are not typed terms (R7); each dict entry counts once as a table row"
+      },
+      {
+       "line": "work/src/fusion.py:76-78",
+       "why": "empty-value guards (level 4); hit[0][1] cannot tie due to work/src/cluster.py:27 one-record-per-source test (D5)"
+      },
+      {
+       "line": "work/src/fusion.py:79",
+       "why": "provenance collection has no record or count (level 4 rule 6)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fusion.py:18-20",
+       "n": 3,
+       "what": "source priority orders for journal, referenced_works_count, and cited_by_count in FIRST"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fusion.py",
+      "from": 17,
+      "to": 21
+     },
+     {
+      "file": "work/src/fusion.py",
+      "from": 73,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3 rows in FIRST (source priority orders for journal, referenced_works_count, cited_by_count)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSpab1/5_data_fusion"
+ },
+ "cache_key": "818d2d0575d65120ac0fb6b8268aae2b75ace4147d0c29898c123830d1cc28dc",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "2119cee00fa6cf9a8665028cab110678837d84b8bc0b48f336fb834f258db6bf",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "91a63818c36e0aae5a0b5854d7f71c2d06d6b0d085fce6456bf15115ad18312a",
+  "request": "6a93fd993a96cb29ed5061f1fc4216de34cbb776b281d84f627bf0cd245cb6e7",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

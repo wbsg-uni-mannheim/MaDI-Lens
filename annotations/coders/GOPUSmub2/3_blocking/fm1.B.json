@@ -1,0 +1,275 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Chose coding_agent because block.py's own topk decides candidates; the OpenAI model is noted as the embedding source.",
+    "problem": "For cached embeddings, the source could be read as the embedding service or the agent's numpy top-k code.",
+    "where": "R6/B1, level 4 2.3 forms"
+   },
+   {
+    "case": "Used report.md:40-42 to list name, artist, tracks for M1.",
+    "problem": "The blocking code only loads embedding vectors, so the attributes encoded are not visible in the final code.",
+    "where": "final_methods attributes, work/block.py:51"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Top-10 nearest neighbours in both directions over cached record embeddings.",
+    "family": "2.3",
+    "function": [
+     "topk"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Embeddings are loaded from work/emb/*.npy; report says OpenAI text-embedding-3-small over title, artist, tracks (report.md:40-42). Union and dedup get no record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "OpenAI text-embedding-3-small"
+     ],
+     "not_counted": [
+      {
+       "line": "work/block.py:15",
+       "why": "k=10 is a method parameter"
+      },
+      {
+       "line": "work/block.py:44",
+       "why": "v>0 is the similarity threshold of the top-k pass, not a test"
+      },
+      {
+       "line": "work/block.py:51",
+       "why": "cached embedding vectors are inputs, not hard-coded values"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 34,
+      "to": 46
+     },
+     {
+      "file": "work/block.py",
+      "from": 51,
+      "to": 59
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "OpenAI text-embedding-3-small"
+     ],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; embedding model output is used as the similarity space"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Top-10 char-3gram TF-IDF nearest neighbours in both directions over title+artist.",
+    "family": "1.7",
+    "function": [
+     "TfidfVectorizer",
+     "key",
+     "topk"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Text view is key(name)+' '+key(artist). Both directions and all source pairs are inside this pass; union gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:18-21",
+       "why": "key function patterns name no typed terms; they are form/parameters"
+      },
+      {
+       "line": "work/block.py:15",
+       "why": "k=10 is a method parameter"
+      },
+      {
+       "line": "work/block.py:60",
+       "why": "char_wb, ngram_range=(3,3), min_df=2, sublinear_tf are TF-IDF parameters"
+      },
+      {
+       "line": "work/block.py:44",
+       "why": "v>0 is the similarity threshold of the top-k pass, not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 18,
+      "to": 21
+     },
+     {
+      "file": "work/block.py",
+      "from": 28,
+      "to": 28
+     },
+     {
+      "file": "work/block.py",
+      "from": 34,
+      "to": 46
+     },
+     {
+      "file": "work/block.py",
+      "from": 60,
+      "to": 66
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Top-5 word TF-IDF nearest neighbours in both directions over track lists.",
+    "family": "1.7",
+    "function": [
+     "TfidfVectorizer",
+     "key",
+     "topk"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Text view is the normalized JSON track list after key() per track. Both directions and all source pairs are inside this pass; union gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:18-21",
+       "why": "key function patterns name no typed terms; they are form/parameters"
+      },
+      {
+       "line": "work/block.py:15",
+       "why": "k=5 is a method parameter"
+      },
+      {
+       "line": "work/block.py:61",
+       "why": "word analyzer, min_df=1, sublinear_tf are TF-IDF parameters"
+      },
+      {
+       "line": "work/block.py:44",
+       "why": "v>0 is the similarity threshold of the top-k pass, not a test"
+      },
+      {
+       "line": "work/block.py:29",
+       "why": "empty-track guard is not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 18,
+      "to": 21
+     },
+     {
+      "file": "work/block.py",
+      "from": 29,
+      "to": 29
+     },
+     {
+      "file": "work/block.py",
+      "from": 34,
+      "to": 46
+     },
+     {
+      "file": "work/block.py",
+      "from": 60,
+      "to": 66
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSmub2/3_blocking"
+ },
+ "cache_key": "416bde85f99e449d2a50017472a9903f012b6e4a10b32d9114d702073e05ca78",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3ebf0636876b5f60e4f6cc442606366e34b9e3b6b37d6ccf7459b8627e8d8bb8",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "dcc6316a65aec728a28c94aa620beeece69b0814af868a11b37dd37bbaa7e67a",
+  "request": "97d92b2da31cd2a4c45778361589502759ec84e1c3fe09d44c70c1be0e5ae159",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d95a0f850bf1302b02e3b7383410271ecf5b441a5337cca07b90c5248e063da8",
+  "view": "82ce734625fd617feb2b1a455f5e69189119832e0846d3d5fecb5993878f481d"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

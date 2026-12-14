@@ -1,0 +1,658 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "norm_founded and parse_money range empties were kept inside 1.2 and 1.4 records.",
+    "problem": "The phase file does not clearly say whether range checks embedded in a parser or converter must be separate 1.9 records.",
+    "where": "N3 and level 4 section 2 rule 1"
+   },
+   {
+    "case": "M1 counted the 39 typed extra country alias rows.",
+    "problem": "Country names are general facts, but alias-table rows are also said to count.",
+    "where": "R7 general facts vs table rows"
+   },
+   {
+    "case": "M2 counted 145 unique INDUSTRY_MAP rows, not 149 typed entries.",
+    "problem": "Duplicate keys in a typed dict are not specified: count typed entries or effective rows.",
+    "where": "R7 table rows"
+   },
+   {
+    "case": "They were not counted as normalization written content in M3.",
+    "problem": "norm_name/SUFFIX_TOKENS are used by an industry fallback but mainly serve matching/blocking keys.",
+    "where": "B3 and level 4 helper counting"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 469,
+      "to": 469
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 478,
+      "to": 478
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 487,
+      "to": 487
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Maps country strings to CLDR names via taxonomy aliases, extra alias table, and containment.",
+    "family": "1.5",
+    "function": [
+     "load_countries",
+     "norm_country"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Token containment uses the same alias table, so it stays in the 1.5 step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:153-162",
+       "why": "CLDR taxonomy rows are loaded from the task, not typed table rows"
+      },
+      {
+       "line": "work/pipeline.py:208-226",
+       "why": "Cleanup and lookup conditions are mapping form/application"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:163-203",
+       "n": 39,
+       "what": "Extra country alias rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 153,
+      "to": 226
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 39,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed extra country alias table; taxonomy lookup and containment are generic."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 471,
+      "to": 471
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 479,
+      "to": 479
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Maps raw sector/segment strings to GICS industry names through a typed alias table.",
+    "family": "1.6",
+    "function": [
+     "INDUSTRY_MAP",
+     "norm_industry"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Duplicate dict keys are counted once as effective rows; typed entries would be 149.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:230-239",
+       "why": "GICS taxonomy names are loaded from the task"
+      },
+      {
+       "line": "work/pipeline.py:335-341",
+       "why": "Case, punctuation, and parenthesis cleanup are mapping form"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:242-329",
+       "n": 145,
+       "what": "Industry alias rows to GICS names"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 242,
+      "to": 343
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 145,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed industry alias table; exact and paren-stripped lookup are generic."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 471,
+      "to": 471
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 479,
+      "to": 479
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Fallback maps unmapped industries to the nearest GICS name by token Jaccard threshold.",
+    "family": "1.13",
+    "function": [
+     "norm_industry"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "The vocabulary is the task GICS taxonomy; no typed rows are added in this fallback.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:344-354",
+       "why": "Threshold 0.5 is a similarity cut parameter"
+      },
+      {
+       "line": "work/pipeline.py:50-71",
+       "why": "norm_name/SUFFIX_TOKENS are mainly matching keys, not output normalization"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 344,
+      "to": 354
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 468,
+      "to": 468
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 490,
+      "to": 490
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Parses ISO dates or bare years, fills missing month/day, and drops implausible years.",
+    "family": "1.2",
+    "function": [
+     "norm_founded"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Range checks are kept with the date parser; separate 1.9 split is ambiguous in the phase file.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:361-371",
+       "why": "Date patterns and numeric ranges are parse form or task schema constraints"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 373
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 472,
+      "to": 472
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 473,
+      "to": 473
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Parses DBpedia money values, scales small magnitudes as billions, and writes integers.",
+    "family": "1.4",
+    "function": [
+     "parse_money"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Negative and max-range empties are treated as validation inside the conversion step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:380-382",
+       "why": "Comma removal and float cast are parse form"
+      },
+      {
+       "line": "work/pipeline.py:386-390",
+       "why": "Scale factor and range bounds are numeric parameters/schema constraints"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline.py:385",
+       "names_values": false,
+       "what": "If magnitude is below 1e6, multiply by 1e9."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 376,
+      "to": 392
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One magnitude-based scale trigger test; factors and bounds are parameters."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 474,
+      "to": 474
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 489,
+      "to": 489
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parses list-like or semicolon-separated key people and drops role-title entries.",
+    "family": "1.2",
+    "function": [
+     "parse_keypeople"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "The filter could be seen as 1.1, but it is kept with the list-parsing step that decides keypeople.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:398-411",
+       "why": "Bracket detection, separators, and literal_eval are list parse form"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:412-413",
+       "n": 4,
+       "what": "Disallowed role-title terms"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:412",
+       "names_values": true,
+       "what": "Drop list elements equal to role titles."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 395,
+      "to": 413
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Role-title list and filter test; list parsing is generic."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 470,
+      "to": 470
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Cuts city from region strings, removes glued region prefixes, strips trailing numbers, truncates.",
+    "family": "1.1",
+    "function": [
+     "STATE_PREFIX",
+     "norm_city"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "STATE_PREFIX duplicates are counted once as effective set terms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:436-443",
+       "why": "Comma split, regex, and max-length cut are cleanup/schema form"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:416-428",
+       "n": 58,
+       "what": "Region/state prefix terms"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:440",
+       "names_values": true,
+       "what": "Drop glued prefix if it is in STATE_PREFIX."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 416,
+      "to": 443
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 488,
+      "to": 488
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 58,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Typed region-prefix list and membership test; other cuts are generic."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips names and removes parenthetical content for DBpedia company names.",
+    "family": "1.1",
+    "function": [],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Legal-suffix removal is not applied to the normalized output name; norm_name serves matching/blocking.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:467",
+       "why": "Parenthetical removal regex is cleanup form"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 467,
+      "to": 467
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 477
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 486,
+      "to": 486
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Converts Forbes asset and sales strings to integer strings.",
+    "family": "1.2",
+    "function": [],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "No scale conversion is applied here despite metadata wording; the code treats values as full US dollars.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:481-483",
+       "why": "Empty guard and float/int casts are type-conversion form"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 481,
+      "to": 483
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DGLMcob1/2_normalization"
+ },
+ "cache_key": "396c171b4f628db343bdcc6b5b4c85874f1beeb9c486568fb57f245da1f180f2",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "021d230af64caae31b6cf1962354fabe24c91a1fe17b55c19a7904df146292c7",
+  "request": "c2992544350e834d9f629f90d50f50aac6a7d5eeb20e55c775692a3702dc1d7b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f4e66a2dee0fa372a1a58911e39882375a53f461f4a41ba087a0686eec2bbbba",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,710 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "The run's normalization script also writes the schema mapping; I treated MAP as schema matching and gave no normalization record.",
+    "problem": "Boundary between schema matching and normalization is not explicit for the MAP table and sm_mapping generation inside normalize.py.",
+    "where": "level 4 section 2 rule 1; work/normalize.py:5-14,65-68"
+   },
+   {
+    "case": "I split it into M6 (1.2 serialization) and M7 (1.1 suffix removal).",
+    "problem": "authors() combines list type conversion/serialization and name cleanup; the rule says split two purposes but does not name this exact pair.",
+    "where": "level 4 section 2 rule 1; work/normalize.py:37-45"
+   },
+   {
+    "case": "I counted the branch as a test but did not count '.0' as a hard-coded value.",
+    "problem": "Whether the literal '.0' in the page/volume cleanup is a counted typed term is ambiguous because it mixes digits and a symbol.",
+    "where": "R7; work/normalize.py:29"
+   },
+   {
+    "case": "I counted one names_values=false test for M1.",
+    "problem": "Whether null-marker strings that are general facts still yield a counted emptying test is not fully explicit.",
+    "where": "R7; work/normalize.py:19"
+   },
+   {
+    "case": "I included it as a normalization writer because D6 says a writer changing a fused value's form is normalization.",
+    "problem": "The step writes fused output rather than normalization/<source>.csv, so its phase placement could be read as fusion only.",
+    "where": "D6; work/fuse.py:44"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 23,
+      "to": 23
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 56,
+      "to": 56
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 57,
+      "to": 57
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 58,
+      "to": 58
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 60,
+      "to": 60
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 61,
+      "to": 61
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Empties missing markers and collapses whitespace.",
+    "family": "1.1",
+    "function": [
+     "nul",
+     "s"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "MAP table is schema matching, not recorded.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:19",
+       "why": "null-marker strings are general facts (missing-value words), R7 parameters"
+      },
+      {
+       "line": "work/normalize.py:21",
+       "why": "whitespace collapse/strip are generic character operations"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "cited_by_count",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "referenced_works_count",
+        "title",
+        "type",
+        "volume"
+       ],
+       "line": "work/normalize.py:19",
+       "names_values": false,
+       "what": "empties None/nan/null/empty markers"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 16,
+      "to": 21
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "null-marker emptying test; no counted terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 59,
+      "to": 59
+     }
+    ],
+    "attributes": [
+     "cited_by_count",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Parses numeric values to integer strings; empties unparsable values.",
+    "family": "1.2",
+    "function": [
+     "intstr"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Emptying unparsable values belongs to this parsing step (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:24",
+       "why": "float/int casts are parse form parameters"
+      },
+      {
+       "line": "work/normalize.py:23",
+       "why": "nul call belongs to M1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 22,
+      "to": 25
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 61,
+      "to": 61
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "Strips trailing .0 and unifies dashes in locator strings.",
+    "family": "1.1",
+    "function": [
+     "code"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Could be read as 1.2, but it writes string locators; chose 1.1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:29",
+       "why": "'.0' is digit/symbol notation, not a counted typed term"
+      },
+      {
+       "line": "work/normalize.py:30",
+       "why": "en/em dashes are symbols, R7 no terms"
+      },
+      {
+       "line": "work/normalize.py:28",
+       "why": "s call belongs to M1"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "last_page",
+        "volume"
+       ],
+       "line": "work/normalize.py:29",
+       "names_values": false,
+       "what": "removes .0 only from digit suffix"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 26,
+      "to": 31
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one .0 removal test; no counted terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 57,
+      "to": 57
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 60,
+      "to": 60
+     }
+    ],
+    "attributes": [
+     "journal",
+     "title"
+    ],
+    "does": "Unescapes HTML entities in titles and journals.",
+    "family": "1.1",
+    "function": [
+     "journal",
+     "title"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Groups title and journal HTML unescaping as one purpose.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:34",
+       "why": "ampersand is a symbol, not a typed term"
+      },
+      {
+       "line": "work/normalize.py:60",
+       "why": "journal unescape is unconditional"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/normalize.py:34",
+       "names_values": false,
+       "what": "unescapes when title contains ampersand"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 34,
+      "to": 34
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 60,
+      "to": 60
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one ampersand guard test; no counted terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 57,
+      "to": 57
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Removes trailing period from dblp titles.",
+    "family": "1.1",
+    "function": [
+     "title"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Split from title HTML unescaping (two purposes).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:35",
+       "why": "'dblp' is a source name and '.' is a symbol, R7 no terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/normalize.py:35",
+       "names_values": false,
+       "what": "dblp-only trailing period removal"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 35,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one dblp period test; no counted terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 58,
+      "to": 58
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Empties non-list author fields and serializes lists as JSON.",
+    "family": "1.2",
+    "function": [
+     "authors"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Split from author-name cleanup (two purposes).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:45",
+       "why": "JSON serialization format is a parameter"
+      },
+      {
+       "line": "work/normalize.py:40",
+       "why": "list iteration is type conversion form"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/normalize.py:38",
+       "names_values": false,
+       "what": "empties non-list author values"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 37,
+      "to": 40
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 45,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one non-list emptying test; no counted terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 58,
+      "to": 58
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Removes dblp four-digit homonym suffixes from author names.",
+    "family": "1.1",
+    "function": [
+     "authors"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Text cleanup split from authors list serialization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:43",
+       "why": "regex space and digits are separators/numbers, not counted terms"
+      },
+      {
+       "line": "work/normalize.py:43",
+       "why": "'dblp' is a source name"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/normalize.py:43",
+       "names_values": false,
+       "what": "dblp-only suffix regex removal"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 43,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one dblp suffix test; no counted terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Keeps type values in the target enum and empties others.",
+    "family": "1.9",
+    "function": [
+     "ENUM"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "No alias mapping, only allowed-value validation (N3, 1.6 text).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:15",
+       "why": "ENUM is copied from target schema allowed values, R7 parameter"
+      },
+      {
+       "line": "work/normalize.py:56",
+       "why": "test only applies the task's allowed-value list"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 15,
+      "to": 15
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Serializes fused author JSON lists as pipe-separated strings.",
+    "family": "1.2",
+    "function": [
+     "main"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "D6: normalization writer in fusion code.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:44",
+       "why": "branch on attribute name is method choice, not a test"
+      },
+      {
+       "line": "work/fuse.py:44",
+       "why": "pipe is a separator symbol, not a typed term"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 44,
+      "to": 44
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GOPUSpab1/2_normalization"
+ },
+ "cache_key": "b05f864901331f6d13c2cbc195b5717c92f9249a3a732246951f97d876dee89e",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "23cdb32c1b84c19a561261d1dd997bdafba2c94b1d563b69d1d3dc6a44bf681d",
+  "request": "bf401e8694134d4ab84f7cf0ef3c49022136de628e6fa299e31c4a1dacf7d0e2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8a0bdaa441e72e223c4b7b43a6eb8c868aaa88d2eb3835aec2242c03afad4386",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,302 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/src/blocking.py loads work/emb/*.npy and uses author-written torch topk; I chose coding_agent because the author's code uses the embedding as a tool and performs the decision.",
+    "problem": "The phase file says cached embeddings make the comparing step embedding-based (2.3), but does not settle whether the method source is the embedding service or the coding agent when the final code only loads vectors and does its own top-k search.",
+    "where": "R6/B1 and R3, master lines 823-848 and 859-876"
+   },
+   {
+    "case": "I used submission/report.md:4-5, which says embeddings were built from name+artist+tracks, as the attribute list for the embedding pass.",
+    "problem": "work/src/blocking.py does not show which target attributes the cached embeddings encode.",
+    "where": "final_methods attributes for M1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 51,
+      "to": 51
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Top-10 nearest neighbours both directions over cached record embeddings, per source pair.",
+    "family": "2.3",
+    "function": [
+     "topk_pairs"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cached embeddings in work/emb; report says built from name+artist+tracks with text-embedding-3-small. Union with other passes is not a step.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:11",
+       "why": "K=10 is a k parameter, not a hard-coded value (R7)."
+      },
+      {
+       "line": "work/src/blocking.py:19-30",
+       "why": "Top-k in both directions and batching carry out the decision; no tests or model features."
+      },
+      {
+       "line": "work/src/blocking.py:43-45",
+       "why": "Loading and L2-normalizing cached embeddings prepares the pass."
+      },
+      {
+       "line": "work/src/blocking.py:10",
+       "why": "Choice of source pairs gets no record (level 4, rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 30
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 43,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 52,
+      "to": 53
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Top-10 char-3gram TF-IDF nearest neighbours both directions on normalized title, per source pair.",
+    "family": "1.7",
+    "function": [
+     "key",
+     "tfidf_tensor",
+     "topk_pairs"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "The title key function and TF-IDF vectorizer are part of this pass; source-pair loop and union add no records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:11",
+       "why": "K=10 is a k parameter, not a hard-coded value (R7)."
+      },
+      {
+       "line": "work/src/blocking.py:14-17",
+       "why": "Key cleanup and regex name no typed term; form of the key (level 4)."
+      },
+      {
+       "line": "work/src/blocking.py:33",
+       "why": "char_wb, ngram_range, min_df and sublinear_tf are parameters/library settings."
+      },
+      {
+       "line": "work/src/blocking.py:38",
+       "why": "Memory branch only carries out the decision; not a pair or record test."
+      },
+      {
+       "line": "work/src/blocking.py:19-30",
+       "why": "Top-k in both directions is the pass procedure, not a test."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 14,
+      "to": 17
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 30
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 32,
+      "to": 39
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 55,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Top-10 char-3gram TF-IDF nearest neighbours both directions on title+artist, per source pair.",
+    "family": "1.7",
+    "function": [
+     "key",
+     "tfidf_tensor",
+     "topk_pairs"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Second text view, title joined with artist; key function and top-k helper are shared with M2 and counted in each pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:11",
+       "why": "K=10 is a k parameter, not a hard-coded value (R7)."
+      },
+      {
+       "line": "work/src/blocking.py:14-17",
+       "why": "Key cleanup and regex name no typed term; form of the key (level 4)."
+      },
+      {
+       "line": "work/src/blocking.py:33",
+       "why": "char_wb, ngram_range, min_df and sublinear_tf are parameters/library settings."
+      },
+      {
+       "line": "work/src/blocking.py:38",
+       "why": "Memory branch only carries out the decision; not a pair or record test."
+      },
+      {
+       "line": "work/src/blocking.py:19-30",
+       "why": "Top-k in both directions is the pass procedure, not a test."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 14,
+      "to": 17
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 30
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 32,
+      "to": 39
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSmub1/3_blocking"
+ },
+ "cache_key": "b2ca631916b837cfdb639bbdc232e09a3b92e36886469696103f7b6676bc454c",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "9660b6bceadc036d212b65eea0741d116312da388a32087b8c3067b4e0345fe5",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "72625e6b0f428718c206e8cf538073a8a43175a8f5a551418111e11e9c79ce57",
+  "request": "0f4ab4832fb6926e0fa9845d4ac5a4318fa3e3f76e131f9700bd2871b3f5736f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2412580db4695e4c02728b9327eba7e26d6ede03f6b88ac30fa41f4e6e65944d",
+  "view": "2a631365b3f5022cf4385f4853e4dd3cf16cf08904284776c7304d1f8e9e6a27"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

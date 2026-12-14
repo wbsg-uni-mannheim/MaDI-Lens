@@ -1,0 +1,594 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 358
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks cross-source records on exact sorted title tokens minus stopwords, skipping blocks larger than 60.",
+    "family": "1.2",
+    "function": [
+     "inv_index",
+     "keyA",
+     "toks_title"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Pass 1 (keyA) of the 6-pass blocking union. 'in' counts because the rest of STOP are general English stopwords rather than units (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols '&' and '-' in STOP are not counted as typed terms (R7: symbols and separators)"
+      },
+      {
+       "line": "work/pipeline.py:48-51",
+       "why": "norm_tokens performs generic case-folding, NFKD normalization, punctuation stripping and mojibake repair (level 4: character operations, B3)"
+      },
+      {
+       "line": "work/pipeline.py:294",
+       "why": "filtering out STOP tokens is key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "len(rids) > 60 is a written block-size cap, a parameter (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "a[:7] != b[:7] only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "STOP stopword list (11 words: the, a, an, of, and, in, on, for, to, volume, vol)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 310,
+      "to": 310
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 293,
+      "to": 294
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 stop words in STOP (the, a, an, of, and, in, on, for, to, volume, vol)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 358
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Blocks cross-source records on full or first-two sorted artist tokens paired with the first sorted title token, cap 60.",
+    "family": "1.2",
+    "function": [
+     "inv_index",
+     "keyB",
+     "toks_artist",
+     "toks_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Pass 2 (keyB) emits 1-2 composite keys per record; STOP is one typed list counted once in this step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols '&' and '-' in STOP are not counted as typed terms (R7: symbols and separators)"
+      },
+      {
+       "line": "work/pipeline.py:48-51",
+       "why": "norm_tokens performs generic case-folding, NFKD normalization, punctuation stripping and mojibake repair (level 4: character operations, B3)"
+      },
+      {
+       "line": "work/pipeline.py:294,298",
+       "why": "filtering out STOP tokens is key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:312-314",
+       "why": "[:1] and [:2] slices are key form and 'if a' is an empty guard (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "len(rids) > 60 is a written block-size cap, a parameter (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "a[:7] != b[:7] only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "STOP stopword list (11 words, read via toks_title and toks_artist)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 312,
+      "to": 314
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 293,
+      "to": 294
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 298
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 stop words in STOP (read via toks_title and toks_artist)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 358
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration"
+    ],
+    "does": "Blocks cross-source records on composite key of sorted artist tokens and non-empty duration, skipping blocks larger than 60.",
+    "family": "1.2",
+    "function": [
+     "inv_index",
+     "keyC",
+     "toks_artist"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Pass 3 (keyC) of the blocking union.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols '&' and '-' in STOP are not counted as typed terms (R7: symbols and separators)"
+      },
+      {
+       "line": "work/pipeline.py:48-51",
+       "why": "norm_tokens performs generic case-folding, NFKD normalization, punctuation stripping and mojibake repair (level 4: character operations, B3)"
+      },
+      {
+       "line": "work/pipeline.py:298",
+       "why": "filtering out STOP tokens is key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:317",
+       "why": "if records[rid][\"duration\"] is an empty guard (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "len(rids) > 60 is a written block-size cap, a parameter (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "a[:7] != b[:7] only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "STOP stopword list (11 words, read via toks_artist)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 316,
+      "to": 317
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 298
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 stop words in STOP (read via toks_artist)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 358
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks cross-source records on leave-one-out sorted title-token signatures (plus full signature) for titles of 2 to 10 tokens, cap 60.",
+    "family": "1.4",
+    "function": [
+     "inv_index",
+     "keyD",
+     "title_sigs",
+     "toks_title"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Pass 4 (keyD) cuts each title into up to 11 leave-one-out token-subset keys (1.4); also includes the full sorted signature of keyA.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols '&' and '-' in STOP are not counted as typed terms (R7: symbols and separators)"
+      },
+      {
+       "line": "work/pipeline.py:48-51",
+       "why": "norm_tokens performs generic case-folding, NFKD normalization, punctuation stripping and mojibake repair (level 4: character operations, B3)"
+      },
+      {
+       "line": "work/pipeline.py:294",
+       "why": "filtering out STOP tokens is key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:323",
+       "why": "1 < len(t) <= 10 is key-building form in title_sigs (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "len(rids) > 60 is a written block-size cap, a parameter (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "a[:7] != b[:7] only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "STOP stopword list (11 words, read via toks_title)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 337,
+      "to": 337
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 320,
+      "to": 325
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 293,
+      "to": 294
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 stop words in STOP (read via toks_title)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 358
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Blocks cross-source records with at least 3 tracks on sorted-token keys of the first two track names, cap 60.",
+    "family": "1.2",
+    "function": [
+     "inv_index",
+     "keyE",
+     "track_sigs"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Pass 5 (keyE) picks at most the first two tracks by position ([:2]), matching 1.2 rather than full list-element blocking (1.4). Does not read STOP.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:48-51",
+       "why": "norm_tokens performs generic case-folding, NFKD normalization, punctuation stripping and mojibake repair (level 4: character operations)"
+      },
+      {
+       "line": "work/pipeline.py:340-341",
+       "why": "[:2] slicing and len(records[rid][\"tracks\"]) >= 3 are key-building form; t.strip() and len(t) >= 1 are empty guards (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "len(rids) > 60 is a written block-size cap, a parameter (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "a[:7] != b[:7] only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 344,
+      "to": 344
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 339,
+      "to": 342
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 358
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Blocks cross-source records on leave-one-out sorted artist-token signatures of up to 3 tokens (for 1-6 token artists), cap 60.",
+    "family": "1.4",
+    "function": [
+     "artist_sigs",
+     "inv_index",
+     "keyF",
+     "toks_artist"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Pass 6 (keyF) cuts artist token lists into multiple token-subset keys (all singletons for 2-token artists, all pairs for 3-token, all triples for 4-token).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:20-21",
+       "why": "symbols '&' and '-' in STOP are not counted as typed terms (R7: symbols and separators)"
+      },
+      {
+       "line": "work/pipeline.py:48-51",
+       "why": "norm_tokens performs generic case-folding, NFKD normalization, punctuation stripping and mojibake repair (level 4: character operations, B3)"
+      },
+      {
+       "line": "work/pipeline.py:298",
+       "why": "filtering out STOP tokens is key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:331",
+       "why": "1 < len(a) <= 6 is key-building form in artist_sigs (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:346",
+       "why": "if s is an empty guard and len(s) <= 3 is key-building form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "len(rids) > 60 is a written block-size cap, a parameter (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "a[:7] != b[:7] only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:20-21",
+       "n": 11,
+       "what": "STOP stopword list (11 words, read via toks_artist)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 333
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 298
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 21
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 stop words in STOP (read via toks_artist)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DGLMmub3/3_blocking"
+ },
+ "cache_key": "a7bf8caffe209efe56e5c8a65ff8992740df04894cff245e9d326cf7bcb1b06b",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "c9a6c97bdbb53bd9e540887dc1472000d5d16fb48e62b7a2722a59f7738ba08b",
+  "request": "a724b5922346b5b84a28147bea6a3b7cfc552a89557a4f47206a4f871beb147f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "06edd0c0fcd3445cd8aaa8898cd3cd30e780f104a5d8b047b3c40e9871bf0224",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

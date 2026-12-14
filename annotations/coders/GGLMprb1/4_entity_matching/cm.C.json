@@ -1,0 +1,312 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Scores candidate pairs with a heuristic weighted sum of 12 pair features and applies threshold > 2.2.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 45,
+     "kind": "replaced",
+     "what": "Replaced heuristic weighted scoring rule (1.3) with trained Random Forest matcher (3.2) in match_cluster.py.",
+     "why": "family"
+    },
+    "file": "",
+    "function": [
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 29 ran the same inline script but failed with FileNotFoundError because submission/matching/ did not exist; call 30 created it and scored 88,816 pairs.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "inline python script in call 30 (lines 3-17)",
+    "written_call": 30,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "text-embedding-3-small"
+     ],
+     "rows": 0,
+     "tests": 10,
+     "tests_naming_values": 0,
+     "what": "10 weighted terms/penalties on mpn_eq, chip_eq, title_jac, model_ovl, emb_cos, brand_eq+type_eq+cap_eq, brand_compat, type_eq, cap_eq, vram_eq; threshold > 2.2"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Runs greedy union-find over accepted pairs, vetoing merges on brand, type, capacity, VRAM, chipset, or MPN conflicts.",
+    "family": "4.5",
+    "fate": {
+     "by": "C3",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added model_conflict (with GENERIC stopword list) and color_conflict merge vetoes.",
+     "why": "tests"
+    },
+    "file": "work/scripts/match_cluster.py",
+    "function": [
+     "chip_conflict",
+     "find",
+     "mpn_conflict",
+     "rel_bad"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 44 ran the call 43 code and raised KeyError before finishing clustering; call 45 initialized parent for all records and completed.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     45
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scripts/match_cluster.py (version at call 45)",
+    "written_call": 45,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "6 merge vetoes: brand inequality, product_type inequality, storage_gb >2% diff, vram_gb >2% diff, chipset_name inequality, disjoint model_number tokens"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Runs greedy union-find over accepted pairs with C2 vetoes plus model_conflict (GENERIC list) and color_conflict.",
+    "family": "4.5",
+    "fate": {
+     "by": "C4",
+     "call": 51,
+     "kind": "replaced",
+     "what": "Added ff_conflict, bus_conflict, and iface_conflict vetoes (FF_FAM, BUS_FAM, IF_FAM), and rewrote mpn_conflict and model_conflict.",
+     "why": "tests"
+    },
+    "file": "work/scripts/match_cluster.py",
+    "function": [
+     "chip_conflict",
+     "color_conflict",
+     "find",
+     "model_conflict",
+     "mpn_conflict",
+     "rel_bad"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "GENERIC has 66 split tokens (65 unique in set): 4 unit symbols (mb, tb, gb, inch) and 11 schema/taxonomy terms (ssd, hdd, gpu, usb, sata, nvme, pcie, sas, external, memory, graphics) are parameters; 50 typed terms count.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scripts/match_cluster.py (version at call 46)",
+    "written_call": 46,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 50,
+     "tests": 8,
+     "tests_naming_values": 1,
+     "what": "8 merge vetoes (C2's 6 plus model_conflict with 50 counted GENERIC terms, and color_conflict)"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Runs greedy union-find with 12 veto branches, adding form_factor, bus_type, and interface_type checks and rewriting MPN and model conflicts.",
+    "family": "4.5",
+    "fate": {
+     "by": "C5",
+     "call": 61,
+     "kind": "replaced",
+     "what": "Rewrote chip_conflict and model_conflict, lowered mpn prefix threshold to 0.45, and dropped color_conflict veto.",
+     "why": "tests"
+    },
+    "file": "work/scripts/match_cluster.py",
+    "function": [
+     "bus_conflict",
+     "chip_conflict",
+     "color_conflict",
+     "ff_conflict",
+     "find",
+     "iface_conflict",
+     "model_conflict",
+     "mpn_conflict",
+     "rel_bad"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 47 failed with IndentationError; calls 49-50 fixed it and call 51 ran. In FF_FAM (9 rows), 8 keys are schema/taxonomy terms and 'M.2 2280' counts (1); in BUS_FAM, 'pci' and '1394' count (2); in IF_FAM all 6 terms appear in target_schema.json.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     51
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scripts/match_cluster.py (version at calls 50-51)",
+    "written_call": 50,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 53,
+     "tests": 12,
+     "tests_naming_values": 4,
+     "what": "12 merge veto branches (brand, type, storage, vram, chipset, mpn prefix <0.6, 2 model_conflict branches, ff_conflict, bus_conflict, iface_conflict, color_conflict) with 53 typed terms"
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "form_factor",
+     "interface_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Runs greedy union-find with 11 veto branches after normalizing chipsets, using digit-only model cores, lowering MPN cutoff, and dropping color_conflict.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 63,
+     "kind": "replaced",
+     "what": "Gated model_conflict merge veto on pair score p < 0.55.",
+     "why": "tests"
+    },
+    "file": "work/scripts/match_cluster.py",
+    "function": [
+     "bus_conflict",
+     "chip_conflict",
+     "ff_conflict",
+     "find",
+     "iface_conflict",
+     "model_conflict",
+     "mpn_conflict",
+     "rel_bad"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "def color_conflict stayed as dead code. Call 63 gated model_conflict on p < 0.55 (M2); call 64 tested p < 0.75 and call 65 restored 0.55 (parameter change, no separate record).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     61
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scripts/match_cluster.py (version at call 61)",
+    "written_call": 61,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 53,
+     "tests": 11,
+     "tests_naming_values": 4,
+     "what": "11 merge veto branches (dropped color_conflict; normalized chipset_name; digit-only core in model_conflict; 0.45 MPN prefix cutoff) with 53 typed terms"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GGLMprb1/4_entity_matching"
+ },
+ "cache_key": "1eac01ef4e2e853a4f7cce578590b70d026d6dbe3f5dec639e08737c2e34fbc6",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "c234401cb66ebbb13e1449562c3c52e0589ecb9b8075bfa040e796e0afa29c85",
+  "files_block": "116bd6a0e5b151d76698b60ee9b621214663f810f1f2c784e91f5e07cec5bf17",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "a8fee4510cc6c193eb393fbaa5020dacfb4080645d7dd597029a3c20bf02c75f",
+  "request": "7308b7b4dd93327c439ff311fb8ab7b4daee5e2293016e4da862c10d0b234038",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "809d3fbcfdc2776a60248382cac8706f9b6e402252f99055e3d336381ea104d1",
+  "view": "57655c7a434c345e0e056c6f171e999a3c65e0f4ebdd489ac2efc85124c79e0b"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

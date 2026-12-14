@@ -1,0 +1,335 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Heuristic weighted title/year score decides accepted pairs.",
+    "family": "1.3",
+    "fate": {
+     "by": "C6",
+     "call": 51,
+     "kind": "replaced",
+     "what": "Sales/dbpedia and metacritic/dbpedia pairs moved to trained pooled model.",
+     "why": "family"
+    },
+    "file": "work/src/match_heur.py",
+    "function": [
+     "match_heur.py; match.py fallback"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Same heuristic continued in match.py for sd/md after sm moved to C3 at call 27.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match_heur.py:3-6; work/src/match.py:18-21",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "Four weighted terms and threshold 0.8."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Union clustering of accepted edges with same-source conflict veto.",
+    "family": "4.5",
+    "fate": {
+     "by": "C4",
+     "call": 31,
+     "kind": "replaced",
+     "what": "Replaced by staged one-to-one sales/metacritic plus dbpedia attach.",
+     "why": "family"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "cluster"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Used after one_to_one filters; the filter step itself is not recorded because its method did not change.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:28-50",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One merge test: no two records from same source in one cluster."
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Apply first HistGradientBoosting model to sales-metacritic features.",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 47,
+     "kind": "replaced",
+     "what": "Added embedding, prefix, and extra-token features.",
+     "why": "features"
+    },
+    "file": "work/src/match.py",
+    "function": [
+     "match.py sm model application"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Threshold changes at calls 37 and 48 are selection/parameters, not records.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     27,
+     30,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match.py:9-17; work/src/features.py:66-114",
+    "written_call": 27,
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Initial 18 pair features; dev feature names suffix terms."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedy attach dbpedia records to sales/metacritic clusters by best score.",
+    "family": "4.1",
+    "fate": {
+     "by": "M4",
+     "call": 51,
+     "kind": "replaced",
+     "what": "Added year/developer tie-break bonuses to attach score.",
+     "why": "tests"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "main (dbpedia attach)"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 31 trace shows tie-break code, but call 51 diff says it was added then; coded per call 51.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     31,
+     37,
+     41
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:74-84",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Generic greedy assignment over accepted scores."
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Apply HistGradientBoosting model to expanded sales-metacritic features.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 55,
+     "kind": "replaced",
+     "what": "Added variant-extra and number-extra features.",
+     "why": "features"
+    },
+    "file": "work/src/match.py",
+    "function": [
+     "match.py sm model application"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Threshold reselection is not a method record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     51,
+     53,
+     54
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match.py:9-17; work/src/features.py:66-114",
+    "written_call": 47,
+    "written_content": {
+     "features": 22,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "22 features after adding embedding/prefix/extra-token features."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear"
+    ],
+    "does": "Apply pooled RandomForest model to dbpedia-pair features.",
+    "family": "3.2",
+    "fate": {
+     "by": "M2",
+     "call": 55,
+     "kind": "replaced",
+     "what": "Added variant-extra and number-extra features.",
+     "why": "features"
+    },
+    "file": "work/src/match.py",
+    "function": [
+     "match.py db model application"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Replaced heuristic C1 for sd/md pairs; later label batches changed training data only.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     51,
+     53,
+     54
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match.py:9-17; work/src/features.py:66-114",
+    "written_call": 51,
+    "written_content": {
+     "features": 20,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Pooled db features excluding critic/user score differences."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Initial one-to-one over all source pairs at call 22 was narrowed to sales-metacritic at call 31; no separate record was made.",
+    "problem": "No fate reason covers a change that only alters which source pairs a one-to-one step reads.",
+    "where": "level 4, creation process, fate why codes"
+   },
+   {
+    "case": "Call 31 code is shown with ydiff_rec/dev_rec bonuses, but call 51 diff says those lines were added then; C4 was coded without bonuses and M4 with them.",
+    "problem": "Trace inconsistency about when the dbpedia attach tie-break bonuses were added.",
+    "where": "call 31 vs call 51"
+   },
+   {
+    "case": "Counted dev_key suffix terms as one naming-values feature in each trained matcher record.",
+    "problem": "The phase file does not decide whether shared feature-builder typed terms count in every matcher record or once globally.",
+    "where": "R7 feature counts"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSgab1/4_entity_matching"
+ },
+ "cache_key": "fdd2c4f3300e0d627081ef68233429af6fcc7096e596cb9b2c5d74b057bf2fe8",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "49f53dd9be4ebda0430157ed742177cb44743656198e1a530447b7e1649341fe",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "57cf3d863763ec724124e1ef58862b3ac0e89e04783c6929d2856f332c17c96a",
+  "request": "50ec5ce7930a3c149ed7c49f064c75a5bd0c6d61d75eabdef81c2ba5685618e8",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8b0a9ead2c642441041ac3c5d8cc25a05ea7fc5e8c6a7adef5082450e8fa1e44",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

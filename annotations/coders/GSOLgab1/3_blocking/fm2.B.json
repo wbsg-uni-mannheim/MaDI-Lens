@@ -1,0 +1,578 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function (two key rules joined by OR are two passes), or one text view or scorer with its own cut.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:56-62",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Group-by: a group-by or loop on a category around one or more passes gives one record of its own (1.2), once for all the passes inside it.",
+      "kind": "group_by",
+      "lines": "work/pipeline.py:47-48,66-72,87-91",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one text view or scorer with its own cut (a k, a threshold or both; another cut is another pass).",
+      "kind": "pass",
+      "lines": "work/pipeline.py:63-65,73-83",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Group-by: a group-by or loop on a category around one or more passes gives one record of its own (1.2), once for all the passes inside it; already recorded as M2.",
+      "kind": "group_by",
+      "lines": "work/pipeline.py:66-72",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:81-83",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one text view or scorer with its own cut (a k, a threshold or both; another cut is another pass).",
+      "kind": "pass",
+      "lines": "work/pipeline.py:92-98",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Group-by: a group-by or loop on a category around one or more passes gives one record of its own (1.2), once for all the passes inside it; already recorded as M2.",
+      "kind": "group_by",
+      "lines": "work/pipeline.py:87-91",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:95-98",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass for records without a title or a platform is a pass like any other.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:99-108",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:102-106",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:66-72 and 87-91 were combined into one M2 platform group-by.",
+    "problem": "The text says one group-by record for a loop around one or more passes, but the code has two separate platform loops around the char and embedding passes.",
+    "where": "Level 4 for blocking, rule 1 group-by bullet"
+   },
+   {
+    "case": "M4 recorded as library faiss for the top-k search.",
+    "problem": "Faiss search returns top k, but the code also applies its own minimum similarity; B1 can be read as library or author for the cut.",
+    "where": "B1 and level 4 method source for embedding search"
+   },
+   {
+    "case": "Matrix lines 63-65 placed in M3; M5 reads the matrix as input.",
+    "problem": "A shared TF-IDF matrix is built once and used by two passes; the text does not say whether the matrix construction belongs to each pass.",
+    "where": "Level 4 blocking rule 1 pass/union bullet"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 30,
+      "to": 30
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Adds all cross-source pairs whose compact normalized title key is equal.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "key",
+     "title_text"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Shared title_text helper is counted in each blocking pass that reads the title key.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:15",
+       "why": "Roman-numeral table: general facts/parameters."
+      },
+      {
+       "line": "work/pipeline.py:12",
+       "why": "Writes 'and' for '&': code writes/separator."
+      },
+      {
+       "line": "work/pipeline.py:54",
+       "why": "Cross-source mask: no record."
+      },
+      {
+       "line": "work/pipeline.py:58",
+       "why": "Empty compact-key guard: no test."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:11-18",
+       "n": 8,
+       "what": "title_text pattern terms (video game, computer game, disney, dreamworks, tom clancy s) and stopwords (the, a, an)."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 11,
+      "to": 18
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 56,
+      "to": 62
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Compact title key built by title_text and key; typed pattern/stopword terms only."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Groups records by source and exact canonical platform for the platform-restricted passes.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "bysp",
+     "groups",
+     "platforms"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "One combined platform group-by for the char and embedding passes; ambiguity noted in document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:68",
+       "why": "Empty platform/title guards: no tests."
+      },
+      {
+       "line": "work/pipeline.py:70",
+       "why": "Choice of source pairs: no record."
+      },
+      {
+       "line": "work/pipeline.py:69",
+       "why": "Platform values come from normalized tables, not typed platform names."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 47,
+      "to": 48
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 66,
+      "to": 72
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 87,
+      "to": 91
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 30,
+      "to": 31
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Within each platform block, keeps top-12 TF-IDF character-ngram title neighbors above cosine .12.",
+    "family": "1.7",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "TfidfVectorizer",
+     "np.argsort",
+     "title_text"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Platform group-by is M2; this record excludes its loop lines.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:64",
+       "why": "char_wb ngram_range, min_df, sublinear_tf: parameters."
+      },
+      {
+       "line": "work/pipeline.py:81",
+       "why": "top-12: k parameter."
+      },
+      {
+       "line": "work/pipeline.py:83",
+       "why": ".12: similarity threshold parameter."
+      },
+      {
+       "line": "work/pipeline.py:54",
+       "why": "Cross-source mask: no record."
+      },
+      {
+       "line": "work/pipeline.py:66-72",
+       "why": "Platform group-by is M2."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:11-18",
+       "n": 8,
+       "what": "title_text pattern terms (video game, computer game, disney, dreamworks, tom clancy s) and stopwords (the, a, an)."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 11,
+      "to": 18
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 65
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 73,
+      "to": 83
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title text view from title_text; TF-IDF char ngrams and top-k cut are parameters."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 23,
+      "to": 24
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Within each platform block, keeps top-8 cached embedding neighbors above cosine .45.",
+    "family": "2.3",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "faiss.IndexFlatIP.search"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Faiss search returns the top k; platform group-by is M2.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:95",
+       "why": "top-8: k parameter."
+      },
+      {
+       "line": "work/pipeline.py:98",
+       "why": ".45: similarity threshold parameter."
+      },
+      {
+       "line": "work/pipeline.py:23",
+       "why": "Cached embeddings are input artifacts, not hard-coded blocking content."
+      },
+      {
+       "line": "work/pipeline.py:54",
+       "why": "Cross-source mask: no record."
+      },
+      {
+       "line": "work/pipeline.py:87-91",
+       "why": "Platform group-by is M2."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "faiss"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 84,
+      "to": 86
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 92,
+      "to": 98
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 30,
+      "to": 31
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "For records without platform, keeps top-8 TF-IDF title neighbors above .45 and expands to exact-title groups.",
+    "family": "1.7",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "np.argsort",
+     "title_text"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Fallback pass for sparse records; exact-title expansion stays in pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:100",
+       "why": "Missing-platform/title guard: no test."
+      },
+      {
+       "line": "work/pipeline.py:103",
+       "why": "top-8: k parameter."
+      },
+      {
+       "line": "work/pipeline.py:105",
+       "why": ".45: similarity threshold parameter."
+      },
+      {
+       "line": "work/pipeline.py:108",
+       "why": "Exact-title expansion to record groups stays in the pass; cross-source mask no record."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:11-18",
+       "n": 8,
+       "what": "title_text pattern terms (video game, computer game, disney, dreamworks, tom clancy s) and stopwords (the, a, an)."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 11,
+      "to": 18
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 99,
+      "to": 108
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title text view from title_text; fallback top-k TF-IDF route with exact-title expansion."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GSOLgab1/3_blocking"
+ },
+ "cache_key": "a68abdb57dcae388379baf1534dc4d41b7d9c003a5ad20299bcdb2962348d9eb",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "2926282d6a3ff2a92bcae214c98d7bd7314e49a92a350902567e8cda95ebd9c3",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "51cd70ca59043f544a3443f4e624d79cb1cc435e5d3d194b3825a7240ae0fab3",
+  "request": "bf899bfb50b8855173ff05de27717f8c9b46876b661068d3d129d46cd9c93e0c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "314249224bb29255ea09ce9480bff5701924f0c91567f70d1e518bb8f4a13d44",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

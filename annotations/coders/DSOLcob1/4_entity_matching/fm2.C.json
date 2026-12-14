@@ -1,0 +1,534 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "id",
+     "industry",
+     "name",
+     "revenue"
+    ],
+    "does": "Scores candidate pairs using alias similarity, acronym and subset checks, supporting attribute agreements and conflicts, with a threshold and conflict veto.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "acronym",
+     "compact",
+     "match",
+     "nkey",
+     "score_pair"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses rapidfuzz ratio/token_sort_ratio inside the agent's weighted rule (source coding_agent, R6). Helper nkey, acronym, and aliases/ck construction feed both blocking and entity matching (B3); nkey is also called once in keypeople normalization (line 136). PART (line 201) is dead code.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:30",
+       "why": "symbol '&' and replacement string ' and ' only written by key() (R7)"
+      },
+      {
+       "line": "work/pipeline.py:34-41",
+       "why": "LEGAL and name_clean belong to the name normalization step, not entity matching (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:45",
+       "why": "apostrophe removal in ['’]s\\b is symbol/punctuation folding, names no token (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:145",
+       "why": "source name 'forbes' and separator '-' (R7)"
+      },
+      {
+       "line": "work/pipeline.py:148",
+       "why": "separator ' - ' used only to split a value (R7)"
+      },
+      {
+       "line": "work/pipeline.py:200",
+       "why": "'companies' in SOFT matches an entry in dataset description keywords lists (R7)"
+      },
+      {
+       "line": "work/pipeline.py:201",
+       "why": "PART is dead code unused anywhere in the pipeline (level 4 rule 5, R7)"
+      },
+      {
+       "line": "work/pipeline.py:233-234",
+       "why": "score clamping bounds and decision threshold 0.895 are rule parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:249",
+       "why": "score > 0.57 only filters rows written to pair_debug.csv (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:44",
+       "n": 1,
+       "what": "leading article 'the' stripped in nkey"
+      },
+      {
+       "lines": "work/pipeline.py:150",
+       "n": 1,
+       "what": "trailing token ' com' stripped from aliases"
+      },
+      {
+       "lines": "work/pipeline.py:159",
+       "n": 7,
+       "what": "stopword set in acronym: the, and, of, for, de, la, a"
+      },
+      {
+       "lines": "work/pipeline.py:200",
+       "n": 6,
+       "what": "SOFT suffix set: group, holdings, holding, international, limited, company"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline.py:217",
+       "names_values": false,
+       "what": "country equality weighted term (+0.025 in support, +0.003 in exact)"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline.py:218",
+       "names_values": false,
+       "what": "country conflict weighted penalty term (-0.14/-0.11/-0.08 by branch)"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:219",
+       "names_values": false,
+       "what": "normalized city equality weighted term (+0.045 in support)"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline.py:220",
+       "names_values": false,
+       "what": "founded date equality weighted term (+0.045 in support, +0.003 in exact)"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline.py:221",
+       "names_values": false,
+       "what": "founded year conflict weighted penalty term (-0.025/-0.03 by branch)"
+      },
+      {
+       "attributes": [
+        "industry"
+       ],
+       "line": "work/pipeline.py:222",
+       "names_values": false,
+       "what": "industry equality weighted term (+0.015 in support)"
+      },
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline.py:223",
+       "names_values": false,
+       "what": "financial agreement within 3% on assets or revenue weighted term (+0.045 in support)"
+      },
+      {
+       "attributes": [
+        "id",
+        "name"
+       ],
+       "line": "work/pipeline.py:225",
+       "names_values": false,
+       "what": "exact compact alias match branch"
+      },
+      {
+       "attributes": [
+        "id",
+        "name"
+       ],
+       "line": "work/pipeline.py:226",
+       "names_values": false,
+       "what": "acronym alias match branch"
+      },
+      {
+       "attributes": [
+        "id",
+        "name"
+       ],
+       "line": "work/pipeline.py:227",
+       "names_values": true,
+       "what": "alias token containment with extra tokens in SOFT branch"
+      },
+      {
+       "attributes": [
+        "id",
+        "name"
+       ],
+       "line": "work/pipeline.py:229",
+       "names_values": false,
+       "what": "weighted alias similarity term (best * 0.9)"
+      },
+      {
+       "attributes": [
+        "id",
+        "name"
+       ],
+       "line": "work/pipeline.py:230",
+       "names_values": true,
+       "what": "penalty branch for alias containment with extra tokens not in SOFT"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:231",
+       "names_values": false,
+       "what": "short compact name (<=4 chars) and best < 0.99 penalty branch"
+      },
+      {
+       "attributes": [
+        "id",
+        "name"
+       ],
+       "line": "work/pipeline.py:232",
+       "names_values": false,
+       "what": "low similarity (best < 0.64) score cap branch"
+      },
+      {
+       "attributes": [
+        "country",
+        "founded",
+        "id",
+        "name"
+       ],
+       "line": "work/pipeline.py:235",
+       "names_values": false,
+       "what": "veto when exact alias match has both country and founded-year conflicts"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 42,
+      "to": 47
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 143,
+      "to": 152
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 158,
+      "to": 159
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 200,
+      "to": 200
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 203,
+      "to": 236
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 238,
+      "to": 238
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 243,
+      "to": 245
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 248,
+      "to": 253
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 15,
+     "tests_naming_values": 2,
+     "what": "15 typed terms across nkey, aliases, acronym, and SOFT (excluding 'companies' in metadata keywords); 15 weighted terms, branches, and veto (2 testing SOFT)."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "id"
+    ],
+    "does": "Applies 2,143 manually judged pair decisions as direct match overrides and uses non-match pairs as cannot-link constraints in clustering.",
+    "family": "1.4",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "match",
+     "pair_judgments.csv",
+     "refine"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Override table applied both in match() to set score/decision (lines 246-247) and in refine() where the right-hand side of line 275 enforces negative overrides as cluster cannot-link constraints (E3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:247",
+       "why": "guard checking whether a pair has an override entry (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:260",
+       "why": "selects decision=='0' rows of the override table for cannot-link enforcement (R7)"
+      },
+      {
+       "line": "work/pipeline.py:275",
+       "why": "cannot-link check applies the override table's must-not-match pairs inside refine (E3)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pair_judgments.csv:2-2144",
+       "n": 2143,
+       "what": "manually reviewed pair override decisions (333 match, 1810 non-match)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pair_judgments.csv",
+      "from": 2,
+      "to": 2144
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 239,
+      "to": 242
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 246,
+      "to": 247
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 257,
+      "to": 262
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 275,
+      "to": 275
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2143,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "2,143 pair override rows in work/pair_judgments.csv (333 positive, 1,810 negative)."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [],
+    "does": "Greedy union-find clustering by descending score enforcing one record per primary source, max cluster size 9, and cannot-link constraints.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "refine"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cannot-link check against pair_judgments.csv on the right-hand side of line 275 is separated into M2 (E3). Correspondences output (line 283) writes the accepted edges across merges.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:267",
+       "why": "descending score sort order is part of constrained clustering (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:268",
+       "why": "guard filtering to accepted pairs (d==1) (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:270",
+       "why": "union-find check for pairs already in the same component (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:273",
+       "why": "'fullcontact' is the name of a source, not a counted typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:275",
+       "why": "forbidden cannot-link check on the right-hand side of 'or' belongs to M2 (E3)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:273",
+       "names_values": false,
+       "what": "one-record-per-source test excluding fullcontact"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:275",
+       "names_values": false,
+       "what": "maximum merged cluster size > 9 constraint"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 255,
+      "to": 256
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 263,
+      "to": 284
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Two merge tests: one-record-per-source excluding fullcontact, and maximum cluster size 9."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DSOLcob1/4_entity_matching"
+ },
+ "cache_key": "25c5c4ea78f690187c815db6e8551eda9460ecf197c83d68ad24c1494158ea97",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "d84b85955ba8ad1c936d5584b0aad32b74f2d985ab269af7418c2ab3a6cb3f92",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "91eab3f598c8bb615db83af4270b4cbe245866ccb03b304e7c73815fcf8b445a",
+  "request": "285582fa9e438cf35dbfc3a6dd6c49e843d6904e0c862af227bd56507617740b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "61ca9b009eb356456228081e02284d1867cd75b9908e555ab32fb18662b900e7",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

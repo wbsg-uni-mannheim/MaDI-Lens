@@ -1,0 +1,208 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "description",
+     "storage_gb",
+     "title"
+    ],
+    "does": "Converts storage_gb from TB to GB when title/description units or small GB context imply TB.",
+    "family": "1.3",
+    "fate": {
+     "by": "M9",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Added HDD/SSD product_type branch before the GB-match fallback.",
+     "why": "tests"
+    },
+    "file": "work/normalize.py",
+    "function": [
+     "normalize"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Initial storage conversion ran only before call 41.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     33
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:147-153 (pre-call41 storage_gb conversion)",
+    "written_call": 30,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "TB/GB unit branches and n<16 fallback; no product_type branch."
+    }
+   },
+   {
+    "attributes": [
+     "description",
+     "height_mm",
+     "length_mm",
+     "product_type",
+     "title",
+     "width_mm"
+    ],
+    "does": "Infers one mm scale for width/length/height from geometry and product type, then applies it.",
+    "family": "1.3",
+    "fate": {
+     "by": "M12",
+     "call": 60,
+     "kind": "replaced",
+     "what": "Added per-axis labeled-unit regex and unit_scale branches.",
+     "why": "tests"
+    },
+    "file": "work/normalize.py",
+    "function": [
+     "normalize"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "This version ran at calls 33 and 46.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     33,
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:160-173 (pre-call60 dimension scale)",
+    "written_call": 30,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 8,
+     "tests_naming_values": 0,
+     "what": "Single scale from geometry/product-type branches; no per-axis labeled-unit regex."
+    }
+   },
+   {
+    "attributes": [
+     "description",
+     "height_mm",
+     "length_mm",
+     "product_type",
+     "title",
+     "width_mm"
+    ],
+    "does": "Chooses per-axis mm scale from explicit labeled units or geometry/product-type heuristics.",
+    "family": "1.3",
+    "fate": {
+     "by": "M12",
+     "call": 75,
+     "kind": "replaced",
+     "what": "Added global HDD width<=4 scale branch before GPU width<15 branch.",
+     "why": "tests"
+    },
+    "file": "work/normalize.py",
+    "function": [
+     "normalize"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 60 version ran at call 71.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     71
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:160-184 (pre-call75 per-axis unit scale)",
+    "written_call": 60,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "Labeled-unit regex, unit-factor conditional, per-axis HDD/inches branches; no later global HDD width branch."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Call 39 added `if key(a)` in BRANDS; treated as a note, no creation record.",
+    "problem": "Unclear whether a guard branch that filters empty keys in a typed table is a creation-record branch or a parameter/table-row note.",
+    "where": "level 4, section 2, rule 1; R7 guard clause"
+   },
+   {
+    "case": "Call 61 changed the bus lane regex; treated as form change, no creation record.",
+    "problem": "Unclear whether changing a regex alternative inside a mapping function rewrites a test or only the form of the extraction.",
+    "where": "level 4, section 2, rule 1; R7 parameters"
+   },
+   {
+    "case": "Call 70 added taxonomy coverage `known` checks; treated as report only, no creation record.",
+    "problem": "Validator/reporter boundary is not explicit for coverage counts that test allowed values but do not empty values.",
+    "where": "level 4, section 2, rule 5; N3"
+   },
+   {
+    "case": "New final fallbacks M3, M4, and M10 were introduced at calls 40, 106, and 72; no earlier version, so omitted from creation_methods.",
+    "problem": "The rule says a step that never changed has only its final record, but does not explicitly say whether a step introduced directly in final form needs a creation record.",
+    "where": "level 4, section 2, rule 1"
+   },
+   {
+    "case": "M12 creation records count written_content conservatively with rows 0 and tests_naming_values 0.",
+    "problem": "Dimension labels and unit names in regexes may be typed terms or parameters/form.",
+    "where": "R7 typed terms versus parameters; level 4 extraction form"
+   },
+   {
+    "case": "Call 41 added product_type HDD/SSD branch to storage conversion; recorded as a tests change.",
+    "problem": "A branch using target-schema enum values may be a parameter-only test under R7 but still a branch added under the creation rule.",
+    "where": "R7 task-given terms; level 4 creation branches"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "GSOLprb1/2_normalization"
+ },
+ "cache_key": "54ae3969d3964b970573e2f93d4b28b21b59a30fdfeef0fd9b7430d97b52984f",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "888ceb2c73fa83a34abcfec64d9e038971b194a1ca2c7b8acf39223e3ef60949",
+  "files_block": "3b93f4efcd9e43629adb6be3b9e4aabab433e1dfb46081818790f85b783683b1",
+  "phase_file": "fc177a1364747702e5f70d3c136ed596026c9b7964df95334eb5a7a103dbdabf",
+  "prefix": "5331436a1fea6ac5b7bcd9665fe833c79a3e3d71fbbe4a1a8b86565b9294ea18",
+  "request": "66822337b0b018fb984c3a964ec2bf3e9c17ccbf6fbd34594d706622eebbf250",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7319f5ca34bf2570fe182d4c601525c82fcc98ce41aecd8ab347403787322512",
+  "view": "4be4eaf0b2f4e407adee6dc1d497600071fa2c402cf0d9a313e2ca90c26641b4"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

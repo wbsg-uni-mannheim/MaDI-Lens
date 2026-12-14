@@ -1,0 +1,285 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "description",
+     "model",
+     "model_number",
+     "product_type",
+     "title"
+    ],
+    "does": "Top-10 cosine nearest neighbors per source pair in both directions over cached pre-trained embeddings, masked to compatible product_type.",
+    "family": "2.3",
+    "function": [],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses pre-computed embeddings work/emb/d{1..4}.npy (OpenAI text-embedding-3-small over brand, title, model, model_number, description per submission/report.md:38). Cosine top-10 search via numpy argsort makes coding_agent the source (B1, level 4 rule 4). Product-type compatibility mask compat is shared with M2 before top-k selection.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:8",
+       "why": "K_EMB = 10; k parameter of top-k search (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:42",
+       "why": "source-pair loop across combinations (level 4 section 3 rule 5: no step)"
+      },
+      {
+       "line": "work/blocking.py:47",
+       "why": "-1 in np.where(compat, S, -1); sentinel value written for masked pairs (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/blocking.py:45",
+       "names_values": false,
+       "what": "product_type compatibility mask (equal or either missing) applied before top-k"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 8,
+      "to": 8
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 35,
+      "to": 36
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 44,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test: product_type equality or missing compatibility mask before top-k"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "model",
+     "model_number",
+     "product_type",
+     "title"
+    ],
+    "does": "Top-10 cosine nearest neighbors per source pair in both directions over char 3-5-gram TF-IDF on brand, title, model, model_number, masked to compatible product_type.",
+    "family": "1.7",
+    "function": [
+     "block_text"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "TF-IDF vectorizer fitted on block_text across all four sources; top-10 search via numpy argsort makes coding_agent the source (B1, level 4 rule 4). Product-type compatibility mask compat is shared with M1 before top-k selection.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:8",
+       "why": "K_TF = 10; k parameter of top-k search (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:30-31",
+       "why": "block_text text view concatenation and lowercasing; form/attributes parameter and generic case folding (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:38",
+       "why": "TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5), min_df=2, sublinear_tf=True); vectorizer parameters (R7, level 4 rule 4)"
+      },
+      {
+       "line": "work/blocking.py:42",
+       "why": "source-pair loop across combinations (level 4 section 3 rule 5: no step)"
+      },
+      {
+       "line": "work/blocking.py:47",
+       "why": "-1 in np.where(compat, S, -1); sentinel value written for masked pairs (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/blocking.py:45",
+       "names_values": false,
+       "what": "product_type compatibility mask (equal or either missing) applied before top-k"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 8,
+      "to": 8
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 30,
+      "to": 31
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 37,
+      "to": 39
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 44,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test: product_type equality or missing compatibility mask before top-k"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/blocking.py",
+      "from": 40,
+      "to": 40
+     }
+    ],
+    "attributes": [
+     "model",
+     "model_number",
+     "title"
+    ],
+    "does": "Inverted-index blocking on alphanumeric code tokens (>=6 chars with digits and letters, excluding unit tokens) and normalized model_number, capped at 5 matches.",
+    "family": "1.4",
+    "function": [
+     "code_tokens"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "code_tokens is also called by work/features.py:74 for entity matching features (B3). Union of M1, M2, and M3 (89,048 pairs) has no separate record (B5, level 4 rule 5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:20-23",
+       "why": "code_tokens string join, regex [A-Za-z0-9\\-]+, dash removal, lowercasing; key form and generic character cleanup (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:24",
+       "why": "len(t2) >= 6, \\d, [a-z] and \\d+(gb|tb|mb|mhz|rpm|gbps|mbs); key-function form (parameter) and unit symbols (general facts, R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:26-27",
+       "why": "if r['model_number']: empty guard (no test) and [^a-z0-9]/lowercasing character cleanup (generic, level 4)"
+      },
+      {
+       "line": "work/blocking.py:42",
+       "why": "source-pair loop across combinations (level 4 section 3 rule 5: no step)"
+      },
+      {
+       "line": "work/blocking.py:61",
+       "why": "if len(js) <= 5: written block-frequency cap (B4, level 4: cap parameter, no test)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 19,
+      "to": 28
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 55,
+      "to": 62
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSprb1/3_blocking"
+ },
+ "cache_key": "22bb316ccfb9422b23580e3dd6b275c21ffb3de368f78b1173b01f3c75d9230b",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "d8507b36830b81a2b123aee93cbbc9dbb595442dd66c2f9ea317aa58af82e376",
+  "request": "966365912d6f2f4618b86e034cbbf02506f4ac428f1ef488c40886391278389f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "59ff69776b98422716e83887f305d421981e9efb705f8d05ace457902259993d",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

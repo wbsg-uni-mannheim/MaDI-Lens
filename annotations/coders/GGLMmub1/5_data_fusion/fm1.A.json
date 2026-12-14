@@ -1,0 +1,389 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country"
+    ],
+    "does": "Most frequent case-folded value among cluster members wins per attribute.",
+    "family": "1.3",
+    "function": [
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Vote key is lowercased value; tie-break is M2. No one-value normalization step in fuse.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:130",
+       "why": "Empty-value guard is no test (level 4 rule 6/R7); lower() case-fold names no token."
+      },
+      {
+       "line": "work/matching.py:139",
+       "why": "Attribute names copied from target schema are parameters (R7)."
+      },
+      {
+       "line": "work/matching.py:137",
+       "why": "Choice of winning group's spelling by source order stays in vote record (level 4 rule 1/D5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 127,
+      "to": 137
+     },
+     {
+      "file": "work/matching.py",
+      "from": 139,
+      "to": 142
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country"
+    ],
+    "does": "Source-priority order breaks vote ties between value groups.",
+    "family": "1.2",
+    "function": [
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Tie-break for M1 per D5: vote with source order gives 1.3 and 1.2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:27",
+       "why": "Source names themselves are no typed terms (R7), but table rows count (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/matching.py:27-27",
+       "n": 3,
+       "what": "SRC_PRIO ranks: musicbrainz 0, discogs 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 27,
+      "to": 27
+     },
+     {
+      "file": "work/matching.py",
+      "from": 135,
+      "to": 136
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "SRC_PRIO source priority table with 3 ranks"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "First release-date in source-priority order among members wins.",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Members sorted by SRC_PRIO at line 123, so dates[0] is highest-priority source's date.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:144",
+       "why": "Empty-value guard and fallback trigger are no tests (level 4/R7)."
+      },
+      {
+       "line": "work/matching.py:145",
+       "why": "Attribute name copied from target schema is a parameter (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/matching.py:27-27",
+       "n": 3,
+       "what": "SRC_PRIO ranks: musicbrainz 0, discogs 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 27,
+      "to": 27
+     },
+     {
+      "file": "work/matching.py",
+      "from": 123,
+      "to": 123
+     },
+     {
+      "file": "work/matching.py",
+      "from": 144,
+      "to": 145
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "SRC_PRIO source priority table with 3 ranks"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Union of members' track lists, case-insensitive dedup, order-stable.",
+    "family": "1.9",
+    "function": [
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Set combination per 1.9; dedup by lowercased track name stays in this record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:152",
+       "why": "'|' is a separator/symbol, no typed term (R7)."
+      },
+      {
+       "line": "work/matching.py:154",
+       "why": "Empty check and dedup key are part of union step, no test (1.9/level 4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 149,
+      "to": 159
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Most frequent duration value among members wins.",
+    "family": "1.3",
+    "function": [
+     "fuse"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Counter mode on raw duration values; smallest-value tie-break is M6 per D5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:161",
+       "why": "Empty-value guard is no test (level 4/R7)."
+      },
+      {
+       "line": "work/matching.py:165",
+       "why": "Attribute name copied from target schema is a parameter (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 161,
+      "to": 165
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Smallest duration breaks vote ties among most frequent values.",
+    "family": "1.5",
+    "function": [
+     "fuse"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "First tie-break after vote, so 1.5 per D5. Line 170 id assignment has no record (level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:165",
+       "why": "min() value property is the tie-break step itself, not an additional test (D5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 165,
+      "to": 165
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GGLMmub1/5_data_fusion"
+ },
+ "cache_key": "bd6b47c662893b82a692d520d7588d2429b79994c06aa5942211319cc13fbb57",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "73477f09342b7ef12aeef4c43d4631e40497ef015d47856299dab24591106e06",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "c0ef64fe94b7ca2dc1248411a9f5767ece30b7657585b3c89bc857ec98a9c59b",
+  "request": "cb31214c78db6b4cc0dadf40780df8130f91c39b19c1d2603049829b5bc2f414",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "62abc3b77790cda5f398c89e3a81e4defbc4061d41e2ad6e80730e597e699cb5",
+  "view": "fc0877363114054291a5059ab898b0fed074ad063bcf561bc4786290bbd7ca07"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

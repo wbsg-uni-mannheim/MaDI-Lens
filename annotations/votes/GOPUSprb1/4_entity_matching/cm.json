@@ -1,0 +1,1680 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "A+C,B+C": 1,
+   "A+C,B+C,per_element": 1,
+   "A+C,median": 1,
+   "B+C": 2,
+   "B+C,per_element": 1
+  },
+  "dropped": 7,
+  "final": 6,
+  "items": 7,
+  "outcomes": {
+   "decided": 3,
+   "median": 1,
+   "partly": 1,
+   "per_element": 2
+  },
+  "presence": 3,
+  "unresolved": 1
+ },
+ "dispute": "11 differing items",
+ "document_problems": [
+  {
+   "case": "ce.py ran alone at call 46, blended only from call 48 onward.",
+   "from": "A",
+   "problem": "Standalone DeBERTa 3.3 run at call 46 vs ensemble 3.4 at call 48: no single cut; treated as ensemble member, not separate creation record.",
+   "where": "level 4 section 4 rule 1, M1 ensemble"
+  },
+  {
+   "case": "features.py at call 24 and call 39; counts are best-effort from final file.",
+   "from": "A",
+   "problem": "Exact count of typed terms in VARIANT/GPU patterns in that version not fully recoverable from trace excerpt.",
+   "where": "R7 features for C2/C3"
+  },
+  {
+   "case": "C5 replaced by C9 at call 82 and C5's lineage replaced by final M1 at call 87 recorded as why features.",
+   "from": "B",
+   "problem": "The text does not say whether swapping one ensemble member (a fine-tuned checkpoint) is a feature change or a parameter change.",
+   "where": "level 4, section 4, creation process (paragraph quoted in the checklist)"
+  },
+  {
+   "case": "C9 (ce3+ce4 mean) recorded as a creation step with fate dropped at call 88.",
+   "from": "B",
+   "problem": "An alternative that also ran and scored every candidate is both a selection candidate and a pair function.",
+   "where": "level 4, section 4, rule 5 (no record: selection among matchers, filters, thresholds)"
+  },
+  {
+   "case": "Recorded as C1 with fate replaced at call 37.",
+   "from": "B",
+   "problem": "The unused heuristic branch in match.py:10-14 is dead code once matcher.pkl exists, but its version did decide pairs at call 30.",
+   "where": "level 4, section 4, rule 1 (fallback) and E3"
+  },
+  {
+   "case": "Counted in written_content.rows for C4, C5, C8, C9 as approximate.",
+   "from": "B",
+   "problem": "The phase file does not decide whether words inside a feature's regex (GPU_RE families) and inside a disabled veto branch count.",
+   "where": "R7 typed terms"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "c_extra",
+   "id": "C8",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [],
+    "does": "Merge clusters by average linkage only if no cross-cluster record pair has score below VETO floor.",
+    "family": "4.5",
+    "fate": {
+     "by": "",
+     "call": 68,
+     "kind": "dropped",
+     "what": "",
+     "why": ""
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Tested VETO in {0.01, 0.03, 0.1} with ATTR_VETO=0 at call 68; lowered val closure F1 and was never run again.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link (call 68)",
+    "written_call": 68,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 merge veto rejecting merges if any member pair score < VETO"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (cut alike; C's record backs no pair)"
+  },
+  {
+   "group": "CM-L1",
+   "how": "c_extra",
+   "id": "C10",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "color",
+     "model_number",
+     "title"
+    ],
+    "does": "Merge clusters by average linkage with both score-floor veto (VETO=0.03) and color/model-number conflict vetoes.",
+    "family": "4.5",
+    "fate": {
+     "by": "",
+     "call": 68,
+     "kind": "dropped",
+     "what": "",
+     "why": ""
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "C10",
+    "member_sources": [],
+    "notes": "Tested once (VETO=0.03, ATTR_VETO=1) at call 68; lowered val closure F1 to 0.865 and was not used again.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link,conflict,signature (call 68)",
+    "written_call": 68,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 28,
+     "tests": 3,
+     "tests_naming_values": 2,
+     "what": "3 vetoes (score floor, color conflict, model_number conflict); 18 COLORS, 2 aliases, 2 WD-black, 6 MPN suffixes"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (cut alike; C's record backs no pair)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Train and score the GBM over the expanded 31-feature set.",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 52,
+     "kind": "replaced",
+     "what": "A cached cross-encoder score joined the decision, making a supervised ensemble.",
+     "why": "family"
+    },
+    "file": "work/features.py",
+    "function": [
+     "build"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Feature additions were made by editing features.py at call 39; the GBM itself was unchanged.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     39,
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:32-119 (version at call 39); work/train.py:42-54; work/match.py:16-20",
+    "written_call": 39,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 49,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 features; typed terms are the 42 VARIANT words plus the 7 GPU_RE family words."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L3",
+   "how": "presence",
+   "id": "C5",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Blend the DeBERTa-v3-base cross-encoder score with the GBM probability at a fitted weight and threshold.",
+    "family": "3.4",
+    "fate": {
+     "by": "C9",
+     "call": 82,
+     "kind": "replaced",
+     "what": "CE member changed from deberta-v3-base (ce/ce2) to deberta-v3-large (ce3).",
+     "why": "features"
+    },
+    "file": "work/train.py",
+    "function": [
+     "main"
+    ],
+    "id": "C5",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Weight 0.9 and threshold 0.1 chosen on the validation split (call 61).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     52,
+     61
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:16-26 (ce blend at call 48/50); work/train.py:58-79; work/ce.py:16-24",
+    "written_call": 50,
+    "written_content": {
+     "features": 32,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 49,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 GBM features plus the CE score; serialized pair text names 14 attribute labels; VARIANT and GPU_RE terms."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L4",
+   "how": "presence",
+   "id": "C9",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Blend the GBM with the mean of the ce3 (large) and ce4 (base) cross-encoder scores.",
+    "family": "3.4",
+    "fate": {
+     "by": "",
+     "call": 88,
+     "kind": "dropped",
+     "what": "After the side-by-side sweep at call 87, only the single ce3 ensemble (M1) was rerun and kept.",
+     "why": ""
+    },
+    "file": "work/train.py",
+    "function": [
+     "main"
+    ],
+    "id": "C9",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Closure F1 0.905 at AVG_MIN 0.4 vs 0.901 for ce3; the recall-leaning single-CE option was kept.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     87
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train.py:58-67 (multi-tag CE mean at call 82); work/match.py:16-26",
+    "written_call": 82,
+    "written_content": {
+     "features": 33,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 49,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 GBM features plus two CE scores; VARIANT and GPU_RE terms."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L5",
+   "how": "c_only",
+   "id": "C5",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Fine-tune DeBERTa-v3-base cross-encoder on serialized pairs from p41+p42 train split, evaluate on validation, and score candidates.",
+    "family": "3.3",
+    "fate": {
+     "by": "M1",
+     "call": 50,
+     "kind": "replaced",
+     "what": "Blended cross-encoder scores (3.3) with HistGradientBoosting (3.2) in weighted ensemble (3.4)",
+     "why": "family"
+    },
+    "file": "work/ce.py",
+    "function": [
+     "main",
+     "ser"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Reached val F1 0.863 (epoch 2) / 0.852 (epoch 3) and saved ce_val.pkl and ce_scores.pkl. Subsequent ce.py runs (ce2, ce3, ce4) were parameter/data updates inside M1.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/ce.py:main,ser (call 45)",
+    "written_call": 45,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  },
+  {
+   "group": "CM-L5",
+   "how": "c_only",
+   "id": "C11",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "model_number"
+    ],
+    "does": "Merge clusters by average linkage only if member pairs have no conflicting normalized model numbers.",
+    "family": "4.5",
+    "fate": {
+     "by": "",
+     "call": 71,
+     "kind": "dropped",
+     "what": "",
+     "why": ""
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "C11",
+    "member_sources": [],
+    "notes": "Tested once (ATTR_VETO=2) at call 71; rejected in favor of color-only veto (M2, F1 0.891 vs 0.878). Dead branch remained in conflict().",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     71
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:avg_link,conflict,signature (call 71)",
+    "written_call": 71,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 model_number conflict veto using 6 MPN suffix terms (wesn, wes, ww, eu, am, wrty)"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "chipset_name",
+       "model_number",
+       "storage_gb",
+       "title",
+       "vram_gb"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "chipset_name",
+       "description",
+       "model",
+       "model_number",
+       "storage_gb",
+       "title",
+       "vram_gb"
+      ],
+      "decided_by": "per_element"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       35
+      ],
+      "B": [
+       "replaced",
+       37
+      ],
+      "C": [
+       "replaced",
+       37
+      ],
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": "tests",
+      "B": "rows_and_tests",
+      "C": "tests",
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 0,
+      "B": 42,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "fate": "B+C",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+B",
+     "rows": "A+C",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+C,B+C,per_element",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "brand",
+      "chipset_name",
+      "model",
+      "model_number",
+      "storage_gb",
+      "title",
+      "vram_gb"
+     ],
+     "family": "1.3",
+     "fate": [
+      "replaced",
+      37
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 10,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "per_element",
+    "record": {
+     "attributes": [
+      "brand",
+      "chipset_name",
+      "model",
+      "model_number",
+      "storage_gb",
+      "title",
+      "vram_gb"
+     ],
+     "does": "Weighted heuristic score with threshold and greedy one-per-source clustering",
+     "family": "1.3",
+     "fate": {
+      "by": "C2",
+      "call": 37,
+      "kind": "replaced"
+     },
+     "file": "work/match.py",
+     "function": [
+      "cluster",
+      "heuristic",
+      "score"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Threshold 0.62 is a parameter; cluster part is in C4.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      30
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/match.py:10-48",
+     "written_call": 29,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 10,
+      "tests_naming_values": 0,
+      "what": "weighted terms tfidf, emb, tsr, mn_eq, code_shared, code_conflict, cap_rel, vram_rel, chip_eq, brand_eq"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C1",
+     "B": "C1",
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "description",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "description",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "per_element"
+     },
+     "rows": {
+      "A": 41,
+      "B": 42,
+      "C": 42,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C,per_element",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "description",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "3.2",
+     "fate": [
+      "replaced",
+      39
+     ],
+     "features": 26,
+     "features_naming_values": 1,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P3",
+     "r7_kind": "rows_and_features",
+     "residual_nearest": null,
+     "rows": 42,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "per_element",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "description",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "HistGradientBoosting/LogisticRegression on 26 pair features trained on teacher labels",
+     "family": "3.2",
+     "fate": {
+      "by": "C3",
+      "call": 39,
+      "kind": "replaced"
+     },
+     "file": "work/train.py",
+     "function": [
+      "main"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Features from work/features.py as written at call 24.",
+     "paradigm": 3,
+     "paradigm_class": "P3",
+     "residual": null,
+     "run_calls": [
+      37
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/train.py:14-54",
+     "written_call": 35,
+     "written_content": {
+      "features": 26,
+      "features_naming_values": 1,
+      "models_tested": [],
+      "rows": 42,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "26 similarity features; VARIANT list names variant words"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": "C3",
+     "C": "C3"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "color",
+       "description",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "B": null,
+      "C": [
+       "brand",
+       "bus_type",
+       "chipset_name",
+       "description",
+       "form_factor",
+       "interface_type",
+       "memory_type",
+       "model",
+       "model_number",
+       "product_type",
+       "read_speed_mb_s",
+       "storage_connection_type",
+       "storage_gb",
+       "title",
+       "vram_gb",
+       "write_speed_mb_s"
+      ],
+      "decided_by": "per_element"
+     },
+     "family": {
+      "A": "3.2",
+      "B": null,
+      "C": "3.2",
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       48
+      ],
+      "B": null,
+      "C": [
+       "replaced",
+       50
+      ],
+      "decided_by": null
+     },
+     "features": {
+      "A": 31,
+      "B": null,
+      "C": 31,
+      "decided_by": "A+C"
+     },
+     "features_naming_values": {
+      "A": 2,
+      "B": null,
+      "C": 3,
+      "decided_by": null
+     },
+     "member_sources": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "models_tested": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "paradigm_class": {
+      "A": "P3",
+      "B": null,
+      "C": "P3",
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "rows_and_features",
+      "B": null,
+      "C": "rows_and_features",
+      "decided_by": "A+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 41,
+      "B": null,
+      "C": 56,
+      "decided_by": null
+     },
+     "source": {
+      "A": [
+       "coding_agent",
+       ""
+      ],
+      "B": null,
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "tests_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+C",
+     "fate": null,
+     "features": "A+C",
+     "features_naming_values": null,
+     "member_sources": "A+C",
+     "models_tested": "A+C",
+     "paradigm_class": "A+C",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+C",
+     "rows": null,
+     "source": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": null,
+    "fid": "CM3",
+    "fields": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "description",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "family": "3.2",
+     "fate": null,
+     "features": 31,
+     "features_naming_values": null,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P3",
+     "r7_kind": "rows_and_features",
+     "residual_nearest": null,
+     "rows": null,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "presence A+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "brand",
+      "bus_type",
+      "chipset_name",
+      "description",
+      "form_factor",
+      "interface_type",
+      "memory_type",
+      "model",
+      "model_number",
+      "product_type",
+      "read_speed_mb_s",
+      "storage_connection_type",
+      "storage_gb",
+      "title",
+      "vram_gb",
+      "write_speed_mb_s"
+     ],
+     "does": "GBM/LR on 31 pair features trained on teacher labels",
+     "family": "3.2",
+     "fate": null,
+     "file": "work/train.py",
+     "function": [
+      "main"
+     ],
+     "id": "C3",
+     "member_sources": [],
+     "notes": "Standalone DeBERTa run at call 46 is the ensemble member, not a separate final step.",
+     "paradigm": 3,
+     "paradigm_class": "P3",
+     "residual": null,
+     "run_calls": [
+      39,
+      49
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/train.py:14-54",
+     "written_call": 39,
+     "written_content": {
+      "features": 31,
+      "features_naming_values": null,
+      "models_tested": [],
+      "rows": null,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "31 features; VARIANT and GPU model pattern name specific values"
+     }
+    },
+    "record_from": "A",
+    "status": "unresolved",
+    "support": {
+     "A": "C3",
+     "B": null,
+     "C": "C4"
+    },
+    "unresolved_fields": [
+     "fate",
+     "features_naming_values",
+     "rows"
+    ]
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "title"
+      ],
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       51
+      ],
+      "B": [
+       "replaced",
+       52
+      ],
+      "C": [
+       "replaced",
+       52
+      ],
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "A+B",
+     "fate": "B+C",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM4",
+    "fields": {
+     "attributes": [],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      52
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 1,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [],
+     "does": "Greedy merge of decided edges if no source appears twice",
+     "family": "4.5",
+     "fate": {
+      "by": "C5",
+      "call": 52,
+      "kind": "replaced"
+     },
+     "file": "work/match.py",
+     "function": [
+      "cluster"
+     ],
+     "id": "C4",
+     "member_sources": [],
+     "notes": "",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      30
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/match.py:29-48",
+     "written_call": 29,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 1,
+      "tests_naming_values": 0,
+      "what": "one-record-per-source merge test"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C4",
+     "B": "C2",
+     "C": "C2"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "title"
+      ],
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": "generic",
+      "B": "tests",
+      "C": "generic",
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+C,B+C",
+    "fid": "CM5",
+    "fields": {
+     "attributes": [],
+     "family": "4.2",
+     "fate": [
+      "replaced",
+      64
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [],
+     "does": "Multi-partite Hungarian assignment of records to clusters by mean score",
+     "family": "4.2",
+     "fate": {
+      "by": "C6",
+      "call": 64,
+      "kind": "replaced"
+     },
+     "file": "work/match.py",
+     "function": [
+      "assign_clusters"
+     ],
+     "id": "C5",
+     "member_sources": [],
+     "notes": "scipy linear_sum_assignment is a tool; code builds matrix.",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      52,
+      61
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/match.py:54-95",
+     "written_call": 51,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic assignment; ASSIGN_MIN is a threshold parameter"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C5",
+     "B": "C6",
+     "C": "C6"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "title"
+      ],
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM6",
+    "fields": {
+     "attributes": [],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      68
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 1,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [],
+     "does": "Greedy average-linkage merge if mean cross-source score >= AVG_MIN",
+     "family": "4.5",
+     "fate": {
+      "by": "C7",
+      "call": 68,
+      "kind": "replaced"
+     },
+     "file": "work/match.py",
+     "function": [
+      "avg_link"
+     ],
+     "id": "C6",
+     "member_sources": [],
+     "notes": "",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      64,
+      65
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/match.py:134-160",
+     "written_call": 64,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 1,
+      "tests_naming_values": 0,
+      "what": "mean-score merge test; AVG_MIN is a threshold parameter"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C6",
+     "B": "C7",
+     "C": "C7"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "rows": {
+      "A": 18,
+      "B": 25,
+      "C": 28,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 2,
+      "B": 4,
+      "C": 2,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "A+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+C,median",
+    "fid": "CM7",
+    "fields": {
+     "attributes": [
+      "brand",
+      "color",
+      "model_number",
+      "title"
+     ],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      71
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 25,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 2,
+     "tests_naming_values": 2
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "brand",
+      "color",
+      "model_number",
+      "title"
+     ],
+     "does": "Average-linkage with color and model-number core conflict veto",
+     "family": "4.5",
+     "fate": {
+      "by": "M2",
+      "call": 71,
+      "kind": "replaced"
+     },
+     "file": "work/match.py",
+     "function": [
+      "avg_link",
+      "conflict",
+      "signature"
+     ],
+     "id": "C7",
+     "member_sources": [],
+     "notes": "Defaults set at call 73 are parameter changes only.",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      68,
+      69,
+      70
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/match.py:97-160",
+     "written_call": 68,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 25,
+      "tests": 2,
+      "tests_naming_values": 2,
+      "what": "COLORS list of 18 color terms; color-conflict and model-core-conflict vetoes"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C7",
+     "B": "C8",
+     "C": "C9"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C1",
+   "C": "C1",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "C2",
+   "B": "C3",
+   "C": "C3",
+   "fid": "CM2",
+   "key": "fate",
+   "list": "creation_methods",
+   "overlap": 0.5,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "C4",
+   "B": "C2",
+   "C": "C2",
+   "fid": "CM4",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.6667
+  },
+  {
+   "A": "C5",
+   "B": "C6",
+   "C": "C6",
+   "fid": "CM5",
+   "key_C": "fate",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  },
+  {
+   "A": "C6",
+   "B": "C7",
+   "C": "C7",
+   "fid": "CM6",
+   "list": "creation_methods",
+   "overlap": 0.6667,
+   "overlap_C": 0.6
+  },
+  {
+   "A": "C7",
+   "B": "C8",
+   "C": "C9",
+   "fid": "CM7",
+   "list": "creation_methods",
+   "overlap": 0.75,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "partly",
+ "phase": "4_entity_matching",
+ "run": "GOPUSprb1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 15,
+  "B": 6,
+  "neither": 7
+ },
+ "unit": "GOPUSprb1/4_entity_matching",
+ "unresolved": [
+  {
+   "fid": "CM3",
+   "fields": [
+    "fate",
+    "features_naming_values",
+    "rows"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": {
+     "fate": [
+      "replaced",
+      48
+     ],
+     "features_naming_values": 2,
+     "rows": 41
+    },
+    "B": null,
+    "C": {
+     "fate": [
+      "replaced",
+      50
+     ],
+     "features_naming_values": 3,
+     "rows": 56
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,847 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Default pref is used in tracks and generic; duration/date pref is used in duration and release-date. Coded separate source-order records per branch.",
+    "problem": "Ambiguous whether a repeated written source order in several attribute branches is one 1.2 record or one per cascade position.",
+    "where": "D5 (master line 905; level 4 section 5 rule 1, line 358)"
+   },
+   {
+    "case": "Duration abs difference <=5 was treated as a similarity-threshold parameter, not a test.",
+    "problem": "Unclear whether a numeric tolerance in a similarity vote is a counted test or a parameter.",
+    "where": "R7 (master line 837)"
+   },
+   {
+    "case": "Release-date endswith('-01-01') and endswith('-01') were counted as typed terms and tests.",
+    "problem": "Unclear whether date placeholder suffixes are typed terms or parameters.",
+    "where": "R7 (master line 837)"
+   },
+   {
+    "case": "key() operations were treated as generic character operations, so no typed terms were counted.",
+    "problem": "Unclear whether key() character replacements count in the fusion generic vote.",
+    "where": "R7 and level 4 helper rule (master line 837; level 4 section 5 rule 1)"
+   },
+   {
+    "case": "Lines 474-525 form clusters and write correspondences; excluded from fusion records. Only resolve lines were coded.",
+    "problem": "Boundary between entity matching clustering and fusion is mixed in cluster_and_fuse.",
+    "where": "level 4 section 5 rule 6 and D6 (master lines 907, 913)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "label"
+    ],
+    "does": "Union of all non-empty member labels, deduplicated by string.",
+    "family": "1.9",
+    "function": [
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Clustering lines 474-525 is entity matching, no fusion record. Id branch line 585 no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:561",
+       "why": "pipe separator is a symbol, not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:561",
+       "why": "empty-value guard is no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:559",
+       "why": "source order affects serialization only, not the fused set (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 560,
+      "to": 562
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic set union"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Vote for member track list with most exact case-insensitive set support.",
+    "family": "1.3",
+    "function": [
+     "rank",
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Whole list winner chosen by support; length and source order are separate records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:567",
+       "why": "casefold set equality is the vote key, a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:568",
+       "why": "length and source order are separate cascade records (D5)"
+      },
+      {
+       "line": "work/pipeline.py:559",
+       "why": "source order is a separate 1.2 record (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 565,
+      "to": 569
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic exact-set support vote"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Tie-break among equally supported track lists by larger track count.",
+    "family": "1.5",
+    "function": [
+     "rank",
+     "resolve"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Second cascade level after support vote.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:568",
+       "why": "length is the value-property parameter named by 1.5 (R7)"
+      },
+      {
+       "line": "work/pipeline.py:567",
+       "why": "support vote is a separate record (D5)"
+      },
+      {
+       "line": "work/pipeline.py:568",
+       "why": "source order is a separate record (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 568,
+      "to": 569
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic length tie-break"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Final tie-break by written source order discogs, musicbrainz, lastfm.",
+    "family": "1.2",
+    "function": [
+     "pref",
+     "rank",
+     "resolve"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Cluster has one record per source (line 498), so ranks cannot tie.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:557",
+       "why": "branch on attribute names selects another order, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:556",
+       "why": "source names are table rows, not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:556",
+       "n": 3,
+       "what": "source order: discogs, musicbrainz, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 556,
+      "to": 556
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 559,
+      "to": 559
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 568,
+      "to": 569
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "written source order table"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Similarity vote for duration with most values within five seconds.",
+    "family": "1.13",
+    "function": [
+     "rank",
+     "resolve"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Provenance later filters exact equality; no separate step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:573",
+       "why": "numeric tolerance 5 is a similarity threshold parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:573",
+       "why": "source order is a separate record (D5)"
+      },
+      {
+       "line": "work/pipeline.py:559",
+       "why": "source order is a separate record (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 572,
+      "to": 574
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic tolerance-based similarity vote"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Tie-break by written source order musicbrainz, discogs, lastfm.",
+    "family": "1.2",
+    "function": [
+     "pref",
+     "rank",
+     "resolve"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "One record per source makes the order unambiguous.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:557",
+       "why": "branch on attribute names selects this order, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:558",
+       "why": "source names are table rows, not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:557-558",
+       "n": 3,
+       "what": "duration/date source order: musicbrainz, discogs, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 557,
+      "to": 559
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 573,
+      "to": 574
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "written source order table for duration"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Selects more specific date, demoting first-day/month placeholder dates.",
+    "family": "1.5",
+    "function": [
+     "rank",
+     "resolve"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Effective precision is the first cascade level.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:581",
+       "why": "constants 4,7,10 are precision parameters, not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:582",
+       "why": "date_precision length is the value-property parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:578",
+       "why": "exact vote is a separate record (D5)"
+      },
+      {
+       "line": "work/pipeline.py:582",
+       "why": "source order is a separate record (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:581",
+       "n": 2,
+       "what": "date placeholder suffixes '-01-01', '-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:581",
+       "names_values": true,
+       "what": "date ends with '-01-01'"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:581",
+       "names_values": true,
+       "what": "date ends with '-01'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 581,
+      "to": 583
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "date specificity with placeholder demotion tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Tie-break by number of members with exactly equal date.",
+    "family": "1.3",
+    "function": [
+     "rank",
+     "resolve"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Second cascade level after date specificity.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:578",
+       "why": "exact equality is the vote key, a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:581",
+       "why": "precision stage is a separate record (D5)"
+      },
+      {
+       "line": "work/pipeline.py:582",
+       "why": "source order is a separate record (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 578,
+      "to": 578
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 582,
+      "to": 583
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic exact-date support vote"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Final tie-break by musicbrainz, discogs, lastfm.",
+    "family": "1.2",
+    "function": [
+     "pref",
+     "rank",
+     "resolve"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "One record per source makes the order unambiguous.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:557",
+       "why": "branch on attribute names selects this order, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:558",
+       "why": "source names are table rows, not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:557-558",
+       "n": 3,
+       "what": "duration/date source order: musicbrainz, discogs, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 557,
+      "to": 559
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 582,
+      "to": 583
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "written source order table for release-date"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "name",
+     "release-country"
+    ],
+    "does": "Vote over normalized keys: sorted tokens for name/artist, exact otherwise.",
+    "family": "1.3",
+    "function": [
+     "norm",
+     "resolve"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Covers all non-branch attributes except id.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:588",
+       "why": "branch on attribute names chooses key form, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:588",
+       "why": "key() character operations are generic, no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:590",
+       "why": "source order is a separate record (D5)"
+      },
+      {
+       "line": "work/pipeline.py:559",
+       "why": "source order is a separate record (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 587,
+      "to": 590
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic normalized-key vote"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 535,
+      "to": 535
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "name",
+     "release-country"
+    ],
+    "does": "Tie-break by discogs, musicbrainz, lastfm.",
+    "family": "1.2",
+    "function": [
+     "pref",
+     "resolve"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "One record per source makes the order unambiguous.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:557",
+       "why": "branch on attribute names selects another order, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:556",
+       "why": "source names are table rows, not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:556",
+       "n": 3,
+       "what": "source order: discogs, musicbrainz, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 556,
+      "to": 556
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 559,
+      "to": 559
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 590,
+      "to": 590
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "written source order table"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GSOLmub2/5_data_fusion"
+ },
+ "cache_key": "7d20186d327ff147b231448f50fcff44755d952c810100d8e3b756909567045b",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "53312efe7d2bce480e66f0254f807937f690fba494a03f58f1001cbec2671d26",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "ce5ba2fbe69a702f929abaefd59a3f901daac8425baa589e99b66618382a1186",
+  "request": "782e6d8fca8ff114ceea872ff247c0453830042900803056136e2648fd849633",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "22b8ff8a0a060fdf13cb238a3fa9d1eec9cfb4bdac35e47ab495f70352010380",
+  "view": "b46a2c548f29a33af5ea936ac59a3076f1a8a116767883e0a66752c876d824f3"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

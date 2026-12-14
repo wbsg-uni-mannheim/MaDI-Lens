@@ -1,0 +1,663 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 186,
+      "to": 186
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 187,
+      "to": 187
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 188,
+      "to": 188
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 189,
+      "to": 189
+     }
+    ],
+    "attributes": [
+     "genre",
+     "label",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Selects the most frequent non-empty candidate value using Counter majority vote.",
+    "family": "1.3",
+    "function": [
+     "pick"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Lines 133-135 (mode=='prio') are dead code and get no record. Lines 183-197 also write provenance and entity _id (no record).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:131",
+       "why": "empty-value filter if r[attr] is a guard"
+      },
+      {
+       "line": "work/cluster_fuse.py:132",
+       "why": "empty-list check if not vals is a guard"
+      },
+      {
+       "line": "work/cluster_fuse.py:133-135",
+       "why": "mode == 'prio' branch is dead code (all calls pass 'majority')"
+      },
+      {
+       "line": "work/cluster_fuse.py:136",
+       "why": "branch on mode parameter ('majority') is method dispatch, not a data test"
+      },
+      {
+       "line": "work/cluster_fuse.py:140",
+       "why": "n == bestn extracts the vote maximum (belongs to 1.3 family)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 130,
+      "to": 132
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 136,
+      "to": 140
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 143,
+      "to": 143
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 186,
+      "to": 186
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 187,
+      "to": 187
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 188,
+      "to": 188
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 189,
+      "to": 189
+     }
+    ],
+    "attributes": [
+     "genre",
+     "label",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Breaks majority-vote ties using the written source priority order PRIO (musicbrainz > discogs > lastfm).",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "pick"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Clusters can hold same-source records (conflicts only block differing duration/tracks/date), so PRIO can tie; stable sort leaves record_id order after PRIO (no step per D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:141",
+       "why": "vv == v matches candidate strings to compute minimum source rank"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/cluster_fuse.py:126",
+       "n": 3,
+       "what": "PRIO source priority table (musicbrainz: 0, discogs: 1, lastfm: 2)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 126,
+      "to": 126
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 141,
+      "to": 142
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO source rank table (3 rows)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 184,
+      "to": 184
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 185,
+      "to": 185
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Votes on sorted lowercase alphanumeric token keys and picks the winning group's representative spelling via PRIO then length.",
+    "family": "1.3",
+    "function": [
+     "PRIO",
+     "fuse_name_artist"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Line 153 sorts only within the winning token-key group to choose its spelling, so per D5 and level 4 rule 1 it stays in M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:147",
+       "why": "if r[attr] is an empty guard"
+      },
+      {
+       "line": "work/cluster_fuse.py:148",
+       "why": "if not vals is an empty guard"
+      },
+      {
+       "line": "work/cluster_fuse.py:149",
+       "why": "sorted lowercase [a-z0-9]+ key is key-form parameter with no typed terms"
+      },
+      {
+       "line": "work/cluster_fuse.py:153",
+       "why": "-len(x[1]) picks longest representative of winning group (length parameter)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/cluster_fuse.py:126",
+       "n": 3,
+       "what": "PRIO source priority table (musicbrainz: 0, discogs: 1, lastfm: 2) used to pick representative spelling of winning group"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 126,
+      "to": 126
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 145,
+      "to": 154
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO source rank table (3 rows) for winning-group representative"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 184,
+      "to": 184
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 185,
+      "to": 185
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Breaks ties among equal-count token groups by keeping the first maximum in sorted record_id order.",
+    "family": "1.1",
+    "function": [
+     "fuse_name_artist"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Cluster members are sorted by record_id (line 96), so Python max() keeps the first maximum in record_id order as the first tie-break (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:152",
+       "why": "len(g) is the vote count parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 152,
+      "to": 152
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 190,
+      "to": 190
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Filters member track sets to maximal (non-strict-subset) sets before voting.",
+    "family": "1.5",
+    "function": [
+     "fuse_tracks"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Eliminates any track set strictly contained in another member's track set regardless of vote counts, acting as a completeness pre-filter before the vote (M6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:157",
+       "why": "if r['tracks'] and if t.strip() are empty guards; '|' is separator; strip/lower is generic key folding"
+      },
+      {
+       "line": "work/cluster_fuse.py:159",
+       "why": "if not sets is an empty guard"
+      },
+      {
+       "line": "work/cluster_fuse.py:161",
+       "why": "x[1] < y[1] is the strict-subset maximality comparison defining this 1.5 completeness filter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 156,
+      "to": 161
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 190,
+      "to": 190
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Selects among maximal track sets by highest frequency across all cluster members.",
+    "family": "1.3",
+    "function": [
+     "fuse_tracks"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Counts exact set matches across all cluster members and returns the winning member's whole tracks string.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:164",
+       "why": "y[1] == x[1] is exact set equality for the vote"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 163,
+      "to": 168
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 190,
+      "to": 190
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Breaks track-set vote ties by largest number of tracks (-len(x[1])).",
+    "family": "1.5",
+    "function": [
+     "fuse_tracks"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "First tie-break in rank() after -same vote.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:165",
+       "why": "-len(x[1]) is the length property named by family 1.5 (parameter)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 165,
+      "to": 165
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 190,
+      "to": 190
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Breaks remaining track-set ties using written source priority PRIO.",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "fuse_tracks"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Stable sort leaves record_id order if PRIO ties within a same-source multi-record cluster; as an id-order tie-break after PRIO it is no separate step (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [
+      {
+       "lines": "work/cluster_fuse.py:126",
+       "n": 3,
+       "what": "PRIO source priority table (musicbrainz: 0, discogs: 1, lastfm: 2)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 126,
+      "to": 126
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 165,
+      "to": 165
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO source rank table (3 rows)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 191,
+      "to": 191
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Computes the integer median of non-empty member durations.",
+    "family": "1.8",
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Computes floor-averaged median for even counts via integer division.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:171",
+       "why": "if r['duration'] is an empty guard"
+      },
+      {
+       "line": "work/cluster_fuse.py:172",
+       "why": "if not vals is an empty guard"
+      },
+      {
+       "line": "work/cluster_fuse.py:175",
+       "why": "n % 2 is standard odd/even length parity for median calculation"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 170,
+      "to": 176
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GGLMmub2/5_data_fusion"
+ },
+ "cache_key": "be7a6730a6d32ab6f14ffecc344749fc336c265402256e1a3bf98fc64e034e75",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "c683407e24d100f62390f598f5ac4b40dd1c675cf8f63477ecc117de3c4be6fb",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "126305ff1566f01a963b77b2c4bc702cd1dda52cac49c01504258aaac477d1a4",
+  "request": "27b138d8f7bd67b316b377ecf9d4184a59e9d3f04be85d253fdc7eb7c08ba503",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7b8a2d9806379f8eb3c9ac5c986887008f9ba337067a75a2fbac8992cee1b9ee",
+  "view": "b94d4c696dc7435091aef96ab5414893e61bcb0e346c557e48bf5b202c9d1f0f"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

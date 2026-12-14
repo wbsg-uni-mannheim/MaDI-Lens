@@ -1,0 +1,286 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "one_value",
+      "lines": "work/pipeline.py:786-786",
+      "other_phase": "2_normalization",
+      "split": "out"
+     },
+     {
+      "keep": "",
+      "kind": "sort_level",
+      "lines": "work/pipeline.py:789-789",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:789-789",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides",
+      "kind": "first_maximum",
+      "lines": "work/pipeline.py:789-789",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Line 786 formats numeric candidates before the vote; recorded as normalization, no fusion record.",
+    "problem": "fmt_num can be read as vote-key preparation (R1) or normalization (D6).",
+    "where": "level 4 section 5 rule 5; D6 [master 907]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 863,
+      "to": 863
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "height_mm",
+     "interface_type",
+     "length_mm",
+     "memory_type",
+     "model",
+     "model_number",
+     "price",
+     "pricecurrency",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Majority vote over non-empty formatted member values.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Same vote for all 24 attributes. Line 786 fmt_num is normalization (D6), no fusion record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:785",
+       "why": "empty-value guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:786",
+       "why": "fmt_num is normalization (D6), key preparation, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:787",
+       "why": "no-candidates guard, no test"
+      },
+      {
+       "line": "work/pipeline.py:789",
+       "why": "count is the vote key; length level is M2; id order after length is no step (D5)"
+      },
+      {
+       "line": "work/pipeline.py:38-41",
+       "why": "ATTRS copied from target schema, parameter"
+      },
+      {
+       "line": "work/pipeline.py:765-770",
+       "why": "FUSE_KEY internal column names, parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 782,
+      "to": 785
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 787,
+      "to": 789
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 863,
+      "to": 863
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "height_mm",
+     "interface_type",
+     "length_mm",
+     "memory_type",
+     "model",
+     "model_number",
+     "price",
+     "pricecurrency",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Tie-break among equally frequent values chooses shortest formatted string.",
+    "family": "1.5",
+    "from": [
+     "M1",
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Split from M1 sort_level (line 789 -len(kv[0]) tie-break). D5: chain of votes then length gives 1.3 and 1.5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:789",
+       "why": "length is the value-property parameter, not a test"
+      },
+      {
+       "line": "work/pipeline.py:789",
+       "why": "count level belongs to M1"
+      },
+      {
+       "line": "work/pipeline.py:789",
+       "why": "first maximum after equal length is member id order, no step (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 789,
+      "to": 789
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DGLMprb1/5_data_fusion"
+ },
+ "cache_key": "49db63304608a012ec43cf8c9f8cc5143d97a60243d492a3e868af87da1b9101",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "8c7da9cfa64db91919952df1f0a59bd28299045149ef6c18410759902cc79c24",
+  "files_block": "e3d36479cb1aa788d6a30289d886ca41b7904a188d254a87dcf65699bfe516a7",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "4a72b215bf6bb11dfef3bb0d03d326f6e9fdfb920fb7d94e6798788d3d7564fe",
+  "request": "6db269c0f52c36ed9567751c3769ae0adabf991b1d0d7eb8e3cf0b447f0e7505",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f0eb3a3c8b4a7c3299b00de8ce016553298545bf6d768979e9d0e5773aeaaf55",
+  "view": "642fc0c8da1b11f4996c60fe9a50c0c0a6254ef9190634463e6e356bdadc6890"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

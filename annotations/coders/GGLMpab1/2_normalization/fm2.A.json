@@ -1,0 +1,276 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 37,
+      "to": 43
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 74,
+      "to": 119
+     }
+    ],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Strip strings and turn null markers into empty values.",
+    "family": "1.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "clean_str",
+     "norm_authors"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied via norm_authors and per-source functions. Column copying itself is schema matching, not recorded here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:32",
+       "why": "none/null/n/a/na are words for a missing value, a general-fact parameter under R7"
+      },
+      {
+       "line": "work/normalize.py:31",
+       "why": "strip and lower are character operations naming no token, generic under level 4"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 28,
+      "to": 34
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 74,
+      "to": 119
+     }
+    ],
+    "attributes": [
+     "type"
+    ],
+    "does": "Map source publication types to target enum via typed table; unmapped become empty.",
+    "family": "1.6",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "TYPE_MAP",
+     "map_type"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Duplicate proceedings-article entry counted as written; 18 unique keys. Target enum terms copied from schema are parameters.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:13-23",
+       "why": "mapped-to values are what the code only writes, not typed terms looked for"
+      },
+      {
+       "line": "work/normalize.py:57",
+       "why": "lowercasing prepares the lookup and belongs to this mapping step under R1"
+      },
+      {
+       "line": "work/normalize.py:58",
+       "why": "empty default for unmapped values belongs to the mapping under N3, not a separate validation test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:13-23",
+       "n": 19,
+       "what": "TYPE_MAP source type to target type rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 13,
+      "to": 23
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 56,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 19,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "19-row TYPE_MAP alias table for publication types"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Write authors as JSON list and years/counts as integers or empty.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "norm_crossref",
+     "norm_dblp",
+     "norm_openalex"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Only target-notation writing recorded; selecting which source column feeds each attribute is schema matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:79",
+       "why": "is-not-None check is an empty-value guard, no test under level 4"
+      },
+      {
+       "line": "work/normalize.py:78",
+       "why": "json.dumps is the plain writer for the list value, naming no typed term"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 74,
+      "to": 119
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "GGLMpab1/2_normalization"
+ },
+ "cache_key": "866e3a01529ffd260d01734cd42270e6332b7b178bcbcfe2cea9068cc74821e9",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "87c0cc7051c9c52f3842eba2ef0d57498eb55cf9662fd1ed808dbe8ce169ed08",
+  "files_block": "ee7324a401bc07b3324909178570c499fcd1ea86ab6973a8fbb744684e51581f",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "c91bfc635afac82a1d896b702fd2d8dbc714f77c72dc19ee222210221e0a593a",
+  "request": "ba071bb9d30ece9209e19dc8e4fd719092c44bc6be9df45290c4b428651a3d70",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "88b3b32ada07f9167f3f00ce319ae50b402a425a5622a26f3bc361f96ac3b815",
+  "view": "665e9ca91d9665883d60cd39084a5e4e500e02e0a38757c08ac45c1d6cef6beb"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

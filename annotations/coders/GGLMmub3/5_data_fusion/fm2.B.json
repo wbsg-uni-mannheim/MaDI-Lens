@@ -1,0 +1,621 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently",
+      "kind": "class_branch",
+      "lines": "work/fuse.py:166-167,178-179",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "SRC_PRIORITY rows are a typed rank table and count in each record that reads it.",
+    "tests_fix": "No tests or features; not_counted expanded for guards and method-selection branches."
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently",
+      "kind": "class_branch",
+      "lines": "work/fuse.py:168-169",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "No tests or features; added not_counted for vote max/filter; tie-break lines 161-162 are not held by M2 (they are M3)."
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "SRC_PRIORITY rows count as a typed rank table.",
+    "tests_fix": "No tests or features; added not_counted for guards and carry-out return."
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Parts that only prepare or carry out the decision stay in its record",
+      "kind": "one_value",
+      "lines": "work/fuse.py:171,175",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "No tests or features; added not_counted for guards and aggregation parameters."
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/fuse.py:154",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "No tests or features; added not_counted for length property and method-selection branches."
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "SRC_PRIORITY rows count as a typed rank table.",
+    "tests_fix": "No tests or features; added not_counted for guards and carry-out return."
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Preferred source's non-empty value wins for text/date attributes.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "SRC_PRIORITY read by pick; fuse.py:35-132 cluster construction and source_of are entity matching/provenance, no fusion record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:150-152",
+       "why": "Empty-value guard and default return are no tests."
+      },
+      {
+       "line": "work/fuse.py:155",
+       "why": "Branch on prefer parameter is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:156",
+       "why": "SRC_PRIORITY.get default 9 is a default parameter."
+      },
+      {
+       "line": "work/fuse.py:166",
+       "why": "Branch on attribute name is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:178",
+       "why": "Branch on attribute name is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:136-137",
+       "why": "Attribute names copied from target schema are parameters."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:19",
+       "n": 3,
+       "what": "SRC_PRIORITY source ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 19,
+      "to": 19
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 155,
+      "to": 156
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 162,
+      "to": 162
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 166,
+      "to": 167
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 178,
+      "to": 179
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Source priority table picks the first non-empty candidate for name, artist, release-date and release-country."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre",
+     "label"
+    ],
+    "does": "Majority vote over exact non-empty values; ties passed to source order.",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Tie-break recorded as M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:150-152",
+       "why": "Empty-value guard and default return are no tests."
+      },
+      {
+       "line": "work/fuse.py:157",
+       "why": "Branch on prefer parameter is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:159",
+       "why": "Max count is part of the voting method, not an added test."
+      },
+      {
+       "line": "work/fuse.py:160",
+       "why": "Max-count filter is part of the voting method, not an added test."
+      },
+      {
+       "line": "work/fuse.py:168-169",
+       "why": "Branch on attribute names is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:136-137",
+       "why": "Attribute names copied from target schema are parameters."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 157,
+      "to": 160
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 168,
+      "to": 169
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Counter vote over raw label/genre values."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre",
+     "label"
+    ],
+    "does": "Among tied majority values, preferred source wins.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Decides ties left by M2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:150-152",
+       "why": "Empty-value guard and default return are no tests."
+      },
+      {
+       "line": "work/fuse.py:160",
+       "why": "Max-count filter is part of M2 vote, not a test."
+      },
+      {
+       "line": "work/fuse.py:161",
+       "why": "SRC_PRIORITY.get default 9 is a default parameter."
+      },
+      {
+       "line": "work/fuse.py:162",
+       "why": "Return carries out the tie-break, not a test."
+      },
+      {
+       "line": "work/fuse.py:168-169",
+       "why": "Branch on attribute names is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:136-137",
+       "why": "Attribute names copied from target schema are parameters."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:19",
+       "n": 3,
+       "what": "SRC_PRIORITY source ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 19,
+      "to": 19
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 161,
+      "to": 162
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 168,
+      "to": 169
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Source-order tie-break after the label/genre vote."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Median of non-empty integer durations, rounded to seconds.",
+    "family": "1.8",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "fuse_clusters"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:170",
+       "why": "Branch on attribute name is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:171",
+       "why": "Non-empty duration filter is a guard, no test."
+      },
+      {
+       "line": "work/fuse.py:172-173",
+       "why": "Empty fallback is no test."
+      },
+      {
+       "line": "work/fuse.py:175",
+       "why": "Median, rounding and int conversion are parameters of the aggregation."
+      },
+      {
+       "line": "work/fuse.py:136-137",
+       "why": "Attribute names copied from target schema are parameters."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 170,
+      "to": 175
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Numeric median aggregation for duration."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Longest serialized track list wins.",
+    "family": "1.5",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Tie-break recorded as M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:150-152",
+       "why": "Empty-value guard and default return are no tests."
+      },
+      {
+       "line": "work/fuse.py:153",
+       "why": "Branch on prefer parameter is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:154",
+       "why": "Length property is a parameter; source-order level is recorded as M6."
+      },
+      {
+       "line": "work/fuse.py:176-177",
+       "why": "Branch on attribute name is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:136-137",
+       "why": "Attribute names copied from target schema are parameters."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 153,
+      "to": 154
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 176,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Longest-value selection for tracks."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Among equal-length track lists, preferred source wins.",
+    "family": "1.2",
+    "from": [
+     "M5",
+     "M6"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Decides ties left by M5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:150-152",
+       "why": "Empty-value guard and default return are no tests."
+      },
+      {
+       "line": "work/fuse.py:154",
+       "why": "First sort level, length, is recorded as M5."
+      },
+      {
+       "line": "work/fuse.py:154",
+       "why": "SRC_PRIORITY.get default 9 is a default parameter."
+      },
+      {
+       "line": "work/fuse.py:162",
+       "why": "Return carries out the tie-break, not a test."
+      },
+      {
+       "line": "work/fuse.py:176-177",
+       "why": "Branch on attribute name is method selection, no test."
+      },
+      {
+       "line": "work/fuse.py:136-137",
+       "why": "Attribute names copied from target schema are parameters."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:19",
+       "n": 3,
+       "what": "SRC_PRIORITY source ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 19,
+      "to": 19
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 154,
+      "to": 154
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 162,
+      "to": 162
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 176,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Source-order tie-break after the longest-track selection."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GGLMmub3/5_data_fusion"
+ },
+ "cache_key": "ebf3502b254639719c4d85c7aff0ee1beab5d6f0ec1acc82a4b2ec6dfc8b494b",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "327050d1d37115f9954fd80d93ddf54342fcbd051751f4558e0747963ddee09c",
+  "files_block": "16226c06b01379456f6390bb01534966d575e7cbe6536cd65942a5997261a2a0",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "94355aade05946aa9bad936c3aa7202cad4f3e7dea010976d49bc6f1e3fdf02e",
+  "request": "4f947a80c48c6ea2e98b2b6cc87db28cc83c0a673f7630149e6c7d249e2d93cf",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ff7fd64f8667c6b95a790f4812d87a61ce4426eb3ffc310a014dfdc6d57c8c2b",
+  "view": "b94a234e059f2dbd5b61be538d5caf98ca4062d2a82c28d0c5dbbd47a7e21431"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,321 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Levels of one family in one chain are one step (D5)",
+      "kind": "sort_level",
+      "lines": "work/pipeline.py:218-218",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides (D5)",
+      "kind": "sort_level",
+      "lines": "work/pipeline.py:218-218",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides (D5)",
+      "kind": "sort_level",
+      "lines": "work/pipeline.py:218-218",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A union with a key, a source order and a cap, also ordered by how many members hold an item (level 4 rule 5, 1.9)",
+      "kind": "cascade_stage",
+      "lines": "work/pipeline.py:229-232",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A step that chooses among or combines the candidates of a cluster is fusion (D6)",
+      "kind": "one_value",
+      "lines": "work/pipeline.py:229-229",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Source-balanced vote: value supported by most distinct sources wins",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Sort key first level -distinct sources; record-count level is same 1.3 family, lexical value after tie-break counts with it (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:216",
+       "why": "Empty-value guard is no test (level 4, R7)"
+      },
+      {
+       "line": "work/pipeline.py:218",
+       "why": "Record-count and lexical levels are same vote family / after tie-break, no separate step (D5, level 4 rule 1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 213,
+      "to": 219
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Written source priority breaks vote ties",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Order can tie: clusters may hold multiple records of one source, so following levels decide its ties.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:212",
+       "why": "Source names are names of sources, no typed terms (R7); ranks are table rows counted above"
+      },
+      {
+       "line": "work/pipeline.py:218",
+       "why": "Lexical value after source-order tie-break is no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:212-212",
+       "n": 3,
+       "what": "Source priority ranks metacritic, sales, dbpedia"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 212,
+      "to": 219
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Source priority metacritic before sales before dbpedia"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union of member genres plus taxonomy parents, capped at 10",
+    "family": "1.9",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Union with parents and cap stays in 1.9 (level 4 rule 5); id attribute excluded per rule 6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:229",
+       "why": "PARENTS built from task taxonomy file in normalize.py, terms given by task are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:231-232",
+       "why": "Cap 10 is schema maxItems / cap parameter, not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:233",
+       "why": "JSON serialization is porting to output format, no record (level 4 rule 6)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:230-230",
+       "n": 11,
+       "what": "Generic genre descriptors removed on overflow"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:231",
+       "names_values": true,
+       "what": "Remove generic descriptor when list exceeds cap"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 226,
+      "to": 233
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Generic descriptors General, Miscellaneous, Vehicle, Modern, Historic, First-Person, Third-Person, 2D, 3D, Tactics, Arcade removed when over cap"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GSOLgab1/5_data_fusion"
+ },
+ "cache_key": "427f3653a68bce38bc45a6b6986d7376527b917034740aa89b95fba18cef32ed",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "5baa8bd7fbcb86c27f99aa5e191ff2bd87bd7598230651082e67a4e671daf406",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "e14756164fc4dd919afb1935b9e1590fad744daa9bf77a7dd97f224ee9c4ea8d",
+  "request": "53dc64e91c84196fca79a0794d93e5aee80221108ab7c685fbfb9d5a1ea96f47",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "314249224bb29255ea09ce9480bff5701924f0c91567f70d1e518bb8f4a13d44",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

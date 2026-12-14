@@ -1,0 +1,438 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently — the label branch already stands as its own record M1 and the vote branch as M2, so nothing further splits off.",
+      "kind": "class_branch",
+      "lines": "work/finalize.py:46-52",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "The same function on several attributes is one record that lists them, also with another key or tolerance per attribute.",
+      "kind": "class_branch",
+      "lines": "work/finalize.py:54-57",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides — the counts level is the vote itself (this record) and the id level follows the source order (M4); the precision level stands as M3.",
+      "kind": "sort_level",
+      "lines": "work/finalize.py:53-58,62,64-65",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently — the release-date branch already stands as its own record M3.",
+      "kind": "class_branch",
+      "lines": "work/finalize.py:60-62",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A sort key with several levels gives one record per family in it (D5) — the precision level already stands as its own record M3; the counts level is M2 and the source order M4.",
+      "kind": "sort_level",
+      "lines": "work/finalize.py:60-62",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2) — the order already stands as its own record M4.",
+      "kind": "source_order",
+      "lines": "work/finalize.py:36,62,64",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A tie-break decides what the vote left open, so it is its own step with the family of what decides — the source-order tie-break already stands as its own record M4; the id level after it is no step (D5, the order cannot tie).",
+      "kind": "tie_break",
+      "lines": "work/finalize.py:62,64",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "label"
+    ],
+    "does": "Union label tokens from cluster members, deduplicate, serialize with |.",
+    "family": "1.9",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "label branch"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/finalize.py:46",
+       "why": "branch on attribute name, choice of method, no test"
+      },
+      {
+       "line": "work/finalize.py:50",
+       "why": "separator | is not a typed term (R7)"
+      },
+      {
+       "line": "work/finalize.py:51",
+       "why": "duplicate check carries out union, no test naming values"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/finalize.py",
+      "from": 46,
+      "to": 52
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; union of label tokens."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Vote for modal value by attribute key; release-date after precision.",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "counts",
+     "equivalent"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "One vote record for release-date and other attributes; same Counter used in both sort keys.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/finalize.py:41",
+       "why": "guard for empty vals, trigger of missing cell, no test"
+      },
+      {
+       "line": "work/finalize.py:43",
+       "why": "diagnostic disagreement count, inspection, no record"
+      },
+      {
+       "line": "work/finalize.py:55",
+       "why": "branch on attribute names, choice of method, no test"
+      },
+      {
+       "line": "work/finalize.py:56",
+       "why": "branch on attribute name, choice of method, no test; lower/strip are generic character operations"
+      },
+      {
+       "line": "work/finalize.py:57",
+       "why": "default return, no test"
+      },
+      {
+       "line": "work/normalize.py:17-18",
+       "why": "key() regex is the form of the vote key, no typed terms"
+      },
+      {
+       "line": "work/finalize.py:62",
+       "why": "precision level counted in M3; source-order level in M4; id after tie-break is no step (D5)"
+      },
+      {
+       "line": "work/finalize.py:64",
+       "why": "source-order level counted in M4; id after tie-break is no step (D5)"
+      },
+      {
+       "line": "work/finalize.py:65",
+       "why": "support list writes provenance, no record (level 4 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/finalize.py",
+      "from": 53,
+      "to": 58
+     },
+     {
+      "file": "work/finalize.py",
+      "from": 62,
+      "to": 62
+     },
+     {
+      "file": "work/finalize.py",
+      "from": 64,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; Counter vote on normalized keys."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer candidate with longer raw source date, i.e. more precise date.",
+    "family": "1.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "release-date branch"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "raw_date built from source tables at lines 8-10; only Discogs and MusicBrainz dates.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/finalize.py:9",
+       "why": "source and column names are not typed terms outside schema matching (R7)"
+      },
+      {
+       "line": "work/finalize.py:10",
+       "why": "raw_date rows are computed from data, not typed table rows (R7)"
+      },
+      {
+       "line": "work/finalize.py:60",
+       "why": "branch on attribute name, choice of method, no test"
+      },
+      {
+       "line": "work/finalize.py:62",
+       "why": "date length is the value property the family names, a parameter, not a test (level 4 sort key)"
+      },
+      {
+       "line": "work/finalize.py:62",
+       "why": "counts level counted in M2; source-order level in M4; id after tie-break no step"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/finalize.py",
+      "from": 60,
+      "to": 62
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; raw-date precision property."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Tie-break remaining vote or precision ties by MusicBrainz, Discogs, Last.fm.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "priority"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "One-record-per-source clustering (finalize.py:22) makes the ranks unable to tie; lines 6-34 are entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/finalize.py:36",
+       "why": "source names are the table's keys; ranks count as rows, names are not typed terms (R7)"
+      },
+      {
+       "line": "work/finalize.py:45",
+       "why": "id branch uses priority but the output id gets no record (level 4 rule 6)"
+      },
+      {
+       "line": "work/finalize.py:62",
+       "why": "precision and counts levels counted in M3 and M2; id after the source order is no step (D5)"
+      },
+      {
+       "line": "work/finalize.py:64",
+       "why": "counts level counted in M2; id after the source order is no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/finalize.py:36",
+       "n": 3,
+       "what": "source rank order musicbrainz, discogs, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/finalize.py",
+      "from": 36,
+      "to": 36
+     },
+     {
+      "file": "work/finalize.py",
+      "from": 62,
+      "to": 62
+     },
+     {
+      "file": "work/finalize.py",
+      "from": 64,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "written source preference table; no tests."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GSOLmub1/5_data_fusion"
+ },
+ "cache_key": "c7d1f725def578fda01e77bf05fbb1780ec79f6bd1d178fb73a7f288f1126ceb",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "1696202d7d655e58c6b209020d0008e0ee6496ace2e3b03fe6f165cb9df210c7",
+  "files_block": "0932c5b4cedc918e86c4631c81e0d18013c1734709d9bdf08600f4064c923da3",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "69e61038b0d4e463007d03e427a789780a8b4f39e51e6f631d4a6a257161758d",
+  "request": "0ee1bd86d5c7a4c89e491a0b2c32a2489d3fd11ab5914eea852b0374c5d9b75c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ccf9152be4dceff4134478c5f8ff4d92192bc757f65a7f2a70a7effe241e0adf",
+  "view": "44a50d411db584aee40274260b57ea17f4b745542fe8fb47d77a3b8b6eae3829"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

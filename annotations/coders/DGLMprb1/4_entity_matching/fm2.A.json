@@ -1,0 +1,671 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "rows unchanged; added not_counted for mpn_chunks gb/tb unit pattern",
+    "tests_fix": "split numeric agreement into 4 per-attribute tests and categorical agreement into 7; removed weighted-sum double count; added MPN chunk similarity >0.7 test"
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "split numeric closeness into 2 per-attribute tests and chip/mem/pt into 3 per-attribute tests"
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 852,
+      "to": 865
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Weighted pair score with hard vetoes, then threshold and evidence accept routes decide pairs",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "build_idf",
+     "decide",
+     "gpu_lines",
+     "gpu_sigs",
+     "is_spec_token",
+     "mark_rare",
+     "match",
+     "mpn_conflict",
+     "score_pair",
+     "series_extract"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Blocking build_candidates and normalization/fusion steps belong to other phases and get no record here. Helpers shared with M2 counted in both per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:477-477",
+       "why": "UNIT_NUM_RE unit names/symbols are general-fact parameters R7"
+      },
+      {
+       "line": "work/pipeline.py:602-602",
+       "why": "ROTA_RE k/rpm scale and unit terms are general-fact parameters R7"
+      },
+      {
+       "line": "work/pipeline.py:534-534",
+       "why": "mpn_chunks gb/tb unit terms are general-fact parameters R7"
+      },
+      {
+       "line": "work/pipeline.py:579-589",
+       "why": "internal attribute key names outside schema matching are no terms R7"
+      },
+      {
+       "line": "work/pipeline.py:584-585",
+       "why": "numbers a quantity is compared with are test parameters R7"
+      },
+      {
+       "line": "work/pipeline.py:665-667",
+       "why": "similarity thresholds are parameters R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:475-475",
+       "n": 28,
+       "what": "SPEC_WORDS spec tokens excluded from rare tokens"
+      },
+      {
+       "lines": "work/pipeline.py:497-497",
+       "n": 95,
+       "what": "SERIES_PHRASES HDD/SSD series phrases searched in title/model"
+      },
+      {
+       "lines": "work/pipeline.py:516-516",
+       "n": 15,
+       "what": "GPU_LINES GPU line tokens"
+      },
+      {
+       "lines": "work/pipeline.py:495-496",
+       "n": 10,
+       "what": "GPU_RE/GPU_RE2 chipset variant terms gtx rtx gt rx ti super xtx xl"
+      },
+      {
+       "lines": "work/pipeline.py:571-571",
+       "n": 3,
+       "what": "BRAND_COMPAT brand pairs hp hpe hewlett-packard"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:564",
+       "names_values": false,
+       "what": "weighted term title token Jaccard"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:565",
+       "names_values": false,
+       "what": "weighted term rare non-spec title token Jaccard"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number"
+       ],
+       "line": "work/pipeline.py:568",
+       "names_values": false,
+       "what": "weighted term model/MPN token Jaccard"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/pipeline.py:569",
+       "names_values": false,
+       "what": "weighted term exact MPN equality"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/pipeline.py:570",
+       "names_values": false,
+       "what": "weighted term brand equality"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/pipeline.py:579",
+       "names_values": false,
+       "what": "numeric agreement storage_gb within 2% full 10% half"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:579",
+       "names_values": false,
+       "what": "numeric agreement vram_gb within 2% full 10% half"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s"
+       ],
+       "line": "work/pipeline.py:579",
+       "names_values": false,
+       "what": "numeric agreement read_speed_mb_s within 2% full 10% half"
+      },
+      {
+       "attributes": [
+        "write_speed_mb_s"
+       ],
+       "line": "work/pipeline.py:579",
+       "names_values": false,
+       "what": "numeric agreement write_speed_mb_s within 2% full 10% half"
+      },
+      {
+       "attributes": [
+        "storage_gb",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:586",
+       "names_values": false,
+       "what": "capacity/VRAM conflict over 10% penalty"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "categorical agreement chipset_name"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "categorical agreement memory_type"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "categorical agreement bus_type"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "categorical agreement interface_type"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "categorical agreement storage_connection_type"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "categorical agreement form_factor"
+      },
+      {
+       "attributes": [
+        "color"
+       ],
+       "line": "work/pipeline.py:589",
+       "names_values": false,
+       "what": "categorical agreement color"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "form_factor",
+        "interface_type",
+        "memory_type",
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:598",
+       "names_values": false,
+       "what": "spec disagreement count for bus iface conn ff mem"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/pipeline.py:611",
+       "names_values": false,
+       "what": "rotation speed conflict veto"
+      },
+      {
+       "attributes": [
+        "chipset_name",
+        "model",
+        "title"
+       ],
+       "line": "work/pipeline.py:615",
+       "names_values": true,
+       "what": "GPU chipset signature conflict veto"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/pipeline.py:619",
+       "names_values": true,
+       "what": "GPU line token conflict veto"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/pipeline.py:623",
+       "names_values": true,
+       "what": "series phrase conflict veto for non-GPU"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/pipeline.py:625",
+       "names_values": false,
+       "what": "MPN chunk conflict veto"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/pipeline.py:553",
+       "names_values": false,
+       "what": "MPN chunk similarity over 0.7 conflict"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number"
+       ],
+       "line": "work/pipeline.py:636",
+       "names_values": false,
+       "what": "bonus model Jaccard at least 0.8"
+      },
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "read_speed_mb_s",
+        "storage_gb",
+        "title",
+        "vram_gb",
+        "write_speed_mb_s"
+       ],
+       "line": "work/pipeline.py:638",
+       "names_values": false,
+       "what": "bonus full numeric and categorical agreement with brand and title"
+      },
+      {
+       "attributes": [
+        "bus_type",
+        "form_factor",
+        "interface_type",
+        "memory_type",
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:640",
+       "names_values": false,
+       "what": "penalty per spec disagreement and hard at 2 or more"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/pipeline.py:642",
+       "names_values": true,
+       "what": "brand incompatibility penalty"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:643",
+       "names_values": false,
+       "what": "hard veto caps score at 0.35"
+      },
+      {
+       "attributes": [
+        "brand",
+        "storage_gb",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:660",
+       "names_values": false,
+       "what": "decide gate not hard not brand-incompatible num not zero spec_dis at most 1 no numeric conflict"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:662",
+       "names_values": false,
+       "what": "evidence route rare model mpn or title thresholds"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:665",
+       "names_values": false,
+       "what": "accept score at least 0.52 with evidence"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/pipeline.py:667",
+       "names_values": false,
+       "what": "second accept route exact MPN with title Jaccard at least 0.10"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 472,
+      "to": 670
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 844,
+      "to": 850
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 151,
+     "tests": 33,
+     "tests_naming_values": 4,
+     "what": "Weighted Jaccard/numeric/categorical score, hard vetoes for GPU/series/MPN/rotation/spec conflicts, brand penalty, 0.52 threshold with evidence and exact-MPN route; SPEC_WORDS, SERIES_PHRASES, GPU_LINES, GPU patterns, brand compat"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 852,
+      "to": 865
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Score-ordered union-find merging accepted pairs only if cluster compatibility test holds",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "DSU",
+     "cluster",
+     "compatible",
+     "rel_close"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Reads accepted pairs from M1 decide; write_outputs only writes correspondences and gets no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:688-688",
+       "why": "0.02 tolerance is a parameter R7"
+      },
+      {
+       "line": "work/pipeline.py:752-752",
+       "why": "score ordering of merges is not a test R7"
+      },
+      {
+       "line": "work/pipeline.py:696-708",
+       "why": "internal attribute key names outside schema matching are no terms R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:475-475",
+       "n": 28,
+       "what": "SPEC_WORDS via is_spec_token in mark_rare rare tokens"
+      },
+      {
+       "lines": "work/pipeline.py:497-497",
+       "n": 95,
+       "what": "SERIES_PHRASES searched by series_extract in merge test"
+      },
+      {
+       "lines": "work/pipeline.py:516-516",
+       "n": 15,
+       "what": "GPU_LINES searched by gpu_lines in merge test"
+      },
+      {
+       "lines": "work/pipeline.py:495-496",
+       "n": 10,
+       "what": "GPU_RE/GPU_RE2 chipset variant terms in gpu_sigs"
+      },
+      {
+       "lines": "work/pipeline.py:721-721",
+       "n": 2,
+       "what": "brand compat pairs hp hpe"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/pipeline.py:696",
+       "names_values": false,
+       "what": "storage_gb pairwise relative closeness within 2% across clusters"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:696",
+       "names_values": false,
+       "what": "vram_gb pairwise relative closeness within 2% across clusters"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:708",
+       "names_values": false,
+       "what": "chipset_name equality with substring allowed across clusters"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:708",
+       "names_values": false,
+       "what": "memory_type equality across clusters"
+      },
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/pipeline.py:708",
+       "names_values": false,
+       "what": "product_type equality across clusters"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/pipeline.py:719",
+       "names_values": true,
+       "what": "brand compatibility across clusters"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/pipeline.py:730",
+       "names_values": false,
+       "what": "MPN chunk conflict across clusters"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/pipeline.py:737",
+       "names_values": true,
+       "what": "GPU signature and line intersection for GPU clusters"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/pipeline.py:744",
+       "names_values": true,
+       "what": "series phrase intersection for non-GPU clusters"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:750",
+       "names_values": false,
+       "what": "rare title token intersection across clusters"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 673,
+      "to": 762
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 844,
+      "to": 850
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 150,
+     "tests": 10,
+     "tests_naming_values": 3,
+     "what": "Constrained clustering: merges in score order refused on numeric, chipset/memory/type, brand, MPN, GPU signature/line, series or rare-token conflicts; SPEC_WORDS, SERIES_PHRASES, GPU_LINES, GPU patterns, brand compat"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DGLMprb1/4_entity_matching"
+ },
+ "cache_key": "ab6d6671af37cf16aa290ae94f538df3d466e95b765a23a26ac4b2efd5a8c265",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "4b02ea5c5788a2ecb7e71313f9c0aeafd3dc9b45f3639eae2ddd1b77b5cadcf8",
+  "files_block": "e3d36479cb1aa788d6a30289d886ca41b7904a188d254a87dcf65699bfe516a7",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "f2be136952ad3a884288bf84bc4063f173a149602492ea7ae4dc7f3ad7eb0069",
+  "request": "3269de1a3d5379fd681aaa6cc051c76863f7ad01d7f9f155ab666e73166565a8",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f0eb3a3c8b4a7c3299b00de8ce016553298545bf6d768979e9d0e5773aeaaf55",
+  "view": "642fc0c8da1b11f4996c60fe9a50c0c0a6254ef9190634463e6e356bdadc6890"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:475-475' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:497-497' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:516-516' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:495-496' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

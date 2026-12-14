@@ -1,0 +1,564 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M1 counted the branch as one test but not the null-marker words.",
+    "problem": "Unclear whether a null-marker emptying test counts when its terms are general facts.",
+    "where": "R7, master lines 837-838; level 4 section 2 rule 1"
+   },
+   {
+    "case": "M1 counted i,b,em,strong,scp as five hard-coded values.",
+    "problem": "Unclear whether HTML tag names in an inline-styling pattern are typed terms or generic markup symbols.",
+    "where": "R7 typed terms/symbols"
+   },
+   {
+    "case": "Excluded from final_methods.",
+    "problem": "prepare() builds matching-only normalized fields and learned venue aliases; phase says keys/columns only matching read get no normalization record.",
+    "where": "level 4 section 2 rule 1; B3/E1"
+   },
+   {
+    "case": "M6 recorded generic, no counted test.",
+    "problem": "Unclear whether a validation step enforcing copied schema range has any counted test.",
+    "where": "R7 target-schema constraints"
+   },
+   {
+    "case": "M8 chose 1.2.",
+    "problem": "List serialization could be 1.1 notation or 1.2 type conversion.",
+    "where": "family choice serial list writer"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 51,
+      "to": 51
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 54,
+      "to": 54
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "id",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Clean text values: HTML unescape, tag removal, NFKC, dash unification, whitespace collapse, null markers empty.",
+    "family": "1.1",
+    "function": [
+     "clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Column map and schema matching excluded; clean also feeds later author/title/numeric steps.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:25",
+       "why": "dash characters are symbols, not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:41-42",
+       "why": "generic tag patterns name no task terms"
+      },
+      {
+       "line": "work/pipeline.py:45",
+       "why": "null-marker words are general facts (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:40",
+       "n": 5,
+       "what": "inline HTML tag names i,b,em,strong,scp"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "cited_by_count",
+        "first_page",
+        "id",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "referenced_works_count",
+        "title",
+        "type",
+        "volume"
+       ],
+       "line": "work/pipeline.py:45",
+       "names_values": false,
+       "what": "casefolded value equals a null marker"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 25,
+      "to": 25
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 36,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Five inline tag names; null-marker test; generic Unicode/whitespace cleanup."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Build author list, strip trailing four-digit DBLP suffixes, drop empty author strings.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Same text-normalization family but separate author-list defect.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:54",
+       "why": "regex digits form a suffix pattern, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:52",
+       "why": "scalar guard is no test"
+      },
+      {
+       "line": "work/pipeline.py:55",
+       "why": "empty filter is no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 52,
+      "to": 55
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Remove DBLP's terminal bibliographic period from titles unless ellipsis.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Separate defect from general clean.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:57",
+       "why": "period characters are symbols, not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:57",
+       "names_values": false,
+       "what": "title ends with single period and not ellipsis"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 56,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One punctuation test; no typed terms."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Map source publication-type aliases to target enum terms.",
+    "family": "1.6",
+    "function": [
+     "normalize"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Type mapping is normalization; source column selection is schema matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:59",
+       "why": "default keeps unmapped value, no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:59",
+       "n": 3,
+       "what": "journal-article->article, proceedings-article->inproceedings, book-section->incollection"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 59,
+      "to": 59
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Three alias rows."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Convert numeric strings to integer strings; empty unparsable values.",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Writer for several numeric attributes, per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:60",
+       "why": "attribute names are target-schema parameters"
+      },
+      {
+       "line": "work/pipeline.py:61",
+       "why": "empty guard is no test"
+      },
+      {
+       "line": "work/pipeline.py:63",
+       "why": "parse failure emptying belongs to parsing step"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 60,
+      "to": 63
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Empty publication_year when original year is outside 2018-2020.",
+    "family": "1.9",
+    "function": [
+     "normalize"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "_match_year is also a matching feature; validation decision is normalization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:65",
+       "why": "2018/2020 are target-schema range; test only applies schema"
+      },
+      {
+       "line": "work/pipeline.py:64",
+       "why": "_match_year guard is no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 64,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "Normalize locator strings: remove .0, leading hash, and colon separators.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Separate target-notation cleanup for volume/issue/page strings.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:67",
+       "why": "digits and .0 are notation, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:69",
+       "why": "hash/colon/hyphen are symbols"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 66,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 82
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Serialize author lists as JSON strings; empty lists become empty cells.",
+    "family": "1.2",
+    "function": [
+     "serial"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Output writer for normalized array attribute.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:72",
+       "why": "list/empty guards are no tests; ensure_ascii is parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 72
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DSOLpab1/2_normalization"
+ },
+ "cache_key": "050b86c95ab1da010811f21728f562eaf806b45ba7e597cb6388932745021165",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3719ecb0a76183348274231847cf41475e020ad6a41a114e9c67927c0e959f87",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "47b62392c2936ed01ef282bf80603717c3b884f9352574fe4fbe29ac4d351db0",
+  "request": "b25ffd8986b6b9caef5770f2dae20461bf36ceb046f5913cb6e72bbc949dde8d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "08f7386c250e2a32937426dce4f1bd3a84876d34820522d035a5b170bb9b6898",
+  "view": "d79d8b1d0618f7e173d119a6dc1a3c0ed2c5ca071fd062761ec231378d1128e6"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

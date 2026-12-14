@@ -1,0 +1,408 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 401,
+      "to": 401
+     }
+    ],
+    "attributes": [
+     "brand",
+     "product_type",
+     "title"
+    ],
+    "does": "Retrieves top 8 per-source embedding nearest neighbours (cosine > 0.5) with compatible product_type.",
+    "family": "2.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "block",
+     "take"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses cached OpenAI text-embedding-3-large vectors of brand + title built once by work/src/embed.py and loaded in work/src/prep.py:159-164. Cross-source filtering and post-clustering cache pairs written to submission/blocking/candidates.csv at work/src/run.py:408-409 get no record (level 4 rules 5 and 7).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/pairs.py:5",
+       "why": "parameter: k (K_SRC = 8)"
+      },
+      {
+       "line": "work/src/pairs.py:28",
+       "why": "parameter: similarity threshold (sims[j] > 0.5) and self-pair guard (j != i)"
+      },
+      {
+       "line": "work/src/pairs.py:33",
+       "why": "guard: exclude self-pair (ok[i] = False)"
+      },
+      {
+       "line": "work/src/pairs.py:34",
+       "why": "B5 / level 4 rule 5: loop over all sources"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/src/pairs.py:32",
+       "names_values": false,
+       "what": "product_type agrees or is missing on either side"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/pairs.py",
+      "from": 5,
+      "to": 5
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 13,
+      "to": 16
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 22,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 pair compatibility test on product_type (equal or missing)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 401,
+      "to": 401
+     }
+    ],
+    "attributes": [
+     "brand",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Retrieves top 15 embedding nearest neighbours (cosine > 0.5) among records with matching capacity, brand family, and product_type.",
+    "family": "2.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "block",
+     "take",
+     "text_caps"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Reads cached embeddings (brand + title), normalized brand/product_type/storage_gb/vram_gb, and title fallback capacity r.tcap (prep.py:149-150 via normalize.py:103-114). BRAND_FAMILY is also shared with entity matching (B3).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/pairs.py:6",
+       "why": "parameter: k (K_CAP = 15)"
+      },
+      {
+       "line": "work/src/pairs.py:17-18",
+       "why": "schema applicability condition (GPU vs non-GPU for storage_gb/vram_gb) and key form"
+      },
+      {
+       "line": "work/src/pairs.py:28",
+       "why": "parameter: similarity threshold (sims[j] > 0.5) and self-pair guard (j != i)"
+      },
+      {
+       "line": "work/src/pairs.py:36",
+       "why": "guard: skip records with missing capacity (if caps[i]:)"
+      },
+      {
+       "line": "work/src/normalize.py:103-114",
+       "why": "key extraction form (CAP_RE) and general-fact unit symbols (TB, GB, To, Go, T, G)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/pairs.py:7",
+       "n": 5,
+       "what": "BRAND_FAMILY alias table mapping 5 brand names (HPE, HP, XPG, Micron, HyperX) to canonical families"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/src/pairs.py:32",
+       "names_values": false,
+       "what": "product_type agrees or is missing on either side"
+      },
+      {
+       "attributes": [
+        "brand",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/src/pairs.py:37",
+       "names_values": false,
+       "what": "rounded capacity agrees and brand family agrees or is missing on either side"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/pairs.py",
+      "from": 6,
+      "to": 7
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 13,
+      "to": 29
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 31,
+      "to": 33
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 36,
+      "to": 38
+     },
+     {
+      "file": "work/src/prep.py",
+      "from": 149,
+      "to": 150
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 103,
+      "to": 114
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "5 BRAND_FAMILY rows; 2 compatibility tests (product_type; joined capacity equality and brand family match)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 401,
+      "to": 401
+     }
+    ],
+    "attributes": [
+     "model_number",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Generates all pairs sharing a strong alphanumeric part-number code extracted from title and model_number (capacity-consistent, length >= 6, count <= 12).",
+    "family": "1.4",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "block",
+     "codes_from",
+     "norm_code",
+     "record_codes"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Shared helper codes.py and strong code filtering (prep.py:168-176) are also used by entity matching (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/codes.py:3",
+       "why": "parameter: general-fact unit symbols (tb, gb, mb, g, t, go, to, k, rpm, krpm, mm, cm, mhz, ghz, w, bit, bits, mbps, gbps, mb/s, gb/s, mbs, gbs, mo, hz, in, inch, nm, iops, tbw, hr, hrs, yr, yrs, year, years, v) and taxonomy term (gen)"
+      },
+      {
+       "line": "work/src/codes.py:4",
+       "why": "parameter: terms from target_schema.json and taxonomies (pci, pcie, pci-e, gen, usb, sata, sas, ddr, gddr, lpddr, nvme, m.2, hbm, mlc, tlc)"
+      },
+      {
+       "line": "work/src/codes.py:5",
+       "why": "parameter: numeric/dimension/multiplier patterns without named words"
+      },
+      {
+       "line": "work/src/codes.py:7",
+       "why": "parameter: general-fact unit symbols (mb, gb, bit, tb, g)"
+      },
+      {
+       "line": "work/src/codes.py:10",
+       "why": "parameter: general-fact units (inch, year, mbps, mb/s, gb/s, gbps, gb, tb, mb, bit), taxonomy term (sata), and multiplier pattern (^\\d+x)"
+      },
+      {
+       "line": "work/src/codes.py:23-36",
+       "why": "key extraction form: empty-text guard, length minima (5, 6), digit+letter check, GENERIC/BAD exclusion, region suffix stripping"
+      },
+      {
+       "line": "work/src/prep.py:176",
+       "why": "key selection form and written cap: single-capacity check, min length 6, max frequency cap 12 (B4)"
+      },
+      {
+       "line": "work/src/pairs.py:46",
+       "why": "level 4 rule 5: deduplication / canonical pair order (a < b)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/codes.py:2-8",
+       "n": 45,
+       "what": "GENERIC regex alternatives: x, p, pcs, e, l, layer, layers, hdmi, dp, dvi, x, v, qlc, rev, type, win, windows, ps, ps\\d, xbox, ver, series, ultra, ie, gtx, rtx, gt, rx, wx, gv, p, vega, hd, r, ti, xt, s, super, ti, xt, s, 4k, 8k, 3d, 2d"
+      },
+      {
+       "lines": "work/src/codes.py:10",
+       "n": 7,
+       "what": "BAD regex alternatives: hdmi, dvi, displayport, ^r\\d+w\\d+, inno3d, pin, fan"
+      },
+      {
+       "lines": "work/src/codes.py:34",
+       "n": 10,
+       "what": "region suffix regex alternatives: /EU, /AM, /WW, -EU, -WW, -AM, -WESN, -WESE, -WEMEA, /EMEA"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/pairs.py",
+      "from": 39,
+      "to": 47
+     },
+     {
+      "file": "work/src/prep.py",
+      "from": 131,
+      "to": 131
+     },
+     {
+      "file": "work/src/prep.py",
+      "from": 168,
+      "to": 176
+     },
+     {
+      "file": "work/src/codes.py",
+      "from": 1,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 62,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "62 typed terms in GENERIC, BAD, and region-suffix regexes; no pair tests"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DOPUSprb1/3_blocking"
+ },
+ "cache_key": "c7143e1e9f2e19ccc88f875d6ea56e323a5f7b6f7258b27ea626df2eaa9b4b5c",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "b39e08de7b002b1d4289c67a6dc7d0e51d96e51fc94c26406487df13ca051f11",
+  "files_block": "be16ae780128de4d6e9c709c29b433db9e70343eaf44b4fc40d8779a128ca7b8",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "69c1409f2a32fd0d3706eeab50a96a334c38cb10795c88acbaf035abb65aad98",
+  "request": "116bd523d617e15875ebbd878de3f5d4c50fd3bf1f1781e15e1ac3882cbc2d53",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6b400d2c5306207c63c0ffda055039c5ea2a6a52307aa2c88d64845dda61c9b2",
+  "view": "2efb68e534618892afcf8af45f436d29b493a528192bfaf34a82385591df8df8"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

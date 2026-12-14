@@ -1,0 +1,525 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pair function ... accept routes joined by OR, and the threshold.",
+      "kind": "fallback_route",
+      "lines": "work/src/score.py:11",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "ART_WEAK n=35; REG n=9 (Europe counts; '&' and regex symbols do not).",
+    "tests_fix": "No change; feature-form conditions such as stop lists and region pattern are not tests."
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Pair function: weighted total of title/artist/track similarity plus per-attribute bonuses/penalties; threshold 0.80 decides.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "art_sim",
+     "compute",
+     "drop_sim",
+     "extra",
+     "extra_tokens",
+     "frac_found",
+     "num_mismatch",
+     "nums",
+     "score",
+     "title_sim",
+     "track_feats"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "rapidfuzz/scikit-learn used as tools inside author's comparators (E7); features.py builds comparison vectors read by score; common.load prepares shared columns.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:37-38",
+       "why": "R7: number words and Roman numerals are general facts (parameters)"
+      },
+      {
+       "line": "work/src/features.py:144",
+       "why": "R7: '&' and regex anchors/wildcards are symbols, not typed terms"
+      },
+      {
+       "line": "work/src/features.py:114-123",
+       "why": "R7: source-name strings 'lastfm','discogs' are names of sources, not typed terms"
+      },
+      {
+       "line": "work/src/score.py:5",
+       "why": "R7: 'lastfm' is a source name, not a typed term"
+      },
+      {
+       "line": "work/src/score.py:9",
+       "why": "level 4: emptiness guard has_t is no test"
+      },
+      {
+       "line": "work/src/score.py:12-21",
+       "why": "R7: similarity/numeric thresholds and weights are parameters"
+      },
+      {
+       "line": "work/src/match.py:7",
+       "why": "R7: threshold 0.80 is a parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:6",
+       "n": 7,
+       "what": "artist stop words"
+      },
+      {
+       "lines": "work/src/features.py:7-9",
+       "n": 35,
+       "what": "generic artist tokens"
+      },
+      {
+       "lines": "work/src/features.py:144",
+       "n": 9,
+       "what": "release-region labels in pattern"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:7",
+       "names_values": false,
+       "what": "track weight chosen per source"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/score.py:11",
+       "names_values": false,
+       "what": "weighted term title similarity"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/score.py:11",
+       "names_values": false,
+       "what": "weighted term artist similarity"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:11",
+       "names_values": false,
+       "what": "weighted term track similarity"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/score.py:12",
+       "names_values": false,
+       "what": "penalty when artist sim low"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/src/score.py:12",
+       "names_values": false,
+       "what": "penalty title low and tracks low"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:13",
+       "names_values": false,
+       "what": "bonus tracks high and >=2 tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:13",
+       "names_values": false,
+       "what": "bonus equal track counts"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/src/score.py:14",
+       "names_values": false,
+       "what": "duration gate on source and track-count equality"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/score.py:15",
+       "names_values": false,
+       "what": "bonus duration close"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/score.py:15",
+       "names_values": false,
+       "what": "penalty duration far"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/score.py:16",
+       "names_values": false,
+       "what": "penalty duration very far"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/score.py:17",
+       "names_values": false,
+       "what": "bonus date equal"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/score.py:17",
+       "names_values": false,
+       "what": "penalty year diff >1"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/src/score.py:18",
+       "names_values": false,
+       "what": "bonus country equal"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/src/score.py:18",
+       "names_values": false,
+       "what": "penalty country differ"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/score.py:19",
+       "names_values": false,
+       "what": "penalty number mismatch in title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/score.py:20",
+       "names_values": false,
+       "what": "penalty lastfm extra title tokens"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:21",
+       "names_values": false,
+       "what": "penalty >=3 tracks and low overlap"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/score.py",
+      "from": 4,
+      "to": 22
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 12,
+      "to": 147
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 16,
+      "to": 17
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 51,
+     "tests": 19,
+     "tests_naming_values": 0,
+     "what": "weighted total of title/artist/track similarity plus per-attribute bonuses/penalties; stop/generic artist lists and region pattern typed"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "record_id"
+    ],
+    "does": "Greedy one-to-one per source pair: accepted pairs sorted by score desc, keep a pair if neither record used yet.",
+    "family": "4.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "run"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First greedy pass lines 22-28 dead; only line 21 and loop 29-35 decide.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match.py:22-28",
+       "why": "level 4: dead code no record"
+      },
+      {
+       "line": "work/src/match.py:33",
+       "why": "level 4: used-record check is the family's defining procedure, not an author test naming values"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 21,
+      "to": 21
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 29,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "record_id"
+    ],
+    "does": "Union-find over kept pairs in score order; refuse a merge that would put two records of one source in a cluster; writes correspondences.csv.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "find",
+     "run",
+     "src_of"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "src_of helper used only here; line 36 selects M2 output; merge test is family procedure.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match.py:10-11",
+       "why": "R7: 'discogs','lastFM','musicbrainz' are source-name prefixes, not typed terms"
+      },
+      {
+       "line": "work/src/match.py:51",
+       "why": "level 4: the one-record-per-source test is the family's defining merge test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 10,
+      "to": 11
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 36,
+      "to": 56
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "record_id"
+    ],
+    "does": "Plain union-find over correspondences.csv to form entity clusters written to membership.csv.",
+    "family": "4.4",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "find",
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Forms final entity clusters from correspondences; content decides entity matching (E1), not fusion.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 55,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSmub3/4_entity_matching"
+ },
+ "cache_key": "2fcdcbb2de340e8b87fe35f0f5c1f37717c18c6dd4629ef83a63ab6b1077221a",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "7861559da545c36c7432495c351c3c9f2b0b2645e4de52f11a736cbc84a76460",
+  "files_block": "ce334b40e8ede81b7bb59153a0758ef90de1190f62286027c4cf6961b9f6e63e",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "6936eb64c1538f5948019dcd9e61a2d07bfcdb87202f7b02408e1d91c750a5e1",
+  "request": "964acb3dd0c6b715b1869581d24ef24ac4cd9072c3e53bf291af2fbc393a2dd2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8cd7a05710d3c1d5bd416117a16ff5fda06129d731320a7702e8046f84dd080e",
+  "view": "d9faeb4fced97ec5c8113f8d390f3c66baebc3dec1f8f752175a953c5919be4a"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/src/features.py:6' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): r7_items lines 'work/src/features.py:7-9' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

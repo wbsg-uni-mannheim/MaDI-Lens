@@ -1,0 +1,291 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Embedding top-8 NN both directions per source pair, cosine at least 0.55",
+    "family": "2.3",
+    "from": [
+     "M1"
+    ],
+    "function": [],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cached emb2 vectors read; numpy argpartition is author's search over embedding matrix (level 4 rule 4). Text behind vectors not named in block.py.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:44",
+       "why": "NN_K=8 is k, a parameter of 2.3, not a test (R7)"
+      },
+      {
+       "line": "work/block.py:45",
+       "why": "COS_MIN=0.55 is similarity threshold, a parameter, not a test (R7)"
+      },
+      {
+       "line": "work/block.py:36-39",
+       "why": "L2 normalisation is generic computation, no typed term or test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 26,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact normalized title equality across sources",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Full normalized name as equal key (level 4 forms 1.2). Union with other passes gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:70",
+       "why": "Lowercase and [^a-z0-9]+ to space is key form, a parameter naming no token (level 4 form)"
+      },
+      {
+       "line": "work/block.py:71",
+       "why": "Empty-title guard is no test (level 4)"
+      },
+      {
+       "line": "work/block.py:76",
+       "why": "Cross-source mask only keeps cross-source pairs, no test/record (level 4 rule 5)"
+      },
+      {
+       "line": "work/block.py:81",
+       "why": "Cross-source mask only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 66,
+      "to": 83
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "At least two shared rare title tokens plus artist token or prefix compatibility",
+    "family": "1.6",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "atoks",
+     "toks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Two shared tokens is 1.6 not 1.4 (1.4 text); artist compat refines token pass and stays in it (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:92",
+       "why": "2 to 60 token frequency range is written cap B4, not a test"
+      },
+      {
+       "line": "work/block.py:100",
+       "why": "At least two shared tokens is overlap threshold of 1.6, not a test"
+      },
+      {
+       "line": "work/block.py:109",
+       "why": "Token length at least 3 is minimum for prefix form, a parameter (level 4 form)"
+      },
+      {
+       "line": "work/block.py:99",
+       "why": "Same-source skip is cross-source mask (level 4 rule 5)"
+      },
+      {
+       "line": "work/block.py:104",
+       "why": "Empty artist guard is no test (level 4)"
+      },
+      {
+       "line": "work/block.py:16",
+       "why": "[a-z0-9]+ tokenisation regex is key form naming no token (level 4 form)"
+      },
+      {
+       "line": "work/block.py:4",
+       "why": "Symbols &,-,' in STOP are symbols/separators, no typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/block.py:4-4",
+       "n": 5,
+       "what": "STOP stopwords the,a,an,of,and left out of title/artist tokens"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block.py:105",
+       "names_values": false,
+       "what": "Artist tokens share a token"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block.py:109",
+       "names_values": false,
+       "what": "Artist token is prefix of other artist token"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 4,
+      "to": 4
+     },
+     {
+      "file": "work/block.py",
+      "from": 15,
+      "to": 20
+     },
+     {
+      "file": "work/block.py",
+      "from": 85,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Stopwords the,a,an,of,and; artist token-share and artist prefix tests"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GGLMmub2/3_blocking"
+ },
+ "cache_key": "91d4d61cabb638fb5bfa1336d1add789ae3b8af8a0e8cad06dffbdca6c82596e",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "c1d39ef38bf9b5ead187d2487084d8966b1865242faf0043470fe057d483b1c7",
+  "files_block": "c683407e24d100f62390f598f5ac4b40dd1c675cf8f63477ecc117de3c4be6fb",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "bd1d15c8d818339d1a3b0ea84d7781d556979cd4be1b5b6e1aabba78b9003a4e",
+  "request": "ffa364bbaeb70fe58adee5d127dd2d04b62c97da8deec7a992cb41b301bf7cfa",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7b8a2d9806379f8eb3c9ac5c986887008f9ba337067a75a2fbac8992cee1b9ee",
+  "view": "b94d4c696dc7435091aef96ab5414893e61bcb0e346c557e48bf5b202c9d1f0f"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

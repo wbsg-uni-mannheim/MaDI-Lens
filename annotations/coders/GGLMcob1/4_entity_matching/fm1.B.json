@@ -1,0 +1,407 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M1 counts the 55 LEGAL pattern terms once as hard-coded values.",
+    "problem": "The shared norm_name helper is used by blocking and entity matching; level 4 gives it to both, but the exact count of pattern terms after optional/symbol rules is a judgment.",
+    "where": "R7 and level 4 section 4 rule 1, shared helper counting"
+   },
+   {
+    "case": "work/stage3_match.py:107-114.",
+    "problem": "The final code contains a rule_score fallback branch, but the cached model makes it unrun; treated as dead code with no record.",
+    "where": "level 4 rule 5, dead code and fallback"
+   },
+   {
+    "case": "M2 does not count stage4_fuse.py:26-27 decision=='1'.",
+    "problem": "It is not explicit whether comparing a previous output field to '1' is a counted test or typed term.",
+    "where": "R7 typed terms"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 8,
+      "to": 8
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "embedding",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Score candidate pairs with logistic-regression features and cached threshold, write decisions.",
+    "family": "3.2",
+    "function": [
+     "features",
+     "jw",
+     "main",
+     "norm_name"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses cached model.pkl/threshold.json from stage3b_train; rule_score fallback dead because model exists. Candidate generation in stage2 is blocking, no record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:39",
+       "names_values": false,
+       "what": "name token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:40",
+       "names_values": false,
+       "what": "name Jaro-Winkler"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:41",
+       "names_values": false,
+       "what": "name containment"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:42",
+       "names_values": false,
+       "what": "exact normalized-name flag"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:43",
+       "names_values": false,
+       "what": "minimum name-token count"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/stage3_match.py:46",
+       "names_values": false,
+       "what": "country equality"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/stage3_match.py:47",
+       "names_values": false,
+       "what": "country inequality/missing indicator"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/stage3_match.py:49",
+       "names_values": false,
+       "what": "city Jaro-Winkler"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/stage3_match.py:50",
+       "names_values": false,
+       "what": "city equality"
+      },
+      {
+       "attributes": [
+        "industry"
+       ],
+       "line": "work/stage3_match.py:51",
+       "names_values": false,
+       "what": "industry equality"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/stage3_match.py:54",
+       "names_values": false,
+       "what": "founded-year agreement with 5-year tolerance"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/stage3_match.py:55",
+       "names_values": false,
+       "what": "founded-year exact equality"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/stage3_match.py:62",
+       "names_values": false,
+       "what": "assets log-ratio agreement"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/stage3_match.py:63",
+       "names_values": false,
+       "what": "assets exact equality"
+      },
+      {
+       "attributes": [
+        "revenue"
+       ],
+       "line": "work/stage3_match.py:62",
+       "names_values": false,
+       "what": "revenue log-ratio agreement"
+      },
+      {
+       "attributes": [
+        "revenue"
+       ],
+       "line": "work/stage3_match.py:63",
+       "names_values": false,
+       "what": "revenue exact equality"
+      },
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/stage3_match.py:67",
+       "names_values": false,
+       "what": "keypeople token overlap"
+      },
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/stage3_match.py:68",
+       "names_values": false,
+       "what": "keypeople any-overlap flag"
+      },
+      {
+       "attributes": [
+        "embedding"
+       ],
+       "line": "work/stage3_match.py:70",
+       "names_values": false,
+       "what": "record embedding cosine"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage3_match.py:107-114",
+       "why": "rule_score fallback is dead because cached model.pkl exists"
+      },
+      {
+       "line": "work/stage3_match.py:118",
+       "why": "reads blocking candidate input; no entity-matching decision here"
+      },
+      {
+       "line": "work/stage3_match.py:129",
+       "why": "file-existence branch, not a hard-coded pair test"
+      },
+      {
+       "line": "work/stage3_match.py:134",
+       "why": "threshold.json is a selected parameter, not typed decision content"
+      },
+      {
+       "line": "work/stage3_match.py:140",
+       "why": "prob >= threshold is the trained model's cut, a parameter"
+      },
+      {
+       "line": "work/common.py:23-25",
+       "why": "parenthesis/punctuation removal patterns name no task-record terms"
+      },
+      {
+       "line": "work/common.py:26",
+       "why": "digit-token removal names no typed term"
+      },
+      {
+       "line": "work/common.py:583-590",
+       "why": "Jaro-Winkler constants are algorithm parameters"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:9-13",
+       "n": 55,
+       "what": "norm_name legal-stopword pattern alternatives removed from names/cities/people"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage3_match.py",
+      "from": 30,
+      "to": 73
+     },
+     {
+      "file": "work/stage3_match.py",
+      "from": 116,
+      "to": 143
+     },
+     {
+      "file": "work/common.py",
+      "from": 9,
+      "to": 27
+     },
+     {
+      "file": "work/common.py",
+      "from": 552,
+      "to": 590
+     }
+    ],
+    "written_content": {
+     "features": 19,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "19 model features; norm_name legal-stopword terms; no written tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 10,
+      "to": 10
+     }
+    ],
+    "attributes": [
+     "decision",
+     "score",
+     "source"
+    ],
+    "does": "Cluster accepted pairs score-descending with one-record-per-source merge test; add singletons.",
+    "family": "4.5",
+    "function": [
+     "cluster",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Reads scored_pairs.csv; correspondences.csv stores accepted edges. Singleton addition is part of same clustering step.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:26-27",
+       "why": "decision=='1' applies previous matcher output, not a task-record typed term"
+      },
+      {
+       "line": "work/stage4_fuse.py:28",
+       "why": "score-descending order is a parameter"
+      },
+      {
+       "line": "work/stage4_fuse.py:46",
+       "why": "same-root guard in union-find, no hard-coded value"
+      },
+      {
+       "line": "work/stage4_fuse.py:154-157",
+       "why": "singleton addition guard, no hard-coded value"
+      },
+      {
+       "line": "work/stage4_fuse.py:17-23",
+       "why": "PRIORITY table belongs to data fusion, not this clustering step"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/stage4_fuse.py:52",
+       "names_values": false,
+       "what": "merge rejected if a source would appear twice in the cluster"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 25,
+      "to": 66
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 141,
+      "to": 158
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source merge test; no hard-coded tables or features."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMcob1/4_entity_matching"
+ },
+ "cache_key": "3e1a83c5bbc129dae637a548bac20eed7a467ac03ddd3b880076016d8b581789",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dc762b279e07ac9f7b06a0a876c1c9519e18b6d6c1b597987a6eb2114dc6105",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "c382c9345f3ad93af1a85cbed41f42e6f924c7f192e569089a4caa9b63216a5e",
+  "request": "58e508b55f28d89cc99ef54d1952f8a16e4bfeff1cc1c589c1d1323d459cc5c2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f95e894b206a6551603b7e330f7f1119b28b576a76af31d991567370bd60592b",
+  "view": "4210edc9806d5c13c822a2f2b1a50d73f2da1f8a471ea81a117c2e2377ca70ad"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

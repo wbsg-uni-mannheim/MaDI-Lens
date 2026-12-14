@@ -1,0 +1,305 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M1 combines generic source preference, release-date final pick, and duration support tie-break.",
+    "problem": "The text does not state whether a common source-preference stage should be one record across generic attributes and branch tie-breaks or separate records per branch.",
+    "where": "D5 [master 905], level 4 section 5 rule 1"
+   },
+   {
+    "case": "M2 counts it as one hard-coded value; another coder may put it in not_counted.",
+    "problem": "It is ambiguous whether the date filler '-01-01' is a typed term that counts or a form/parameter.",
+    "where": "R7 [master 837]"
+   },
+   {
+    "case": "work/s5_fuse.py:11-28 forms clusters from correspondences; no fusion method record was given.",
+    "problem": "Cluster formation inside the fusion script belongs to entity matching, not data fusion, but it sits in s5_fuse.py.",
+    "where": "D6 [master 907], level 4 no record"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/s5_fuse.py",
+      "from": 60,
+      "to": 62
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "First non-empty value by written source priority; source priority also tie-breaks duration support.",
+    "family": "1.2",
+    "function": [
+     "PRIO",
+     "pick"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cluster formation lines 11-28 is entity matching, no fusion record. Source order cannot tie for primary picks because s4 allows one record per source per cluster.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/s5_fuse.py:40",
+       "why": "empty-value guard, not a test"
+      },
+      {
+       "line": "work/s5_fuse.py:41",
+       "why": "if not vals fallback guard, not a test"
+      },
+      {
+       "line": "work/s5_fuse.py:42",
+       "why": "branch on attribute name, selection, not a test"
+      },
+      {
+       "line": "work/s5_fuse.py:45",
+       "why": "branch on attribute name, selection, not a test"
+      },
+      {
+       "line": "work/s5_fuse.py:51",
+       "why": "provenance equality, no record"
+      },
+      {
+       "line": "work/s5_fuse.py:57-58",
+       "why": "member sort and output id, no record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/s5_fuse.py:30",
+       "n": 3,
+       "what": "source priority ranks discogs, musicbrainz, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/s5_fuse.py",
+      "from": 30,
+      "to": 30
+     },
+     {
+      "file": "work/s5_fuse.py",
+      "from": 39,
+      "to": 40
+     },
+     {
+      "file": "work/s5_fuse.py",
+      "from": 46,
+      "to": 46
+     },
+     {
+      "file": "work/s5_fuse.py",
+      "from": 48,
+      "to": 52
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO source order; no added tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/s5_fuse.py",
+      "from": 60,
+      "to": 62
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer release dates with a real day over dates padded with -01-01.",
+    "family": "1.5",
+    "function": [
+     "specific"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "After specificity filtering, M1 source priority picks the highest-priority specific date; if none, M1 picks highest-priority padded date.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/s5_fuse.py:33",
+       "why": "d and non-empty guard, not a test"
+      },
+      {
+       "line": "work/s5_fuse.py:42",
+       "why": "branch on attribute name, selection, not a test"
+      },
+      {
+       "line": "work/s5_fuse.py:43",
+       "why": "if sp fallback trigger, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/s5_fuse.py:33-34",
+       "n": 1,
+       "what": "date filler -01-01"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/s5_fuse.py:34",
+       "names_values": true,
+       "what": "not d.endswith('-01-01')"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/s5_fuse.py",
+      "from": 33,
+      "to": 34
+     },
+     {
+      "file": "work/s5_fuse.py",
+      "from": 42,
+      "to": 44
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "one date-specificity test naming the padded-date filler"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/s5_fuse.py",
+      "from": 60,
+      "to": 62
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Choose duration value supported by most members within five seconds.",
+    "family": "1.13",
+    "function": [
+     "pick"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Support tie-break is M1 source priority. Provenance line returns supporting records but has no method record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/s5_fuse.py:45",
+       "why": "branch on attribute name, selection, not a test"
+      },
+      {
+       "line": "work/s5_fuse.py:46",
+       "why": "tolerance 5 is a similarity threshold parameter"
+      },
+      {
+       "line": "work/s5_fuse.py:46",
+       "why": "-v[0] source order tie-break counted in M1"
+      },
+      {
+       "line": "work/s5_fuse.py:47",
+       "why": "provenance return, no record"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/s5_fuse.py",
+      "from": 45,
+      "to": 47
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic numeric-tolerance similarity vote"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSmub1/5_data_fusion"
+ },
+ "cache_key": "5cc79b4dd9c50380da11fa2d6366b4b4b47403592078c7e0bbca90ccfc88efd6",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ff2b3a120d92f21f1a05aafe04a899b43dabc4332c63dcf5dc2e253cf6d579cc",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "282aee206a9438c1826ba9adb3bedeb22fee09b77ca464ab7af83a8651254a2c",
+  "request": "bd458c92ef61d72726c253bcac1e24d03aa6d80c2cfbac996f4d1555e3936d2d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2fe941799f05dc9e2e12ba093e21ab7ba66238f7d473410f8f5ea90a77c2ac29",
+  "view": "a960de9e00c23860111943b7b2aea6651d2f1df6caef36478a060904e201ed2b"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,558 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "industry"
+    ],
+    "does": "Embed source industry labels and GICS taxonomy terms; map each label to nearest industry.",
+    "family": "2.3",
+    "fate": {
+     "by": "",
+     "call": 16,
+     "kind": "dropped",
+     "what": "Final pipeline reads cached industry_map.csv; script not run by rebuild.",
+     "why": "source"
+    },
+    "file": "work/prepare_industries.py",
+    "function": [
+     "prepare_industries"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "One-off artifact-producing script; its cached map is the source of M11.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     15
+    ],
+    "source": {
+     "kind": "library",
+     "name": "openai text-embedding-3-small"
+    },
+    "where": "work/prepare_industries.py:11-31",
+    "written_call": 14,
+    "written_content": {
+     "features": 1,
+     "features_naming_values": 0,
+     "models_tested": [
+      "OpenAI text-embedding-3-small"
+     ],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Embedding similarity to GICS taxonomy terms."
+    }
+   },
+   {
+    "attributes": [
+     "name"
+    ],
+    "does": "Strip legal suffixes and limited parenthetical descriptors from names.",
+    "family": "1.1",
+    "fate": {
+     "by": "C9",
+     "call": 33,
+     "kind": "replaced",
+     "what": "Parenthetical descriptor list expanded.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "LEGAL",
+     "name_clean"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Version that ran at call 19.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:34-41",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 41,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "Initial legal-suffix and parenthetical descriptor patterns."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Split concatenated DBpedia city strings and choose a vocabulary city.",
+    "family": "1.7",
+    "fate": {
+     "by": "C10",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added region/facility exclusion and New York special case.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "clean_city"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Version that ran at call 19.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:84-101",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Initial wiki-link split and vocabulary selection."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Map city aliases to canonical names.",
+    "family": "1.6",
+    "fate": {
+     "by": "C11",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added Tokyo ward mapping.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CITY_ALIASES",
+     "clean_city"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Version that ran at call 19.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:81,108",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Initial city alias table."
+    }
+   },
+   {
+    "attributes": [
+     "founded"
+    ],
+    "does": "Extract founding year and write ISO date; keep full ISO dates.",
+    "family": "1.2",
+    "fate": {
+     "by": "M16",
+     "call": 88,
+     "kind": "replaced",
+     "what": "Full ISO dates also require year <=2016.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "load_normalized"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Version that ran through call 68.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:138,140",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Initial year extraction and ISO date pass-through."
+    }
+   },
+   {
+    "attributes": [
+     "founded"
+    ],
+    "does": "Blank founding years after 2016.",
+    "family": "1.9",
+    "fate": {
+     "by": "M17",
+     "call": 88,
+     "kind": "replaced",
+     "what": "Added FullContact year-1000 placeholder blanking.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "load_normalized"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Version that ran through call 68.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:139",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Initial post-2016 date blanking."
+    }
+   },
+   {
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Strip person titles and deduplicate founder names.",
+    "family": "1.1",
+    "fate": {
+     "by": "M4",
+     "call": 81,
+     "kind": "replaced",
+     "what": "Added trailing-parenthetical removal from person names.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "people"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Version that ran through call 68.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:56-60",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "Initial title prefixes and deduplication."
+    }
+   },
+   {
+    "attributes": [
+     "industry"
+    ],
+    "does": "Write typed source-label to GICS industry overrides.",
+    "family": "1.6",
+    "fate": {
+     "by": "",
+     "call": 25,
+     "kind": "dropped",
+     "what": "One-off script not run by rebuild; its output is read by M12.",
+     "why": "source"
+    },
+    "file": "work/make_industry_overrides.py",
+    "function": [
+     "make_industry_overrides"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Artifact-producing script; fate call is its last run.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     25
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/make_industry_overrides.py:5-73",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 925,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed manual GICS industry override table."
+    }
+   },
+   {
+    "attributes": [
+     "name"
+    ],
+    "does": "Strip legal suffixes and expanded parenthetical descriptors.",
+    "family": "1.1",
+    "fate": {
+     "by": "M2",
+     "call": 65,
+     "kind": "replaced",
+     "what": "Legal suffix pattern expanded for dotted S.p.A/S.r.l.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "LEGAL",
+     "name_clean"
+    ],
+    "id": "C9",
+    "member_sources": [],
+    "notes": "Version that ran at call 41.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     41
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:34-41",
+    "written_call": 33,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 144,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "Expanded parenthetical descriptor list and trailing cleanup."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Choose city using vocabulary with region and facility exclusion.",
+    "family": "1.7",
+    "fate": {
+     "by": "M8",
+     "call": 82,
+     "kind": "replaced",
+     "what": "Unicode/digit split and city_context changed part selection.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "REGIONS",
+     "clean_city"
+    ],
+    "id": "C10",
+    "member_sources": [],
+    "notes": "Version that ran at calls 41 and 68.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:84-101",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 137,
+     "tests": 5,
+     "tests_naming_values": 2,
+     "what": "Region/facility exclusion, vocabulary selection, New York special case."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Map city aliases and Tokyo wards to canonical city names.",
+    "family": "1.6",
+    "fate": {
+     "by": "M10",
+     "call": 83,
+     "kind": "replaced",
+     "what": "Added arrondissement-to-Paris mapping and Tokyo ku handling.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CITY_ALIASES",
+     "clean_city"
+    ],
+    "id": "C11",
+    "member_sources": [],
+    "notes": "Version that ran at calls 41 and 68.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:81,107-108",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 17,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "City alias table plus Tokyo ward mapping."
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Blank region-only, placeholder, and street-like city values.",
+    "family": "1.9",
+    "fate": {
+     "by": "M9",
+     "call": 109,
+     "kind": "replaced",
+     "what": "Region blank condition changed from qualified_region to city_context.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "REGIONS",
+     "clean_city"
+    ],
+    "id": "C12",
+    "member_sources": [],
+    "notes": "Version that ran at call 101.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     101
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:82,102,105-106",
+    "written_call": 85,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 130,
+     "tests": 3,
+     "tests_naming_values": 3,
+     "what": "Region-only blanking, placeholder blanking, street pattern blanking."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "DSOLcob1/2_normalization"
+ },
+ "cache_key": "a5185a557d3a502d894550ff0fcdd5ea17dc2c12fb0858112c479be78961f562",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "86a9e255227d9fc78b55ef2f636766c741b6de55954395273077c5a4d36faee8",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "67b8584164d270d49f2c8c5b1c5d3c5e4790ac945f2b07ebe572497ba7bcc080",
+  "request": "f22f4c719aea8ae9de8491385f60754b3eaf9f242cd29ea299db54bd350eeb98",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "e79b477867c4354f1d9d58cc0c07f9fa22409db8598925e823c2c00b5030cd66",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

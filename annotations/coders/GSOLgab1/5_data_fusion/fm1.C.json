@@ -1,0 +1,314 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "In work/pipeline.py:218, resolve sorts by (-distinct_sources, min(priority), -record_count, v). Because priority can tie, -record_count decides after priority and v follows it, so we coded M1 (1.3), M2 (1.2), and M3 (1.3).",
+    "problem": "D5 states 'Levels of one family in one chain are one step' and rule 1 states 'one record per family in it', while also stating each tie-break after a step that can tie is its own step. For non-adjacent levels of one family separated by another family (1.3 -> 1.2 -> 1.3 -> value), it is unclear whether the second 1.3 level gets its own record or merges with the first.",
+    "where": "D5 (master lines 905) and level 4, section 5, rule 1 (level 4 line 358)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Pick candidate value held by the most distinct sources (source-balanced majority vote).",
+    "family": "1.3",
+    "function": [
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "First level (-len({r['_source'] ...})) of sort key in resolve; id is excluded per level 4 section 5 rule 6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:216",
+       "why": "empty-value guard before collecting candidates (level 4: guard is no test)"
+      },
+      {
+       "line": "work/pipeline.py:217",
+       "why": "empty-candidates guard and default return (level 4: guard and default return are no tests)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 213,
+      "to": 219
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Break distinct-source vote ties using written source priority order (metacritic, sales, dbpedia).",
+    "family": "1.2",
+    "function": [
+     "priority",
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Second level of sort key in resolve; priority can tie because clustering (work/pipeline.py:191-206) permits multiple records from one source.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:212",
+       "n": 3,
+       "what": "written source priority map (metacritic: 0, sales: 1, dbpedia: 2)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 212,
+      "to": 219
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority table (metacritic, sales, dbpedia)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Break remaining ties by total member-record count, then lexicographically by value.",
+    "family": "1.3",
+    "function": [
+     "resolve"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Third level (-len(vals[v])) of sort key in resolve; runs only when M1 and M2 tie, with lexical v as final tie-break.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:218",
+       "why": "lexical tie-break v follows another tie-break (-len(vals[v])), so it is no step and counts with M3 (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 213,
+      "to": 219
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union member genres with taxonomy parent categories, drop generic overflow terms, and cap at 10.",
+    "family": "1.9",
+    "function": [],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Adding taxonomy parents (line 229) expands the combined genres set; overflow term removal (lines 230-231) prepares the written cap of 10 (line 232).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:226",
+       "why": "branch on attribute name 'genres' (R1, level 4: choice of method is no test)"
+      },
+      {
+       "line": "work/pipeline.py:229",
+       "why": "PARENTS lookup reads task-given Video_Game_Genres_Taxonomy.csv via work/normalize.py:63-65 (R7: task taxonomy parameter)"
+      },
+      {
+       "line": "work/pipeline.py:230",
+       "why": "'Arcade' is a cell in Gaming_Platforms_Taxonomy.csv line 88 (R7: taxonomy cell parameter regardless of attribute used)"
+      },
+      {
+       "line": "work/pipeline.py:231-232",
+       "why": "cap 10 matches target_schema.json maxItems for genres and is a cap parameter (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:233",
+       "why": "empty-list guard for JSON serialization (level 4: guard is no test)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:230",
+       "n": 10,
+       "what": "10 generic genre terms dropped on overflow (General, Miscellaneous, Vehicle, Modern, Historic, First-Person, Third-Person, 2D, 3D, Tactics)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:231",
+       "names_values": true,
+       "what": "remove generic term from vals if len(vals) > 10 and generic in vals"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 226,
+      "to": 233
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "10 generic overflow terms (11th 'Arcade' in platforms taxonomy), 1 overflow-removal test naming them, cap 10 with taxonomy parents"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GSOLgab1/5_data_fusion"
+ },
+ "cache_key": "520326796de7395bb747d8aa637e5922bb93f54f289ed0ec874bb174a2257fd1",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "e14756164fc4dd919afb1935b9e1590fad744daa9bf77a7dd97f224ee9c4ea8d",
+  "request": "0971369191ee860d06610e25854f932ae62d6099b8d802dfb061e9028441bbba",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "314249224bb29255ea09ce9480bff5701924f0c91567f70d1e518bb8f4a13d44",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

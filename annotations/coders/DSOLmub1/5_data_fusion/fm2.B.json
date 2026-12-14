@@ -1,0 +1,693 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently (level 4 5.1); label/genre share one branch.",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:358-359",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2); levels of one family in one chain are one step (D5).",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:346,359",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "Test attributes set to []: the discogs-priority condition reads source metadata, not the label/genre values."
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently (level 4 5.1).",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:360-361",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:346,361",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A tie-break for a written source order that cannot tie decides nothing: it is no step and counts with the order's step (D5).",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:361",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A cascade gives one record per stage, and stages of the same family one record (D5); this support stage is already its own record.",
+      "kind": "cascade_stage",
+      "lines": "work/pipeline.py:363-365",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A tie-break decides what the vote left open, so it is its own step with the family of what decides (D5); already separate as M4.",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:366",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently (level 4 5.1).",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:368-369",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2); it already stands as its own pass-1 record M6, so nothing is split off here.",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:346,369",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "No test/feature changed; family corrected from 1.6 to 1.5 (date precision)."
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:346,369",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M7",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A function with one branch per class of attribute gives one record per branch that decides differently (level 4 5.1); the else branch covers the rest.",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:370-371",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:346,371",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:369 '-01-01'; counted as a typed term because the fusion code reads and compares it.",
+    "problem": "The clause excludes a default the code writes, but here the fusion step also compares against that default suffix.",
+    "where": "R7 [master 837], 'what the code only writes (a default)'"
+   },
+   {
+    "case": "work/pipeline.py:369; chose 1.5 as the better fit.",
+    "problem": "A Jan-1 default can be read as date precision (1.5) or a damage/noise flag (1.6); level 4 5.5 lists date precision under 1.5 and noise flags under 1.6.",
+    "where": "5.1 families 1.5 vs 1.6"
+   },
+   {
+    "case": "work/pipeline.py:363-365; recorded as 1.13.",
+    "problem": "The support sum here uses a numeric tolerance rather than equality; D1 says a tolerance is 1.13, so the 1.3/1.13 line does not decide it.",
+    "where": "level 4 5.5, 'a support sum whose similarity is plain equality' (1.3)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre",
+     "label"
+    ],
+    "does": "Choose label/genre by Discogs priority, then source rank.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Discogs-first boolean plus pref ranks. id branch (line 357) and provenance writes are no fusion records (level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:358",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:359",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:359",
+       "names_values": false,
+       "what": "prioritize source==discogs before rank"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 359,
+      "to": 359
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows); Discogs-first condition."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Choose tracks from highest source rank; length is inactive tie-break.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "pref ranks distinct; merge enforces one record per source (lines 319, 326-328), so the length level decides nothing (D5). Whole member list wins, so no 1.9 record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:360",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:361",
+       "why": "length tie-break follows a source order that cannot tie (D5)"
+      },
+      {
+       "line": "work/pipeline.py:361",
+       "why": "trackkeys is a column name, not a typed term (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 361,
+      "to": 361
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Choose duration with most support within five seconds among candidate durations.",
+    "family": "1.13",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "duration_quality",
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Support sum with a numeric tolerance is a similarity vote (1.13, D1); no model decides.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:362",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:365",
+       "why": "numeric tolerance 5 is a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:366",
+       "why": "source rank level is counted in M4"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 363,
+      "to": 365
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 367,
+      "to": 367
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; one similarity with a tolerance."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Break duration support ties by source rank.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "duration_quality",
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second level of the sort key after the support vote, so its own record (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:363",
+       "why": "support level is counted in M3"
+      },
+      {
+       "line": "work/pipeline.py:366",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 366,
+      "to": 366
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 367,
+      "to": 367
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer release-date values more specific than the Jan-1 default.",
+    "family": "1.5",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Date precision (a day over a year) is 1.5 in level 4 5.5; family 1.6 was the pass-1 choice.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:368",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:369",
+       "why": "source rank level is counted in M6"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:369",
+       "n": 1,
+       "what": "default Jan-1 suffix '-01-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:369",
+       "names_values": true,
+       "what": "prefer dates not ending '-01-01'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 369,
+      "to": 369
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Jan-1 default suffix; one test naming it."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Break release-date precision ties by source rank.",
+    "family": "1.2",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Written source order as second level of the sort key (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:369",
+       "why": "Jan-1 precision level is counted in M5"
+      },
+      {
+       "line": "work/pipeline.py:369",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 369,
+      "to": 369
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "release-country"
+    ],
+    "does": "Choose remaining descriptive fields from highest source rank.",
+    "family": "1.2",
+    "from": [
+     "M7"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Default branch for non-id attributes; id (line 357) is no record. main:386-397 Last.fm artist expansion reads one value, so normalization (D6), no fusion record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:370",
+       "why": "else branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:371",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 371,
+      "to": 371
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DSOLmub1/5_data_fusion"
+ },
+ "cache_key": "2c0f8b79d504c99410420ff1a9c960a63c288f09a9e24e4088642dbec06cca93",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "509e98c774bf9eccd3eade040a5e957a3d26393382e2caaea3992723b7deb623",
+  "files_block": "1dca423e40e081a6b31da39e33200bcce10023df5efd111fd8dca38b9a01ff17",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "cf213550c047e2fd3576b6a4a2371afeb82c80a3fc6e4540c1dca2cffb90afe8",
+  "request": "b2d9fceffa024297b4579639ac2f2616720a92adf46485703fbe65fba509d649",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "120cb996c16243c32ca0656b524b47a6cd6a2cc3b8d518831b742011ed3e2265",
+  "view": "699a77a8ff050003b66c2acf3aacd88a9036d8f7615eb10bf8653fd57f559844"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

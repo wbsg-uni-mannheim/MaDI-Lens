@@ -1,0 +1,909 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Scores candidate pairs with weighted Jaccard, MPN, brand, numeric, and spec similarities minus numeric penalties, then decides via three threshold branches.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 20,
+     "kind": "replaced",
+     "what": "Switched title score to IDF cosine, added GPU variant and MPN conflict vetoes, and updated weights and decide branches.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "alnum",
+     "decide",
+     "match",
+     "score_pair"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 16 wired run_matching_stage in __main__ and failed at call 17 before call 18 fixed execution order. Call 19 ran match() only for score-band inspection.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     18,
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score_pair, match, and decide appended in call 15",
+    "written_call": 15,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 20,
+     "tests_naming_values": 0,
+     "what": "Weighted title/model/MPN/brand terms, 4 numeric and 7 string comparisons, 2 cap/VRAM conflict penalties, and 3 accept branches in decide."
+    }
+   },
+   {
+    "attributes": [
+     "chipset_name",
+     "memory_type",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Merges accepted pairs in descending score order via union-find only if cluster-level capacity, VRAM, chipset, memory_type, and product_type checks pass.",
+    "family": "4.5",
+    "fate": {
+     "by": "C6",
+     "call": 29,
+     "kind": "replaced",
+     "what": "Added cluster-level brand compatibility and MPN chunk conflict checks.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "DSU",
+     "cluster",
+     "rel_close"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "First ran at call 18 after call 17's NameError.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     18,
+     20,
+     26,
+     27,
+     28
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "DSU, rel_close, and cluster appended in call 15",
+    "written_call": 15,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "Cluster compatibility checks on storage_gb, vram_gb, chipset_name, memory_type, and product_type."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Scores pairs with IDF title cosine and attribute comparisons plus GPU variant and MPN near-miss vetoes, then decides under a hard-conflict guard.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 22,
+     "kind": "replaced",
+     "what": "Replaced IDF cosine with all-token and rare-token Jaccard terms and expanded GPU regexes.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "build_idf",
+     "decide",
+     "gpu_variants",
+     "idf_cosine",
+     "match",
+     "mpn_conflict",
+     "score_pair"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "STOP word list defined in call 20 was unused dead code. Call 21 ran match() only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     20,
+     21
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score_pair, build_idf, match, and decide updated in call 20",
+    "written_call": 20,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 22,
+     "tests_naming_values": 1,
+     "what": "6 GPU_RE terms, 22 tests including GPU variant and MPN conflict vetoes, and 3 accept branches under hard-conflict guard."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Scores pairs using full and rare-token title Jaccard plus GPU signature and MPN conflict vetoes, then applies three hard-guarded accept branches.",
+    "family": "1.3",
+    "fate": {
+     "by": "C5",
+     "call": 27,
+     "kind": "replaced",
+     "what": "Added brand incompatibility check/penalty and evidence plus numeric/brand guards in decide.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "build_idf",
+     "decide",
+     "gpu_sigs",
+     "jaccard_set",
+     "match",
+     "mpn_conflict",
+     "score_pair"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 22 updated score_pair but failed in decide (KeyError) at calls 22 and 23 until call 25 fixed decide.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score_pair updated in call 22 and decide updated in call 25",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 23,
+     "tests_naming_values": 1,
+     "what": "10 terms across GPU_RE and GPU_RE2, 23 tests including jac and rare title terms, GPU signature veto, and MPN conflict veto."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Adds brand incompatibility penalty and decide guards requiring supporting rare/model/MPN/title evidence and non-zero numeric agreement.",
+    "family": "1.3",
+    "fate": {
+     "by": "C7",
+     "call": 29,
+     "kind": "replaced",
+     "what": "Rewrote MPN conflict veto from whole-MPN similarity to chunk-based comparison.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "build_idf",
+     "decide",
+     "gpu_sigs",
+     "jaccard_set",
+     "match",
+     "mpn_conflict",
+     "score_pair"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Lowered score threshold from 0.58 to 0.52 and MPN-route jac floor from 0.12 to 0.10.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     27,
+     28
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score_pair and decide updated in call 27",
+    "written_call": 27,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 24,
+     "tests_naming_values": 2,
+     "what": "10 GPU regex terms, 3 BRAND_COMPAT pairs, 24 tests adding brand incompatibility penalty, num != 0 guard, and evidence-gated accept branch."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Adds cluster-level brand compatibility (allowing hp/hpe) and MPN chunk conflict checks before merging clusters via union-find.",
+    "family": "4.5",
+    "fate": {
+     "by": "C11",
+     "call": 42,
+     "kind": "replaced",
+     "what": "Added cluster-level GPU chip signature, GPU line, and rare title token intersection checks.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "DSU",
+     "cluster",
+     "rel_close"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Calls mpn_chunks and _mpn_sets_conflict held by the matcher step.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     29,
+     30,
+     31,
+     32,
+     38,
+     39,
+     40,
+     41
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "compatible() inside cluster() updated in call 29",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 7,
+     "tests_naming_values": 1,
+     "what": "2 hp/hpe compat pairs plus 7 tests covering numeric, chipset/memory/type, brand compatibility, and MPN chunk conflicts."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Replaces whole-MPN near-match conflict with chunk-based MPN conflict detection alongside existing weighted scoring and decide rules.",
+    "family": "1.3",
+    "fate": {
+     "by": "C8",
+     "call": 31,
+     "kind": "replaced",
+     "what": "Added rotation-speed conflict veto and categorical spec_dis penalty, veto, and decide guard.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "_mpn_sets_conflict",
+     "build_idf",
+     "decide",
+     "gpu_sigs",
+     "jaccard_set",
+     "match",
+     "mpn_chunks",
+     "mpn_conflict",
+     "score_pair"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     29,
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "mpn_chunks, _mpn_sets_conflict, and mpn_conflict updated in call 29",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 24,
+     "tests_naming_values": 2,
+     "what": "10 GPU regex terms, 3 BRAND_COMPAT pairs, and 24 tests with chunk-based MPN conflict veto."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Adds HDD rotation-speed conflict veto and categorical spec disagreement penalty/veto/guard to weighted scoring and decision rules.",
+    "family": "1.3",
+    "fate": {
+     "by": "C9",
+     "call": 40,
+     "kind": "replaced",
+     "what": "Added GPU product-line token conflict veto in score_pair.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "_mpn_sets_conflict",
+     "build_idf",
+     "decide",
+     "gpu_sigs",
+     "is_spec_token",
+     "jaccard_set",
+     "match",
+     "mpn_chunks",
+     "mpn_conflict",
+     "score_pair"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Call 33 failed on missing ttoks; call 34 ran score_pair on 7 pairs; call 35 failed (NameError) before call 37 filtered SPEC_WORDS and digit tokens from rare_a/rare_b.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     31,
+     32,
+     34,
+     38,
+     39
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score_pair and decide updated in call 31; SPEC_WORDS and is_spec_token added in call 37",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 31,
+     "tests": 28,
+     "tests_naming_values": 2,
+     "what": "10 GPU regex terms, 3 BRAND_COMPAT pairs, 18 non-unit/non-schema SPEC_WORDS (call 37), and 28 tests adding rotation-speed veto and spec_dis penalty/veto/guard."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Adds GPU product-line token conflict veto and tightens rare-token document frequency threshold to 30.",
+    "family": "1.3",
+    "fate": {
+     "by": "C10",
+     "call": 42,
+     "kind": "replaced",
+     "what": "Restricted MPN conflict checks to significant chunks (length >= 7 or containing digits) and lowered ratio cutoff to 0.7.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "_mpn_sets_conflict",
+     "build_idf",
+     "decide",
+     "gpu_lines",
+     "gpu_sigs",
+     "is_spec_token",
+     "jaccard_set",
+     "match",
+     "mpn_chunks",
+     "mpn_conflict",
+     "score_pair"
+    ],
+    "id": "C9",
+    "member_sources": [],
+    "notes": "Also tightened rare-token df cap from 80 to 30.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     40,
+     41
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "GPU_LINES, gpu_lines, and score_pair updated in call 40",
+    "written_call": 40,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 50,
+     "tests": 29,
+     "tests_naming_values": 3,
+     "what": "Adds 19 GPU_LINES tokens and a GPU line-token conflict veto (29 tests total, 3 naming values)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Excludes capacity chunks and filters MPN chunks to alphanumeric codes (>=7 chars or containing a digit) in the MPN conflict veto.",
+    "family": "1.3",
+    "fate": {
+     "by": "C12",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added non-GPU series-phrase conflict veto and model-equality bonus.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "_mpn_sets_conflict",
+     "build_idf",
+     "decide",
+     "gpu_lines",
+     "gpu_sigs",
+     "is_spec_token",
+     "jaccard_set",
+     "match",
+     "mpn_chunks",
+     "mpn_conflict",
+     "score_pair"
+    ],
+    "id": "C10",
+    "member_sources": [],
+    "notes": "Call 43 crashed in mark_rare before match ran; first ran after call 44 fixed mark_rare.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     44,
+     45
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "mpn_chunks and _mpn_sets_conflict updated in call 42",
+    "written_call": 42,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 50,
+     "tests": 29,
+     "tests_naming_values": 3,
+     "what": "50 typed terms and 29 tests with significant-chunk filtering in the MPN conflict veto."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Adds cluster-level GPU chip signature, GPU line-token, and rare title token intersection checks to constrained union-find.",
+    "family": "4.5",
+    "fate": {
+     "by": "C13",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added cluster-level non-GPU series-phrase compatibility check.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "DSU",
+     "cluster",
+     "rel_close"
+    ],
+    "id": "C11",
+    "member_sources": [],
+    "notes": "Call 42 added GPU/rare checks using an unset raremap key; call 43 fixed rare lookup and call 44 fixed mark_rare before running.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     44,
+     45
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "compatible() inside cluster() updated in calls 42 and 43",
+    "written_call": 43,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 10,
+     "tests_naming_values": 1,
+     "what": "2 hp/hpe compat pairs plus 10 tests adding GPU signature, GPU line, and rare-token intersection checks."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Adds non-GPU series-phrase conflict veto, model-equality score bonus, and keeps bare numeric tokens out of spec stopwords.",
+    "family": "1.3",
+    "fate": {
+     "by": "C14",
+     "call": 48,
+     "kind": "replaced",
+     "what": "Removed 4 generic tokens from GPU_LINES, added 25 series phrases, and added corroboration bonus.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "_mpn_sets_conflict",
+     "build_idf",
+     "decide",
+     "gpu_lines",
+     "gpu_sigs",
+     "is_spec_token",
+     "jaccard_set",
+     "match",
+     "mpn_chunks",
+     "mpn_conflict",
+     "score_pair",
+     "series_extract"
+    ],
+    "id": "C12",
+    "member_sources": [],
+    "notes": "Call 46 also kept bare digits out of is_spec_token via UNIT_NUM_RE.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     46,
+     47
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "is_spec_token, series_extract, and score_pair updated in call 46",
+    "written_call": 46,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 120,
+     "tests": 31,
+     "tests_naming_values": 4,
+     "what": "Adds 70 SERIES_PHRASES, series conflict veto, and model >= 0.8 bonus (120 typed terms, 31 tests, 4 naming values)."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Adds cluster-level non-GPU series-phrase intersection check to constrained union-find.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 48,
+     "kind": "replaced",
+     "what": "Removed 4 tokens from GPU_LINES and added 25 phrases to SERIES_PHRASES checked by cluster compatibility.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "DSU",
+     "cluster",
+     "rel_close"
+    ],
+    "id": "C13",
+    "member_sources": [],
+    "notes": "Calls series_extract held by the matcher step.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     46,
+     47
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "compatible() inside cluster() updated in call 46",
+    "written_call": 46,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 11,
+     "tests_naming_values": 1,
+     "what": "2 hp/hpe compat pairs plus 11 tests adding cluster-level series_extract intersection check."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Refines GPU_LINES and SERIES_PHRASES lists and adds a score bonus when numeric, attribute, brand, and title signals corroborate.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 51,
+     "kind": "replaced",
+     "what": "Added capacity/VRAM conflict guard (nconf == 0) in decide.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "_mpn_sets_conflict",
+     "build_idf",
+     "decide",
+     "gpu_lines",
+     "gpu_sigs",
+     "is_spec_token",
+     "jaccard_set",
+     "match",
+     "mpn_chunks",
+     "mpn_conflict",
+     "score_pair",
+     "series_extract"
+    ],
+    "id": "C14",
+    "member_sources": [],
+    "notes": "Final version of M2 (clustering) was also written at call 48.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     48,
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "GPU_LINES, SERIES_PHRASES, series_extract, and score_pair updated in call 48",
+    "written_call": 48,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 141,
+     "tests": 32,
+     "tests_naming_values": 4,
+     "what": "15 GPU_LINES, 95 SERIES_PHRASES, 18 SPEC_WORDS, 10 GPU regex terms, 3 BRAND_COMPAT pairs, and 32 tests adding corroboration bonus."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMprb1/4_entity_matching"
+ },
+ "cache_key": "8ece78f7a5d0a20445e38721d26b9012060fc0837bb9adbab7edafac2094e7e6",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "af24a05eb44be78b41827e6167fed5c34cf9bcaa0741dbabf925dc9b044c2893",
+  "files_block": "e3d36479cb1aa788d6a30289d886ca41b7904a188d254a87dcf65699bfe516a7",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "7aa9d5df1c6b2c35e732bda233ecd05571cb0f9110bd387b981068fd95b9be4b",
+  "request": "55c49fbb03ba07109db54f3a03d45185178ed51f2573863ff902ca0fb38d246d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "e0f5d6f88de5ee96d2e16c38a518b3066b4c6a7811448ae3c28ffb522795daee",
+  "view": "642fc0c8da1b11f4996c60fe9a50c0c0a6254ef9190634463e6e356bdadc6890"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

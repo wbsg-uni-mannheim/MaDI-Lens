@@ -1,0 +1,465 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "score_pair has many numeric boosts/penalties; counted each branch or weighted route as one test.",
+    "problem": "Ambiguous whether each numeric weighted term or each branch/line counts as one test.",
+    "where": "R7, master 837"
+   },
+   {
+    "case": "artist_key, prepare trackset, and track_key lists were counted in M1 because they build matcher features.",
+    "problem": "Unclear how to attribute key and feature helper lists used by both blocking and entity matching.",
+    "where": "B3, master 863; level 4 section 4 rule 1"
+   },
+   {
+    "case": "artist_similarity and artist_key are used in normalization artist expansion but counted in M1 as matcher helpers.",
+    "problem": "Helper functions used in normalization and entity matching create boundary ambiguity.",
+    "where": "R7, master 837; level 4 section 4 rule 1"
+   },
+   {
+    "case": "score_pair core/Last.fm branch and cluster core/other ordering were counted inside M1 and M2, not as separate steps.",
+    "problem": "Source-pair branches are not records, but they change pair decisions and merge order.",
+    "where": "level 4 section 4 rule 5"
+   },
+   {
+    "case": "candidates function and caches were left out of entity matching records.",
+    "problem": "Boundary between blocking candidate construction and entity matching feature construction is not fully explicit.",
+    "where": "B2, master 861; level 4 section 4 rule 5"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using title, artist, track, duration, date and country evidence; accepts at 0.85.",
+    "family": "1.3",
+    "function": [
+     "artist_key",
+     "artist_similarity",
+     "features",
+     "key",
+     "prepare",
+     "score_pair",
+     "soft_track_similarity",
+     "track_key"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Candidate generation and caches are blocking, not recorded. Helper lists also used by blocking/normalization are counted here because they build matcher features.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:215-233",
+       "why": "feature computations are form/parameters, not tests"
+      },
+      {
+       "line": "work/pipeline.py:165",
+       "why": "'0' is a missing-value placeholder parameter"
+      },
+      {
+       "line": "work/pipeline.py:289",
+       "why": "digits and Roman numerals are general facts/form"
+      },
+      {
+       "line": "work/pipeline.py:299",
+       "why": "source names are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:57-76",
+       "why": "country and genre tables belong normalization, not pair function"
+      },
+      {
+       "line": "work/pipeline.py:306",
+       "why": "score scaling and saturation are parameters"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:54",
+       "n": 7,
+       "what": "artist_key stopword terms"
+      },
+      {
+       "lines": "work/pipeline.py:165",
+       "n": 5,
+       "what": "generic track keys removed from trackset"
+      },
+      {
+       "lines": "work/pipeline.py:237",
+       "n": 4,
+       "what": "generic soft-track keys removed"
+      },
+      {
+       "lines": "work/pipeline.py:156-158",
+       "n": 10,
+       "what": "track_key boilerplate terms"
+      },
+      {
+       "lines": "work/pipeline.py:247",
+       "n": 6,
+       "what": "soft-track version descriptors"
+      },
+      {
+       "lines": "work/pipeline.py:295",
+       "n": 9,
+       "what": "edition descriptor terms"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:259",
+       "names_values": false,
+       "what": "component artist credit boost"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:261",
+       "names_values": false,
+       "what": "gate for soft track alignment"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:265",
+       "names_values": false,
+       "what": "token containment title floor"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:268",
+       "names_values": false,
+       "what": "track coverage boost"
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:269",
+       "names_values": false,
+       "what": "low artist veto"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/pipeline.py:271",
+       "names_values": false,
+       "what": "title and artist evidence total"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:272",
+       "names_values": false,
+       "what": "track evidence accept route"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:274",
+       "names_values": false,
+       "what": "duration agreement and mismatch branches"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:278",
+       "names_values": false,
+       "what": "trackset penalty and linear term"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:282",
+       "names_values": false,
+       "what": "date agreement bonus"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:283",
+       "names_values": false,
+       "what": "country agreement bonus or conflict penalty"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:285",
+       "names_values": false,
+       "what": "year difference penalty"
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:287",
+       "names_values": false,
+       "what": "weak artist and weak track penalty"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:291",
+       "names_values": false,
+       "what": "conflicting title numbers penalty"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:297",
+       "names_values": true,
+       "what": "conflicting edition descriptors penalty"
+      },
+      {
+       "attributes": [
+        "release-country",
+        "release-date",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:301",
+       "names_values": false,
+       "what": "core catalogue year and country/size penalties"
+      },
+      {
+       "attributes": [
+        "artist",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:303",
+       "names_values": false,
+       "what": "non-core weak artist and track penalty"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:304",
+       "names_values": false,
+       "what": "weak title and weak track penalty"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:248",
+       "names_values": true,
+       "what": "soft track version mismatch penalty"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:249",
+       "names_values": false,
+       "what": "soft track pair similarity cutoff"
+      },
+      {
+       "attributes": [
+        "artist",
+        "duration",
+        "name",
+        "release-country",
+        "release-date",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:418",
+       "names_values": false,
+       "what": "accept threshold on pair score"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 48,
+      "to": 54
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 127,
+      "to": 170
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 215,
+      "to": 233
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 236,
+      "to": 306
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 416,
+      "to": 418
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 41,
+     "tests": 21,
+     "tests_naming_values": 2,
+     "what": "Heuristic weighted scoring rule with many numeric branches, penalties, boosts, and typed track/artist/edition word lists."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 420,
+      "to": 421
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Clusters accepted pairs greedily by score, merging only if clusters share no source; attaches Last.fm later.",
+    "family": "4.5",
+    "function": [
+     "cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Core/Last.fm ordering and attachment rank are phases of one constrained merge, not separate fallback. Source names are not typed terms.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:326",
+       "why": "source name lastfm is not a typed term"
+      },
+      {
+       "line": "work/pipeline.py:329",
+       "why": "score ordering is a parameter"
+      },
+      {
+       "line": "work/pipeline.py:331-337",
+       "why": "attachment rank uses matcher scores, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:339",
+       "why": "accepted-edge selection carries out the pair decision"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:319",
+       "names_values": false,
+       "what": "merge test blocks clusters sharing a source"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:326",
+       "names_values": false,
+       "what": "core catalogue edges are merged before Last.fm edges"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 309,
+      "to": 341
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Constrained source-consistent clustering with score ordering and Last.fm attachment rank."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DSOLmub1/4_entity_matching"
+ },
+ "cache_key": "683fd420b1bf797f470393ff4371111b260a7c2fb48a8009f51459ebd3b44c7d",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dca423e40e081a6b31da39e33200bcce10023df5efd111fd8dca38b9a01ff17",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "b8e177ad19087183d144d3924981c513aa54faa70ab3f825ba2e4ed471a3d27e",
+  "request": "5dd184344ced50b07f0da159f2cb38021a8d1a4eade9a761cdf652f6391f412f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "120cb996c16243c32ca0656b524b47a6cd6a2cc3b8d518831b742011ed3e2265",
+  "view": "699a77a8ff050003b66c2acf3aacd88a9036d8f7615eb10bf8653fd57f559844"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

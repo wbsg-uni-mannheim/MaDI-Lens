@@ -1,0 +1,617 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/features.py",
+      "from": 107,
+      "to": 111
+     },
+     {
+      "file": "work/scripts/match.py",
+      "from": 57,
+      "to": 57
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Computes 32 pairwise similarity/rank features and scores candidates with saved LightGBM model (work/model.txt), accepting pairs >= 0.3.",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "abbr_compat",
+     "akey",
+     "build",
+     "key",
+     "main",
+     "prep",
+     "tkey"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Saved LightGBM model work/model.txt was trained by train.py (outside rebuild.sh) on teacher labels corrected by relabel.py; rebuild.sh uses it directly. Features include 28 pairwise/attribute comparisons plus 4 per-candidate rank/gap features. Unused raw_date (features.py:39) and unused Levenshtein import (features.py:4) are omitted.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [],
+       "line": "work/scripts/features.py:59",
+       "names_values": false,
+       "what": "pair: integer encoding of source pair (0, 1, 2)"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:60",
+       "names_values": false,
+       "what": "emb: cosine similarity of record embeddings"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/features.py:63",
+       "names_values": false,
+       "what": "n_eq: exact match of keyed release name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/features.py:64",
+       "names_values": false,
+       "what": "n_ratio: rapidfuzz ratio on keyed release name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/features.py:65",
+       "names_values": false,
+       "what": "n_tset: rapidfuzz token_set_ratio on keyed release name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/features.py:66",
+       "names_values": false,
+       "what": "n_tsort: rapidfuzz token_sort_ratio on keyed release name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/features.py:67",
+       "names_values": false,
+       "what": "n_part: rapidfuzz partial_ratio on keyed release name"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/features.py:68",
+       "names_values": false,
+       "what": "n_lendiff: absolute length difference of keyed release name"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/features.py:69",
+       "names_values": false,
+       "what": "a_eq: exact match of keyed artist"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/features.py:70",
+       "names_values": false,
+       "what": "a_tset: rapidfuzz token_set_ratio on keyed artist"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/features.py:71",
+       "names_values": false,
+       "what": "a_tsort: rapidfuzz token_sort_ratio on keyed artist"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/features.py:72",
+       "names_values": false,
+       "what": "a_part: rapidfuzz partial_ratio on keyed artist"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/features.py:74",
+       "names_values": false,
+       "what": "a_last: last token equality on keyed artist"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/features.py:75",
+       "names_values": false,
+       "what": "a_abbr: artist initial/abbreviation compatibility (forward and reversed)"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/features.py:78",
+       "names_values": false,
+       "what": "d_has: both records have non-empty release-date"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/features.py:79",
+       "names_values": false,
+       "what": "d_eq: exact equality of release-date when both present"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/features.py:81",
+       "names_values": false,
+       "what": "d_ydiff: absolute release-year difference when both present"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/features.py:82",
+       "names_values": true,
+       "what": "d_full_a: left release-date has length 10 and does not end with '-01-01'"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/features.py:83",
+       "names_values": true,
+       "what": "d_full_b: right release-date has length 10 and does not end with '-01-01'"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/scripts/features.py:86",
+       "names_values": false,
+       "what": "c_eq: exact equality of release-country when both present"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scripts/features.py:88",
+       "names_values": false,
+       "what": "dur_diff: absolute duration difference"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scripts/features.py:89",
+       "names_values": false,
+       "what": "dur_rel: relative duration difference"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:91",
+       "names_values": false,
+       "what": "ntr_a: track count of left record"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:91",
+       "names_values": false,
+       "what": "ntr_b: track count of right record"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:92",
+       "names_values": false,
+       "what": "ntr_diff: absolute track count difference when both > 0"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:94",
+       "names_values": false,
+       "what": "tr_jac: Jaccard similarity of keyed track sets"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:95",
+       "names_values": false,
+       "what": "tr_cont: overlap containment coefficient of keyed track sets"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:96",
+       "names_values": false,
+       "what": "tr_fuzz: rapidfuzz token_set_ratio on sorted track strings"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:103",
+       "names_values": false,
+       "what": "rk_id1: rank of candidate for id1 within source pair by emb*100 + n_tsort"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:104",
+       "names_values": false,
+       "what": "gap_id1: score gap from best candidate for id1 within source pair"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:103",
+       "names_values": false,
+       "what": "rk_id2: rank of candidate for id2 within source pair by emb*100 + n_tsort"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/scripts/features.py:104",
+       "names_values": false,
+       "what": "gap_id2: score gap from best candidate for id2 within source pair"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/features.py:9",
+       "why": "R7 symbols and written values: '&' is a symbol and ' and ' is only written; part of key form (level 4)"
+      },
+      {
+       "line": "work/scripts/features.py:10",
+       "why": "R7 symbols and level 4 form: regex character classes [^a-z0-9 ]+ and \\s+ name no typed terms"
+      },
+      {
+       "line": "work/scripts/features.py:13",
+       "why": "R7 symbols and level 4 form: bracket-stripping regex [\\(\\[].*?[\\)\\]] names only symbols"
+      },
+      {
+       "line": "work/scripts/features.py:19",
+       "why": "level 4 form of abbr_compat feature: token-count guard len(a) != len(b)"
+      },
+      {
+       "line": "work/scripts/features.py:24",
+       "why": "R7 symbols and quantity numbers: '.' is a symbol and 1 is a length threshold in feature form (level 4)"
+      },
+      {
+       "line": "work/scripts/features.py:25",
+       "why": "R7 symbols and quantity numbers: '.' is a symbol and 1 is a length threshold in feature form (level 4)"
+      },
+      {
+       "line": "work/scripts/features.py:30",
+       "why": "R7 symbols and written values: '&' is a symbol and ' and ' is only written; part of akey form (level 4)"
+      },
+      {
+       "line": "work/scripts/features.py:31",
+       "why": "R7 symbols and level 4 form: regex character classes [^a-z0-9. ]+ and \\s+ name no typed terms"
+      },
+      {
+       "line": "work/scripts/features.py:59",
+       "why": "R7 source names: 'musicbrainz', 'discogs', 'lastfm' are names of sources, not typed terms"
+      },
+      {
+       "line": "work/scripts/features.py:82",
+       "why": "R7 quantity comparison number: 10 compares string length (parameter; only '-01-01' counts)"
+      },
+      {
+       "line": "work/scripts/features.py:83",
+       "why": "R7 quantity comparison number: 10 compares string length (parameter; only '-01-01' counts)"
+      },
+      {
+       "line": "work/scripts/features.py:89",
+       "why": "R7 parameter: numeric floor 1 in denominator"
+      },
+      {
+       "line": "work/scripts/features.py:92",
+       "why": "R7 parameter: numeric comparison > 0 on track counts"
+      },
+      {
+       "line": "work/scripts/match.py:6",
+       "why": "R7 parameter: model score threshold TH=0.3"
+      },
+      {
+       "line": "work/scripts/match.py:16",
+       "why": "R7 parameter: decision threshold test c.score >= TH on model prediction"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/features.py:82",
+       "n": 1,
+       "what": "typed date placeholder suffix '-01-01' checked in d_full_a"
+      },
+      {
+       "lines": "work/scripts/features.py:83",
+       "n": 1,
+       "what": "typed date placeholder suffix '-01-01' checked in d_full_b"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/features.py",
+      "from": 7,
+      "to": 105
+     },
+     {
+      "file": "work/scripts/match.py",
+      "from": 6,
+      "to": 6
+     },
+     {
+      "file": "work/scripts/match.py",
+      "from": 12,
+      "to": 18
+     }
+    ],
+    "written_content": {
+     "features": 32,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "32 LightGBM features over embeddings, name, artist, date ('-01-01' suffix twice), country, duration, tracks, pair and candidate ranks/gaps"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/match.py",
+      "from": 57,
+      "to": 57
+     }
+    ],
+    "attributes": [],
+    "does": "Greedy one-to-one matching per source pair on accepted pairs sorted by descending score, keeping at most one partner per source.",
+    "family": "4.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Runs per source pair via keys (id1, s2) and (id2, s1), sorting accepted pairs by descending score with (id1, id2) tie-break.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/match.py:20",
+       "why": "R7 and level 4: filtering c.decision == 1 and sorting by score and ids are parameters of greedy 4.1"
+      },
+      {
+       "line": "work/scripts/match.py:24",
+       "why": "R7: k1 in used or k2 in used is the core one-to-one per source pair check defining family 4.1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/match.py",
+      "from": 20,
+      "to": 26
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/match.py",
+      "from": 57,
+      "to": 57
+     }
+    ],
+    "attributes": [],
+    "does": "Score-ordered union-find clustering with a one-record-per-source merge constraint, writing final correspondences and cluster membership.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "SRC_OF",
+     "find",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Reads 1-to-1 filtered edges, skips merges where clusters share a source (via SRC_OF on record_id prefixes), and assigns deterministic cluster_id using source priority (musicbrainz, discogs, lastfm) for naming only.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/match.py:7",
+       "why": "R7 source names: SRC_OF inspects record_id prefixes only to recover source identity ('discogs', 'lastfm', 'musicbrainz')"
+      },
+      {
+       "line": "work/scripts/match.py:33",
+       "why": "R7 and level 4: sorting edges by score and ids is the merge-order parameter of 4.5"
+      },
+      {
+       "line": "work/scripts/match.py:35",
+       "why": "R7: a == b guard keeps already-connected edges in final correspondences"
+      },
+      {
+       "line": "work/scripts/match.py:37",
+       "why": "R7: one-record-per-source check defines family 4.5 and reads no entity attributes"
+      },
+      {
+       "line": "work/scripts/match.py:48",
+       "why": "R7 source names: tuple ('musicbrainz', 'discogs', 'lastfm') only builds cluster_id labels, deciding no merges"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/match.py",
+      "from": 7,
+      "to": 7
+     },
+     {
+      "file": "work/scripts/match.py",
+      "from": 28,
+      "to": 50
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GOPUSmub3/4_entity_matching"
+ },
+ "cache_key": "2960a4863655f0c89bfb20ee4500172bc92b0ef18d1c0876c2bce3f19ed42f59",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "741c2dfb7ede475d58f11b8b0b5edc92f2b1615187e38399b229f3992e419be3",
+  "files_block": "46635114fadd32bc2091b5ed29f57d9c7eb0ba7ca6cb7557a313d1e6778b85cc",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a42bb588fb164e7675dcde419b9fefe699a864ffbf1957ef9b357b446884b89f",
+  "request": "931bffefc4031fff11e25ec0216710181c1f3972a81c60d41486c1fad35eead7",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "719182a74cd41845b78d767f71502402f22227c5e8544ebf763467569943db40",
+  "view": "d01c7be5a2edf59f33554866bcc8d188b118cf6da9db3d781afbd3be09d37df2"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

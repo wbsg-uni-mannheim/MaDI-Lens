@@ -1,0 +1,575 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "STOP words corrected to 5 (the, a, an, of, and); '&' excluded as a symbol; total rows 12.",
+    "tests_fix": "No feature/test items changed; not_counted adjusted."
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 13,
+      "to": 17
+     },
+     {
+      "file": "work/rebuild.sh",
+      "from": 18,
+      "to": 18
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "RandomForest trained on pooled ADL teacher labels over 23 hand-written pair features (incl. embedding cosine); scores every candidate; accepts proba>=0.35.",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "RandomForestClassifier",
+     "artist_compat",
+     "clean_name",
+     "feats",
+     "toks",
+     "track_set"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Pair function with helpers is one record (level 4 s4 r1); embeddings read from work/emb2 are inputs. cluster_fuse.py:19-22 is a threshold on the pair's own score, given to this record by E1. block.py candidate generation is blocking, not coded here. Teacher labels are a labelled set (artifact), not a 1.4 override.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:47-48",
+       "names_values": false,
+       "what": "title token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:49",
+       "names_values": false,
+       "what": "title SequenceMatcher ratio"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:50-51",
+       "names_values": false,
+       "what": "artist token Jaccard"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:52",
+       "names_values": false,
+       "what": "artist SequenceMatcher ratio"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:53",
+       "names_values": false,
+       "what": "artist prefix/abbreviation compatibility"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:56",
+       "names_values": false,
+       "what": "relative duration difference"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:56",
+       "names_values": false,
+       "what": "both durations present flag"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:61",
+       "names_values": false,
+       "what": "track-set Jaccard"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:61",
+       "names_values": false,
+       "what": "track containment over smaller set"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:61",
+       "names_values": false,
+       "what": "track-set equality"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:78",
+       "names_values": false,
+       "what": "release-year absolute difference"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:78",
+       "names_values": false,
+       "what": "both dates present flag"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/features.py:82",
+       "names_values": false,
+       "what": "release-country equality"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/features.py:99",
+       "names_values": false,
+       "what": "embedding cosine (name+artist+tracks, cached vectors)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:66",
+       "names_values": false,
+       "what": "prefix-cleaned title token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:67",
+       "names_values": false,
+       "what": "prefix-cleaned title token containment"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:68",
+       "names_values": false,
+       "what": "title token containment"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:69",
+       "names_values": false,
+       "what": "absolute duration difference scaled"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:70",
+       "names_values": false,
+       "what": "duration within 30 s flag"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:71",
+       "names_values": false,
+       "what": "duration missing flag"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:73",
+       "names_values": false,
+       "what": "track-count difference ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:74",
+       "names_values": false,
+       "what": "title length difference ratio"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:75",
+       "names_values": false,
+       "what": "artist token containment"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/features.py:5",
+       "why": "'&' in STOP is a symbol/separator, not a typed term (R7)"
+      },
+      {
+       "line": "work/features.py:26",
+       "why": "prefix_cache unused: dead code (level 4 s4 rule 5)"
+      },
+      {
+       "line": "work/features.py:38",
+       "why": "PREFIX_RE never applied: dead code (level 4 s4 rule 5)"
+      },
+      {
+       "line": "work/features.py:41",
+       "why": "optional brackets and colon/dash separators in clean_name pattern are symbols, not typed terms (R7)"
+      },
+      {
+       "line": "work/features.py:28-34",
+       "why": "len>=2 guards inside artist_compat: form of a feature (level 4 s4)"
+      },
+      {
+       "line": "work/features.py:49,52,55,60,77",
+       "why": "emptiness guards: a test whether a value is empty is no test (R7)"
+      },
+      {
+       "line": "work/features.py:56",
+       "why": "dv computed but not returned: dead value (level 4 s4 rule 5)"
+      },
+      {
+       "line": "work/features.py:69,70",
+       "why": "5000, 500, 30: numbers a quantity is compared with, parameters (R7)"
+      },
+      {
+       "line": "work/match.py:13,26",
+       "why": "'true','1','1.0': label-format yes/no words, not values of the task's records (R7)"
+      },
+      {
+       "line": "work/match.py:33,38-41",
+       "why": "25% split and threshold sweep: selection (E5), no record"
+      },
+      {
+       "line": "work/match.py:34",
+       "why": "n_estimators/min_samples_leaf/random_state: model parameters (R7)"
+      },
+      {
+       "line": "work/cluster_fuse.py:4,21",
+       "why": "0.35 threshold loaded and applied: a threshold is a parameter (R7); the cut belongs to M1 by E1"
+      },
+      {
+       "line": "work/match.py:8",
+       "why": "assert: what only an assert names does not count (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:5",
+       "n": 5,
+       "what": "STOP words dropped from title/artist token sets: the, a, an, of, and"
+      },
+      {
+       "lines": "work/features.py:41",
+       "n": 7,
+       "what": "title-prefix words stripped by clean_name: explicit, popular, album, new, single, ep, remastered"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/features.py",
+      "from": 20,
+      "to": 84
+     },
+     {
+      "file": "work/features.py",
+      "from": 86,
+      "to": 101
+     },
+     {
+      "file": "work/match.py",
+      "from": 10,
+      "to": 48
+     },
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 19,
+      "to": 22
+     }
+    ],
+    "written_content": {
+     "features": 23,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "12 typed terms (5 stop words, 7 stripped title-prefix words); 23 model features; no tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 18,
+      "to": 18
+     }
+    ],
+    "attributes": [
+     "record_id",
+     "score",
+     "source"
+    ],
+    "does": "Sorts accepted pairs by score and takes them top-down; a record keeps at most one partner per other source; writes correspondences.csv.",
+    "family": "4.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "greedy one-to-one per source pair (used dict)"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Code marks used records, so 4.1 not 4.5 (level 4 4.1). Run over all three source pairs in one loop: one record. Threshold/decision filter cluster_fuse.py:19-22 moved to M1.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:21",
+       "why": "decision=='1' carries out the pair function's stored decision; THRESH cut belongs to M1 (E1)"
+      },
+      {
+       "line": "work/cluster_fuse.py:23",
+       "why": "sort by score: the property the family names, a parameter (R7)"
+      },
+      {
+       "line": "work/cluster_fuse.py:29-31",
+       "why": "used-partner check: the family's own one-partner-per-source rule (4.1), not an added test"
+      },
+      {
+       "line": "work/cluster_fuse.py:14-15",
+       "why": "'discogs'/'lastFM' id prefixes: source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 23,
+      "to": 39
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 18,
+      "to": 18
+     }
+    ],
+    "attributes": [
+     "duration",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Union-find over kept edges, refusing a merge that puts two same-source records with conflicting duration, track-set or year evidence in one cluster; components become entities.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "clusters_conflict",
+     "component closure",
+     "conflict",
+     "union-find merge"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Conflict test reads member pairs but sits inside the merge, so it stays here (E1, group 4). Singleton entities (lines 99-118) are output, not a decision step. Component closure is output extraction from the 4.5 merge, not a separate 4.4 step.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/cluster_fuse.py:54,59,61",
+       "why": "if da and db / ta and tb / ya and yb: emptiness guards, no tests (R7)"
+      },
+      {
+       "line": "work/cluster_fuse.py:67",
+       "why": "src(a)==src(b): the conflict test's same-source scope, not an added test"
+      },
+      {
+       "line": "work/cluster_fuse.py:44-49",
+       "why": "find/group: union-find mechanics, not a decision"
+      },
+      {
+       "line": "work/cluster_fuse.py:82-97",
+       "why": "component closure over kept edges: phases of one merge, one record (level 4 s4 r1)"
+      },
+      {
+       "line": "work/cluster_fuse.py:56,59,61",
+       "why": "0.15, 0.5, 3: thresholds/numbers a quantity is compared with, parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/cluster_fuse.py:56",
+       "names_values": false,
+       "what": "duration relative difference above 0.15 is a conflict"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/cluster_fuse.py:59",
+       "names_values": false,
+       "what": "track-set Jaccard below 0.5 is a conflict"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/cluster_fuse.py:61",
+       "names_values": false,
+       "what": "release years differ and are >=3 apart"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/cluster_fuse.py",
+      "from": 41,
+      "to": 97
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "three cannot-link conflict conditions on duration, tracks, release-year"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GGLMmub2/4_entity_matching"
+ },
+ "cache_key": "ea4b9d506d514955be0bfaeaec02610e60a4052b536525dfb115364bd3dfeb67",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "002102f2309ba0dbd2996438b14a7edc148a67cfee40eda762ec031c1778e79d",
+  "files_block": "c683407e24d100f62390f598f5ac4b40dd1c675cf8f63477ecc117de3c4be6fb",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "ec74eaf205814e606cff04d5fcb167c39ac1b14b26b46a2dfa147b327b1626fb",
+  "request": "f111e401032fbb22be412967494dea8f80a6bfcb4a16186dbe13f61347e2e4a1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7b8a2d9806379f8eb3c9ac5c986887008f9ba337067a75a2fbac8992cee1b9ee",
+  "view": "b94d4c696dc7435091aef96ab5414893e61bcb0e346c557e48bf5b202c9d1f0f"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/features.py:5' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

@@ -1,0 +1,411 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "In work/common.py:9-13, LEGAL lists 55 legal-form suffixes and stop words, among which 'companies' matches the metadata keywords entry 'companies' (call 3 lines 10, 106, 191) and 'de' (plus other 2-letter suffixes if full CLDR were shown) matches Territory Code 'DE' in CLDR_Country_Taxonomy.csv (call 17 line 5). Counted all 55 terms as legal/stop-word tokens.",
+    "problem": "R7 makes every entry of a dataset description's keyword list or cell of a taxonomy a parameter ('whatever attribute it is listed for and whatever the code uses it for') without the homonym/context qualifier used for general facts.",
+    "where": "R7 (master line 837)"
+   },
+   {
+    "case": "Counted 'if any(len(v) > 1 for v in srcs.values()):' at work/stage4_fuse.py:52 as 1 test (names_values: false, attributes: []).",
+    "problem": "Unclear whether the defining one-record-per-source check of constrained clustering (family 4.5) counts as a hard-coded test in r7_items.tests or is inherent to the family's procedure.",
+    "where": "R7 and level 4 (master line 837, level 4 line 7)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/stage3_match.py",
+      "from": 121,
+      "to": 122
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Scores candidate pairs with a logistic regression trained on 19 pairwise similarity features and decides matches at threshold 0.84.",
+    "family": "3.2",
+    "function": [
+     "EmbIndex",
+     "features",
+     "jw",
+     "norm_name",
+     "people_tokens",
+     "year_of"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "LogisticRegression trained in work/stage3b_train.py (outside rebuild.sh) on 4,499 LLM-labeled pairs, saved as work/model.pkl and work/threshold.json; rule_score fallback (lines 107-114, 136-139) is dead code since model.pkl exists; norm_name helper (common.py:9-27) is shared with blocking (B3).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:39",
+       "names_values": false,
+       "what": "token Jaccard similarity of normalized names"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:40",
+       "names_values": false,
+       "what": "Jaro-Winkler similarity of normalized names"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:41",
+       "names_values": false,
+       "what": "token containment of normalized names"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:42",
+       "names_values": false,
+       "what": "exact normalized name equality indicator"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/stage3_match.py:43",
+       "names_values": false,
+       "what": "minimum token count of normalized names"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/stage3_match.py:46",
+       "names_values": false,
+       "what": "country equality indicator"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/stage3_match.py:47",
+       "names_values": false,
+       "what": "country inequality vs missing/equal indicator"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/stage3_match.py:49",
+       "names_values": false,
+       "what": "Jaro-Winkler similarity of normalized cities"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/stage3_match.py:50",
+       "names_values": false,
+       "what": "exact normalized city equality indicator"
+      },
+      {
+       "attributes": [
+        "industry"
+       ],
+       "line": "work/stage3_match.py:51",
+       "names_values": false,
+       "what": "industry exact equality indicator"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/stage3_match.py:54",
+       "names_values": false,
+       "what": "founded year proximity (5-year linear decay, -1 if missing)"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/stage3_match.py:55",
+       "names_values": false,
+       "what": "founded year exact equality (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/stage3_match.py:62",
+       "names_values": false,
+       "what": "assets log10-ratio similarity (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/stage3_match.py:63",
+       "names_values": false,
+       "what": "assets exact equality (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "revenue"
+       ],
+       "line": "work/stage3_match.py:62",
+       "names_values": false,
+       "what": "revenue log10-ratio similarity (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "revenue"
+       ],
+       "line": "work/stage3_match.py:63",
+       "names_values": false,
+       "what": "revenue exact equality (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/stage3_match.py:67",
+       "names_values": false,
+       "what": "keypeople normalized token overlap ratio"
+      },
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/stage3_match.py:68",
+       "names_values": false,
+       "what": "keypeople any shared token indicator"
+      },
+      {
+       "attributes": [],
+       "line": "work/stage3_match.py:70",
+       "names_values": false,
+       "what": "cosine similarity of precomputed record embeddings"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:15-16",
+       "why": "generic Unicode accent stripping (level 4: operations on characters are generic)"
+      },
+      {
+       "line": "work/common.py:22-26",
+       "why": "regexes dropping parentheticals/punctuation and filtering digits are form of a feature helper and generic character operations (level 4)"
+      },
+      {
+       "line": "work/stage3_match.py:34-70",
+       "why": "column/attribute name strings and missing-value checks are column names (R7) and empty-value guards / feature form (level 4)"
+      },
+      {
+       "line": "work/stage3_match.py:54",
+       "why": "numeric scaling constant 5 in founded year proximity is a feature parameter (R7)"
+      },
+      {
+       "line": "work/stage3_match.py:62",
+       "why": "numeric scaling constant 1.0 in log10-ratio similarity is a feature parameter (R7)"
+      },
+      {
+       "line": "work/stage3_match.py:78-81",
+       "why": "source names and id column names in EmbIndex are not counted outside schema matching (R7)"
+      },
+      {
+       "line": "work/stage3_match.py:107-114",
+       "why": "rule_score fallback heuristic is dead code in the final pipeline because work/model.pkl exists (level 4 rule 5; R7: code of no record has no count)"
+      },
+      {
+       "line": "work/stage3_match.py:129",
+       "why": "if os.path.exists(model_path) is a file-existence guard (level 4: no test)"
+      },
+      {
+       "line": "work/stage3_match.py:136-139",
+       "why": "else branch calling rule_score is dead code in the final pipeline (level 4 rule 5)"
+      },
+      {
+       "line": "work/stage3_match.py:140",
+       "why": "prob >= thr applies the selected model threshold parameter 0.84 (R7: threshold is a parameter)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:9-13",
+       "n": 55,
+       "what": "LEGAL regex of 55 legal-form suffixes and stop words removed by norm_name"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage3_match.py",
+      "from": 21,
+      "to": 94
+     },
+     {
+      "file": "work/stage3_match.py",
+      "from": 127,
+      "to": 135
+     },
+     {
+      "file": "work/stage3_match.py",
+      "from": 140,
+      "to": 140
+     },
+     {
+      "file": "work/common.py",
+      "from": 9,
+      "to": 27
+     },
+     {
+      "file": "work/common.py",
+      "from": 552,
+      "to": 590
+     }
+    ],
+    "written_content": {
+     "features": 19,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "55 legal-form/stop-word terms in LEGAL helper and 19 pairwise similarity features for logistic regression"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 150,
+      "to": 150
+     }
+    ],
+    "attributes": [],
+    "does": "Processes accepted pairs score-descending in union-find, merging clusters only when each source appears at most once, keeping unmatched records as singletons.",
+    "family": "4.5",
+    "function": [
+     "cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes accepted edges to submission/correspondences.csv and final clusters (including singletons) to submission/membership.csv via fuse(). Unused inner helper members() at lines 35-37 is dead code.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:27",
+       "why": "r['decision'] == '1' selects accepted correspondences from scored_pairs.csv (E1 input read, not a rule)"
+      },
+      {
+       "line": "work/stage4_fuse.py:28",
+       "why": "edges.sort(reverse=True) is the score-descending merge order parameter of family 4.5"
+      },
+      {
+       "line": "work/stage4_fuse.py:35-37",
+       "why": "unused inner helper members(x) is dead code (level 4 rule 5)"
+      },
+      {
+       "line": "work/stage4_fuse.py:46",
+       "why": "if ra == rb checks whether endpoints are already in the same union-find root (mechanics, no test)"
+      },
+      {
+       "line": "work/stage4_fuse.py:52",
+       "why": "1 in len(v) > 1 is a number compared with a quantity (R7 parameter, not a typed term)"
+      },
+      {
+       "line": "work/stage4_fuse.py:156",
+       "why": "if rid not in clustered is an unmatched-record guard to emit singletons (level 4: no test)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/stage4_fuse.py:52",
+       "names_values": false,
+       "what": "one-record-per-source merge constraint rejecting merge if any source has > 1 record"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 25,
+      "to": 66
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 152,
+      "to": 158
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test enforcing at most one record per source when merging clusters"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMcob1/4_entity_matching"
+ },
+ "cache_key": "3c0852f8882282217fa6d4c96ff77772c3441321553cfed605c1a4d581584aa2",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dc762b279e07ac9f7b06a0a876c1c9519e18b6d6c1b597987a6eb2114dc6105",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "c382c9345f3ad93af1a85cbed41f42e6f924c7f192e569089a4caa9b63216a5e",
+  "request": "58e508b55f28d89cc99ef54d1952f8a16e4bfeff1cc1c589c1d1323d459cc5c2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f95e894b206a6551603b7e330f7f1119b28b576a76af31d991567370bd60592b",
+  "view": "4210edc9806d5c13c822a2f2b1a50d73f2da1f8a471ea81a117c2e2377ca70ad"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

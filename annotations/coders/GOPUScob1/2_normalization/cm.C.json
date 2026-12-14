@@ -1,0 +1,127 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Splits concatenated DBpedia headquarters strings, removes parentheticals and listed states/regions/countries/digits, and selects a standalone-attested city segment.",
+    "family": "1.1",
+    "fate": {
+     "by": "M11",
+     "call": 19,
+     "kind": "replaced",
+     "what": "Added 10 region terms to REGIONS tested by the candidate filter and added D.C. replacement rules in split_concat.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "REGIONS",
+     "US_STATES",
+     "build_city_norm",
+     "split_concat"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 19 also added 19 rows to CMAP (M1, table-row change only) and changed re.split's character class; call 81 later added digit-boundary splitting to re.split (form change on M11).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "city normalization (US_STATES, REGIONS, split_concat, build_city_norm)",
+    "written_call": 17,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 101,
+     "tests": 4,
+     "tests_naming_values": 2,
+     "what": "53 non-country/non-schema US_STATES terms, 38 non-country REGIONS terms, 9 surname-prefix regex alternatives, 'New York City'; 4 tests (REGIONS/CMAP/digit filter, CMAP fallback filter, standalone frequency sort key, 'New York City' branch)"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Scales DBpedia numeric assets and revenue values in (0, 1000) by 1e9, else leaves unscaled.",
+    "family": "1.4",
+    "fate": {
+     "by": "M14",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Added 1000 <= x < 1e6 branch scaling values in millions by 1e6.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "dbp_money"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Ran at calls 17 and 19 before replacement at call 41 after checking matched Forbes/DBpedia amounts at calls 39-40.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17,
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "def dbp_money(v): return norm_money(x, 1e9 if 0 < x < 1000 else 1.0)",
+    "written_call": 17,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test: 0 < x < 1000 condition selecting 1e9 vs 1.0 scale factor"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "GOPUScob1/2_normalization"
+ },
+ "cache_key": "8305dc95d902380c8495f538b9a90b984d9ff3a212040dddf8aa7a4bdca47e59",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "dcaa498920ed02062a28f685584b5afb36d65f9cdcf2a69196b1fa2d6df6761a",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "0d0a959054d93944be0a8eec71d605608a1bc7a454fa54d00ca3b019bf326873",
+  "request": "b50902007766baeea59eae9a03b035b5596099a2344ea5a92286542c09da8804",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "c7306193f17e8ceb09deaebf1e5db7b378c1a11f3fb217394056ca17b293b629",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

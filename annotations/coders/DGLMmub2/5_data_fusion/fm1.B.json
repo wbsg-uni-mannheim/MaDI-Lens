@@ -1,0 +1,276 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I omitted a 1.1 tie-break for release-date and release-country because normalize.py writes empty LastFM values there; reading only fuse.py might add one.",
+    "problem": "The phase file does not say whether upstream normalization emptiness should decide that a source order cannot tie.",
+    "where": "D5 [master 905], work/scripts/fuse.py:131-138"
+   },
+   {
+    "case": "I counted PREF as 8 hard-coded rows while not counting the source names themselves as typed terms.",
+    "problem": "R7 says source names are not typed terms but typed table rows count; it is not explicit whether a per-attribute source-order list counts as rows.",
+    "where": "R7 [master 837], work/scripts/fuse.py:14-23"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 128,
+      "to": 130
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Chooses the first source in the per-attribute priority order that has a non-empty value.",
+    "family": "1.2",
+    "function": [
+     "PREF"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Union-find/LIMIT clustering (fuse.py:56-106) is entity matching, no fusion record. Provenance and output id no record. Source names in PREF are not typed terms; 8 rows counted.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:11-12",
+       "why": "ATTRS are target-schema attribute names, a parameter (R7)."
+      },
+      {
+       "line": "work/scripts/fuse.py:132",
+       "why": "Non-empty candidate guard is not a test (level 4)."
+      },
+      {
+       "line": "work/scripts/fuse.py:133",
+       "why": "Branch on attribute name selects a method, not a test (R1)."
+      },
+      {
+       "line": "work/scripts/fuse.py:139-144",
+       "why": "Mojibake repair, JSON serialization and duration cast change one value, normalization (D6)."
+      },
+      {
+       "line": "work/scripts/fuse.py:14-23",
+       "why": "Source names in PREF are not typed terms (R7); rows are counted."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:14-23",
+       "n": 8,
+       "what": "PREF: one source-priority list per target attribute."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 14,
+      "to": 23
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 131,
+      "to": 138
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed source-order table with 8 attribute rows; no counted tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 131,
+      "to": 132
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Within the chosen source for tracks, picks the member with the longest tracklist.",
+    "family": "1.5",
+    "function": [
+     "cands.sort"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Length is the first tie-break after source order for tracks. Stable sort leaves record-id order for length ties, no further step. JSON/mojibake repair is normalization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:133",
+       "why": "Branch on attribute name selects the tracks method, not a test (R1)."
+      },
+      {
+       "line": "work/scripts/fuse.py:134",
+       "why": "Length is the property named by family 1.5, a parameter (level 4)."
+      },
+      {
+       "line": "work/scripts/fuse.py:136",
+       "why": "Record-id order after the length tie-break is no step (D5)."
+      },
+      {
+       "line": "work/scripts/fuse.py:139-140",
+       "why": "JSON parse and mojibake repair change one value, normalization (D6)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 133,
+      "to": 136
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 131,
+      "to": 135
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name"
+    ],
+    "does": "After source order, picks the first non-empty member by record-id order for tie-prone attributes.",
+    "family": "1.1",
+    "function": [
+     "cands[0]"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Record-id order is first tie-break where LastFM duplicates can tie (LIMIT lastfm None). Tracks excluded because length precedes id; date/country LastFM values are empty in normalization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:122",
+       "why": "Record ids are not typed terms (R7); the id sort is the step but adds no hard-coded values."
+      },
+      {
+       "line": "work/scripts/fuse.py:131-132",
+       "why": "PREF rows and source-order filtering are counted in M1 (level 4: counted in the record that reads them)."
+      },
+      {
+       "line": "work/scripts/fuse.py:132",
+       "why": "Non-empty candidate guard is not a test (level 4)."
+      },
+      {
+       "line": "work/scripts/fuse.py:133-134",
+       "why": "Tracks length tie-break is counted in M2."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 122,
+      "to": 122
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 136,
+      "to": 136
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DGLMmub2/5_data_fusion"
+ },
+ "cache_key": "afc2e84101d0e738c930a72993799a1694343a5ddd0355382a30acd9f41f7c03",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "089f3c28e47b7dcb1f5efeb037b68146939df057e0c1edfe051749b19a7c6b85",
+  "request": "824b5df1d8a8700eadede907ffdc1532be6433b6097002ab36198dec7895484d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "1b2f35d90471ab0353389709c3ed9ab7c5ca6a7e1f5ffc1ae1512ea89672b8b7",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

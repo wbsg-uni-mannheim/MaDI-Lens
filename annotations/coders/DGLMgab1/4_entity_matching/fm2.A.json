@@ -1,0 +1,275 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs and accepts by boolean branches on title, platform, year and developer",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "norm_ws",
+     "year_score"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Score at 653 does not decide acceptance; it orders accepted edges in M2. Helpers norm_title/jaro_winkler also serve blocking, counted here for the pair function under B3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:58-60",
+       "why": "Roman numerals are general facts, a parameter under R7"
+      },
+      {
+       "line": "work/pipeline.py:653",
+       "why": "score weights and thresholds are parameters; score only orders pairs for later clustering, decision is by conditions under E2"
+      },
+      {
+       "line": "work/pipeline.py:628-638",
+       "why": "numbers a quantity is compared with are parameters under R7"
+      },
+      {
+       "line": "work/pipeline.py:66-66",
+       "why": "what code only writes (and) is no typed term under R7"
+      },
+      {
+       "line": "work/pipeline.py:55-55",
+       "why": "pattern form of a feature function is a parameter under level 4; it names no typed term"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:69-69",
+       "n": 7,
+       "what": "stopwords removed from normalized title: the,a,an,of,video,games,game"
+      },
+      {
+       "lines": "work/pipeline.py:67-67",
+       "n": 1,
+       "what": "philosopher's rewritten to sorcerers in normalized title"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name",
+        "platform"
+       ],
+       "line": "work/pipeline.py:659",
+       "names_values": false,
+       "what": "same platform and compatible digit tokens gate all accept branches"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:660",
+       "names_values": false,
+       "what": "normalized titles identical"
+      },
+      {
+       "attributes": [
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:662",
+       "names_values": false,
+       "what": "same title token set and jaro-winkler>=0.90 and year score>=0.4"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:664",
+       "names_values": false,
+       "what": "jaro-winkler>=0.94 and year score>=0.7 and developer similarity>=0.85 and token-count difference<=1"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 627,
+      "to": 668
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 120
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "title stopwords and philosopher's rewrite; four boolean accept branches on platform, digits, title, year and developer"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Greedy constrained union-find clustering of accepted pairs with size and per-source tests",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "find",
+     "member_records"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Same-source dbpedia duplicate merging and greedy cross-source merging are phases of one constrained merge, one 4.5 record under level 4 rule 1.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:676",
+       "why": "dbpedia is a source name, no typed term under R7"
+      },
+      {
+       "line": "work/pipeline.py:711",
+       "why": "already-same-cluster skip is a guard, no test under level 4"
+      },
+      {
+       "line": "work/pipeline.py:680",
+       "why": "group size guard for duplicate edges, no test under level 4"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "platform",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:676",
+       "names_values": false,
+       "what": "dbpedia duplicate key: same normalized title, platform, year and developer"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:715",
+       "names_values": false,
+       "what": "merged cluster would exceed 4 records"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:718",
+       "names_values": false,
+       "what": "merged cluster would exceed 2 records from one source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 670,
+      "to": 730
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "duplicate key and cluster size/per-source merge tests; no typed values"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DGLMgab1/4_entity_matching"
+ },
+ "cache_key": "60b5a62a8b569ea499a6a5ce69a75ab49fba9c13ed7487571b559691fd7ed735",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "721cbdf0fdd127a5b4e5c9707f8bb57a30d78a171cb9e67cfd8c1289528aed51",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "7c6a222ad00668a745539929fe7b460f561f0dae4343ba4f26a9d19fbde3ae6f",
+  "request": "7f3697ada365d26f9851679a36b831a16c805d8262fe90e0f94759beb3434f61",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a5af84a4cc4c00b1ca1634e93a1c4ebeba72d818d59ebf3f27707785a235ccbe",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

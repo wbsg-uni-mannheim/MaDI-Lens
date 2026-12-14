@@ -1,0 +1,429 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Platform restricts both TF-IDF and embedding passes; coded as one 1.2 group-by record M2 following product-type example",
+    "problem": "Platform loop could be read as category inside key (no extra record) rather than group-by around passes",
+    "where": "level 4 section 3 rule 1 group-by vs composite key"
+   },
+   {
+    "case": "Coded 1.7 as deciding scorer is TF-IDF top-8 with threshold; exact-title expansion stays in record per level 4 rule 1",
+    "problem": "Pass selects titles by TF-IDF top-k then adds exact-title groups, so both families arguable",
+    "where": "family 1.7 vs 1.2 for missing-platform pass"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 262,
+      "to": 262
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact compact-title equality across sources, any platform",
+    "family": "1.2",
+    "function": [
+     "block",
+     "title_text"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Key is _compact from title_text via load; platform alias table is normalization reaching output, not counted here per B3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:15-15",
+       "why": "Roman numerals are general facts, a parameter under R7; digits written are what code only writes"
+      },
+      {
+       "line": "work/pipeline.py:12-12",
+       "why": "'&' is a symbol and 'and' is written by replacement, not looked for, under R7"
+      },
+      {
+       "line": "work/pipeline.py:54-54",
+       "why": "Cross-source mask only keeps cross-source pairs, no record under level 4 rule 5"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:13-13",
+       "n": 2,
+       "what": "video game, computer game in parenthetical pattern"
+      },
+      {
+       "lines": "work/pipeline.py:16-16",
+       "n": 3,
+       "what": "disney, dreamworks, tomclancys leading-brand pattern"
+      },
+      {
+       "lines": "work/pipeline.py:17-17",
+       "n": 3,
+       "what": "stopwords the, a, an removed from title"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 11,
+      "to": 18
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 56,
+      "to": 62
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title-cleaning terms: video/computer game, disney/dreamworks/tomclancys, stopwords the/a/an"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Group records by source and canonical platform around similarity passes",
+    "family": "1.2",
+    "function": [
+     "block"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Group-by on platform category around M3 and M4 per level 4 rule 1; platform values come from normalized output.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:68-68",
+       "why": "Empty platform/title guard is a guard, no test under level 4"
+      },
+      {
+       "line": "work/pipeline.py:54-54",
+       "why": "Cross-source mask only, no record under level 4 rule 5"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 47,
+      "to": 48
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 66,
+      "to": 73
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 87,
+      "to": 88
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 262,
+      "to": 262
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Symmetric top-12 char TF-IDF title neighbours within platform, cosine at least 0.12",
+    "family": "1.7",
+    "function": [
+     "block",
+     "title_text"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Author's numpy argsort over TF-IDF matrix is own search per level 4 rule 4; sklearn vectorizer is a tool.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:64-64",
+       "why": "TF-IDF parameters ngram_range, min_df, sublinear_tf are method parameters under R7"
+      },
+      {
+       "line": "work/pipeline.py:81-83",
+       "why": "Top-12 and cosine 0.12 are k and similarity threshold, parameters not tests under R7"
+      },
+      {
+       "line": "work/pipeline.py:15-15",
+       "why": "Roman numerals are general facts, a parameter under R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:13-13",
+       "n": 2,
+       "what": "video game, computer game in parenthetical pattern"
+      },
+      {
+       "lines": "work/pipeline.py:16-16",
+       "n": 3,
+       "what": "disney, dreamworks, tomclancys leading-brand pattern"
+      },
+      {
+       "lines": "work/pipeline.py:17-17",
+       "n": 3,
+       "what": "stopwords the, a, an removed from title"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 11,
+      "to": 18
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 83
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title-cleaning terms: video/computer game, disney/dreamworks/tomclancys, stopwords the/a/an"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 262,
+      "to": 262
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Symmetric top-8 cached-embedding neighbours within platform, cosine at least 0.45 via FAISS",
+    "family": "2.3",
+    "function": [
+     "block"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "FAISS IndexFlatIP search returns top k over pre-trained embeddings, library source per B1 and level 4 rule 4.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:95-98",
+       "why": "Top-8 and cosine 0.45 are k and similarity threshold, parameters not tests under R7"
+      },
+      {
+       "line": "work/pipeline.py:23-23",
+       "why": "Cached embeddings are inputs, not stored answers, under R3 and level 4 rule 3"
+      },
+      {
+       "line": "work/pipeline.py:54-54",
+       "why": "Cross-source mask only, no record under level 4 rule 5"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "faiss"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 84,
+      "to": 98
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 262,
+      "to": 262
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Top-8 TF-IDF title fallback for records with no platform, cosine at least 0.45",
+    "family": "1.7",
+    "function": [
+     "block",
+     "title_text"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Pass for records without platform per level 4 rule 1; expansion from title to record pairs stays in record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:103-105",
+       "why": "Top-8 and cosine 0.45 are k and similarity threshold, parameters not tests under R7"
+      },
+      {
+       "line": "work/pipeline.py:100-100",
+       "why": "Missing-platform condition defines this pass population, not an added test"
+      },
+      {
+       "line": "work/pipeline.py:15-15",
+       "why": "Roman numerals are general facts, a parameter under R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:13-13",
+       "n": 2,
+       "what": "video game, computer game in parenthetical pattern"
+      },
+      {
+       "lines": "work/pipeline.py:16-16",
+       "n": 3,
+       "what": "disney, dreamworks, tomclancys leading-brand pattern"
+      },
+      {
+       "lines": "work/pipeline.py:17-17",
+       "n": 3,
+       "what": "stopwords the, a, an removed from title"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 11,
+      "to": 18
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 99,
+      "to": 108
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title-cleaning terms: video/computer game, disney/dreamworks/tomclancys, stopwords the/a/an"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GSOLgab1/3_blocking"
+ },
+ "cache_key": "a1df0c4112d6a86459ae002e7e07f99cf17e3b24206e30e2c61daec5cc36e913",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "51cd70ca59043f544a3443f4e624d79cb1cc435e5d3d194b3825a7240ae0fab3",
+  "request": "ba213aa8f2db83d5b6b20ec2a56006ded074bf93763e57ad110828afe7ef0b25",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "314249224bb29255ea09ce9480bff5701924f0c91567f70d1e518bb8f4a13d44",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

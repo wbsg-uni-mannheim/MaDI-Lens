@@ -1,0 +1,1044 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Could not verify whether any non-identity key in FORBES_SEGMENT_MAP (M7) or DBPEDIA_SECTOR_MAP (M8) matches an exact row of GICS_Industry_Taxonomy.csv (Sub-Industry/Group/Sector -> Industry Name) to exclude under R7; excluded only the 10 and 7 identity rows with GICS Industry Name.",
+    "problem": "Full GICS_Industry_Taxonomy.csv is not shown in the cut or final files (only 4 data rows in call 3 and the 74 Industry Names in call 18).",
+    "where": "R7 (master lines 837-840)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 28,
+      "to": 28
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 46,
+      "to": 46
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 64,
+      "to": 64
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips trailing legal-form suffix tokens and edge punctuation from company names.",
+    "family": "1.1",
+    "function": [
+     "clean_name"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Legal-form suffixes named inside target_schema.json prose description (line 21) are not schema list/example entries and count as typed terms (R7). norm_name (common.py:18-27) only serves blocking and matching (B3, E1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:31",
+       "why": "empty-value guard (level 4)"
+      },
+      {
+       "line": "work/common.py:33",
+       "why": "generic whitespace strip (level 4)"
+      },
+      {
+       "line": "work/common.py:35",
+       "why": "generic punctuation strip and lowercase (level 4)"
+      },
+      {
+       "line": "work/common.py:40",
+       "why": "generic edge-punctuation strip; symbols are not terms (R7, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:36-38",
+       "n": 35,
+       "what": "trailing legal-form suffix tokens stripped from company names"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/common.py:35",
+       "names_values": true,
+       "what": "while len(toks) > 1 and stripped last token is in legal-suffix list"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 29,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 35,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "35 trailing legal-form suffix tokens and 1 while-condition checking them"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 29,
+      "to": 29
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 65,
+      "to": 65
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Parses bare years and ISO or slash-separated dates into YYYY-MM-DD strings.",
+    "family": "1.2",
+    "function": [
+     "parse_date"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Parses three date formats with calendar month/day validation; year range check 1700-2016 is recorded separately as M3 (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:485",
+       "why": "empty-value guard (level 4)"
+      },
+      {
+       "line": "work/common.py:488-501",
+       "why": "date regex patterns and calendar month/day bounds are form of parse; '01-01' is only written (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 483,
+      "to": 502
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 29,
+      "to": 29
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 65,
+      "to": 65
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Empties parsed YYYY-MM-DD and slash-separated founding dates whose year falls outside 1700-2016.",
+    "family": "1.9",
+    "function": [
+     "parse_date"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Applies target_schema.json x-pydi-consistency date_range rule (1700-01-01 to 2016-12-31) to parsed full dates (note: bare 4-digit years at lines 488-490 skip this check).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:494",
+       "why": "applies x-pydi-consistency date_range 1700-01-01 to 2016-12-31 from target_schema.json:39-44 (R7)"
+      },
+      {
+       "line": "work/common.py:500",
+       "why": "applies x-pydi-consistency date_range 1700-01-01 to 2016-12-31 from target_schema.json:39-44 (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 494,
+      "to": 496
+     },
+     {
+      "file": "work/common.py",
+      "from": 500,
+      "to": 502
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 30,
+      "to": 30
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 48,
+      "to": 48
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 66,
+      "to": 66
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Maps country strings (exact, bracket-stripped, or parenthesis-stripped) onto CLDR Country Name via CLDR_Country_Taxonomy.csv.",
+    "family": "1.5",
+    "function": [
+     "canon_country",
+     "load_countries"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Uses CLDR Country Name, Country Short Name, and Country Variant Name columns from CLDR_Country_Taxonomy.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:99-110",
+       "why": "reads CLDR_Country_Taxonomy.csv given by task (R7)"
+      },
+      {
+       "line": "work/common.py:117-121",
+       "why": "empty-value guard, generic accent/space/case folding, and generic bracket/parenthesis stripping (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 98,
+      "to": 123
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 30,
+      "to": 30
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 48,
+      "to": 48
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 66,
+      "to": 66
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Fallback lookup mapping unmapped country variants onto canonical CLDR country names using COUNTRY_ALIASES.",
+    "family": "1.5",
+    "function": [
+     "canon_country"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Fallback alias table after _CLDR lookup (level 4 section 2 rule 1). All 64 entries map country/territory names or codes (general facts, R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:46-96",
+       "why": "COUNTRY_ALIASES (64 typed entries) maps country names/codes: general facts (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 46,
+      "to": 96
+     },
+     {
+      "file": "work/common.py",
+      "from": 124,
+      "to": 126
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 31,
+      "to": 31
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 67,
+      "to": 67
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Strips accents, splits glued camelCase, keeps text before comma, removes trailing administrative words, and truncates to 128 chars.",
+    "family": "1.1",
+    "function": [
+     "norm_city"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "In line 19, 'city' equals the attribute name in target_schema.json:66, which outside schema matching still counts as a typed term (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage1_normalize.py:13",
+       "why": "empty-value guard (level 4)"
+      },
+      {
+       "line": "work/stage1_normalize.py:15-18",
+       "why": "generic accent/whitespace cleanup, camelCase space insertion, and comma split (level 4, R7)"
+      },
+      {
+       "line": "work/stage1_normalize.py:20",
+       "why": "applies maxLength 128 from target_schema.json:70 (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/stage1_normalize.py:19",
+       "n": 6,
+       "what": "trailing administrative unit words removed from city strings (city, province, state, region, prefecture, district)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 11,
+      "to": 20
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "6 trailing administrative unit words removed from city names"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 50,
+      "to": 50
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Keeps exact GICS Industry Names and maps industry/segment strings via FORBES_SEGMENT_MAP.",
+    "family": "1.6",
+    "function": [
+     "canon_industry"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "82 total rows in FORBES_SEGMENT_MAP minus 10 exact GICS Industry Name identity rows (R7). Exact check v in inds (line 438) stays with the first mapping step (R1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:155,158,165,167,173,194,217,218,221,226",
+       "why": "10 rows only rewrite an existing GICS Industry Name in the task's spelling (R7)"
+      },
+      {
+       "line": "work/common.py:433,438-439,442",
+       "why": "empty guard and membership check against GICS Industry Names given by task (R7, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:151-227",
+       "n": 72,
+       "what": "FORBES_SEGMENT_MAP non-identity industry mapping rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 151,
+      "to": 227
+     },
+     {
+      "file": "work/common.py",
+      "from": 431,
+      "to": 442
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 72,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "72 Forbes-segment to GICS-industry mapping rows"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 50,
+      "to": 50
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Fallback mapping of unmapped industry/sector strings onto GICS Industry Name via DBPEDIA_SECTOR_MAP.",
+    "family": "1.6",
+    "function": [
+     "canon_industry"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Fallback table after FORBES_SEGMENT_MAP (level 4 section 2 rule 1). 347 total rows minus 7 identity rows with GICS Industry Name (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:242,249,261,305,340,361,408",
+       "why": "7 rows only rewrite an existing GICS Industry Name in the task's spelling (R7)"
+      },
+      {
+       "line": "work/common.py:445",
+       "why": "membership check against GICS Industry Names given by task (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:230-429",
+       "n": 340,
+       "what": "DBPEDIA_SECTOR_MAP non-identity industry mapping rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 230,
+      "to": 429
+     },
+     {
+      "file": "work/common.py",
+      "from": 443,
+      "to": 445
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 340,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "340 DBpedia-sector to GICS-industry mapping rows"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 50,
+      "to": 50
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Fallback lookup mapping remaining strings from GICS Sub-Industry, Industry Group, or Sector Name to GICS Industry Name.",
+    "family": "1.6",
+    "function": [
+     "canon_industry",
+     "load_gics"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Fallback using the three broader/narrower name columns of GICS_Industry_Taxonomy.csv after curated maps fail.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:132-141,446-451",
+       "why": "reads GICS_Industry_Taxonomy.csv given by task (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 131,
+      "to": 148
+     },
+     {
+      "file": "work/common.py",
+      "from": 446,
+      "to": 452
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 33,
+      "to": 33
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 34,
+      "to": 34
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 51,
+      "to": 51
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 52,
+      "to": 52
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Parses monetary strings (plain numbers or numbers with scale words) to floats and rounds to integer.",
+    "family": "1.2",
+    "function": [
+     "parse_money"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Type-parsing part of parse_money; validation (M11) and scale conversion (M12) are recorded separately (level 4 section 2 rule 1, N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:462,465",
+       "why": "empty-value guards (level 4)"
+      },
+      {
+       "line": "work/common.py:464",
+       "why": "generic whitespace strip and comma removal (level 4, R7)"
+      },
+      {
+       "line": "work/common.py:468,481",
+       "why": "plain Python numeric casts float() and int(round()) (level 4)"
+      },
+      {
+       "line": "work/common.py:470",
+       "why": "parse form regex; scale words million|billion|bn|m|b beside quantity are general facts (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 455,
+      "to": 474
+     },
+     {
+      "file": "work/common.py",
+      "from": 481,
+      "to": 481
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 33,
+      "to": 33
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 34,
+      "to": 34
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 51,
+      "to": 51
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 52,
+      "to": 52
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Empties parsed monetary amounts that are negative or NaN.",
+    "family": "1.9",
+    "function": [
+     "parse_money"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Data quality validation emptying negative or NaN values after parsing (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:475",
+       "why": "x < 0 applies minimum: 0 from target_schema.json:94,105 (R7); math.isnan(x) is a missing/non-number guard (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 475,
+      "to": 476
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 33,
+      "to": 33
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 34,
+      "to": 34
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 51,
+      "to": 51
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 52,
+      "to": 52
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Converts monetary numbers to full USD using written scale words or value-size thresholds (<100 as billions, <1e6 as millions).",
+    "family": "1.4",
+    "function": [
+     "parse_money"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Written scale modifiers and value-size scaling thresholds both repair the scale defect (level 4 section 2 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:472",
+       "why": "'b' is a scale-word abbreviation (general fact, R7)"
+      },
+      {
+       "line": "work/common.py:477",
+       "why": "100 is a number compared against a quantity (parameter, R7)"
+      },
+      {
+       "line": "work/common.py:479",
+       "why": "1e6 is a number compared against a quantity (parameter, R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/common.py:472",
+       "names_values": false,
+       "what": "conditional multiplier 1e9 if scale modifier starts with 'b' else 1e6"
+      },
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/common.py:477",
+       "names_values": false,
+       "what": "if x < 100 scale by 1e9"
+      },
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/common.py:479",
+       "names_values": false,
+       "what": "if x < 1e6 scale by 1e6"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 470,
+      "to": 472
+     },
+     {
+      "file": "work/common.py",
+      "from": 477,
+      "to": 480
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "3 scale-conversion branch conditions (scale modifier 'b', x < 100, x < 1e6)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 35,
+      "to": 35
+     },
+     {
+      "file": "work/stage1_normalize.py",
+      "from": 71,
+      "to": 71
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parses key-people strings from list/tuple literals or pipe/semicolon-separated values and removes null markers.",
+    "family": "1.2",
+    "function": [
+     "parse_keypeople"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "stage1_normalize.py:76-85 (fmt) and stage4_fuse.py:127 only serialize lists/ints to CSV strings and are not separate normalization steps.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:506,526",
+       "why": "empty-value guards (level 4)"
+      },
+      {
+       "line": "work/common.py:509-522",
+       "why": "list/tuple literal and '|' / ';' separator splitting are parse form; symbols/separators are not terms (R7, level 4)"
+      },
+      {
+       "line": "work/common.py:526",
+       "why": "'none', 'n/a', 'null' are words for a missing value (general facts, R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/common.py:526",
+       "names_values": false,
+       "what": "emptying test dropping elements in ('none', 'n/a', 'null')"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 504,
+      "to": 528
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 emptying test checking elements against missing-value words"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMcob1/2_normalization"
+ },
+ "cache_key": "32907f243ed43c7e828d8c67d0422cdca713bf20b2196c96e35bd4fd5e316e11",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dc762b279e07ac9f7b06a0a876c1c9519e18b6d6c1b597987a6eb2114dc6105",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "0761a0878a8bd8265f10c98482957f08623b2b53a62e464e05d31b3c6bdc55a4",
+  "request": "3f36fcb931e7b63e7e8a90b4a335724160fff4f2c54463bbee59bb95ccc98f65",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f95e894b206a6551603b7e330f7f1119b28b576a76af31d991567370bd60592b",
+  "view": "4210edc9806d5c13c822a2f2b1a50d73f2da1f8a471ea81a117c2e2377ca70ad"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

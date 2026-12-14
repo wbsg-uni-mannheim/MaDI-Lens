@@ -1,0 +1,453 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Sorts non-empty candidate records per attribute by the written per-attribute source preference order in PREFER and takes the first.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PREFER",
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "PREFER cannot tie because every attribute ranks the three sources strictly and cluster() enforces at most one record per source. Output id and _id get no record (rule 6); PREFER['id'] is not counted. Emptiness guards at lines 320 and 322 are not tests.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:301",
+       "why": "PREFER['id'] belongs to target id, which gets no step record (level 4 section 5 rule 6; code belonging to no record has no count, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:320",
+       "why": "if rs[i][a] is an emptiness guard (not a test, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:322",
+       "why": "if options else None is an emptiness guard/default return (not a test, level 4 R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:302-312",
+       "n": 11,
+       "what": "per-attribute source preference rankings in PREFER (11 target attributes, excluding id)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 300,
+      "to": 312
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 320,
+      "to": 322
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11-row written per-attribute source preference table PREFER (excluding id)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Overrides the preferred title with a candidate whose compact title starts with it and is more than 15% longer.",
+    "family": "1.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Separate class branch in fuse overriding M1 for title. Compact key function (lines 47-48, 88) uses generic character folding only. Threshold 1.15 is a quantity parameter, and line 323 is a guard and attribute-name dispatch.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:323",
+       "why": "chosen is an emptiness guard and a=='title' is a branch on attribute name (not tests, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:325",
+       "why": "1.15 is a number compared with a length quantity (parameter, R7)"
+      },
+      {
+       "line": "work/pipeline.py:47-48",
+       "why": "words and compact perform generic character operations only (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:325",
+       "names_values": false,
+       "what": "len(r['_compact']) > len(chosen['_compact'])*1.15 and r['_compact'].startswith(chosen['_compact'])"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 323,
+      "to": 325
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 joined length-ratio (>1.15x) and prefix-containment condition on compact title"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Overrides the preferred author list with a longer candidate list whose author_similarity with the preferred list is at least 0.82.",
+    "family": "1.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Separate class branch in fuse overriding M1 for authors. Threshold 0.82 is a parameter. Helper author_similarity (lines 160-177) belongs to entity matching's pair-function record (feature/decide), so its internal branches count there only (level 4 R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:326",
+       "why": "chosen is an emptiness guard and a=='authors' is a branch on attribute name (not tests, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:328",
+       "why": ".82 is a similarity threshold (parameter, R7)"
+      },
+      {
+       "line": "work/pipeline.py:160-177",
+       "why": "author_similarity is held by entity matching's pair-function record and counts there only (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/pipeline.py:328",
+       "names_values": false,
+       "what": "len(r['authors']) > len(chosen['authors']) and author_similarity(chosen, r) >= .82"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 328
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 joined list-length and author_similarity (>=0.82) condition on authors"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "When at least three sources provide values, overrides M1 with the majority value if at least two sources agree.",
+    "family": "1.3",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Cascade stage before M1 fallback for volume, issue, first_page, and last_page (level 4 section 5 rule 1). Line 332's next() only picks a representative holding the winning value. Column names and attribute-name dispatch at line 329 are not counted.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:329",
+       "why": "chosen is an emptiness guard; a in {'volume','issue','first_page','last_page'} is an attribute-name branch and column names are not typed terms (R7, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:332",
+       "why": "next(r for r in options if r[a]==val) carries out the decision by picking a representative holding the winning value (level 4 section 5 rule 1)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "last_page",
+        "volume"
+       ],
+       "line": "work/pipeline.py:329",
+       "names_values": false,
+       "what": "len(options) >= 3"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "last_page",
+        "volume"
+       ],
+       "line": "work/pipeline.py:332",
+       "names_values": false,
+       "what": "n >= 2"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 329,
+      "to": 332
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "candidate count (>=3) and quorum (>=2) conditions for majority vote"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "referenced_works_count"
+    ],
+    "does": "When M1's chosen referenced_works_count is '0', overrides it with the first candidate in PREFER order that is strictly positive.",
+    "family": "1.6",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Treats '0' as a placeholder/missing count when a positive count exists (quality test, 1.6). '0' and 0 compare a quantity (count) with zero, so both are parameters (R7) and names_values is false.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:333",
+       "why": "chosen is an emptiness guard, a=='referenced_works_count' is an attribute-name branch, and '0' compares a quantity (R7, level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:334",
+       "why": "0 is a number compared with a quantity (parameter, R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/pipeline.py:333",
+       "names_values": false,
+       "what": "chosen[a] == '0'"
+      },
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/pipeline.py:334",
+       "names_values": false,
+       "what": "int(r[a]) > 0"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 333,
+      "to": 334
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 zero-vs-positive count conditions on referenced_works_count"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DSOLpab1/5_data_fusion"
+ },
+ "cache_key": "cee93bbfbb8ed2f6e65b9304a4a0e323074374a7a2da532b123e85a760328aef",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "7535adb8039b24dc674f72b28fc14a9c2262011a9aa3d83a8a99a06ac730b20d",
+  "files_block": "3719ecb0a76183348274231847cf41475e020ad6a41a114e9c67927c0e959f87",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "3c1b51dea7d6c418128e82cd01fa3b657a4fdc71d9e8d0a3a58c15faaf1978a2",
+  "request": "8cc0b41ca7850f654792c38060f440565459ec175abec3d7377c7dc6c0f9353d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "08f7386c250e2a32937426dce4f1bd3a84876d34820522d035a5b170bb9b6898",
+  "view": "d79d8b1d0618f7e173d119a6dc1a3c0ed2c5ca071fd062761ec231378d1128e6"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

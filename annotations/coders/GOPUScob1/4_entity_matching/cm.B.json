@@ -1,0 +1,246 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "record_id",
+     "revenue",
+     "source"
+    ],
+    "does": "Scored candidate pairs with a GBM on v1 features and thresholded the score to make match decisions.",
+    "family": "3.2",
+    "fate": {
+     "by": "C2",
+     "call": 60,
+     "kind": "replaced",
+     "what": "added paren_geo, paren_any, and geo_extra features",
+     "why": "features"
+    },
+    "file": "work/src/match_cluster.py",
+    "function": [
+     "main"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 49 reran the same matcher code with more labels; label change alone is not a record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     36,
+     50
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/features.py:17-85 (v1 before call 60); work/src/train_matcher.py:13-18; work/src/match_cluster.py:8-15,36-40",
+    "written_call": 36,
+    "written_content": {
+     "features": 32,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "stopword list; 32 similarity/rank features; GBM threshold"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "record_id",
+     "revenue",
+     "source"
+    ],
+    "does": "Trained and scored with a GBM using the expanded feature set, without the cross-encoder blend.",
+    "family": "3.2",
+    "fate": {
+     "by": "C3",
+     "call": 66,
+     "kind": "replaced",
+     "what": "changed GBM score to a fixed GBM/cross-encoder blend",
+     "why": "family"
+    },
+    "file": "work/src/train_matcher.py",
+    "function": [
+     "main"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "The new geographic features read imported country/region lists; their exact R7 term count is ambiguous.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     60
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/features.py:17-85 (with geo features); work/src/train_matcher.py:13-18; work/src/match_cluster.py:8-15",
+    "written_call": 60,
+    "written_content": {
+     "features": 35,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "stopword list; 35 features, including geographic-qualifier features"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "record_id",
+     "revenue",
+     "source"
+    ],
+    "does": "Scored pairs by averaging the GBM probability and cached cross-encoder score, then thresholded the blend.",
+    "family": "3.4",
+    "fate": {
+     "by": "M1",
+     "call": 78,
+     "kind": "replaced",
+     "what": "replaced fixed blend with stacked GBM using cross-encoder score as a feature",
+     "why": "features"
+    },
+    "file": "work/src/match_cluster.py",
+    "function": [
+     "main"
+    ],
+    "id": "C3",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Cross-encoder retraining at call 68 changed training data, not the blend step's family/source/tests/features.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     66,
+     69
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match_cluster.py:8-14 (blend version at call 66); work/src/features.py:17-85",
+    "written_call": 66,
+    "written_content": {
+     "features": 36,
+     "features_naming_values": 2,
+     "models_tested": [
+      "HistGradientBoostingClassifier",
+      "RoBERTa cross-encoder"
+     ],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "stopword list; GBM features plus cached cross-encoder score; fixed 50/50 blend"
+    }
+   },
+   {
+    "attributes": [
+     "record_id",
+     "score",
+     "source"
+    ],
+    "does": "Merged accepted cross-source pairs greedily by score, refusing merges that would put two records from one source in a cluster.",
+    "family": "4.5",
+    "fate": {
+     "by": "M3",
+     "call": 55,
+     "kind": "replaced",
+     "what": "added within-source duplicate merge and changed correspondences to all inside-cluster accepted edges",
+     "why": "tests"
+    },
+    "file": "work/src/match_cluster.py",
+    "function": [
+     "main greedy clustering"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "The duplicate-merge step M2 was introduced at call 55 and did not change later.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     36,
+     50
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match_cluster.py:36-40 (v1 before call 55)",
+    "written_call": 36,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "source-conflict veto before each merge"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUScob1/4_entity_matching"
+ },
+ "cache_key": "3aa2d2b4027635c50363dec729dddb2a9db61278999db6e13146ad90ecd1c118",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "16b83cd332fe27fec3f930e18b196c3a81754259d1419351cae531f0fb531a6a",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8f1140d9fe7c3c60bd6a998bf3309f8b294770f1343c9bba999a406c926f06f7",
+  "request": "a9021f352cc963f9ace58a0ad15d6377511e83eacaa53938442a4f0e16a89bc1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "c7306193f17e8ceb09deaebf1e5db7b378c1a11f3fb217394056ca17b293b629",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

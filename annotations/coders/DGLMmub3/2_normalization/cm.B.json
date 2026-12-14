@@ -1,0 +1,208 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Repairs double-encoded UTF-8 in normalized text values using latin-1.",
+    "family": "1.1",
+    "fate": {
+     "by": "C2",
+     "call": 26,
+     "kind": "replaced",
+     "what": "added cp1252 encoding and rewrote the accept condition.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "clean",
+     "fix_mojibake"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "The function was written at call 14; it cleaned output attributes after the call 15 edit.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     22,
+     23
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "fix_mojibake/clean initial version (call 14); output application added call 15",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "latin-1 round-trip accepted only when mojibake markers decrease."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Repairs mojibake via cp1252 or latin-1 round-trips.",
+    "family": "1.1",
+    "fate": {
+     "by": "M1",
+     "call": 30,
+     "kind": "replaced",
+     "what": "made the repair iterative and added a marker guard.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "clean",
+     "fix_mojibake"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Changed before the call 32 run; final M1 ran from call 32 onward.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     28
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "fix_mojibake cp1252/latin-1 version (call 26)",
+    "written_call": 26,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "tries two encodings; accepts if marker count decreases."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Collapses whitespace in normalized text values.",
+    "family": "1.1",
+    "fate": {
+     "by": "M2",
+     "call": 30,
+     "kind": "replaced",
+     "what": "added rules stripping new prefixes and MusicBrainz qualifiers.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "norm_title"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "The function code was unchanged until call 30; it was also called by other normalization helpers.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     9,
+     19,
+     22,
+     23,
+     28
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "norm_title initial whitespace-only version (call 8)",
+    "written_call": 8,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic whitespace collapse."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "I recorded only normalization versions that were replaced or dropped; unchanged steps are omitted.",
+    "problem": "The text does not clearly say whether unchanged final steps should also be listed in creation_methods when a separate final_methods list is supplied.",
+    "where": "level 4, 2. Normalization, rule 1 (creation records)"
+   },
+   {
+    "case": "I treated the call 30 norm_title change as tests because it adds rules naming album, ep, single, etc.",
+    "problem": "It is unclear whether adding regex terms that rewrite named tokens, without an explicit condition, counts as a tests change requiring a creation record.",
+    "where": "level 4, 2. Normalization, rule 1; R7"
+   },
+   {
+    "case": "I did not count characters such as 'Ã' and 'Â' as typed terms in C1 or C2.",
+    "problem": "The rule excludes symbols, but mojibake marker characters are not plainly words, names, or codes.",
+    "where": "R7 (typed terms)"
+   },
+   {
+    "case": "The norm_tokens helper changed at call 14 and affects lastfm title prefix stripping, but I gave no separate M11 creation record.",
+    "problem": "It is unclear whether changes to a shared helper used by a normalization step require a creation record for that step.",
+    "where": "level 4, 2. Normalization, rule 1 (called code)"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "DGLMmub3/2_normalization"
+ },
+ "cache_key": "34d2bfd2ebfcc257cd8462713594b7689a2ac2c3349decf77e5b77730451c880",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a304069f96c84d963ab6de1c02371d6e3e13f65f7808cb1bfa03aee2d9679f55",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "128ddf26be4557e7d4f83c95fb235ddd558c39433c9aba7b05e78cbe5445896e",
+  "request": "d9ba3d2732c90d51aca4b6420cb87eff7eb2952481b3d531195f4f0637189916",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "05e0d2c665cafc604f9b5ab2c11c07cb26d2a27d594757f19be57b15c5bbb99d",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

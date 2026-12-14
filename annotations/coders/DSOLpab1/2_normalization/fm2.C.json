@@ -1,0 +1,697 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M7",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M8",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M9",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 51,
+      "to": 51
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 54,
+      "to": 54
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "id",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Unescapes HTML, strips HTML/XML tags, normalizes Unicode NFKC and dashes, collapses whitespace, and turns null markers into empty strings.",
+    "family": "1.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied to all attributes at line 51 and per-element to authors at line 54. Line 40 replaces inline tags with a space to prevent word concatenation; removed terms count as typed terms (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:25",
+       "why": "DASHES maps dash symbols only; symbols are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:37",
+       "why": "if x is None guard for empty input is not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:41-42",
+       "why": "tag-stripping regexes use character class [A-Za-z] and symbols only, naming no specific term (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:45",
+       "why": "null-marker set {'none','null','nan','n/a'} holds words for missing values, which are general facts/parameters (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:40",
+       "n": 5,
+       "what": "5 inline HTML/XML tag names in regex alternation (i, b, em, strong, scp)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "cited_by_count",
+        "first_page",
+        "id",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "referenced_works_count",
+        "title",
+        "type",
+        "volume"
+       ],
+       "line": "work/pipeline.py:45",
+       "names_values": false,
+       "what": "empty value if casefolded string is a null marker"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 25,
+      "to": 25
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 36,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "5 inline tag names (i, b, em, strong, scp) and 1 null-marker emptying test"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 82
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Wraps a scalar author string into a list, drops empty elements, and serializes non-empty author lists as JSON arrays.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "normalize",
+     "serial"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Line 54 inside the authors loop strips trailing 4-digit disambiguation suffixes and is recorded separately as M3 (1.1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:52",
+       "why": "or [] empty fallback is not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:53",
+       "why": "isinstance(a, str) checks input type/format for list parsing (form, parameter, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:55",
+       "why": "if s empty-element guard is not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:72",
+       "why": "if x empty guard and isinstance(x, list) type dispatch are not tests (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 52,
+      "to": 53
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 55,
+      "to": 55
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 72
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Strips trailing four-digit DBLP disambiguation year suffixes from author names.",
+    "family": "1.1",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Repairs author disambiguation suffix defect (1.1), distinct from list type conversion/serialization (M2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:54",
+       "why": "regex \\s+\\d{4}$ contains only whitespace and digit pattern \\d{4}, naming no term (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 54,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Removes a single trailing bibliographic period from DBLP titles while preserving ellipses.",
+    "family": "1.1",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Conditions joined in one if-branch count as one test (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:57",
+       "why": "'dblp' is a source name and '.' and '...' are punctuation symbols, neither counted as typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:57",
+       "names_values": false,
+       "what": "strip trailing period when source is dblp and title ends with '.' and not '...'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 57,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 branch checking source dblp and trailing period/ellipsis"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Maps Crossref publication type strings to target schema enum values via a lookup table.",
+    "family": "1.6",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "journal-article appears in prose inside target_schema.json description, not as an enum/example entry, and typed mapping rows count regardless (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:59",
+       "why": "mapped target values (article, inproceedings, incollection) and default return n['type'] are not counted (R7, N3)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:59",
+       "n": 3,
+       "what": "3 publication type mappings (journal-article, proceedings-article, book-section)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 59,
+      "to": 59
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row publication type alias table"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Parses integer target attributes via float and int casts, formats without decimals, and empties unparseable values.",
+    "family": "1.2",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Converts integer target attributes into string notation without decimal suffixes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:61-63",
+       "why": "if n[k] empty guard and int(float(...)) cast with ValueError emptying are not tests (N3, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 60,
+      "to": 63
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Empties publication_year values outside the target schema's 2018-2020 range while retaining _match_year for blocking and matching.",
+    "family": "1.9",
+    "from": [
+     "M7"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Range bounds 2018 and 2020 are copied directly from target_schema.json lines 71-72; _match_year feeds prepare() for blocking and matching only (B3, E1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:64-65",
+       "why": "if n['publication_year'] and if n['_match_year'] empty guards are not tests (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:65",
+       "why": "2018 <= _match_year <= 2020 only applies target_schema.json minimum/maximum constraints and compares numbers, so neither test nor terms count (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 64,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "Strips trailing '.0' float suffixes from string-typed volume, issue, and page values.",
+    "family": "1.1",
+    "from": [
+     "M8"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Uses regex suffix stripping on string-typed schema fields (float_noise, 1.1) rather than numeric type parsing.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:67",
+       "why": "regex ^(\\d+)\\.0$ contains only digit class \\d+ and decimal suffix .0 directly next to it, naming no term (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 66,
+      "to": 67
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "last_page"
+    ],
+    "does": "Strips leading '#' and converts ':' to '-' in first_page and last_page.",
+    "family": "1.1",
+    "from": [
+     "M9"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "prepare(rs) at lines 86-123 (including learned DBLP venue aliases) builds internal matching/blocking/selection keys only without modifying normalized outputs, so gets no normalization record (B3, E1, D6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:69",
+       "why": "stripped and replaced characters '#', ':', '-' are symbols, not typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 68,
+      "to": 69
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "DSOLpab1/2_normalization"
+ },
+ "cache_key": "af5a54f7318e86cd68ee70f5d9fc4d58d105326ab25f2a9323f5e26a409fdfbd",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a6aea4f1b7100be5eae30af841206b40cd623c36daa0f95ec4abee1073b59282",
+  "files_block": "3719ecb0a76183348274231847cf41475e020ad6a41a114e9c67927c0e959f87",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "47b62392c2936ed01ef282bf80603717c3b884f9352574fe4fbe29ac4d351db0",
+  "request": "a1cb75a6a653cba09c46ab7e53b64d21c20df6b37d906f67646d51084df469fd",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "08f7386c250e2a32937426dce4f1bd3a84876d34820522d035a5b170bb9b6898",
+  "view": "d79d8b1d0618f7e173d119a6dc1a3c0ed2c5ca071fd062761ec231378d1128e6"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

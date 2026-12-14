@@ -1,0 +1,320 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "block.py reads work/emb/*.npy directly; I set attributes [] and noted the report's name+artist+tracks embedding text.",
+    "problem": "The phase file does not say whether a cached-embedding blocking record should list the underlying text attributes or only the embedding input.",
+    "where": "M1 attributes"
+   },
+   {
+    "case": "I chose coding_agent because B1 says the author's own top-k over a score matrix is the author's source.",
+    "problem": "A cached embedding step could be attributed to the embedding service or to the agent's top-k code.",
+    "where": "R6/B1 for M1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Top-10 nearest neighbours in both directions over cached record embeddings per source pair.",
+    "family": "2.3",
+    "function": [
+     "det_topk",
+     "topk_pairs"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Embeddings are text-embedding-3-small vectors of name+artist+tracks (submission/report.md:4-5); the top-k search is the agent's code (B1).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/block.py:7",
+       "why": "K['emb']=10 is a k parameter (R7)."
+      },
+      {
+       "line": "work/scripts/block.py:16",
+       "why": "k+8 fetch, rounding and lexsort are the form of the deterministic top-k cut (level 4 form)."
+      },
+      {
+       "line": "work/scripts/block.py:26",
+       "why": "Both directions of a top-k stay in the pass (B5)."
+      },
+      {
+       "line": "work/scripts/block.py:56",
+       "why": "Cached embeddings are inputs, not stored LLM answers (level 4 rule 3)."
+      },
+      {
+       "line": "work/scripts/block.py:59",
+       "why": "Choice of source pairs gets no record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/block.py",
+      "from": 14,
+      "to": 20
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 22,
+      "to": 33
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 55,
+      "to": 57
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 63,
+      "to": 63
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Top-10 TF-IDF char-3gram cosine neighbours in both directions on normalized title.",
+    "family": "1.7",
+    "function": [
+     "det_topk",
+     "key",
+     "sparse_topk",
+     "tfidf"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Title key is built only for this blocking pass from normalized name; the key function stays in the pass (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/block.py:7",
+       "why": "K['title']=10 is a k parameter (R7)."
+      },
+      {
+       "line": "work/scripts/block.py:11-12",
+       "why": "NFKD, ascii folding, lowercasing and the character-class regex are key form; the class adds no typed term (level 4)."
+      },
+      {
+       "line": "work/scripts/block.py:64",
+       "why": "analyzer='char_wb', ngram_range=(3,3), sublinear_tf are parameters (R7)."
+      },
+      {
+       "line": "work/scripts/block.py:41-52",
+       "why": "Sparse matrix multiplication and top-k selection are the pass's fixed procedure (level 4 form)."
+      },
+      {
+       "line": "work/scripts/block.py:59",
+       "why": "Choice of source pairs gets no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/scripts/block.py:68",
+       "why": "The union of passes is no step (B5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/block.py",
+      "from": 10,
+      "to": 12
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 14,
+      "to": 20
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 35,
+      "to": 39
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 41,
+      "to": 52
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 60,
+      "to": 60
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 64,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Top-10 TF-IDF word cosine neighbours in both directions on artist plus title.",
+    "family": "1.7",
+    "function": [
+     "det_topk",
+     "key",
+     "sparse_topk",
+     "tfidf"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Artist+title text view is built only for this blocking pass; both directions stay in the pass (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/block.py:7",
+       "why": "K['at']=10 is a k parameter (R7)."
+      },
+      {
+       "line": "work/scripts/block.py:11-12",
+       "why": "NFKD, ascii folding, lowercasing and the character-class regex are key form; the class adds no typed term (level 4)."
+      },
+      {
+       "line": "work/scripts/block.py:66",
+       "why": "analyzer='word', sublinear_tf are parameters (R7)."
+      },
+      {
+       "line": "work/scripts/block.py:41-52",
+       "why": "Sparse matrix multiplication and top-k selection are the pass's fixed procedure (level 4 form)."
+      },
+      {
+       "line": "work/scripts/block.py:59",
+       "why": "Choice of source pairs gets no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/scripts/block.py:68",
+       "why": "The union of passes is no step (B5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/block.py",
+      "from": 10,
+      "to": 12
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 14,
+      "to": 20
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 35,
+      "to": 39
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 41,
+      "to": 52
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 61,
+      "to": 61
+     },
+     {
+      "file": "work/scripts/block.py",
+      "from": 66,
+      "to": 67
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSmub3/3_blocking"
+ },
+ "cache_key": "c927a30ce31f8e61f3fc2468e0eebbe86668e0516d17bc3e0baa7848a8fc6fd9",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "46635114fadd32bc2091b5ed29f57d9c7eb0ba7ca6cb7557a313d1e6778b85cc",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "5af90819c3090581773509d249007a7d2910d784aac89c8558d8dfc6c35aadc7",
+  "request": "b7d0f699ebc080dba52994719c653025c71c39ced87891bed061fa7e3eeb1658",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "719182a74cd41845b78d767f71502402f22227c5e8544ebf763467569943db40",
+  "view": "d01c7be5a2edf59f33554866bcc8d188b118cf6da9db3d781afbd3be09d37df2"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

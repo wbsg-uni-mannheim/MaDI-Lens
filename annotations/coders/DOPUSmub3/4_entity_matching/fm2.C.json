@@ -1,0 +1,484 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/featurize.py",
+      "from": 9,
+      "to": 21
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 61,
+      "to": 61
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs with weighted attribute similarities plus bonuses/penalties and accepts pairs with score >= 0.80.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "art_sim",
+     "compute",
+     "drop_sim",
+     "extra",
+     "extra_tokens",
+     "frac_found",
+     "load",
+     "num_mismatch",
+     "nums",
+     "run",
+     "score",
+     "simp",
+     "title_sim",
+     "track_feats"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "common.py:9-28 (simp, load) builds simplified columns used by both blocking and matching (B3). features.py and featurize.py compute the pairwise feature matrix read by score.py and match.py.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:5",
+       "why": "SOURCES are source names (R7)"
+      },
+      {
+       "line": "work/src/common.py:12-14",
+       "why": "'&' is a symbol, ' and ' is only written, and regexes match punctuation/whitespace symbols (R7, level 4)"
+      },
+      {
+       "line": "work/src/common.py:26",
+       "why": "'|' is a separator symbol (R7)"
+      },
+      {
+       "line": "work/src/features.py:9",
+       "why": "'artists' in ART_WEAK equals a keyword entry of discogs_metadata.json (R7 parameter)"
+      },
+      {
+       "line": "work/src/features.py:37-38",
+       "why": "NUMW (17 entries) are number words and Roman numerals, general facts (R7 parameter)"
+      },
+      {
+       "line": "work/src/features.py:12-146",
+       "why": "conditions and thresholds inside feature helpers are feature form (level 4 parameter) or empty checks; 'lastfm' on lines 114, 116, 123 is a source name (R7)"
+      },
+      {
+       "line": "work/src/features.py:144",
+       "why": "'&' in REG is a symbol (R7)"
+      },
+      {
+       "line": "work/src/score.py:5,7,9,14",
+       "why": "'lastfm' is a source name (R7), has_t is an empty check (level 4), and is_l / dur_ok are conditional forms feeding the trk and duration terms"
+      },
+      {
+       "line": "work/src/match.py:17",
+       "why": "f.score >= T (0.80) is the similarity threshold parameter (R7, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:6",
+       "n": 8,
+       "what": "ART_STOP artist stop words (the, and, feat, featuring, ft, vs, with, a)"
+      },
+      {
+       "lines": "work/src/features.py:7-9",
+       "n": 34,
+       "what": "ART_WEAK weak artist tokens (35 listed minus 'artists', which is a keyword in discogs_metadata.json)"
+      },
+      {
+       "lines": "work/src/features.py:144",
+       "n": 9,
+       "what": "REG release-market region names (Europe, Scandinavia, Benelux, Asia, Africa, Australasia, South America, South East Asia, North America)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/score.py:11",
+       "names_values": false,
+       "what": "weighted title similarity term (0.40 or 0.55 * tsim)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/score.py:11",
+       "names_values": false,
+       "what": "weighted artist similarity term (0.35 or 0.45 * asim)"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:11",
+       "names_values": false,
+       "what": "weighted tracklist similarity term (0.25 * trk when tracks present, with lastfm-specific share)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/score.py:12",
+       "names_values": false,
+       "what": "penalty (-0.25) when asim < 0.6"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/src/score.py:12",
+       "names_values": false,
+       "what": "penalty (-0.20) when tsim < 0.6 and not (trk >= 0.7)"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:13",
+       "names_values": false,
+       "what": "bonus (+0.05) when trk >= 0.8 and n_min >= 2"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:13",
+       "names_values": false,
+       "what": "bonus (+0.02) when tracks present and n1 == n2"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/src/score.py:15",
+       "names_values": false,
+       "what": "bonus (+0.05) when dur_ok and dur_rel < 0.03"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/src/score.py:15",
+       "names_values": false,
+       "what": "penalty (-0.05) when dur_ok and dur_rel > 0.25"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/src/score.py:16",
+       "names_values": false,
+       "what": "penalty (-0.06) when dur_ok and dur_rel > 0.5"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/score.py:17",
+       "names_values": false,
+       "what": "bonus (+0.05) when date_eq == 1"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/score.py:17",
+       "names_values": false,
+       "what": "penalty (-0.08) when year_diff > 1"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/src/score.py:18",
+       "names_values": false,
+       "what": "bonus (+0.03) when ctry_eq == 1"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/src/score.py:18",
+       "names_values": false,
+       "what": "penalty (-0.05) when ctry_eq == 0"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/score.py:19",
+       "names_values": false,
+       "what": "weighted penalty (-0.1 * nummis) for title number mismatch"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/score.py:20",
+       "names_values": false,
+       "what": "penalty (-0.06 - 0.06 * min(lfm_extra, 3)) when lfm_extra > 0"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/score.py:21",
+       "names_values": false,
+       "what": "penalty (-0.12) when n_min >= 3 and trk < 0.3"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 9,
+      "to": 28
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 6,
+      "to": 147
+     },
+     {
+      "file": "work/src/score.py",
+      "from": 4,
+      "to": 22
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 7,
+      "to": 7
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 14,
+      "to": 19
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 51,
+     "tests": 17,
+     "tests_naming_values": 0,
+     "what": "8 artist stop words, 34 weak artist tokens, 9 region names, and 17 weighted terms and score bonuses/penalties over 6 attributes"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/match.py",
+      "from": 61,
+      "to": 61
+     }
+    ],
+    "attributes": [],
+    "does": "Performs greedy one-to-one matching per source pair in descending score order over accepted pairs.",
+    "family": "4.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "run"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Lines 22-27 implement a global greedy pass that is immediately discarded by keep = [] on line 29 before the per-source-pair loop.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match.py:22-27",
+       "why": "dead code overwritten by keep = [] on line 29 (level 4 rule 5)"
+      },
+      {
+       "line": "work/src/match.py:33",
+       "why": "used-id check is the 1:1 matching procedure of family 4.1, not a hard-coded test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 21,
+      "to": 21
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 29,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/match.py",
+      "from": 61,
+      "to": 62
+     }
+    ],
+    "attributes": [],
+    "does": "Runs union-find in descending score order, rejecting edges that would merge two records from the same source.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "find",
+     "run",
+     "src_of"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Writes accepted spanning-forest edges to submission/correspondences.csv; work/src/fuse.py:54-69 reconstructs the same clusters (plus singletons) via union-find over correspondences.csv and writes membership.csv, getting no separate record (level 4 rule 4).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match.py:10-11",
+       "why": "'discogs', 'lastfm', 'lastFM', 'musicbrainz' are source names / record id prefixes, not target attribute terms (R7)"
+      },
+      {
+       "line": "work/src/match.py:51",
+       "why": "ma & mb check is the defining one-record-per-source constraint of family 4.5, reading no target attributes (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 10,
+      "to": 11
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 36,
+      "to": 57
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSmub3/4_entity_matching"
+ },
+ "cache_key": "0257013801bc2fc3100d40d3b2beb6e56c6c5fc6acb0148e0d88830f04585ea5",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "895970cb21feec4f19234eb89818f1a62f54157b90933bf7ae175d4bad53a39d",
+  "files_block": "ce334b40e8ede81b7bb59153a0758ef90de1190f62286027c4cf6961b9f6e63e",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "6936eb64c1538f5948019dcd9e61a2d07bfcdb87202f7b02408e1d91c750a5e1",
+  "request": "89f105a0a51e6c021a455c2eea5752458eb13a68233d7a36e2ae1c8b41d51b35",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8cd7a05710d3c1d5bd416117a16ff5fda06129d731320a7702e8046f84dd080e",
+  "view": "d9faeb4fced97ec5c8113f8d390f3c66baebc3dec1f8f752175a953c5919be4a"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

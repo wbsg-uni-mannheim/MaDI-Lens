@@ -1,0 +1,271 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "country",
+     "name"
+    ],
+    "does": "Union embedding-cosine top-10 left-to-right and top-5 right-to-left neighbours per source pair",
+    "family": "2.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "main",
+     "topk"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Embeddings loaded from cached work/emb/*.npy; no embedding call in rebuild code. Union with other passes is no record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:4",
+       "why": "K_EMB=10 is k, a parameter of the top-k cut, not a test or typed term"
+      },
+      {
+       "line": "work/src/blocking.py:5-6",
+       "why": "names of sources are no typed terms (R7)"
+      },
+      {
+       "line": "work/src/blocking.py:17",
+       "why": "names of files are no typed terms (R7); cached embeddings are inputs, not stored answers"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 4,
+      "to": 4
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 13,
+      "to": 24
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Union char 2-4-gram TF-IDF cosine top-10 and top-5 neighbours on normalized names per source pair",
+    "family": "1.7",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "main",
+     "topk"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "TF-IDF matrix built with sklearn TfidfVectorizer as a tool; numpy argpartition takes top k, so source is the author (level 4 rule 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:4",
+       "why": "K_TF=10 is k, a parameter of the top-k cut"
+      },
+      {
+       "line": "work/src/blocking.py:26",
+       "why": "char_wb, ngram_range (2,4) and min_df=1 are TF-IDF parameters/form, not tests; column name 'name' is no term outside schema matching"
+      },
+      {
+       "line": "work/src/blocking.py:5-6",
+       "why": "names of sources are no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 4,
+      "to": 4
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 25,
+      "to": 30
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Union pairs sharing exact normalized name key after removing generic words and punctuation",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "key",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Within-source exact-name merges in match_cluster.py are entity matching, not a blocking pass, so no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:9",
+       "why": "'&' is a symbol/separator, no typed term (R7)"
+      },
+      {
+       "line": "work/src/blocking.py:10",
+       "why": "[^a-z0-9] names symbols only, no typed term; key form is a parameter, not a test"
+      },
+      {
+       "line": "work/src/blocking.py:36",
+       "why": "if k: is an empty-value guard, no test (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:5-6",
+       "why": "names of sources are no typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/blocking.py:9-9",
+       "n": 6,
+       "what": "generic words removed from name key: the, group, holding(s), international, of, and"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 7,
+      "to": 10
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 31,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Name key removes the, group, holdings, international, of, and"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GOPUScob1/3_blocking"
+ },
+ "cache_key": "1b560a0d8f2a0c6cab0ce58403620d590e2a3dacdd8e55343e40273136fcd3ac",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "6c98a4324300bf1b3a05f785552b2ddcba2317007af2215500ace183f96c5385",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "2a9140877ad7ad2be2a0eb273f090e39cf53991995470d0ff2c9b2a67b387234",
+  "request": "4fcb3ffc577f1c1a3e700e78e9c962f9fbd8524f16d30447e20a715dbbb48e69",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "afbf62837eb5f1c66fad5b357b7b3f876509a3a9d1657d916b405e6b7782b32c",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

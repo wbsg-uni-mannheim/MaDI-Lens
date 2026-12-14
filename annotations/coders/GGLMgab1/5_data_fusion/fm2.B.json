@@ -1,0 +1,468 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:716-719, work/pipeline.py:725-732",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A fallback for a cell the first step left open is a step too.",
+      "kind": "cascade_stage",
+      "lines": "work/pipeline.py:720-723",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "As the first or only tie-break, also as the first maximum that a loop or a call of plain Python, pandas or numpy keeps, such a sort is a step (1.1 by id or row order).",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:734",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M1 counted each source in each per-attribute order list as one source-order row, giving 17 rows.",
+    "problem": "The text says a table of ranks per source keeps rows, but does not explicitly state how to count a written source-order list passed per attribute.",
+    "where": "R7 / D2 (master 837, 905)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "series",
+     "userscore"
+    ],
+    "does": "First non-empty value from a written per-attribute source order.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Source preference only; fallback arbitrary is M2. Clustering one-record-per-source is entity matching, not recorded.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:717",
+       "why": "empty-value guard, R7 no test"
+      },
+      {
+       "line": "work/pipeline.py:719",
+       "why": "first value within a source; one-record-per-source clustering prevents ties (D5)"
+      },
+      {
+       "line": "work/pipeline.py:719",
+       "why": "provenance ids, level 4 no record"
+      },
+      {
+       "line": "work/pipeline.py:725-732",
+       "why": "source names are not typed terms; counted as source-order rows"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:725-725",
+       "n": 3,
+       "what": "metacritic>sales>dbpedia for name"
+      },
+      {
+       "lines": "work/pipeline.py:726-726",
+       "n": 3,
+       "what": "metacritic>sales>dbpedia for developer"
+      },
+      {
+       "lines": "work/pipeline.py:727-727",
+       "n": 3,
+       "what": "metacritic>sales>dbpedia for platform"
+      },
+      {
+       "lines": "work/pipeline.py:728-728",
+       "n": 2,
+       "what": "metacritic>sales for ESRB"
+      },
+      {
+       "lines": "work/pipeline.py:729-729",
+       "n": 2,
+       "what": "metacritic>sales for criticScore"
+      },
+      {
+       "lines": "work/pipeline.py:730-730",
+       "n": 2,
+       "what": "metacritic>sales for userScore"
+      },
+      {
+       "lines": "work/pipeline.py:731-731",
+       "n": 1,
+       "what": "sales for publisher"
+      },
+      {
+       "lines": "work/pipeline.py:732-732",
+       "n": 1,
+       "what": "dbpedia for series"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 716,
+      "to": 719
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 725,
+      "to": 732
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 17,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "per-attribute source order; first non-empty listed source wins"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 725,
+      "to": 732
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "series",
+     "userscore"
+    ],
+    "does": "Fallback to first non-empty member value in cluster row order when source order finds none.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Cascade after M1; inert in final data because excluded sources are empty for the attribute.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:721",
+       "why": "cluster row order prepares arbitrary fallback, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:722",
+       "why": "empty-value guard, R7 no test"
+      },
+      {
+       "line": "work/pipeline.py:724",
+       "why": "default empty return, R7 no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 720,
+      "to": 723
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Majority vote over member year strings.",
+    "family": "1.3",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "Counter"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Vote counts exact year strings; tie handling is M4. year + '-01-01' is normalization/output format (D6), no fusion record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:733",
+       "why": "empty-year guard, R7 no test"
+      },
+      {
+       "line": "work/pipeline.py:735",
+       "why": "provenance ids, level 4 no record"
+      },
+      {
+       "line": "work/pipeline.py:744",
+       "why": "date padding is normalization/output format, D6/no record"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 733,
+      "to": 733
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Tie-break for year vote by first encountered member order.",
+    "family": "1.1",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "Counter.most_common"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Counter is standard library; D5 treats first maximum kept by plain Python as arbitrary-value step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:734",
+       "why": "empty-count default, R7 no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 734,
+      "to": 734
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union of normalized genre lists over cluster members, deduplicated.",
+    "family": "1.9",
+    "from": [
+     "M5"
+    ],
+    "function": [],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Set comparison makes member order irrelevant; no source order or vote.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:739",
+       "why": "equality dedup key, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:741",
+       "why": "provenance ids, level 4 no record"
+      },
+      {
+       "line": "work/pipeline.py:745",
+       "why": "output serialization, level 4 no record"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 736,
+      "to": 740
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GGLMgab1/5_data_fusion"
+ },
+ "cache_key": "aeaf07f7f64e550442411f7ac21963163e7a917fb78903117984457f697bf9ef",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a3e04bc60602038313d80e785342e237eb9adfba8bcef1957fd368ba9c7e6d18",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "856518535624914f206b126a7ad4ebd4dac0a93501552f4b57fee7b986012cb8",
+  "request": "2e990522e6c8f0652fc01e1b4672ac7003395c7d3edcc62d32a9abd26a44c724",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

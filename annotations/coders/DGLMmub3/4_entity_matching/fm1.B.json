@@ -1,0 +1,335 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "In M1 I counted high-level comparisons and rule branches, but not sim's exact-set equality or fuzzy_intersect's initial-letter branch as separate tests.",
+    "problem": "The text does not clearly say whether internal branches inside a comparator helper count as separate tests or are absorbed into the comparison's weighted term.",
+    "where": "R7 [master 837]; level 4 entity matching rule 1 [level 4 197-201]"
+   },
+   {
+    "case": "I recorded M1 as 1.3 because written weights and a threshold decide, with extra accept conditions as branches in the same rule.",
+    "problem": "The matcher has a weighted total and several boolean gates; the phase file allows extra routes in 1.3 but does not fix the boundary when gates are as strong as the total.",
+    "where": "family 1.3 vs 1.2; E2 [master 879]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs by token similarities and decides matches with weighted total and thresholds.",
+    "family": "1.3",
+    "function": [
+     "artist_sim",
+     "fuzzy_intersect",
+     "pair_score",
+     "sim",
+     "title_sim"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Pair function and its decision loop are one record under level 4 rule 1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:386",
+       "why": "empty-value guard, not a test"
+      },
+      {
+       "line": "work/pipeline.py:388",
+       "why": "empty-set guard, not a test"
+      },
+      {
+       "line": "work/pipeline.py:390",
+       "why": "internal equality branch of the similarity helper, counted with the comparison"
+      },
+      {
+       "line": "work/pipeline.py:376",
+       "why": "internal initial-letter branch of the similarity helper, counted with the comparison"
+      },
+      {
+       "line": "work/pipeline.py:421",
+       "why": "weights are parameters, not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:402",
+       "why": "0.85 is a threshold/floor parameter, not a typed term"
+      },
+      {
+       "line": "work/pipeline.py:422",
+       "why": "0.7 is a fixed score parameter, not a typed term"
+      },
+      {
+       "line": "work/pipeline.py:426",
+       "why": "5, 0.03 and -0.15 are numeric tolerance/bonus parameters"
+      },
+      {
+       "line": "work/pipeline.py:428",
+       "why": "1 is a numeric date tolerance parameter"
+      },
+      {
+       "line": "work/pipeline.py:446",
+       "why": "numeric thresholds are parameters, not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:417",
+       "why": "attribute names are columns, outside schema matching not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:49",
+       "why": "regex token normalization is form/parameter, no typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:417",
+       "names_values": false,
+       "what": "weighted title similarity term"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:418",
+       "names_values": false,
+       "what": "weighted artist similarity term"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:419",
+       "names_values": false,
+       "what": "weighted tracklist similarity term"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:401",
+       "names_values": false,
+       "what": "title token-set containment floor"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:410",
+       "names_values": false,
+       "what": "artist token-set containment return"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "tracklist agreement score floor"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "duration agreement bonus or penalty"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:428",
+       "names_values": false,
+       "what": "release-date year difference penalty"
+      },
+      {
+       "attributes": [
+        "artist",
+        "duration",
+        "name",
+        "release-date",
+        "tracks"
+       ],
+       "line": "work/pipeline.py:446",
+       "names_values": false,
+       "what": "final accept condition"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 368,
+      "to": 447
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 9,
+     "tests_naming_values": 0,
+     "what": "weighted token similarities for name, artist and tracks; containment floors; tracklist, duration and date adjustments; final threshold gates"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 468,
+      "to": 474
+     }
+    ],
+    "attributes": [],
+    "does": "Greedy one-to-one filter keeps highest-score accepted pairs without reused records.",
+    "family": "4.1",
+    "function": [
+     "greedy one-to-one loop"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes correspondences.csv after filtering, before clustering.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:461",
+       "why": "sort by score is the family's ordering parameter"
+      },
+      {
+       "line": "work/pipeline.py:462",
+       "why": "used-record check is algorithmic part of greedy one-to-one, not an added test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 457,
+      "to": 466
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 543,
+      "to": 543
+     }
+    ],
+    "attributes": [],
+    "does": "Union-find connected components over kept pairs form entity clusters including singletons.",
+    "family": "4.4",
+    "function": [
+     "connected components",
+     "find"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "After strict one-to-one the clusters are mostly pairs, but the closure code still decides entities.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:489",
+       "why": "union when roots differ is algorithmic part of connected-component clustering"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 494
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub3/4_entity_matching"
+ },
+ "cache_key": "722dc9e8054f8e0c1e2de0eb046d35dd366705f4d56f861677f5b2099d8bf943",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "ef94b68b047550d29a4cc951d710bd1d1addf3fa7f801f5fdc45eb724a468d72",
+  "request": "5984b330c29e6a5e7fce8b2368fa52a1534117cd58de8df06029da38e77f68be",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "06edd0c0fcd3445cd8aaa8898cd3cd30e780f104a5d8b047b3c40e9871bf0224",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

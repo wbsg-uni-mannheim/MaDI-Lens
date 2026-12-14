@@ -1,0 +1,522 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:354-354",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "The same function on several attributes is one record that lists them, also with another key or tolerance per attribute.",
+      "kind": "class_branch",
+      "lines": "work/pipeline.py:369-385",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A chain that begins with a source order ... (the record id for its ties: 1.2 and 1.1) where the order can tie.",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:355-355",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "an order, also a source order, that only picks the value written for the winning key or group",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:387-394",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "an order, also a source order, that only picks the value written for the winning key or group",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:387-394",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A filter by source gives its own record (1.2) before what decides among the rest.",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:397-403",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A cascade gives one record per stage.",
+      "kind": "cascade_stage",
+      "lines": "work/pipeline.py:397-403",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A cascade gives one record per stage, and stages of the same family one record.",
+      "kind": "cascade_stage",
+      "lines": "work/pipeline.py:404-409",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "First non-empty member value in written source-priority order; label deduped before first.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Scalar survivorship rule. Cluster formation and output id are entity matching/no record. Label branch kept with same first-value rule.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:358",
+       "why": "target-schema attribute names are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:363",
+       "why": "empty-value guard is no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:375",
+       "why": "labels[:1] carries out the first-value choice (level 4 rule 1)"
+      },
+      {
+       "line": "work/pipeline.py:379",
+       "why": "empty-value guard is no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:383",
+       "why": "empty fallback trigger is no test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:354",
+       "n": 3,
+       "what": "source ranks: musicbrainz, discogs, lastfm"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "label"
+       ],
+       "line": "work/pipeline.py:373",
+       "names_values": false,
+       "what": "skip empty or duplicate label values"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 354,
+      "to": 354
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 358,
+      "to": 385
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "source-priority table; label duplicate guard"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Record-id tie-break when source-priority order ties among same-source members.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Code does not forbid same-source clusters, so source order can tie. Tracks/duration spelling or value order counts with their steps.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:354",
+       "why": "priority table rows counted in M1; record id is not a typed term (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 355,
+      "to": 355
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Union of member track lists, deduplicated by normalized track key, first spelling kept.",
+    "family": "1.9",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Set combination; source order and record-id tie-break for spelling are not separate steps.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:390",
+       "why": "norm_text key is key form, a parameter (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:387",
+       "why": "member order from M1/M2 only picks spelling and counts with union (D5)"
+      },
+      {
+       "line": "work/pipeline.py:395",
+       "why": "provenance writing is no record (level 4 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:391",
+       "names_values": false,
+       "what": "skip empty or already seen normalized track key"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 387,
+      "to": 394
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "dedupe test only; no typed terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Prefer MusicBrainz durations when present; otherwise all member durations.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Source filter before median. Source name is not counted as typed term.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:399",
+       "why": "empty-duration guard is no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:403",
+       "why": "empty mb list check triggers fallback, no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:402",
+       "why": "source name literal is not a typed term (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:402",
+       "names_values": false,
+       "what": "keep only musicbrainz source values when selecting duration candidates"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 397,
+      "to": 403
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "source filter test; source name not counted"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Median duration of the selected member durations (upper median).",
+    "family": "1.8",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Median of selected durations; fallback to all durations is same aggregation stage.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:403",
+       "why": "source-preference branch handled by M4 (D5)"
+      },
+      {
+       "line": "work/pipeline.py:404",
+       "why": "len//2 is median form, a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:410",
+       "why": "provenance writing is no record (level 4 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 404,
+      "to": 404
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 408,
+      "to": 409
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DGLMmub1/5_data_fusion"
+ },
+ "cache_key": "c020765ebf83c4c4c639cc8619ce05d0dd1afda3c3830d363d0e271804d7c444",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e82dcaf61682eb447c7e37c549cfecf69fb56fc42dc6f69328d085a006cc0d38",
+  "files_block": "d4e088ff6d594b30955590e89cecb836118472088b6ce694bc4f2d0ba0785024",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "458be72922f09b3955e447f85c4dc5c2859d81681ebddd0ce4c16bf453d47521",
+  "request": "4d0dc0233f3a7c6a7ea06f373c93a899b508aafc780397f19ff66378a0b3c953",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9b19c30abe15cf1a24b2b1ccc85fd0cccae21ab2e78924ac8a335ca24611c379",
+  "view": "a644f94b4eb6b3c72a0a8d5d9458d4e504505c8126b45050d76119be33a2f2c5"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

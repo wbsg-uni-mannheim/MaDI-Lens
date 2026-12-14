@@ -1,0 +1,931 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 70,
+      "to": 70
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 190,
+      "to": 190
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 224,
+      "to": 224
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 234,
+      "to": 234
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 241,
+      "to": 241
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 252,
+      "to": 252
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 257,
+      "to": 257
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Repairs UTF-8 mojibake via ftfy and collapses/strips whitespace across all normalized attributes except id.",
+    "family": "1.1",
+    "function": [
+     "clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Wraps ftfy.fix_text with re.sub whitespace collapsing and strip; applied initially to all non-id, non-tracks attributes and again during name, label, and tracks cleaning.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:49",
+       "why": "ftfy.fix_text uses library lists/rules (parameter, R7); re.sub whitespace collapse and strip() name no tokens (generic, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "ftfy"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 47,
+      "to": 49
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 228,
+      "to": 228
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Strips source-specific artist decorations and numeric suffixes, and reorders surname-first credits and trailing articles.",
+    "family": "1.1",
+    "function": [
+     "artist_name"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Line 70 calls M1 (clean). Source names ('musicbrainz', 'lastfm') are not typed terms per R7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:75",
+       "why": "strips symbols '(.' only with no named tokens (generic character/symbol operation, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:77",
+       "why": "separator '|' split (not a term or test, R7)"
+      },
+      {
+       "line": "work/pipeline.py:78",
+       "why": "pattern '(\\d+)' names only symbols and digits \\d+ (no term or test, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:81",
+       "why": "' & ' is a symbol separator (not a term, R7)"
+      },
+      {
+       "line": "work/pipeline.py:83",
+       "why": "{'II', 'III', 'IV'} are Roman numerals (general facts, parameters per R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:72",
+       "n": 1,
+       "what": "removed phrase 'and others'"
+      },
+      {
+       "lines": "work/pipeline.py:73",
+       "n": 1,
+       "what": "removed token 'feat'"
+      },
+      {
+       "lines": "work/pipeline.py:81",
+       "n": 5,
+       "what": "non-inverted suffix/name set {'jr.', 'jr', 'sr.', 'sr', 'the creator'}"
+      },
+      {
+       "lines": "work/pipeline.py:85",
+       "n": 3,
+       "what": "trailing articles {'The', 'A', 'An'}"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:71",
+       "names_values": false,
+       "what": "branch on source == 'musicbrainz'"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:72",
+       "names_values": true,
+       "what": "strip '(and others)'"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:73",
+       "names_values": true,
+       "what": "strip 'feat.'"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:74",
+       "names_values": false,
+       "what": "branch on source == 'lastfm'"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:79",
+       "names_values": false,
+       "what": "MusicBrainz comma-separated non-numeric credit check"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:81",
+       "names_values": true,
+       "what": "2-chunk inversion exclusion check"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:83",
+       "names_values": false,
+       "what": "3-chunk Roman numeral suffix check"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:85",
+       "names_values": true,
+       "what": "move trailing article (The|A|An) to front"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 69,
+      "to": 87
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 8,
+     "tests_naming_values": 4,
+     "what": "10 typed terms across 4 regex/set rules and 8 branch/rewrite tests (4 naming values)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Strips Last.fm prefix tags and artist-title wrappers and MusicBrainz terminal edition tags from release name.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cutting the artist prefix from 'artist - title' while keeping the title is 1.1 per the taxonomy ('the artist's name before a title').",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:232",
+       "why": "ftfy.fix_text preparing ' -  ' check (library's own rules, R7)"
+      },
+      {
+       "line": "work/pipeline.py:236",
+       "why": "regex parse for ' - ' separator with no named tokens (form, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:237",
+       "why": "match guard m and similarity threshold >= .94 (level 4); key and artist_similarity belong to matching/blocking records"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:230",
+       "n": 4,
+       "what": "Last.fm leading decorations {'explicit', 'popular', 'Album', 'new'}"
+      },
+      {
+       "lines": "work/pipeline.py:240",
+       "n": 3,
+       "what": "MusicBrainz trailing tags {'orig', 'album', 'release'}"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:229",
+       "names_values": false,
+       "what": "branch on source == 'lastfm'"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:230",
+       "names_values": true,
+       "what": "strip leading Last.fm tags"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:233",
+       "names_values": false,
+       "what": "check for doubled-space separator ' -  ' in raw_name"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:239",
+       "names_values": false,
+       "what": "branch on source == 'musicbrainz'"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:240",
+       "names_values": true,
+       "what": "strip trailing MusicBrainz tags"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 229,
+      "to": 240
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 5,
+     "tests_naming_values": 2,
+     "what": "7 removed title tag terms and 5 branch/strip tests (2 naming values)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 242,
+      "to": 242
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Parses hyphenated date strings into ISO YYYY-MM-DD (filling missing month/day with 1) and empties unparseable values.",
+    "family": "1.2",
+    "function": [
+     "date_value"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Range validation on the parsed year (lines 203-204) is separated as M5 (1.9) per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:191",
+       "why": "empty-value guard (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:193-202",
+       "why": "date split, int casts, missing month/day 0->1 filler, and datetime.date parse (parse form, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:206-209",
+       "why": "sets internal date_precision for matching/fusion, not written to normalized release-date output"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 189,
+      "to": 202
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 205,
+      "to": 212
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 242,
+      "to": 242
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Empties parsed release dates whose year falls outside the target schema's 1900-2016 range.",
+    "family": "1.9",
+    "function": [
+     "date_value"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Separated from M4 per N3 because it empties values that already parsed via dt.date.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:203",
+       "why": "applies target_schema.json date_range consistency rule (1900-01-01 to 2016-12-31); a test that only applies a schema consistency rule is no test and bounds are parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 203,
+      "to": 204
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps country abbreviations and short names to standard country names via a lookup table.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Unmapped values (including release markets) pass through unchanged. EUROPE and MARKETS (lines 150-156) are used only by entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:139-149",
+       "why": "COUNTRY dictionary (15 rows) consists solely of country names and codes (table of general facts, parameters per R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 139,
+      "to": 149
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 243,
+      "to": 243
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parses duration strings as floats, rounds to integer strings without .0, and empties unparseable values.",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Range validation on the parsed integer (line 246) is separated as M8 (1.9) per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:245-248",
+       "why": "round(float(...)), str(...), and except ValueError form (numeric parse and writer form, level 4 / N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 244,
+      "to": 248
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empties parsed durations outside the target schema's valid range (1 to 86400 seconds).",
+    "family": "1.9",
+    "function": [
+     "normalize"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Separated from M7 per N3 because it validates values already parsed by round(float(...)).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:246",
+       "why": "0 < duration <= 86400 applies target_schema.json minimum=1, maximum=86400, and zero_as_missing consistency rule (parameter, R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 246,
+      "to": 246
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Takes the first pipe-delimited genre and maps source genre labels to top-level Music_Genres_Taxonomy Genre Names.",
+    "family": "1.6",
+    "function": [
+     "GENRES"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "All 10 rows count per R7, including 'Electronic' -> 'Electronic / Dance' because the mapping itself is not given by the schema.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:249",
+       "why": "empty-value guard (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:250",
+       "why": "separator split '|'[0] preparing table lookup (R1, R7)"
+      },
+      {
+       "line": "work/pipeline.py:251",
+       "why": "GENRES.get default return keeps unmapped value (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:180-186",
+       "n": 10,
+       "what": "GENRES lookup dictionary mapping 10 source genres to taxonomy Genre Names"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 180,
+      "to": 186
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 249,
+      "to": 251
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "10 GENRES mapping rows"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "label"
+    ],
+    "does": "Deduplicates pipe-separated record labels in order and drops empty items.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Calls M1 (clean) on each split element.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:252",
+       "why": "separator '|' split/join (not a term, R7) and 'if clean(x)' empty-value guard (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 252,
+      "to": 252
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses serialized Python track lists via ast.literal_eval, drops empty/non-string entries, and serializes as JSON arrays.",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Calls M1 (clean) on each track string element.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:254-258",
+       "why": "ast.literal_eval list parse, isinstance/empty-element guard, json.dumps, and empty-list guard (parse form, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 258
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Copies a unique longer compatible artist credit from non-Last.fm records sharing the same normalized title or track signature.",
+    "family": "1.7",
+    "function": [
+     "normalize"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Classified as 1.7 per 'Copying the value from another record with the same key counts here too'. Also updates internal r['ak'] for blocking/matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:271,278,281,282",
+       "why": "calls title_key, artist_similarity, and artist_tokens held by blocking/matching records (counted in those records only, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:281",
+       "why": "artist_similarity >= .94 is a similarity threshold (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:284",
+       "why": "if compatible tests boolean flag set on lines 281-283"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:270",
+       "names_values": false,
+       "what": "exclude lastfm when indexing reference records"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:272",
+       "names_values": false,
+       "what": "require >= 2 tracks in track_set for track-signature index"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:276",
+       "names_values": false,
+       "what": "restrict expansion to lastfm records"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:282",
+       "names_values": false,
+       "what": "abbreviated artist prefix compatibility check for trailing ' .'"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:286",
+       "names_values": false,
+       "what": "require unique matching reference artist (len(choices) == 1)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:288",
+       "names_values": false,
+       "what": "require expanded artist to be longer and have a different key"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 267,
+      "to": 290
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "6 source/size/uniqueness/length tests gating cross-record artist copy (no specific values)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DSOLmub3/2_normalization"
+ },
+ "cache_key": "85789ee14f4774624bf126fd48ab380c11356e93eed01fd9cd3fc14efb3d96dd",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "95d3e76d2af91335e2b6a51bdc83ba6e1e56070f40944d90386494dd962ae358",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "b153da62b4faab4dc0704b8adf127613ceb21296582262b83eb8c348c2517bca",
+  "request": "fb06bd7466d11fe6b988ff30b28a876b85075afed564f9df67a8f15130474b6d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "387127440263aff5177594f44cc21534820a19188c2928d024b8ee4e93645fc1",
+  "view": "14870fa6e7b7da76816980519d50ee08ef190176fed0676f95b85f611a0e8f97"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,443 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Emptying a value that does not parse belongs to its parsing step, and a mapping's default (what it returns where no rule maps, also an empty value) belongs to that mapping.",
+      "kind": "fallback",
+      "lines": "work/normalize.py:56-58",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "Reduced rows from 18 to 7; only non-identity source type aliases count. Target enum identity rows are task terms and only write the same term (R7).",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "TYPE_MAP has 11 identity target-enum rows and 7 non-identity source aliases; I counted only the 7 non-identity rows.",
+    "problem": "The rule does not fully decide whether alias-table rows whose key and value are target-schema enum terms count as hard-coded rows.",
+    "where": "R7 [master 837]; work/normalize.py:13-23"
+   },
+   {
+    "case": "I added M5 as a 1.2 writer/parse step because D6 treats a writer that changes a fused value's form as normalization.",
+    "problem": "It is borderline whether fusion-code author parsing/serialization is a normalization step or only part of the fusion choice.",
+    "where": "D6 [master 907]; level 4 section 2 rule 1 [level 4 18]; work/fuse.py:60-63,74-75"
+   },
+   {
+    "case": "I kept clean_str as separate M2 because it independently normalizes null markers for all string attributes.",
+    "problem": "The rules do not state unambiguously whether a shared clean_str helper should be its own normalization record or counted inside each caller.",
+    "where": "Level 4 helper rule [level 4 7]; work/normalize.py:28-34"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Maps source publication types to target enum; unmapped values empty.",
+    "family": "1.6",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "TYPE_MAP",
+     "map_type"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "TYPE_MAP has 18 effective unique keys; 11 identity target-enum rows are parameters under R7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:13-23",
+       "why": "identity rows whose key and value are target enum terms are task terms and only write the same term (R7)"
+      },
+      {
+       "line": "work/normalize.py:14-15",
+       "why": "duplicate proceedings-article key counted once"
+      },
+      {
+       "line": "work/normalize.py:57",
+       "why": "lowercase cleanup is generic character operation; clean_str is separate record"
+      },
+      {
+       "line": "work/normalize.py:58",
+       "why": "empty default belongs to mapping (N3)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:13-23",
+       "n": 7,
+       "what": "non-identity source type aliases mapped to target types"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 13,
+      "to": 23
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 56,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "TYPE_MAP alias table; only non-identity source aliases counted"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Trims strings and turns null markers into empty values.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "clean_str"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Shared text normalizer; null-marker terms are general facts, so only the test counts.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:29",
+       "why": "None guard is not a test (level 4)"
+      },
+      {
+       "line": "work/normalize.py:30",
+       "why": "strip/lower are generic character operations (level 4)"
+      },
+      {
+       "line": "work/normalize.py:32",
+       "why": "null-marker terms are missing-value words, general facts (R7 parameters)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "title",
+        "type",
+        "volume"
+       ],
+       "line": "work/normalize.py:32",
+       "names_values": false,
+       "what": "empties null-marker strings"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 28,
+      "to": 34
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one emptying test for null markers; no counted typed terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Cleans author names, drops empties, writes JSON list.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "norm_authors"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Writer for authors target array; clean_str counted separately.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:40",
+       "why": "clean_str applied; its null-marker test is separate record"
+      },
+      {
+       "line": "work/normalize.py:41",
+       "why": "empty-name guard is not a test (level 4)"
+      },
+      {
+       "line": "work/normalize.py:43",
+       "why": "json.dumps is target notation writer, not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 37,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "journal"
+    ],
+    "does": "Uses publisher_name for Crossref journal when container_title empty.",
+    "family": "1.7",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "norm_crossref"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Fallback/cascade step of its own; other sources do not use this fallback.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:80",
+       "why": "empty-value guard triggering fallback is not a test (level 4)"
+      },
+      {
+       "line": "work/normalize.py:80",
+       "why": "clean_str calls are separate record"
+      },
+      {
+       "line": "work/normalize.py:80",
+       "why": "column names are parameters outside schema matching"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 80,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Parses author JSON in fusion and writes chosen author list back as JSON.",
+    "family": "1.2",
+    "from": [],
+    "function": [
+     "json.dumps",
+     "parse_authors"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "D6 normalization step in fusion code; parse feeds the writer.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:60-63",
+       "why": "try/except emptying invalid JSON belongs to parsing step (N3)"
+      },
+      {
+       "line": "work/fuse.py:73",
+       "why": "author-list length is a fusion key, not normalization (D6)"
+      },
+      {
+       "line": "work/fuse.py:75",
+       "why": "json.dumps target notation writer has no counted typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 60,
+      "to": 63
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 74,
+      "to": 75
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [
+   {
+    "id": "M5",
+    "kind": "in_fusion_code",
+    "lines": "work/fuse.py:60-63,74-75"
+   }
+  ],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "GGLMpab1/2_normalization"
+ },
+ "cache_key": "1dadf2f49a71c350590dc498452164ffa2f97d2af62969be8589b00e609a2fd4",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "34a6ec6968bc7f2285f159175554516513ced64876ef5445e2ff9a2d01e808fa",
+  "files_block": "ee7324a401bc07b3324909178570c499fcd1ea86ab6973a8fbb744684e51581f",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "c91bfc635afac82a1d896b702fd2d8dbc714f77c72dc19ee222210221e0a593a",
+  "request": "d5440740ba5bf54481f33507c01e63643c640bc5a88c803b030aa414117a609e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "88b3b32ada07f9167f3f00ce319ae50b402a425a5622a26f3bc361f96ac3b815",
+  "view": "665e9ca91d9665883d60cd39084a5e4e500e02e0a38757c08ac45c1d6cef6beb"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

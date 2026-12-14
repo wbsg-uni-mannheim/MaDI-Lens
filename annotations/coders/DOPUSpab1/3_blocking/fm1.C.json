@@ -1,0 +1,314 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "TF-IDF char 3-gram cosine over normalized titles; keeps top 8 neighbours per source pair and direction with similarity >= 0.25.",
+    "family": "1.7",
+    "function": [
+     "main",
+     "topk"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses sklearn TfidfVectorizer for vectors, then explicit matrix multiply Ac @ Bt, torch.topk, and v >= MINSIM; author's own search over a score matrix (B1). Calls common.tokens and common.fold.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:7",
+       "why": "k parameter (R7)"
+      },
+      {
+       "line": "work/src/blocking.py:8",
+       "why": "similarity threshold parameter (R7)"
+      },
+      {
+       "line": "work/src/blocking.py:20",
+       "why": "TF-IDF vectorizer settings are parameters (R7, level 4 sec 3 rule 4)"
+      },
+      {
+       "line": "work/src/blocking.py:39",
+       "why": "source-pair selection gets no record/test (level 4 sec 3 rule 5)"
+      },
+      {
+       "line": "work/src/common.py:18-23",
+       "why": "fold performs generic Unicode/case normalization with no named tokens (level 4)"
+      },
+      {
+       "line": "work/src/common.py:28-29",
+       "why": "tokens regex is key/text-view form with no named tokens (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 7,
+      "to": 8
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Blocks <=3-token titles on first author surname+initial (cap 600) with year difference <= 1.",
+    "family": "1.2",
+    "function": [
+     "author_key"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First iteration (key='fa') of the loop over ('fa', 'la') at lines 54-61 (two key rules joined by OR are two passes, B5). The single year-difference condition refines this pass and stays in it (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:12",
+       "why": "empty guard and default return (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:14",
+       "why": "key form and separator symbol '_' (R7, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:48",
+       "why": "empty-value guard if s else None (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:57",
+       "why": "written block-size cap <= 600 (R7, B4, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:59",
+       "why": "cross-source pair filter m.source != m.source_o (level 4 sec 3 rule 5)"
+      },
+      {
+       "line": "work/src/common.py:18-23",
+       "why": "fold performs generic Unicode/case normalization with no named tokens (level 4)"
+      },
+      {
+       "line": "work/src/common.py:28-29",
+       "why": "tokens regex is key form with no named tokens (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/blocking.py:51",
+       "names_values": false,
+       "what": "restricts left side of pass to short/missing titles (ntok <= 3)"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/src/blocking.py:59",
+       "names_values": false,
+       "what": "requires absolute publication year difference <= 1"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 10,
+      "to": 14
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 47,
+      "to": 48
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 50,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two conditions (title token count <= 3; year difference <= 1)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Blocks <=3-token titles on last author surname+initial (cap 600) with year difference <= 1.",
+    "family": "1.2",
+    "function": [
+     "author_key"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Second iteration (key='la') of the loop over ('fa', 'la') at lines 54-61 (two key rules joined by OR are two passes, B5). Shares helper author_key and loop tests with M2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:12",
+       "why": "empty guard and default return (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:14",
+       "why": "key form and separator symbol '_' (R7, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:49",
+       "why": "empty-value guard if s else None (level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:57",
+       "why": "written block-size cap <= 600 (R7, B4, level 4)"
+      },
+      {
+       "line": "work/src/blocking.py:59",
+       "why": "cross-source pair filter m.source != m.source_o (level 4 sec 3 rule 5)"
+      },
+      {
+       "line": "work/src/common.py:18-23",
+       "why": "fold performs generic Unicode/case normalization with no named tokens (level 4)"
+      },
+      {
+       "line": "work/src/common.py:28-29",
+       "why": "tokens regex is key form with no named tokens (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/blocking.py:51",
+       "names_values": false,
+       "what": "restricts left side of pass to short/missing titles (ntok <= 3)"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/src/blocking.py:59",
+       "names_values": false,
+       "what": "requires absolute publication year difference <= 1"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 10,
+      "to": 14
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 47,
+      "to": 47
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 49,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two conditions (title token count <= 3; year difference <= 1)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DOPUSpab1/3_blocking"
+ },
+ "cache_key": "7d6e55dc8dba1e3d086fbc55499f33ec7264d9b7bc780de67a698d68d6862557",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "f19ab09c6ed1ce01290c5fed6e0c854035b8be6c88d3f227cc879e4a7c824811",
+  "request": "fead596a94bfc721f663d612aa7162e2ee7aae059da7387dbdfad76f8ca61a93",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

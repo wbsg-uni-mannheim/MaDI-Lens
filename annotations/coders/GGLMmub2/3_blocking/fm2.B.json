@@ -1,0 +1,345 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/block.py:47-64",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/block.py:66-83",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/block.py:85-115",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A pass is one ... scorer with its own cut (a k, a threshold or both; another cut is another pass).",
+      "kind": "similarity_cut",
+      "lines": "work/block.py:100",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "a written test that refines one key or token pass (a prefix test on the pass's own pairs)",
+      "kind": "filter",
+      "lines": "work/block.py:102-113",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Embedding NN blocking: top-8 both directions over cached embeddings, cosine >= 0.55, all source pairs.",
+    "family": "2.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "norm"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cached embeddings are inputs; the code's own numpy top-k makes the step author-sourced (B1). Both directions and all source pairs stay in one pass (B5).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:26,41",
+       "why": "Cached embeddings are inputs; vector normalization is preparation (R3)."
+      },
+      {
+       "line": "work/block.py:34",
+       "why": "Assert is no test (level 4)."
+      },
+      {
+       "line": "work/block.py:44-45",
+       "why": "NN_K and COS_MIN are k and threshold parameters (R7)."
+      },
+      {
+       "line": "work/block.py:46",
+       "why": "Source-pair choice and cross-source mask get no record/count (level 4 rule 5)."
+      },
+      {
+       "line": "work/block.py:53,60",
+       "why": "Similarity threshold cuts are family parameters, not tests."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 26,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact normalized-title blocking: cross-source pairs sharing a full normalized title.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Full normalized title is one key function; all source pairs are in the pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:70",
+       "why": "Regex normalization is key form, a parameter (level 4)."
+      },
+      {
+       "line": "work/block.py:72",
+       "why": "Empty-key guard is no test (level 4)."
+      },
+      {
+       "line": "work/block.py:76,81",
+       "why": "Cross-source mask gets no count/record (level 4 rule 5)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 66,
+      "to": 83
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Rare-token blocking: cross-source pairs with >=2 shared rare title tokens and compatible artist tokens.",
+    "family": "1.6",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "atoks",
+     "toks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Counting two shared tokens makes 1.6 fit better than 1.4. Artist compatibility refines the same token pass and stays in it (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:16,20",
+       "why": "Token regex is key/feature form, a parameter."
+      },
+      {
+       "line": "work/block.py:92",
+       "why": "2-60 rare-token frequency limit is a written cap (B4)."
+      },
+      {
+       "line": "work/block.py:99",
+       "why": "Cross-source mask gets no count/record (level 4 rule 5)."
+      },
+      {
+       "line": "work/block.py:100",
+       "why": "Overlap threshold >=2 is the family cut, not a test."
+      },
+      {
+       "line": "work/block.py:104",
+       "why": "Empty-set guard is no test (level 4)."
+      },
+      {
+       "line": "work/block.py:109",
+       "why": "Minimum length 3 is a numeric parameter of the prefix test."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/block.py:4",
+       "n": 5,
+       "what": "STOP terms removed by toks/atoks: the, a, an, of, and; symbols not counted."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block.py:105",
+       "names_values": false,
+       "what": "Artist token sets share a token."
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block.py:109",
+       "names_values": false,
+       "what": "Artist token prefix compatibility with minimum length 3."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 85,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "STOP list 5 terms; two artist-compatibility tests; overlap threshold, cap, cross-source mask and tokenizer regex are parameters/no count."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GGLMmub2/3_blocking"
+ },
+ "cache_key": "59363a7cf8e9356a2e760bc4c7f855a44e97275aba1f283e795b46537def669b",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "92eaa65b75ecdea77148d15c69102247a270bf0bbec6898189418be560102ea2",
+  "files_block": "c683407e24d100f62390f598f5ac4b40dd1c675cf8f63477ecc117de3c4be6fb",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "bd1d15c8d818339d1a3b0ea84d7781d556979cd4be1b5b6e1aabba78b9003a4e",
+  "request": "df6e0a7a2a94169ae99170fddf1e6c71bd41e0ea86acb773859e8e04557fda61",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7b8a2d9806379f8eb3c9ac5c986887008f9ba337067a75a2fbac8992cee1b9ee",
+  "view": "b94d4c696dc7435091aef96ab5414893e61bcb0e346c557e48bf5b202c9d1f0f"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[2] (M3): r7_items lines 'work/block.py:4' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

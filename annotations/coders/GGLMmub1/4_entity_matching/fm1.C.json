@@ -1,0 +1,425 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains a GradientBoostingClassifier on 24 pairwise features using active-learning labels, selects threshold on validation split, and scores candidate pairs.",
+    "family": "3.2",
+    "function": [
+     "load_labels",
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Splits 4,610 usable labels 70/30, fits GradientBoostingClassifier on train, tunes threshold (0.35) on validation (E5 selection), and writes scored_pairs.csv. emb_cos reads precomputed work/emb/*.npy.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:134",
+       "names_values": true,
+       "what": "title_jac: token Jaccard similarity on normalized name excluding stop words"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/features.py:135",
+       "names_values": false,
+       "what": "title_ratio: SequenceMatcher ratio on normalized name"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:137",
+       "names_values": true,
+       "what": "artist_jac: token Jaccard similarity on normalized artist excluding stop words"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:138",
+       "names_values": false,
+       "what": "artist_ratio: SequenceMatcher ratio on normalized artist"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:140",
+       "names_values": false,
+       "what": "track_jac: token/item Jaccard similarity on normalized tracks set"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:141",
+       "names_values": false,
+       "what": "track_contain: indicator that one normalized track set is a subset of the other"
+      },
+      {
+       "attributes": [
+        "name",
+        "tracks"
+       ],
+       "line": "work/features.py:142",
+       "names_values": true,
+       "what": "title_in_tracks: indicator that one record's title tokens are a subset of the other's tracks"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:175",
+       "names_values": false,
+       "what": "dur_eq: indicator that duration difference is at most 10 seconds"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:176",
+       "names_values": false,
+       "what": "dur_close: indicator that duration difference is between 11 and 60 seconds"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:177",
+       "names_values": false,
+       "what": "dur_far: indicator that duration difference exceeds 60 seconds"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/features.py:143",
+       "names_values": false,
+       "what": "dur_missing: indicator that either record is missing duration"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:179",
+       "names_values": false,
+       "what": "date_eq: indicator that normalized release-date values are equal"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:144",
+       "names_values": false,
+       "what": "date_missing: indicator that either record is missing release-date"
+      },
+      {
+       "attributes": [
+        "label"
+       ],
+       "line": "work/features.py:145",
+       "names_values": false,
+       "what": "label_eq: indicator that non-empty label values are equal"
+      },
+      {
+       "attributes": [
+        "label"
+       ],
+       "line": "work/features.py:146",
+       "names_values": false,
+       "what": "label_ratio: SequenceMatcher ratio on normalized label"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/features.py:149",
+       "names_values": false,
+       "what": "country_eq: indicator that non-empty release-country values are equal"
+      },
+      {
+       "attributes": [
+        "genre"
+       ],
+       "line": "work/features.py:151",
+       "names_values": false,
+       "what": "genre_eq: indicator that non-empty genre values are equal"
+      },
+      {
+       "attributes": [],
+       "line": "work/features.py:153",
+       "names_values": false,
+       "what": "emb_cos: cosine similarity between precomputed record embeddings"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:160",
+       "names_values": false,
+       "what": "year_eq: indicator that raw release years are equal"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:161",
+       "names_values": false,
+       "what": "year_dist: normalized absolute difference of raw release years capped at 1.0"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/features.py:163",
+       "names_values": false,
+       "what": "year_missing: indicator that either record is missing raw release year"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:165",
+       "names_values": false,
+       "what": "track_fuzzy: greedy best-match SequenceMatcher similarity between normalized track sets"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/features.py:166",
+       "names_values": false,
+       "what": "track_fuzzy_contain: indicator that either direction of fuzzy_set_sim exceeds 0.9"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/features.py:169",
+       "names_values": false,
+       "what": "artist_abbrev: indicator that one normalized artist is an initial-abbreviated form of the other"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/features.py:27-30",
+       "why": "level 4: character case and regex punctuation/whitespace normalization naming no tokens is generic"
+      },
+      {
+       "line": "work/features.py:55-80",
+       "why": "level 4: conditions, empty guards, symbol '.', and length 2 inside feature helper artist_abbrev are feature form/parameters"
+      },
+      {
+       "line": "work/features.py:109-113",
+       "why": "R7: source names and column names outside schema matching are not counted"
+      },
+      {
+       "line": "work/features.py:161",
+       "why": "R7: scaling constant 10.0 in year_dist is a feature parameter"
+      },
+      {
+       "line": "work/features.py:166-167",
+       "why": "R7, level 4: similarity threshold 0.9 inside feature track_fuzzy_contain is a feature parameter"
+      },
+      {
+       "line": "work/features.py:175-177",
+       "why": "R7, level 4: quantity bounds 10 and 60 inside duration feature computation are feature form/parameters"
+      },
+      {
+       "line": "work/matching.py:67-68",
+       "why": "R7: parsing label strings ('1', 'TRUE', 'YES') is input format / general facts"
+      },
+      {
+       "line": "work/matching.py:194",
+       "why": "level 4: guard checking minimum label count and class presence before fitting"
+      },
+      {
+       "line": "work/matching.py:206-214",
+       "why": "E5, level 4 rule 5: threshold sweep on validation split is selection, not a step or hard-coded test"
+      },
+      {
+       "line": "work/matching.py:221-232",
+       "why": "level 4 rule 5: fallback rule when clf is None is dead code because 4,610 usable labels are loaded at runtime"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:34",
+       "n": 5,
+       "what": "stop words removed by toks() ('the', 'a', 'an', 'and', 'of')"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/features.py",
+      "from": 16,
+      "to": 188
+     },
+     {
+      "file": "work/matching.py",
+      "from": 46,
+      "to": 71
+     },
+     {
+      "file": "work/matching.py",
+      "from": 174,
+      "to": 237
+     }
+    ],
+    "written_content": {
+     "features": 24,
+     "features_naming_values": 3,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 stop words ('the', 'a', 'an', 'and', 'of') and 24 pairwise similarity features (title, artist, tracks, duration, date, year, label, country, genre, embedding cosine)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/matching.py",
+      "from": 240,
+      "to": 248
+     },
+     {
+      "file": "work/matching.py",
+      "from": 262,
+      "to": 269
+     }
+    ],
+    "attributes": [],
+    "does": "Greedily merges accepted pairs in descending score order under a hard one-record-per-source-per-cluster constraint.",
+    "family": "4.5",
+    "function": [
+     "cluster",
+     "src_of"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes accepted merge edges to correspondences.csv and clusters plus unmatched singletons to membership.csv. Subsequent fuse() calls at lines 121-171, 258, 269 belong to Phase 5 (Data fusion).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matching.py:41-43",
+       "why": "R7: source names and record_id prefixes mapped to sources are not counted"
+      },
+      {
+       "line": "work/matching.py:103",
+       "why": "level 4: union-find guard skipping pairs already in the same cluster"
+      },
+      {
+       "line": "work/matching.py:240-242",
+       "why": "E1, R7: filtering accepted pairs and sorting descending by score"
+      },
+      {
+       "line": "work/matching.py:262-272",
+       "why": "level 4: assigning unmatched records to singleton clusters"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/matching.py:109",
+       "names_values": false,
+       "what": "disallow merging clusters that share any source (one-record-per-source constraint)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matching.py",
+      "from": 41,
+      "to": 43
+     },
+     {
+      "file": "work/matching.py",
+      "from": 84,
+      "to": 118
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 merge test (at most one record per source per cluster)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMmub1/4_entity_matching"
+ },
+ "cache_key": "b4465249ed762b42c90932d57f629af325902136d5e498eb8be9200dce70330e",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "73477f09342b7ef12aeef4c43d4631e40497ef015d47856299dab24591106e06",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "94546a3955078e984af0e0453c83f0a919146540402ec595629b2907826a3697",
+  "request": "d215f85e1e0d0bf3632ad6cc55bc4fb5e0ba5930461474f4d871714805e24ade",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "62abc3b77790cda5f398c89e3a81e4defbc4061d41e2ad6e80730e597e699cb5",
+  "view": "fc0877363114054291a5059ab898b0fed074ad063bcf561bc4786290bbd7ca07"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,317 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I treated PRIO as unable to tie, so the record-id level of the sort keys (521, 532) is no separate 1.1 step.",
+    "problem": "D5 says a one-record-per-source guarantee is not given by 'a one-to-one filter on pairs', yet here the filter (456-466) is strict on both sides and blocking is cross-source only, so clusters hold at most one record per source.",
+    "where": "D5 (master 905), cannot-tie parenthetical"
+   },
+   {
+    "case": "tracks_pick (530-536) recorded as a 1.5 step (M2) plus a 1.2 tie-break step (M3); an alternative reading gives one 1.2 record only.",
+    "problem": "'a chain that begins with a source order and has length for its ties gives 1.2 and 1.5' and 'the first maximum that a loop keeps is a tie-break for a written source order that cannot tie: no step' point in opposite directions for a sort-by-PRIO loop that keeps the first maximum of a value property.",
+    "where": "D5 (master 905), chain sentences"
+   },
+   {
+    "case": "pick_by_record kept as one record listing all six attributes, since no per-class branch exists in the code.",
+    "problem": "The file does not say whether attributes carried by only one source (label, genre) form a separate branch of the same resolver.",
+    "where": "level 4 section 5 rule 1 (class_branch)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 550,
+      "to": 555
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Takes the first non-empty member value, members traversed in the written source order discogs > musicbrainz > lastfm.",
+    "family": "1.2",
+    "function": [
+     "pick_by_record"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Same function for six attributes (level 4 rule 1). Dead code pick()/src_of_rid_by_val (505-516) gets no record. Cluster formation (one-to-one greedy 456-466, connected components 476-494) is entity matching group 4, no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:525",
+       "why": "test whether a value is empty: guard / fallback trigger, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:521",
+       "why": "record-id second level of the sort key: tie-break for a written source order that cannot tie, no step (D5)"
+      },
+      {
+       "line": "work/pipeline.py:523",
+       "why": "branch on the unused 'key' parameter, not a decision test"
+      },
+      {
+       "line": "work/pipeline.py:500-502",
+       "why": "src_of_rid id prefixes are source names, not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:546",
+       "why": "cl=sorted(cl) is row order before the source order, no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:497",
+       "n": 3,
+       "what": "PRIO source ranks: discogs 0, musicbrainz 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 519,
+      "to": 527
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Only the PRIO source-rank table (3 rows); the pick itself is a generic first-non-empty rule with no tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 556,
+      "to": 556
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Picks the member's whole track list with the most non-empty entries (most complete list).",
+    "family": "1.5",
+    "function": [
+     "tracks_pick"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "A whole list that wins as one value takes the family of what picks it (level 4 rule 5); here the primary is the count, its tie-break is the source order in M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:534",
+       "why": "the count of non-empty entries is the property the family names (most complete): a parameter, not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:534",
+       "why": "x.strip() emptiness checks are guards, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:532",
+       "why": "PRIO read in the sort counts in the source-order tie-break record M3, not twice"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 533,
+      "to": 535
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic: no hard-coded values, tests or features; the whole list wins by its non-empty count."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 556,
+      "to": 556
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Among members with equally many non-empty tracks, the written source order (discogs first) decides whose list is kept.",
+    "family": "1.2",
+    "function": [
+     "tracks_pick"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Second stage of the tracks_pick chain (D5: value then source order gives separate records).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:532",
+       "why": "record-id second level of the sort key: tie-break after the source order, no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:497",
+       "n": 3,
+       "what": "PRIO source ranks: discogs 0, musicbrainz 1, lastfm 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 532,
+      "to": 532
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO source-rank table (3 rows) used as the tie-break order; no tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 559,
+      "to": 562
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Fuses duration as the rounded mean of the members' non-empty durations.",
+    "family": "1.8",
+    "function": [],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "The duration tolerance test at 574 and the other comparisons at 564-585 only build provenance, which gets no record (level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:557",
+       "why": "non-empty filter on candidates: guard, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:558",
+       "why": "'if durs else None' is the fallback trigger of the aggregation, no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 557,
+      "to": 558
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic: plain average over available values, no hard-coded values, tests or features."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DGLMmub3/5_data_fusion"
+ },
+ "cache_key": "71046a83fdb12d4d40a8985ad5719f8a5430fa2d9bd190c792bd2c60da312aaf",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "5d5dffd50cb3cfa0c2987ee314c1e39683524d281bf96b972bb8d3a18a976ad0",
+  "request": "2a3bd9ffae0c504a51206b4493b16d26d8c22d668d6151a765ba0420f664d323",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "06edd0c0fcd3445cd8aaa8898cd3cd30e780f104a5d8b047b3c40e9871bf0224",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:497' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:497' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

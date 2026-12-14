@@ -1,0 +1,431 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "title_clean, artist_clean and parse_tracks affect keys used for blocking, but their attributes reach normalized output, so they were counted as normalization and not as blocking hard-coded values.",
+    "problem": "Boundary between normalization cleanup and blocking key cleanup is not fully single-answer.",
+    "where": "B3 and level 4 section 3 rule 1; work/pipeline.py:127-149, 220-227"
+   },
+   {
+    "case": "The embedding blocking pass reads cached work/emb/*.npy files; its attributes were left empty.",
+    "problem": "The final files and cut do not show which record attributes were embedded.",
+    "where": "artifact 1.2.2 and final_methods attributes; work/pipeline.py:257-262"
+   },
+   {
+    "case": "Chose faiss as the source because the top-k decision is made by the faiss search call, following the level 4 P3 example.",
+    "problem": "Method source for embedding blocking could be the embedding service or the search library.",
+    "where": "level 4 section 3 rule 4; R6; work/pipeline.py:325-335"
+   },
+   {
+    "case": "Treated min_length, token-length filters and block-size limits as key form or written caps, not tests or separate block-cleaning records.",
+    "problem": "Length and block-size conditions can be read as tests, key form, or caps.",
+    "where": "R7 and B4; work/pipeline.py:272-303"
+   },
+   {
+    "case": "Recorded the block() passes as final methods because the cached candidate set was computed by that code and stored decisions keep that family and source.",
+    "problem": "The rebuild may load cached candidate_indices.npy instead of executing block().",
+    "where": "R2 and main cache path; work/pipeline.py:612-624"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 617,
+      "to": 617
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Candidates from equal normalized title keys, capped by block size.",
+    "family": "1.2",
+    "function": [
+     "exact (tk)"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "tk is built in normalize; key cleanup is generic. max_product is a written cap; source mask has no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:276",
+       "why": "empty guard and min_length are key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:280",
+       "why": "max_product is a written cap (B4)"
+      },
+      {
+       "line": "work/pipeline.py:269-271",
+       "why": "cross-source mask only, no separate record (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:90-94",
+       "why": "key() replacements are symbols/character operations, not typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 220,
+      "to": 220
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 272,
+      "to": 286
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 617,
+      "to": 617
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Candidates from equal normalized artist keys, capped by block size.",
+    "family": "1.2",
+    "function": [
+     "exact (ak)"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "ak is built in normalize; key cleanup is generic. max_product is a written cap; source mask has no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:276",
+       "why": "empty guard and min_length are key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:280",
+       "why": "max_product is a written cap (B4)"
+      },
+      {
+       "line": "work/pipeline.py:269-271",
+       "why": "cross-source mask only, no separate record (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:90-94",
+       "why": "key() replacements are symbols/character operations, not typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 221,
+      "to": 221
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 288,
+      "to": 289
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 617,
+      "to": 617
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Candidates from shared rare track-name tokens, skipping large blocks.",
+    "family": "1.4",
+    "function": [
+     "rare_shared_tracks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "track_set is built from normalized track keys. Token filters are key form; the 35-record block skip is a written cap.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:294",
+       "why": "token length and word-count conditions are key form (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:297",
+       "why": "block-size limit is a written cap (B4)"
+      },
+      {
+       "line": "work/pipeline.py:269-271",
+       "why": "cross-source mask only, no separate record (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:226-227",
+       "why": "track keys use generic key() cleanup, no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 226,
+      "to": 227
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 291,
+      "to": 303
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 617,
+      "to": 617
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Bidirectional TF-IDF character-ngram cosine top-15 neighbors above threshold.",
+    "family": "1.7",
+    "function": [
+     "lexical_matrix",
+     "lexical_neighbors"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "lexical_matrix also feeds matcher features; the top-k cut over the TF-IDF matrix is author code, so source is coding_agent.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:250-251",
+       "why": "analyzer, ngram_range, min_df, max_df are vectorizer parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:254",
+       "why": "title/artist matrix weights are scorer parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:316",
+       "why": "k is a top-k parameter, not a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:321",
+       "why": "minimum similarity is the pass cut, not a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:269-271",
+       "why": "cross-source mask only, no separate record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 220,
+      "to": 221
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 247,
+      "to": 254
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 305,
+      "to": 323
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 617,
+      "to": 617
+     }
+    ],
+    "attributes": [],
+    "does": "Bidirectional cached embedding nearest neighbors, top-25 above cosine threshold.",
+    "family": "2.3",
+    "function": [
+     "embedding_matrix",
+     "embedding_neighbors"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Embeddings are cached from the permitted OpenAI endpoint; faiss search returns the top k. Rebuild may load cached candidates, but block() remains the deciding code.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:329",
+       "why": "k is a top-k parameter, not a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:333",
+       "why": "minimum similarity is the pass cut, not a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:269-271",
+       "why": "cross-source mask only, no separate record (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:257-262",
+       "why": "cached embedding vectors are inputs/artifacts, not code content (R9)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "faiss"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 257,
+      "to": 262
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 325,
+      "to": 335
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GSOLmub2/3_blocking"
+ },
+ "cache_key": "e5519a0373391bd6499e3dbd6b250b14b704ec28bf199cfc57b8ccb3d5004242",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "53312efe7d2bce480e66f0254f807937f690fba494a03f58f1001cbec2671d26",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "d3efd8b9bcd87c200a4964688c7d43b3164c732b2e3555a815894d90948b07ec",
+  "request": "b057c5a6f7d3e910ec97310d47428c30cf03eb9c976fc1f87ed5ce8d5d95d3e1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "22b8ff8a0a060fdf13cb238a3fa9d1eec9cfb4bdac35e47ab495f70352010380",
+  "view": "b46a2c548f29a33af5ea936ac59a3076f1a8a116767883e0a66752c876d824f3"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

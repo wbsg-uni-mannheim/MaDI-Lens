@@ -1,0 +1,818 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Counted only non-identity Discogs category keys in M10.",
+    "problem": "Unclear whether pass-through taxonomy keys count as rows.",
+    "where": "R7, GENRE table rows"
+   },
+   {
+    "case": "Did not count COUNTRY rows in M11.",
+    "problem": "Alias table rows versus country names as general facts.",
+    "where": "R7, COUNTRY table"
+   },
+   {
+    "case": "Treated it as extraction form in M7.",
+    "problem": "Whether the double-space prefix condition is a test or extraction form.",
+    "where": "Level 4 form vs test, clean_lastfm_name"
+   },
+   {
+    "case": "Chose ftfy as source because it decides mojibake repair.",
+    "problem": "Mixed library and author rules in one text-normalization step.",
+    "where": "R6, fix function"
+   },
+   {
+    "case": "Counted each phrase as one sequence in M9.",
+    "problem": "Whether phrases like 'and others' count as one term or several words.",
+    "where": "R7, multi-word regex terms"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 142,
+      "to": 142
+     },
+     {
+      "file": "work/prep.py",
+      "from": 147,
+      "to": 147
+     },
+     {
+      "file": "work/prep.py",
+      "from": 148,
+      "to": 148
+     },
+     {
+      "file": "work/prep.py",
+      "from": 152,
+      "to": 152
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Repair mojibake, collapse whitespace, strip.",
+    "family": "1.1",
+    "function": [
+     "fix"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Helper called by several later normalization steps; their fix calls are counted here only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:52",
+       "why": "Whitespace pattern names no token (R7)."
+      },
+      {
+       "line": "work/prep.py:52",
+       "why": "ftfy library rules are not hard-coded values (R6)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "ftfy"
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 49,
+      "to": 53
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 154,
+      "to": 155
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parse list string, fallback single, drop empty, serialize JSON.",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:59-62",
+       "why": "Fallback parse is part of list parsing (N3)."
+      },
+      {
+       "line": "work/prep.py:66",
+       "why": "Empty-value check is no test (level 4)."
+      },
+      {
+       "line": "work/prep.py:65",
+       "why": "fix helper is M1."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 56,
+      "to": 68
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 149,
+      "to": 149
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Complete YYYY and YYYY-MM to ISO; empty non-ISO dates.",
+    "family": "1.2",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Date range check is separate M4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:73-74",
+       "why": "Fillers are written values, not looked-for terms (R7)."
+      },
+      {
+       "line": "work/prep.py:73-77",
+       "why": "Digit patterns name no terms (level 4)."
+      },
+      {
+       "line": "work/prep.py:72",
+       "why": "fix helper is M1."
+      },
+      {
+       "line": "work/prep.py:77",
+       "why": "Emptying non-parsing values belongs to parsing (N3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 71,
+      "to": 78
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 149,
+      "to": 149
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Empty parsed dates outside the schema date range.",
+    "family": "1.9",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Split from parsing by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:79",
+       "why": "Range endpoints are target-schema consistency values (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 79,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 156,
+      "to": 156
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Cast duration to integer seconds; empty unparseable values.",
+    "family": "1.2",
+    "function": [
+     "norm_dur"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Range check is separate M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:87-88",
+       "why": "Emptying parse failures belongs to parsing (N3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 84,
+      "to": 88
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 156,
+      "to": 156
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empty parsed durations outside the target range.",
+    "family": "1.9",
+    "function": [
+     "norm_dur"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Split from parsing by N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:89",
+       "why": "Min and max are target-schema values (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 89,
+      "to": 89
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 141,
+      "to": 141
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Remove Last.fm tags and Artist-title prefix.",
+    "family": "1.1",
+    "function": [
+     "clean_lastfm_name"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:97-98",
+       "why": "Prefix regex and double-space check are extraction form (level 4)."
+      },
+      {
+       "line": "work/prep.py:95",
+       "why": "Whitespace operation names no token (R7)."
+      },
+      {
+       "line": "work/prep.py:93,98",
+       "why": "fix and fix_keep helpers are M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/prep.py:94",
+       "n": 3,
+       "what": "Removed tag words popular, explicit, new."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 92,
+      "to": 100
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Tag and prefix removal rules."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 144,
+      "to": 144
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Remove trailing orig, album, release tags.",
+    "family": "1.1",
+    "function": [
+     "clean_mb_name"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:109",
+       "why": "Parentheses are symbols, not terms (R7)."
+      },
+      {
+       "line": "work/prep.py:108",
+       "why": "fix helper is M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/prep.py:109",
+       "n": 3,
+       "what": "Removed tag words orig, album, release."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 107,
+      "to": 109
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Trailing tag removal rules."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 145,
+      "to": 145
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Remove tags; invert Last, First and The forms.",
+    "family": "1.1",
+    "function": [
+     "clean_mb_artist"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:119",
+       "why": "Comma split is a separator (R7)."
+      },
+      {
+       "line": "work/prep.py:120",
+       "why": "Three is a number compared with a quantity (R7)."
+      },
+      {
+       "line": "work/prep.py:123",
+       "why": "Branch on flag only carries out the previous test (R7)."
+      },
+      {
+       "line": "work/prep.py:113",
+       "why": "fix helper is M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/prep.py:114",
+       "n": 1,
+       "what": "Removed phrase and others."
+      },
+      {
+       "lines": "work/prep.py:115",
+       "n": 1,
+       "what": "Removed word feat."
+      },
+      {
+       "lines": "work/prep.py:117",
+       "n": 1,
+       "what": "The suffix moved to front."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/prep.py:117",
+       "names_values": true,
+       "what": "Artist ends with comma The."
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/prep.py:120",
+       "names_values": false,
+       "what": "Two comma parts and second part has at most three words."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 112,
+      "to": 124
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "Artist tag removal and word-order rules."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 153,
+      "to": 153
+     }
+    ],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Map first Discogs category to taxonomy term; else empty.",
+    "family": "1.6",
+    "function": [
+     "GENRE",
+     "primary_genre"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:41-44",
+       "why": "Identity rows only write the same taxonomy term (R7)."
+      },
+      {
+       "line": "work/prep.py:128",
+       "why": "Pipe is a separator (R7)."
+      },
+      {
+       "line": "work/prep.py:128",
+       "why": "fix helper is M1."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/prep.py:40-46",
+       "n": 8,
+       "what": "Non-identity Discogs category keys mapped to taxonomy terms."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genre"
+       ],
+       "line": "work/prep.py:130",
+       "names_values": true,
+       "what": "Category part is in GENRE table."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 40,
+      "to": 46
+     },
+     {
+      "file": "work/prep.py",
+      "from": 127,
+      "to": 131
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Genre alias table and allowed-value lookup."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/prep.py",
+      "from": 151,
+      "to": 151
+     }
+    ],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Map short country names to ISO long names; leave others.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/prep.py:28-37",
+       "why": "Country names and codes are general facts (R7)."
+      },
+      {
+       "line": "work/prep.py:151",
+       "why": "fix helper is M1."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/prep.py",
+      "from": 28,
+      "to": 37
+     },
+     {
+      "file": "work/prep.py",
+      "from": 151,
+      "to": 151
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GOPUSmub2/2_normalization"
+ },
+ "cache_key": "4550d71859a20afeac7435d5a0d3baee4e8b3588237a5f1a4b12ea09208763a3",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3ebf0636876b5f60e4f6cc442606366e34b9e3b6b37d6ccf7459b8627e8d8bb8",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "dd6443dccb7ec1a720bdc512b5d3a0cf3fae2b4edb1385554cc2b2281db699e1",
+  "request": "414230ed13e69c73d7029434216c864c18b75de5867dc6b3ec700065e6ce5123",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d95a0f850bf1302b02e3b7383410271ecf5b441a5337cca07b90c5248e063da8",
+  "view": "82ce734625fd617feb2b1a455f5e69189119832e0846d3d5fecb5993878f481d"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,661 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I split it into M6 1.2 and M7 1.9 per N3.",
+    "problem": "norm_dur combines parsing and range validation; the rules allow either one parsing step with default emptying or a separate validation step.",
+    "where": "N3 [master 855]; work/normalize.py:36-41"
+   },
+   {
+    "case": "I treated country names/codes as general facts and recorded M4 as generic.",
+    "problem": "It is unclear whether a hand-written country alias table counts as alias-table rows or as a table of general facts.",
+    "where": "R7 [master 837]; work/normalize.py:6-15"
+   },
+   {
+    "case": "I counted only the 7 non-identity rows.",
+    "problem": "The GENRE table contains identity rows whose keys and values are taxonomy terms; the same-term exception could exclude them.",
+    "where": "R7 [master 837]; work/normalize.py:17-22"
+   },
+   {
+    "case": "I chose coding_agent because the agent wrote the combined cleanup function.",
+    "problem": "fix combines ftfy library behavior and an author regex; one source must be chosen.",
+    "where": "R6 [master 833]; work/common.py:35-37"
+   },
+   {
+    "case": "I treated it as schema matching, not a normalization final-method record.",
+    "problem": "COLMAP is used by normalize.py but decides source-column correspondences.",
+    "where": "work/common.py:13-22; work/normalize.py:77-79,104-109"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 84,
+      "to": 84
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 86,
+      "to": 90
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 94,
+      "to": 94
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 96,
+      "to": 96
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 99,
+      "to": 99
+     }
+    ],
+    "attributes": [
+     "artist",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Repairs mojibake with ftfy, collapses whitespace, trims text.",
+    "family": "1.1",
+    "function": [
+     "fix"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "General text cleanup; direct ftfy calls in clean_lastfm_title are treated as cleanup held here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:36",
+       "why": "ftfy internal rules, no typed terms"
+      },
+      {
+       "line": "work/common.py:37",
+       "why": "whitespace regex names no token"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 35,
+      "to": 37
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 83,
+      "to": 83
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips Last.fm injected prefixes and the Artist - Title prefix.",
+    "family": "1.1",
+    "function": [
+     "LFM_PREFIX",
+     "clean_lastfm_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Last.fm title cleanup; prefix removal is the deciding rule.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:51",
+       "why": "symbols and spaces in patterns are separators"
+      },
+      {
+       "line": "work/normalize.py:62",
+       "why": "' -  ' is a separator, not a term"
+      },
+      {
+       "line": "work/normalize.py:55",
+       "why": "ftfy cleanup held by M1"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:51",
+       "n": 4,
+       "what": "prefix words popular, explicit, new, Album"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/normalize.py:62",
+       "names_values": false,
+       "what": "cut prefix before double-space separator"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 51,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "4 pattern terms; 1 test, no values"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 87,
+      "to": 87
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Uninverts MusicBrainz sort names when one comma splits a short suffix.",
+    "family": "1.1",
+    "function": [
+     "uninvert"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Word-order repair for artist names.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:69",
+       "why": "comma separator"
+      },
+      {
+       "line": "work/normalize.py:70",
+       "why": "'&' symbol not term; length numbers are parameters"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/normalize.py:70",
+       "names_values": false,
+       "what": "two comma parts, no '&', short second part, both nonempty"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 67,
+      "to": 72
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test, no values"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps country aliases to ISO-style names, otherwise keeps cleaned value.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "If country alias rows were not general facts, this table would have 13 rows.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:6-15",
+       "why": "country names and codes are general facts parameters (R7)"
+      },
+      {
+       "line": "work/normalize.py:94",
+       "why": "default keeps unmapped value, mapping default"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 6,
+      "to": 15
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 94,
+      "to": 94
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 92,
+      "to": 92
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Parses dates to ISO, fills missing month/day, empties unparsable dates.",
+    "family": "1.2",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Emptying unparsable dates belongs to the parsing step (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:27-32",
+       "why": "date patterns are parse form; fillers are written values"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 25,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 100,
+      "to": 100
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parses duration strings and rounds them to integer seconds.",
+    "family": "1.2",
+    "function": [
+     "norm_dur"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Split from the range validation branch per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:37-38",
+       "why": "casts and rounding are type parsing, no typed terms"
+      },
+      {
+       "line": "work/normalize.py:40",
+       "why": "empty on parse failure belongs to parsing (N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 36,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 100,
+      "to": 100
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empties parsed durations outside the schema range and zero durations.",
+    "family": "1.9",
+    "function": [
+     "norm_dur"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Validation step separated from parsing; schema constraints are parameters.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:41",
+       "why": "0 and 86400 come from target schema range and zero_as_missing rule (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 41,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 98,
+      "to": 98
+     }
+    ],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps the first Discogs category that has a taxonomy mapping to a genre term.",
+    "family": "1.6",
+    "function": [
+     "GENRE",
+     "norm_genre"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Unmapped categories become empty as the mapping default.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:18,20",
+       "why": "identity rows only write the same task taxonomy term (R7)"
+      },
+      {
+       "line": "work/normalize.py:45",
+       "why": "'|' separator"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:17-22",
+       "n": 7,
+       "what": "non-identity source-to-taxonomy mappings"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genre"
+       ],
+       "line": "work/normalize.py:46",
+       "names_values": true,
+       "what": "lookup split genre part in GENRE table"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 17,
+      "to": 22
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 44,
+      "to": 48
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "7 rows; 1 test naming values"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 99,
+      "to": 99
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses track-list strings into lists and writes them as JSON lists.",
+    "family": "1.2",
+    "function": [
+     "parse_list"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Includes the JSON writer in normalize.py:99 as the target notation step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:41",
+       "why": "empty guard, not a test"
+      },
+      {
+       "line": "work/common.py:45",
+       "why": "isinstance check is parse form"
+      },
+      {
+       "line": "work/common.py:46",
+       "why": "fix cleanup held by M1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 40,
+      "to": 49
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DOPUSmub2/2_normalization"
+ },
+ "cache_key": "794621dc07266c59769aae7bfabf029497b2c65da9df04c5163385e3a0a97d2b",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "4741fe5f5d1ea111ef1b194e8f246f30e19c22d0897482fb490c387897116dc7",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "2016d41b01b7b96e9281fa04dc6380b397e62da7d5b689200af608ebe80e497b",
+  "request": "89ec2dd87adf5d0375e18f9abe9e7ec1d32b5b90741124d2850d88c32adb7e36",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2631b8200f6bfe6fa1ef78d4e9d7e2ddabe0162efe98486c8401f19a93e3c99b",
+  "view": "4a4f31d9b036f28e3d8bf5c60dd34627dd8ef97f790b812c984b6aaad4aa3c9f"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,592 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M7",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Kept the pass-1 split: M6 for schema-pattern filtering and M7 for schema-range filtering.",
+    "problem": "The text does not fully decide whether pattern validation and range validation in one fusion select function are one validation step or separate other-defect records.",
+    "where": "level 4 section 2 rule 1; D6 [master 907]"
+   },
+   {
+    "case": "Treated unconditional schema filters as normalization, candidate-dependent filters as fusion, and line 106 as redundant after line 71.",
+    "problem": "The boundary between normalization validity filters and fusion candidate selection is unclear for conditional filters in resolve.py.",
+    "where": "D6 [master 907]"
+   },
+   {
+    "case": "Counted the null-marker emptying test in M1 but not its terms as hard-coded values.",
+    "problem": "R7 says null-marker words are general facts but also says an emptying test against a typed list counts once; the interaction is not explicit.",
+    "where": "R7 [master 837]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "id",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Unicode NFC, HTML entity decoding, whitespace collapse/strip, null markers to empty.",
+    "family": "1.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "MAPS column mapping and sm_mapping generation are schema matching, not normalization records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:32",
+       "why": "None guard is not a test"
+      },
+      {
+       "line": "work/pipeline.py:33",
+       "why": "NFC and HTML unescaping are generic character operations"
+      },
+      {
+       "line": "work/pipeline.py:34",
+       "why": "null-marker words are general missing-value words, parameters under R7"
+      },
+      {
+       "line": "work/pipeline.py:35",
+       "why": "whitespace pattern names no typed term"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "cited_by_count",
+        "first_page",
+        "id",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "referenced_works_count",
+        "title",
+        "type",
+        "volume"
+       ],
+       "line": "work/pipeline.py:34",
+       "names_values": false,
+       "what": "empties values whose folded text is a null marker"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 31,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "generic Unicode/HTML/whitespace cleanup plus a null-marker emptying test"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Cleans author names, strips four-digit DBLP suffixes, dedupes preserving order, serializes JSON list.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "normalize_value"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Chose 1.1 because the decision is author-name text cleanup; list serialization could also be read as 1.2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:38",
+       "why": "attribute-name branch is method choice, not a test"
+      },
+      {
+       "line": "work/pipeline.py:39",
+       "why": "empty-value guard is not a test"
+      },
+      {
+       "line": "work/pipeline.py:40",
+       "why": "regex removes a four-digit suffix but names no typed term"
+      },
+      {
+       "line": "work/pipeline.py:41",
+       "why": "empty-name filter is a guard; JSON serialization is target notation"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 38,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic author-name suffix removal, deduplication, and JSON list serialization"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Maps publication-type aliases to target enum terms; leaves unmapped values unchanged.",
+    "family": "1.6",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "TYPES",
+     "normalize_value"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Unknown types are preserved by the mapping default; enum validity is not enforced in this step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:22",
+       "why": "book-chapter maps to the same target-schema term, so it is a parameter under R7"
+      },
+      {
+       "line": "work/pipeline.py:22",
+       "why": "mapped target values are task-schema enum terms"
+      },
+      {
+       "line": "work/pipeline.py:43",
+       "why": "attribute-name branch is method choice"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:22",
+       "n": 2,
+       "what": "non-identity alias rows journal-article and proceedings-article"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 22,
+      "to": 22
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 43,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "typed alias table with two non-identity source-to-target rows"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Removes presentational HTML/XML tags from titles.",
+    "family": "1.1",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "normalize_value"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "General HTML-entity decoding is already in M1; this branch removes tag markup.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:44",
+       "why": "attribute-name branch is method choice"
+      },
+      {
+       "line": "work/pipeline.py:45",
+       "why": "optional jats: prefix is read as absent under level 4 pattern counting"
+      },
+      {
+       "line": "work/pipeline.py:45",
+       "why": "angle brackets and slashes are symbols, not typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:45",
+       "n": 8,
+       "what": "tag names italic, bold, i, b, p, title, sub, sup"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 45,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "regex removing eight named tag tokens"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Parses numeric strings and writes integer strings; empties unparsable values.",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "normalize_value"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "No unit or scale conversion is present.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:46",
+       "why": "attribute names are not typed terms outside schema matching"
+      },
+      {
+       "line": "work/pipeline.py:46",
+       "why": "empty-value guard is not a test"
+      },
+      {
+       "line": "work/pipeline.py:48",
+       "why": "emptying a failed parse belongs to the parsing step under N3"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 46,
+      "to": 48
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic numeric parsing and integer-string writing"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "Drops candidate values that fail target-schema regex patterns before fusion.",
+    "family": "1.9",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "select"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "This is a validity filter on normalized candidate values, so it is normalization by D6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/resolve.py:70",
+       "why": "patterns are copied from the target schema, so applying them is not a counted test"
+      },
+      {
+       "line": "work/resolve.py:70",
+       "why": "attribute names are not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/resolve.py",
+      "from": 70,
+      "to": 70
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic pattern validation using schema patterns"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "first_page",
+     "last_page",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Drops integer candidates outside schema ranges and nonpositive numeric pages.",
+    "family": "1.9",
+    "from": [
+     "M7"
+    ],
+    "function": [
+     "select"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Line 106 duplicates line 71 and is not cited as deciding. Post-fusion last_page consistency is fusion by D6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/resolve.py:71",
+       "why": "integer bounds are read from the target schema, parameters under R7"
+      },
+      {
+       "line": "work/resolve.py:72",
+       "why": "the zero comparison applies a schema numeric minimum; the number is a parameter"
+      },
+      {
+       "line": "work/resolve.py:106",
+       "why": "redundant after line 71; not cited as deciding"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/resolve.py",
+      "from": 71,
+      "to": 72
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic schema range validation"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "GSOLpab1/2_normalization"
+ },
+ "cache_key": "99cd56fd5d7f87ef4606d5a77aed3bf504eb79b95aef5880a7518996bdc402ba",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "88b9fcb6d0772d91b481ea9deacc8e270cf896f357fc2a48fd5311085c8c7a30",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "64f3338a678f120ee1857ebcfc8e4f5addf4d7f0bf5953d0a0f03c5bada6c95c",
+  "request": "45d71d9bb08fb0a58e1c059d0ce037e42a75441b8564eafe857277d426f35794",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "4cd091517eb966f3a4d5d428223f58e040e3b316b7bf9aaf960a357c3ea851cf",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

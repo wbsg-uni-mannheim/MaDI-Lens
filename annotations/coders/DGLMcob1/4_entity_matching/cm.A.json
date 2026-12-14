@@ -1,0 +1,283 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Initial pair scorer: max Jaccard/JW name similarity plus country, founded, assets, city adjustments.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 14,
+     "kind": "replaced",
+     "what": "name similarity rewritten as token-aware name_sim",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "jaro_winkler",
+     "norm_name",
+     "score_pair"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Threshold 0.72 to 0.76 at call 16 is parameter-only selection, no new record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     10,
+     12
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score_pair with max(token Jaccard, Jaro-Winkler) plus country/founded/assets/city adjustments, THRESH 0.72 in match",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 68,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "SUFFIX_TOKENS list; weighted name term and country/founded/assets/city terms"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedy one-to-one acceptance: sorted pairs taken if neither record used yet.",
+    "family": "4.1",
+    "fate": {
+     "by": "M2",
+     "call": 20,
+     "kind": "replaced",
+     "what": "one-to-one used-set replaced by source-consistent cluster merge",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "match"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 21 signature fix is not a family/test change; resulting version is final M2.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     10,
+     12,
+     17,
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "greedy one-to-one loop in match using used set over scored pairs",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Token-aware name similarity: max of token Jaccard and symmetric best-token JW.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 18,
+     "kind": "replaced",
+     "what": "weighted 0.6/0.4 similarity plus unconditional containment bonus added",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "name_sim",
+     "score_pair"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 15 pseudo-positive scoring is evaluation/label-making, no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     15,
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "name_sim with Jaccard and symmetric best-token JW, max of them; score_pair adjustments unchanged",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 68,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "SUFFIX_TOKENS list; name_sim weighted term plus other adjustments"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Weighted name similarity with unconditional one-token containment bonus.",
+    "family": "1.3",
+    "fate": {
+     "by": "C5",
+     "call": 24,
+     "kind": "replaced",
+     "what": "JW branch rewritten; call 25 then restricts containment to generic tokens",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "name_sim",
+     "score_pair"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 24 version never ran before call 25, so it gets no separate record per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "name_sim 0.6*Jaccard+0.4*token-JW, containment max 0.85 for one extra token, JW for <=2-token names",
+    "written_call": 18,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 68,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "SUFFIX_TOKENS list; weighted term, containment branch, short-name JW branch"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Weighted similarity with containment only for generic extra tokens.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 29,
+     "kind": "replaced",
+     "what": "whole-string JW restricted to single-token names",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "name_sim",
+     "score_pair"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Calls 32-33 change normalization city/name, not this pair function.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "name_sim with extra_ok containment list and JW for names <=10 chars",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 92,
+     "tests": 6,
+     "tests_naming_values": 1,
+     "what": "SUFFIX_TOKENS plus extra_ok generic-token list; containment test names values"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Merged into C4 fate at call 24 with next recorded version C5; noted in C4 notes.",
+    "problem": "Version written at call 24 never ran before call 25 change, so no single record assignment for it",
+    "where": "level 4 creation rule, call 24 version"
+   },
+   {
+    "case": "clusters_of initial version ran at call 10 with wrong unpacking; fix at call 11 treated as non-record change, final M3 only.",
+    "problem": "Unpack-order bug fix does not change family, source, tests or features, so no creation record under level 4",
+    "where": "M3 clusters_of, call 11"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMcob1/4_entity_matching"
+ },
+ "cache_key": "2f0c8d80be604d738685c4e25ef0293de57a379f5c3a5b48d656561b99aeba11",
+ "coder": "A",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "03445887327847588abaa2552787f080cbc39a943575ed8f200c98fffdcab1d5",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8435b6922add06f000b9b840f062d7992c62dce3c3a4c39fdc9635815f1e1471",
+  "request": "afe6899bfb6ab9cf710e5d4b1118e9f62892793490dfe4020c4073519e5172f0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d6bab5673d8d67e7bbe848c088fc9e5aa78f47d28a92c4964996d37884cadfa7",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "cm",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

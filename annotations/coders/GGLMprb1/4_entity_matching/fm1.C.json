@@ -1,0 +1,642 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/build_features.py",
+      "from": 1,
+      "to": 14
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Scores candidate pairs using a Random Forest trained on 36 similarity, missingness, and embedding features over ADL labels and applies threshold 0.33.",
+    "family": "3.2",
+    "function": [
+     "RandomForestClassifier",
+     "fe",
+     "predict_proba"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "work/scripts/train_match.py is outside rebuild.sh, which loads the saved RandomForestClassifier and threshold from work/match_model.pkl (R2, E4, level 4 rule 3).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/scripts/features.py:38",
+       "names_values": false,
+       "what": "brand_eq: exact lowercase brand equality"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/scripts/features.py:39",
+       "names_values": false,
+       "what": "brand_missing: missing brand indicator"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/scripts/features.py:40",
+       "names_values": false,
+       "what": "brand_compat: brand missing or equal"
+      },
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/scripts/features.py:41",
+       "names_values": false,
+       "what": "type_eq: exact product_type equality"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/features.py:44",
+       "names_values": false,
+       "what": "cap_eq: storage_gb relative difference <= 0.02"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/features.py:45",
+       "names_values": false,
+       "what": "cap_close: continuous storage_gb relative closeness"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/features.py:46",
+       "names_values": false,
+       "what": "cap_missing: missing storage_gb indicator"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/scripts/features.py:48",
+       "names_values": false,
+       "what": "vram_eq: vram_gb relative difference <= 0.02"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/scripts/features.py:49",
+       "names_values": false,
+       "what": "vram_missing: missing vram_gb indicator"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s"
+       ],
+       "line": "work/scripts/features.py:51",
+       "names_values": false,
+       "what": "rd_eq: read_speed_mb_s relative difference <= 0.05"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s"
+       ],
+       "line": "work/scripts/features.py:52",
+       "names_values": false,
+       "what": "rd_missing: missing read_speed_mb_s indicator"
+      },
+      {
+       "attributes": [
+        "write_speed_mb_s"
+       ],
+       "line": "work/scripts/features.py:54",
+       "names_values": false,
+       "what": "wr_eq: write_speed_mb_s relative difference <= 0.05"
+      },
+      {
+       "attributes": [
+        "write_speed_mb_s"
+       ],
+       "line": "work/scripts/features.py:55",
+       "names_values": false,
+       "what": "wr_missing: missing write_speed_mb_s indicator"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/scripts/features.py:58",
+       "names_values": false,
+       "what": "mpn_eq: exact lowercase trimmed model_number equality"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/scripts/features.py:59",
+       "names_values": false,
+       "what": "mpn_missing: missing model_number indicator"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/scripts/features.py:61",
+       "names_values": false,
+       "what": "mpn_jac: token Jaccard similarity on model_number"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/scripts/features.py:63",
+       "names_values": false,
+       "what": "model_jac: token Jaccard similarity on model"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/scripts/features.py:64",
+       "names_values": false,
+       "what": "model_ovl: token overlap coefficient on model"
+      },
+      {
+       "attributes": [
+        "brand",
+        "title"
+       ],
+       "line": "work/scripts/features.py:67",
+       "names_values": false,
+       "what": "title_jac: token Jaccard on title minus brand tokens"
+      },
+      {
+       "attributes": [
+        "brand",
+        "title"
+       ],
+       "line": "work/scripts/features.py:68",
+       "names_values": false,
+       "what": "title_ovl: token overlap on title minus brand tokens"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/scripts/features.py:70",
+       "names_values": false,
+       "what": "desc_jac: token Jaccard similarity on description"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/scripts/features.py:72-73",
+       "names_values": false,
+       "what": "chip_eq: exact lowercase chipset_name equality"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/scripts/features.py:74",
+       "names_values": false,
+       "what": "chip_missing: missing chipset_name indicator"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/features.py:78",
+       "names_values": false,
+       "what": "bus_type_eq: exact lowercase trimmed bus_type equality"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/features.py:79",
+       "names_values": false,
+       "what": "bus_type_conflict: both filled and unequal bus_type"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/features.py:78",
+       "names_values": false,
+       "what": "interface_type_eq: exact lowercase trimmed interface_type equality"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/features.py:79",
+       "names_values": false,
+       "what": "interface_type_conflict: both filled and unequal interface_type"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/scripts/features.py:78",
+       "names_values": false,
+       "what": "memory_type_eq: exact lowercase trimmed memory_type equality"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/scripts/features.py:79",
+       "names_values": false,
+       "what": "memory_type_conflict: both filled and unequal memory_type"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/features.py:78",
+       "names_values": false,
+       "what": "form_factor_eq: exact lowercase trimmed form_factor equality"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/features.py:79",
+       "names_values": false,
+       "what": "form_factor_conflict: both filled and unequal form_factor"
+      },
+      {
+       "attributes": [
+        "color"
+       ],
+       "line": "work/scripts/features.py:78",
+       "names_values": false,
+       "what": "color_eq: exact lowercase trimmed color equality"
+      },
+      {
+       "attributes": [
+        "color"
+       ],
+       "line": "work/scripts/features.py:79",
+       "names_values": false,
+       "what": "color_conflict: both filled and unequal color"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/features.py:78",
+       "names_values": false,
+       "what": "storage_connection_type_eq: exact lowercase trimmed storage_connection_type equality"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/scripts/features.py:79",
+       "names_values": false,
+       "what": "storage_connection_type_conflict: both filled and unequal storage_connection_type"
+      },
+      {
+       "attributes": [],
+       "line": "work/scripts/features.py:81",
+       "names_values": false,
+       "what": "emb_cos: cosine similarity of cached record embeddings"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/features.py:7",
+       "why": "R7: source dataset names are not typed terms"
+      },
+      {
+       "line": "work/scripts/features.py:16",
+       "why": "level 4: generic alphanumeric tokenization regex naming no term"
+      },
+      {
+       "line": "work/scripts/features.py:44,48,51,54",
+       "why": "R7: numeric relative tolerances (0.02, 0.05) compared with quantities are parameters"
+      },
+      {
+       "line": "work/scripts/features.py:76",
+       "why": "R7: target column names are not typed terms outside schema matching"
+      },
+      {
+       "line": "work/scripts/features.py:84-89",
+       "why": "level 4 rule 5: dead code (feature_names with if False)"
+      },
+      {
+       "line": "work/scripts/train_match.py:20",
+       "why": "R7: 'TRUE' is a yes/no label word (general fact)"
+      },
+      {
+       "line": "work/scripts/train_match.py:42-65",
+       "why": "R1, E5, level 4 rule 5: model selection among GBM, RF, LR and threshold sweep get no record"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:24",
+       "why": "R7: model threshold (thr = 0.33) is a parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/features.py",
+      "from": 5,
+      "to": 82
+     },
+     {
+      "file": "work/scripts/train_match.py",
+      "from": 9,
+      "to": 72
+     },
+     {
+      "file": "work/scripts/match_cluster.py",
+      "from": 15,
+      "to": 25
+     }
+    ],
+    "written_content": {
+     "features": 36,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "36 pair features (attribute equality, missingness, relative closeness, token Jaccard/overlap, conflicts, embedding cosine); no hard-coded rules or typed terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "form_factor",
+     "interface_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Runs greedy union-find over accepted pairs in descending score order, vetoing merges that cause attribute conflicts across cluster members.",
+    "family": "4.5",
+    "function": [
+     "bus_conflict",
+     "chip_conflict",
+     "ff_conflict",
+     "find",
+     "iface_conflict",
+     "model_conflict",
+     "mpn_conflict",
+     "rel_bad"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes accepted non-vetoed edges to submission/correspondences.csv and cluster assignments to submission/membership.csv. Line 130 gates model_conflict on M1 probability p < 0.55.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "M1"
+     ],
+     "not_counted": [
+      {
+       "line": "work/scripts/match_cluster.py:106-111",
+       "why": "level 4 rule 5: color_conflict is dead code, never called in the merge loop"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:38-40,42-44,50-51,62-63,72,87,96,104,119,125",
+       "why": "level 4: empty-value guards and same-root/exact-match fast paths are not tests"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:41,45,68,130",
+       "why": "R7: numeric thresholds (0.02, 0.45, 0.55) compared with quantities or scores are parameters"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:49,60-61,71,73-74",
+       "why": "level 4: generic character/token cleanup naming no term"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:54-57",
+       "why": "R7: in GENERIC, 4 unit symbols/names (mb, tb, gb, inch) are general facts and 11 single-word terms (ssd, hdd, external, usb, memory, graphics, gpu, sata, nvme, pcie, sas) are in target_schema.json or Product_Type_Taxonomy.csv"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:83-84",
+       "why": "R7: 7 FF_FAM keys (2.5-inch, 3.5-inch, M.2, mSATA, Low Profile, External, ATX) are copied from target_schema.json; mapped-to labels are only written"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:90-93",
+       "why": "R7: 6 BUS_FAM keywords (pcie, sata, sas, usb, thunderbolt, firewire) are from target_schema.json; mapped-to labels are only written"
+      },
+      {
+       "line": "work/scripts/match_cluster.py:98-101",
+       "why": "R7: all 6 IF_FAM keywords (nvme, sata, sas, usb, lightning, msata) appear in target_schema.json; mapped-to labels are only written"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/match_cluster.py:54-57",
+       "n": 51,
+       "what": "GENERIC stop words stripped in model_conflict: 51 typed tokens (excluding 4 unit words mb/tb/gb/inch and 11 schema/taxonomy terms)"
+      },
+      {
+       "lines": "work/scripts/match_cluster.py:83-84",
+       "n": 2,
+       "what": "FF_FAM lookup keys not copied from target_schema.json ('M.2 2280', 'U.2')"
+      },
+      {
+       "lines": "work/scripts/match_cluster.py:90-93",
+       "n": 2,
+       "what": "BUS_FAM searched keywords not in target_schema.json ('pci', '1394')"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/scripts/match_cluster.py:125",
+       "names_values": false,
+       "what": "veto merge on lowercase brand mismatch"
+      },
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/scripts/match_cluster.py:126",
+       "names_values": false,
+       "what": "veto merge on product_type mismatch"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/scripts/match_cluster.py:41",
+       "names_values": false,
+       "what": "veto merge when storage_gb relative difference exceeds 0.02"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/scripts/match_cluster.py:45",
+       "names_values": false,
+       "what": "veto merge when vram_gb relative difference exceeds 0.02"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/scripts/match_cluster.py:51",
+       "names_values": false,
+       "what": "veto merge on alphanumeric chipset_name mismatch"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/scripts/match_cluster.py:68",
+       "names_values": false,
+       "what": "veto merge when model_number common prefix ratio is below 0.45"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/scripts/match_cluster.py:79",
+       "names_values": true,
+       "what": "veto merge on disjoint model digit cores when RF score p < 0.55 (uses GENERIC)"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/scripts/match_cluster.py:80",
+       "names_values": true,
+       "what": "veto merge on disjoint non-generic model tokens when RF score p < 0.55 (uses GENERIC)"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/scripts/match_cluster.py:87",
+       "names_values": true,
+       "what": "veto merge on form_factor family mismatch (uses FF_FAM)"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/scripts/match_cluster.py:96",
+       "names_values": true,
+       "what": "veto merge on bus_type family mismatch (uses BUS_FAM)"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/scripts/match_cluster.py:104",
+       "names_values": false,
+       "what": "veto merge on interface_type family mismatch (uses IF_FAM)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/match_cluster.py",
+      "from": 28,
+      "to": 105
+     },
+     {
+      "file": "work/scripts/match_cluster.py",
+      "from": 113,
+      "to": 163
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "M1"
+     ],
+     "rows": 55,
+     "tests": 11,
+     "tests_naming_values": 4,
+     "what": "55 typed terms (51 in GENERIC, 2 in FF_FAM, 2 in BUS_FAM) and 11 merge-veto tests (5 naming values; model_conflict tests M1 score p < 0.55)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMprb1/4_entity_matching"
+ },
+ "cache_key": "8e51baa44272ce2b75543dd733dc4ce427569ec691ca20d1bd515561bc49c9d4",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "116bd6a0e5b151d76698b60ee9b621214663f810f1f2c784e91f5e07cec5bf17",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "aa3eea38b611787ea290b31acee5f7d4f1d0ebcd470f0b9d2d87a56db1b5b784",
+  "request": "838592523515f05e05c736e2595644358012c3b5c151e62b2a3266d97a5ffcdb",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7a217b50fdd37d4f3045a23af8453d15eeba4948c10994da2564fe957b67345f",
+  "view": "57655c7a434c345e0e056c6f171e999a3c65e0f4ebdd489ac2efc85124c79e0b"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

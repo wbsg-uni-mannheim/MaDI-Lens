@@ -1,0 +1,405 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Filter: a test on the union or on another blocking step's pairs gives its own record (1.5), also on the pairs of a scorer.",
+      "kind": "filter",
+      "lines": "work/blocking.py:44-45,47",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "each pass is one step, and the union of passes is no step. A pass is one key function ... or one text view or scorer with its own cut.",
+      "kind": "pass",
+      "lines": "work/blocking.py:35-36,46,48-54",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "each pass is one step, and the union of passes is no step. A pass is one key function ... or one text view or scorer with its own cut.",
+      "kind": "pass",
+      "lines": "work/blocking.py:37-39,46,48-54",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function ... or one text view or scorer with its own cut; a written cap (B4) stays in its step.",
+      "kind": "pass",
+      "lines": "work/blocking.py:19-28,40,55-62",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "The product_type mask is computed once (line 45) and applied to both similarity score matrices (line 47); coded as one shared filter record M1.",
+    "problem": "The text does not say whether one written pair test applied to two similarity passes gets one record or one per pass.",
+    "where": ""
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "product_type"
+    ],
+    "does": "Prunes similarity candidates unless product_type values agree or one is missing.",
+    "family": "1.5",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied inside both similarity passes at line 47; the code-token pass is not filtered.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:44",
+       "why": "attribute name product_type is a parameter (R7)"
+      },
+      {
+       "line": "work/blocking.py:47",
+       "why": "np.where applies the recorded pair test, no separate test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/blocking.py:45",
+       "names_values": false,
+       "what": "product_type equal or either missing"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 44,
+      "to": 45
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 47,
+      "to": 47
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one pair test on product_type equality or missing; no typed values."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Top-10 nearest neighbours in each direction over cached record embeddings.",
+    "family": "2.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Embeddings are pre-trained text-embedding-3-small per report but are read as inputs; the top-k decision is agent code.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:8",
+       "why": "K_EMB=10 is a k parameter (R7)"
+      },
+      {
+       "line": "work/blocking.py:35",
+       "why": "cached embeddings are inputs, not hard-coded values (R3)"
+      },
+      {
+       "line": "work/blocking.py:36",
+       "why": "row normalization of vectors is generic"
+      },
+      {
+       "line": "work/blocking.py:47",
+       "why": "product-type mask recorded as M1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 35,
+      "to": 36
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 46,
+      "to": 46
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 48,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic top-k over cached embeddings; k=10."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "model",
+     "model_number",
+     "title"
+    ],
+    "does": "Top-10 nearest neighbours by char 3-5-gram TF-IDF cosine on brand/title/model/MPN.",
+    "family": "1.7",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "block_text",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Uses the same masked score matrix as the embedding pass; the mask itself is M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:8",
+       "why": "K_TF=10 is a k parameter (R7)"
+      },
+      {
+       "line": "work/blocking.py:31",
+       "why": "attribute names in block_text are parameters"
+      },
+      {
+       "line": "work/blocking.py:38",
+       "why": "analyzer, ngram_range, min_df and sublinear_tf are vectorizer parameters"
+      },
+      {
+       "line": "work/blocking.py:47",
+       "why": "product-type mask recorded as M1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 37,
+      "to": 39
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 46,
+      "to": 46
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 48,
+      "to": 54
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic TF-IDF top-k pass; k=10, char n-gram and min_df parameters."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model",
+     "model_number",
+     "title"
+    ],
+    "does": "Adds pairs sharing extracted alphanumeric codes or normalized MPNs, skipping tokens in more than five records.",
+    "family": "1.4",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "code_tokens",
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Token pass is not product-type filtered. The cap on token block size stays in the pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:24",
+       "why": "length, digit and letter conditions are form of the key function (level 4)"
+      },
+      {
+       "line": "work/blocking.py:24",
+       "why": "gb|tb|mb|mhz|rpm|gbps|mbs are unit names/symbols, general facts (R7)"
+      },
+      {
+       "line": "work/blocking.py:27",
+       "why": "model_number normalization pattern is form of the key function"
+      },
+      {
+       "line": "work/blocking.py:61",
+       "why": "len(js)<=5 is a written cap (B4), not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 19,
+      "to": 28
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 40,
+      "to": 40
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 55,
+      "to": 62
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic token pass with a written frequency cap; no counted typed terms."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GOPUSprb1/3_blocking"
+ },
+ "cache_key": "3999a6d7266dcbe1a86ef89d538157407bcdaf9c44ca7e31b74cbd357e1e9394",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "309f4849155e278c4af8558046711ce5966c5fe7dae9efce74e3918c4b932940",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "d8507b36830b81a2b123aee93cbbc9dbb595442dd66c2f9ea317aa58af82e376",
+  "request": "1be59d2c9831c98cfc559180fb313cf11775d273fb493dc39f06e012577462e1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "59ff69776b98422716e83887f305d421981e9efb705f8d05ace457902259993d",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

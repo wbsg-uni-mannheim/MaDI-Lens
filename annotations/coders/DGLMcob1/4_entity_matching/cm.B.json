@@ -1,0 +1,327 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Initial weighted pair score and threshold.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 14,
+     "kind": "replaced",
+     "what": "Name similarity rewritten to token-aligned Jaro-Winkler.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "score_pair"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Threshold 0.72 is a parameter, not a record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     10,
+     12
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "score_pair (call 9 version: max(jac, jw) plus bonuses, threshold 0.72)",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 70,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "Suffix stop list; name, country, founded, assets, city terms."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Initial greedy one-to-one filter over scored pairs.",
+    "family": "4.1",
+    "fate": {
+     "by": "M2",
+     "call": 20,
+     "kind": "replaced",
+     "what": "Replaced by cluster-level source-consistent union-find.",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "match"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Family changed from 4.1 to 4.5.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     10,
+     12,
+     17,
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "match (call 9 version: per-record used-set one-to-one acceptance)",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Used-record conflict branch."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Initial buggy transitive closure of accepted edges.",
+    "family": "4.4",
+    "fate": {
+     "by": "M3",
+     "call": 11,
+     "kind": "replaced",
+     "what": "Tuple unpacking fixed, changing which ids were clustered.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "clusters_of"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Bug fix in carrying code; no family/source/test-semantics change.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     10
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "clusters_of (call 9 version: wrong tuple unpacking in union-find closure)",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Generic union-find closure, but unpack order was wrong."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Stricter token-aware name similarity with bonuses.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 18,
+     "kind": "replaced",
+     "what": "Name total changed to weighted jac/token and containment branch added.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "name_sim",
+     "score_pair"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 15 ran this pair function for pseudo-positive measurement.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     15,
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "name_sim/score_pair (call 14 version: symmetric token JW, whole-string branch for <=2 tokens)",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 70,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "Suffix stop list; name total, short-name JW branch, country/founded/assets/city terms."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Weighted name similarity plus containment bonus.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 24,
+     "kind": "replaced",
+     "what": "Whole-string branch condition rewritten; containment later restricted.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "name_sim",
+     "score_pair"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Call 21 ran this version after clustering was changed.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     21
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "name_sim/score_pair (call 18 version: 0.6*jac+0.4*tok, containment, whole-string <=2 tokens)",
+    "written_call": 18,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 70,
+     "tests": 7,
+     "tests_naming_values": 0,
+     "what": "Suffix stop list; weighted name total, containment branch, short-name branch, four bonuses."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Containment restricted to generic descriptors; short-string JW branch.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 29,
+     "kind": "replaced",
+     "what": "Whole-string branch restricted to single-token names.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "name_sim",
+     "score_pair"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Call 24 version was not run before call 25 changed it.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "name_sim/score_pair (call 25 version: extra_ok containment list, whole-string branch for <=10 chars)",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 95,
+     "tests": 7,
+     "tests_naming_values": 1,
+     "what": "Suffix stop list plus extra_ok descriptor list; name total, containment, short-string branch, four bonuses."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "C3 clusters_of tuple-unpacking bug fixed at call 11; recorded as replaced with why tests.",
+    "problem": "No why category cleanly covers a bug fix in code that carries out a decision rather than a family/source/test/feature change.",
+    "where": "level 4, creation process, fate why categories"
+   },
+   {
+    "case": "C1-C6 rows include SUFFIX_TOKENS; C6 also includes extra_ok terms.",
+    "problem": "Ambiguous whether legal-suffix stop words and extra_ok country/region words are counted typed terms or parameters.",
+    "where": "R7, typed terms and general facts"
+   },
+   {
+    "case": "where uses function names and the written call version.",
+    "problem": "Earlier versions are not in the final files with stable line numbers.",
+    "where": "creation_methods where field"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMcob1/4_entity_matching"
+ },
+ "cache_key": "8f1ee8bd5c6198935a728296bee01c5fa1013044f1fd5a642e78991dc6c5e097",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "3d17424e0006193b29a6ca23541fb752a344dbaf3be08ae1d160a098dfe9f20c",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8435b6922add06f000b9b840f062d7992c62dce3c3a4c39fdc9635815f1e1471",
+  "request": "678d28e109ecc1c9ef79d270ed731f820fd5c3d470bdac3a0b9a24f2c57d1090",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d6bab5673d8d67e7bbe848c088fc9e5aa78f47d28a92c4964996d37884cadfa7",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

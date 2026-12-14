@@ -1,0 +1,387 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Keep only priority sources; drop fallback sources when a main candidate exists.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "PRI is read here and again for tie-break M4; counted in both per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:28",
+       "why": "source names are not typed terms (R7); PRI rows counted above"
+      },
+      {
+       "line": "work/fuse.py:32",
+       "why": "empty-candidate guard is no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:6-9",
+       "n": 11,
+       "what": "per-attribute priority source lists"
+      },
+      {
+       "lines": "work/fuse.py:11-11",
+       "n": 3,
+       "what": "fallback source sets for journal and counts"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "cited_by_count",
+        "journal",
+        "referenced_works_count"
+       ],
+       "line": "work/fuse.py:31",
+       "names_values": false,
+       "what": "fallback sources kept only if no main candidate"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 6,
+      "to": 11
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 28,
+      "to": 31
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 14,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "priority and fallback source lists; fallback-only-if-no-main branch"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "type",
+     "volume"
+    ],
+    "does": "Majority vote on normalized keys per cluster cell.",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "akey",
+     "fold",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Keys: fold for journal, sorted-token akey for authors, stripped raw value otherwise.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:14",
+       "why": "character class in fold pattern adds no term (level 4)"
+      },
+      {
+       "line": "work/fuse.py:17",
+       "why": "attribute names are target-schema parameters (R7)"
+      },
+      {
+       "line": "work/fuse.py:41-42",
+       "why": "representative spelling by source order counts with vote (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 12,
+      "to": 17
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 33,
+      "to": 39
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Vote grouping prefix titles to longest title.",
+    "family": "1.4",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fold",
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Title branch decides differently from M2, so separate record per level 4 rule 1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:38",
+       "why": "number 3 compared with length is a parameter (R7)"
+      },
+      {
+       "line": "work/fuse.py:41",
+       "why": "longest-title representative counts with grouped vote (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/fuse.py:38",
+       "names_values": false,
+       "what": "prefix title grouped to longest supporting title"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 12,
+      "to": 17
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 36,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "prefix-title grouping test"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Per-attribute source-priority tie-break for vote ties.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Vote with source order for ties gives 1.3 and 1.2 (D5); PRI also read in M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:42",
+       "why": "order picking spelling for winning group counts with vote (D5)"
+      },
+      {
+       "line": "work/fuse.py:6-9",
+       "why": "source names are not typed terms (R7); table rows counted"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:6-9",
+       "n": 11,
+       "what": "per-attribute priority source orders"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 6,
+      "to": 9
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 40,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "per-attribute source priority orders"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSpab1/5_data_fusion"
+ },
+ "cache_key": "fb0d1431a91aa3632d72e6cd7fb1799e57e34c6862fb3de37124c76a35e561d2",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "f686c151fd2d41bb79e770a54b32ab2bad8ac895d79a93e6b156dce3df176d24",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "e65f87d4c3f559a2fb23beea49e93ded93889b4cd606dd800683c321d897d078",
+  "request": "14e0c757e8844c9ca85d24dc315a5c329a094402e618724668f2f685a8a2476a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8a0bdaa441e72e223c4b7b43a6eb8c868aaa88d2eb3835aec2242c03afad4386",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

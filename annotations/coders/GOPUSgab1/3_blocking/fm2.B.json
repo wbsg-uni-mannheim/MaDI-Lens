@@ -1,0 +1,494 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a group-by or loop on a category around one or more passes gives one record of its own (1.2), once for all the passes inside it",
+      "kind": "group_by",
+      "lines": "work/src/block.py:28-31",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "each pass is one step; a pass is one key function",
+      "kind": "pass",
+      "lines": "work/src/block.py:34-42",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "one text view or scorer with its own cut (a k, a threshold or both); both directions of a top k stay in the pass",
+      "kind": "pass",
+      "lines": "work/src/block.py:43-60",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "one text view or scorer with its own cut (a k, a threshold or both); both directions of a top k stay in the pass",
+      "kind": "pass",
+      "lines": "work/src/block.py:43-60",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 70,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Groups records by normalized platform and restricts candidates to same-platform blocks.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "pair_block"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Platform alias table belongs to normalization (B3). Empty-platform/no-counterpart skips are guards. Source-pair loop is selection, no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/block.py:29",
+       "why": "Empty-platform skip is a guard, not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:32",
+       "why": "No-counterpart skip is a guard, not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:64",
+       "why": "Source-pair choice is selection, no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/src/common.py:23-88",
+       "why": "Platform alias table belongs to normalization because platform reaches output (B3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 28,
+      "to": 31
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 70,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Adds pairs with equal normalized title keys within each platform block.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "norm_key",
+     "pair_block"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "norm_key also feeds matching features (B3). Its patterns are key form; no typed terms are counted. Title normalization is upstream.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/block.py:37-39",
+       "why": "Index building is preparation, not a test."
+      },
+      {
+       "line": "work/src/block.py:40-42",
+       "why": "Key equality is the blocking pass decision, not an added test."
+      },
+      {
+       "line": "work/src/block.py:64",
+       "why": "Source-pair choice is selection, no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/src/common.py:231",
+       "why": "Digit pattern (19|20)dd names no term (level 4)."
+      },
+      {
+       "line": "work/src/common.py:232",
+       "why": "Ampersand is a symbol and 'and' is written, not searched (R7)."
+      },
+      {
+       "line": "work/src/common.py:233",
+       "why": "Apostrophe symbols are not terms (R7)."
+      },
+      {
+       "line": "work/src/common.py:234",
+       "why": "Character class adds no term (level 4)."
+      },
+      {
+       "line": "work/src/common.py:180-183",
+       "why": "Missing-value words are parameters (R7)."
+      },
+      {
+       "line": "work/src/normalize.py:20-28",
+       "why": "Title cleaning affects output name, so it is normalization (B3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 34,
+      "to": 42
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 84
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 228,
+      "to": 235
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 70,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Within platform blocks, keeps top-20 char-3gram TF-IDF cosine matches both directions above 0.35.",
+    "family": "1.7",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "norm_key",
+     "pair_block"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Both directions are one pass. TfidfVectorizer is a tool; the code does top-k and cutoff, so source is coding_agent (B1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/block.py:8",
+       "why": "TOPK is a k parameter (R7)."
+      },
+      {
+       "line": "work/src/block.py:9",
+       "why": "MINSIM is a similarity threshold parameter (R7)."
+      },
+      {
+       "line": "work/src/block.py:43",
+       "why": "char_wb analyzer and ngram_range are parameters (R7)."
+      },
+      {
+       "line": "work/src/block.py:44",
+       "why": "sublinear_tf is a parameter (R7)."
+      },
+      {
+       "line": "work/src/block.py:44-49",
+       "why": "TfidfVectorizer is a tool; top-k/cut are author's (B1)."
+      },
+      {
+       "line": "work/src/block.py:47-48",
+       "why": "ValueError skip is a guard, not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:51",
+       "why": "Both directions stay in one pass (B5)."
+      },
+      {
+       "line": "work/src/block.py:54",
+       "why": "Empty-row skip is a guard, not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:58",
+       "why": "Similarity threshold is not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:79-82",
+       "why": "Group-pair expansion and deduplication are not separate records (level 4 rule 5)."
+      },
+      {
+       "line": "work/src/common.py:228-235",
+       "why": "Key form has no counted typed terms (level 4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 43,
+      "to": 60
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 84
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 228,
+      "to": 235
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 70,
+      "to": 72
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Within platform blocks, keeps top-20 word TF-IDF cosine matches both directions above 0.35.",
+    "family": "1.7",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "norm_key",
+     "pair_block"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Separate text view from char pass (B5). Both directions are one pass; top-k/cutoff are parameters. Group-pair expansion/deduplication are not separate records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/block.py:8",
+       "why": "TOPK is a k parameter (R7)."
+      },
+      {
+       "line": "work/src/block.py:9",
+       "why": "MINSIM is a similarity threshold parameter (R7)."
+      },
+      {
+       "line": "work/src/block.py:43",
+       "why": "word analyzer and ngram_range are parameters (R7)."
+      },
+      {
+       "line": "work/src/block.py:44",
+       "why": "sublinear_tf is a parameter (R7)."
+      },
+      {
+       "line": "work/src/block.py:44-49",
+       "why": "TfidfVectorizer is a tool; top-k/cut are author's (B1)."
+      },
+      {
+       "line": "work/src/block.py:47-48",
+       "why": "ValueError skip is a guard, not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:51",
+       "why": "Both directions stay in one pass (B5)."
+      },
+      {
+       "line": "work/src/block.py:54",
+       "why": "Empty-row skip is a guard, not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:58",
+       "why": "Similarity threshold is not a test (R7)."
+      },
+      {
+       "line": "work/src/block.py:79-82",
+       "why": "Group-pair expansion and deduplication are not separate records (level 4 rule 5)."
+      },
+      {
+       "line": "work/src/common.py:228-235",
+       "why": "Key form has no counted typed terms (level 4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 43,
+      "to": 60
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 84
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 228,
+      "to": 235
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GOPUSgab1/3_blocking"
+ },
+ "cache_key": "2d44ebbb001604d10cd51343c830c3b5c9b05089409d0f69f5b19d9136097519",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "22cd2e3b82c4dc4ba605f07249f2f7259a4310423066c2154ac5c7074e7d23c3",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "056d2d74b638ffc4e7ffa6a446c1ebbbdbe067f2ba732258d7332f68f3ac81f7",
+  "request": "1cf1bf6fe42fd12469b9b43b08cf731ca9774a03f44068345a251e7cea4d5d4a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6ed0119e359eae7c3e76b4b1936f4e32cc641582d5e8505559332d5b5c00d160",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

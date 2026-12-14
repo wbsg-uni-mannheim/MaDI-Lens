@@ -1,0 +1,932 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Grouped the four top-level override branches in resolve.py:40-56 as one M3 1.2 chain.",
+    "problem": "The text says a veto or accept branch beside a trained model gets its own record, but does not say whether several sequential branches form one record or several.",
+    "where": "level 4 section 4, rule 1; E3 [master 883]"
+   },
+   {
+    "case": "Treated the CatBoost matcher as 2.1 self-supervised, not 3.2 supervised.",
+    "problem": "The report calls the anchor pairs judgments, while the code creates positives and negatives by feature rules.",
+    "where": "R4 [master 829]; report.md:18; work/train_self.py:21-23"
+   },
+   {
+    "case": "Counted the 50 model features from features.py for M2.",
+    "problem": "The rebuild reads cached features.npy but does not run features.py build; the final scoring step depends on stored feature definitions.",
+    "where": "R2 [master 827]; level 4 section 4, rule 5"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 41,
+      "to": 41
+     }
+    ],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "Written scoring branches rescue strong exact/fuzzy/truncated/missing pairs.",
+    "family": "1.3",
+    "function": [
+     "baseline"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied after CatBoost via max; the no-model else branch is dead in the final run.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/resolve.py:17",
+       "why": "R7: numeric thresholds are parameters"
+      },
+      {
+       "line": "work/resolve.py:22",
+       "why": "R7: weights and cap are parameters"
+      },
+      {
+       "line": "work/resolve.py:23-27",
+       "why": "R7: score values written by the rule are parameters"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/resolve.py:17",
+       "names_values": false,
+       "what": "strong title/author/year branch"
+      },
+      {
+       "attributes": [
+        "publication_year",
+        "title"
+       ],
+       "line": "work/resolve.py:18",
+       "names_values": false,
+       "what": "exact title branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/resolve.py:19",
+       "names_values": false,
+       "what": "fuzzy title/author branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/resolve.py:20",
+       "names_values": false,
+       "what": "truncated title containment branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/resolve.py:21",
+       "names_values": false,
+       "what": "missing title locator branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "title"
+       ],
+       "line": "work/resolve.py:22",
+       "names_values": false,
+       "what": "default weighted title/author total"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/resolve.py",
+      "from": 14,
+      "to": 28
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "Six weighted/branch rules; no typed values."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 118,
+      "to": 118
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "embedding",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "CatBoost scores all candidate pairs; threshold decides match.",
+    "family": "2.1",
+    "function": [
+     "produce",
+     "score"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Model trained by train_self.py on rule-generated anchors; R4 makes it self-supervised, not supervised.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_ratio"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_token_sort"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_token_set"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_jaccard"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_containment"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_exact"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_prefix"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_len_ratio"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_min_len"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_max_len"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "title_missing"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_name_jaccard"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_name_containment"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_tokens_jaccard"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_tokens_containment"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_string_ratio"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "surname_jaccard"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "surname_containment"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "initial_jaccard"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_min_count"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_max_count"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "author_missing"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "year_equal"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "year_diff"
+      },
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "venue_ratio"
+      },
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "venue_tokens"
+      },
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "venue_containment"
+      },
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "venue_missing"
+      },
+      {
+       "attributes": [
+        "type"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "type_equal"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "left_source"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "right_source"
+      },
+      {
+       "attributes": [
+        "embedding"
+       ],
+       "line": "work/features.py:33",
+       "names_values": false,
+       "what": "embedding_cosine"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "volume_equal"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "volume_conflict"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "volume_missing"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "issue_equal"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "issue_conflict"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "issue_missing"
+      },
+      {
+       "attributes": [
+        "first_page"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "first_page_equal"
+      },
+      {
+       "attributes": [
+        "first_page"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "first_page_conflict"
+      },
+      {
+       "attributes": [
+        "first_page"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "first_page_missing"
+      },
+      {
+       "attributes": [
+        "last_page"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "last_page_equal"
+      },
+      {
+       "attributes": [
+        "last_page"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "last_page_conflict"
+      },
+      {
+       "attributes": [
+        "last_page"
+       ],
+       "line": "work/features.py:36",
+       "names_values": false,
+       "what": "last_page_missing"
+      },
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/features.py:39",
+       "names_values": false,
+       "what": "referenced_works_count_equal"
+      },
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/features.py:39",
+       "names_values": false,
+       "what": "referenced_works_count_reldiff"
+      },
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/features.py:39",
+       "names_values": false,
+       "what": "referenced_works_count_missing"
+      },
+      {
+       "attributes": [
+        "cited_by_count"
+       ],
+       "line": "work/features.py:39",
+       "names_values": false,
+       "what": "cited_by_count_equal"
+      },
+      {
+       "attributes": [
+        "cited_by_count"
+       ],
+       "line": "work/features.py:39",
+       "names_values": false,
+       "what": "cited_by_count_reldiff"
+      },
+      {
+       "attributes": [
+        "cited_by_count"
+       ],
+       "line": "work/features.py:39",
+       "names_values": false,
+       "what": "cited_by_count_missing"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/resolve.py:38",
+       "why": "R7: threshold is a parameter"
+      },
+      {
+       "line": "work/resolve.py:119",
+       "why": "R7: threshold comparison is a parameter"
+      },
+      {
+       "line": "work/resolve.py:31",
+       "why": "Level 4: cached comparison vectors are inputs to the step"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/resolve.py",
+      "from": 33,
+      "to": 38
+     },
+     {
+      "file": "work/resolve.py",
+      "from": 119,
+      "to": 119
+     }
+    ],
+    "written_content": {
+     "features": 50,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "50 model features; no hard-coded rules in the final scoring call."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "volume"
+    ],
+    "does": "Written rescue and veto branches set fixed scores over model output.",
+    "family": "1.2",
+    "function": [
+     "score"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Grouped sequential override branches as one 1.2 chain; E3 gives written overrides their own record beside the model.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/resolve.py:45",
+       "why": "R7: fixed score .97 is written by the rule, not a typed term"
+      },
+      {
+       "line": "work/resolve.py:50",
+       "why": "R7: fixed score .49 is written by the rule, not a typed term"
+      },
+      {
+       "line": "work/resolve.py:52",
+       "why": "R7: fixed score .49 is written by the rule, not a typed term"
+      },
+      {
+       "line": "work/resolve.py:56",
+       "why": "R7: fixed score .49 is written by the rule, not a typed term"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/resolve.py:43-45",
+       "names_values": false,
+       "what": "year/short-title rescue branch"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/resolve.py:46-50",
+       "names_values": false,
+       "what": "sparse-title guard veto branch"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "last_page",
+        "title",
+        "volume"
+       ],
+       "line": "work/resolve.py:51-52",
+       "names_values": false,
+       "what": "misleading short title veto branch"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/resolve.py:53-56",
+       "names_values": false,
+       "what": "publication conflict/year unsupported/unrelated veto branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/resolve.py",
+      "from": 40,
+      "to": 56
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "Four top-level rescue/veto branches; no typed values."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 121,
+      "to": 121
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "source",
+     "volume"
+    ],
+    "does": "Constrained union-find merges accepted pairs only when source sets are disjoint.",
+    "family": "4.5",
+    "function": [
+     "produce"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Line 120 writes blocking/candidates.csv from cached candidates.npy; that output belongs to blocking.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "CatBoost self-supervised matcher"
+     ],
+     "not_counted": [
+      {
+       "line": "work/resolve.py:130",
+       "why": "R7: numeric weights are parameters"
+      },
+      {
+       "line": "work/resolve.py:131",
+       "why": "R7: stable sort order is not a typed term"
+      },
+      {
+       "line": "work/resolve.py:134",
+       "why": "R1: same-component carry-out is not a deciding test"
+      },
+      {
+       "line": "work/resolve.py:120",
+       "why": "Phase boundary: writes blocking candidates, not entity matching"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/resolve.py:135",
+       "names_values": false,
+       "what": "reject merge if source masks overlap"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "volume_equal rank bonus"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "issue_equal rank bonus"
+      },
+      {
+       "attributes": [
+        "first_page"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "first_page_equal rank bonus"
+      },
+      {
+       "attributes": [
+        "last_page"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "last_page_equal rank bonus"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "volume_conflict rank penalty"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "issue_conflict rank penalty"
+      },
+      {
+       "attributes": [
+        "first_page"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "first_page_conflict rank penalty"
+      },
+      {
+       "attributes": [
+        "last_page"
+       ],
+       "line": "work/resolve.py:130",
+       "names_values": false,
+       "what": "last_page_conflict rank penalty"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/resolve.py",
+      "from": 122,
+      "to": 140
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "CatBoost self-supervised matcher"
+     ],
+     "rows": 0,
+     "tests": 9,
+     "tests_naming_values": 0,
+     "what": "One source-disjoint merge test and eight rank weighted terms."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GSOLpab1/4_entity_matching"
+ },
+ "cache_key": "9fa85f308e964893d41831e63b6d687134d5963744da5eebe66b27d3e8617011",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "0a235f0f639a2a36c414124b0ca4b9e6be50099a78a892689e73a5c739c86009",
+  "request": "8d47a00bbeb6166275b1ae3811a994de4163c907f13ae2eefddab2c3aee51aff",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "4cd091517eb966f3a4d5d428223f58e040e3b316b7bf9aaf960a357c3ea851cf",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

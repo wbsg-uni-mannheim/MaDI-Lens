@@ -1,0 +1,976 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "INDUSTRY_MAP (lines 242-329) repeats 3 non-excluded keys ('food processing', 'real estate', 'consumer electronics'), STATE_PREFIX (lines 416-428) repeats 6 elements on line 427, and SUFFIX_TOKENS (lines 50-59) repeats 'asa' three times. We counted every typed entry in the source literal (132, 64, 73) rather than deduplicated runtime entries (129, 58, 71).",
+    "problem": "R7 says 'Each typed entry counts once' and 'A typed entry in the code of a record counts whether or not a value can meet it', without stating how to count duplicate keys inside one Python dict literal or duplicate elements inside one Python set literal.",
+    "where": "R7, level 4 (master line 837, level 4 line 7)"
+   },
+   {
+    "case": "parse_money line 390 tests 'iv > 4_000_000_000_000' for both assets (schema maximum 4_000_000_000_000) and revenue (schema maximum 1_000_000_000_000). Treated as applying the assets schema bound across both attributes (0 tests); alternatively it is a looser test for revenue (1 test).",
+    "problem": "Level 4 says a rule equals one the task gives where it makes the same test, also where it serves more attributes, whereas a rule that folds values more or less than that one makes another test.",
+    "where": "R7, level 4 (master line 837, level 4 line 11)"
+   },
+   {
+    "case": "M3 (norm_industry fallback, 1.13) calls norm_name (lines 62-71) which reads SUFFIX_TOKENS (73 company legal-form suffixes, lines 50-59) written primarily for blocking/matching. We counted SUFFIX_TOKENS in M3 as required by level 4.",
+    "problem": "Level 4 assigns a helper's typed list to each calling record when no single record holds it alone, even across phases when a normalization step reuses a blocking/matching text helper.",
+    "where": "level 4 (level 4 line 7)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 456,
+      "to": 456
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 469,
+      "to": 469
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 478,
+      "to": 478
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 487,
+      "to": 487
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Maps country strings to CLDR Country Name using CLDR taxonomy aliases, a manual alias dict, qualifier stripping, and longest-token containment.",
+    "family": "1.5",
+    "function": [
+     "load_countries",
+     "norm_country"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Tries the same alias dict (CLDR + extra) via exact match, parenthetical-stripped match, and longest-token containment; all stay in one 1.5 step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:155-162",
+       "why": "CLDR_Country_Taxonomy.csv loaded from task taxonomy 1.1.4 (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:163-203",
+       "why": "39 rows of country/territory names and codes are general facts (and 4 also in CLDR taxonomy) (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:209",
+       "why": "empty-value guard (if not raw) (level 4 guard)"
+      },
+      {
+       "line": "work/pipeline.py:211-213,217",
+       "why": "accent/whitespace/bracket/parenthetical cleanup preparing lookup, symbols only (R1, R7)"
+      },
+      {
+       "line": "work/pipeline.py:214,218,224",
+       "why": "table lookups and longest-alias regex containment against alias dict (R1, level 4 rule 1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 153,
+      "to": 205
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 208,
+      "to": 226
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 471,
+      "to": 471
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 479,
+      "to": 479
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Maps dbpedia sector and forbes business_segment values to GICS Industry Name via a hard-coded alias table (exact and parenthetical-stripped lookup).",
+    "family": "1.6",
+    "function": [
+     "INDUSTRY_MAP",
+     "norm_industry"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "INDUSTRY_MAP has 149 typed entries (3 non-excluded keys typed twice: food processing, real estate, consumer electronics; plus 17 entries matching GICS Industry Names in task spelling). Exact and k2 lookups on the same table stay one step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:246,249,255,260,269,271,289,292,293,295,296,323,324,326,327,328",
+       "why": "17 typed entries (16 unique; 'software' twice) only write a GICS Industry Name in task spelling (R7)"
+      },
+      {
+       "line": "work/pipeline.py:333",
+       "why": "empty-value guard (if not raw) (level 4 guard)"
+      },
+      {
+       "line": "work/pipeline.py:335-343",
+       "why": "key cleanup and exact/parenthetical-stripped lookup in INDUSTRY_MAP (R1, level 4 rule 1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:242-329",
+       "n": 132,
+       "what": "INDUSTRY_MAP typed alias rows mapping sector/segment terms to GICS Industry Names (149 typed entries minus 17 same-term entries)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 242,
+      "to": 329
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 332,
+      "to": 343
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 132,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "132 alias rows in INDUSTRY_MAP mapping sector and business_segment terms to GICS Industry Names"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 457,
+      "to": 457
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 471,
+      "to": 471
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 479,
+      "to": 479
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Falls back to token-Jaccard similarity (>= 0.5) against GICS Industry Names for values not mapped by INDUSTRY_MAP.",
+    "family": "1.13",
+    "function": [
+     "norm_industry"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Fallback after M2 (level 4 rule 1). Calls shared helper norm_name (lines 50-71, no step of its own, also called in blocking and matching), so SUFFIX_TOKENS counts here too.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:64,349",
+       "why": "empty guards (if not s / if not ct) (level 4 guard)"
+      },
+      {
+       "line": "work/pipeline.py:67-70",
+       "why": "symbol regexes and SUFFIX_TOKENS filtering inside norm_name tokenization form (level 4 form of a key/parse)"
+      },
+      {
+       "line": "work/pipeline.py:352,354",
+       "why": "argmax comparison (sc > bs) and similarity threshold (bs >= 0.5) (R7, level 4 parameter)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:50-59",
+       "n": 73,
+       "what": "SUFFIX_TOKENS typed list read via shared helper norm_name called on lines 345 and 348"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 344,
+      "to": 354
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 73,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "73 typed suffix tokens in SUFFIX_TOKENS read via helper norm_name"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 468,
+      "to": 468
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 490,
+      "to": 490
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Parses YYYY-MM-DD and YYYY founding dates into ISO YYYY-MM-DD format, filling missing or invalid month/day with 01-01.",
+    "family": "1.2",
+    "function": [
+     "norm_founded"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Parses dbpedia established and fullcontact Attribute_6 into ISO dates; year-range validation that empties parsed out-of-range dates is M5 (1.9).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:358",
+       "why": "empty guard (if not raw) (level 4 guard)"
+      },
+      {
+       "line": "work/pipeline.py:361,370",
+       "why": "regex date patterns with \\d only (level 4: form of a parse, digits name no term)"
+      },
+      {
+       "line": "work/pipeline.py:364",
+       "why": "1 <= mo <= 12 and 1 <= d <= 31 calendar validity check deciding -01-01 filler (level 4: form of a parse)"
+      },
+      {
+       "line": "work/pipeline.py:368,372",
+       "why": "'-01-01' date filler only written as default output (R7: what code only writes)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 363
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 365,
+      "to": 366
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 368,
+      "to": 368
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 370,
+      "to": 370
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 372,
+      "to": 372
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 468,
+      "to": 468
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 490,
+      "to": 490
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Empties parsed founding dates whose year lies outside the target schema date_range consistency bounds 1700-2016.",
+    "family": "1.9",
+    "function": [
+     "norm_founded"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Separates validation of parsed dates (N3) from date parsing M4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:364,367,371",
+       "why": "1700 <= y <= 2016 applies target_schema.json x-pydi-consistency date_range (1700-01-01 to 2016-12-31) (R7: schema rule, numbers compared with quantity are parameters)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 364,
+      "to": 364
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 367,
+      "to": 367
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 369,
+      "to": 369
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 371,
+      "to": 371
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 373,
+      "to": 373
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 472,
+      "to": 472
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 473,
+      "to": 473
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Parses dbpedia assets and revenue strings as floats, scales nonzero values with magnitude < 1e6 by 1e9, and formats as integer strings.",
+    "family": "1.4",
+    "function": [
+     "parse_money"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Function applied separately to dbpedia assets and revenue, so its test counts once in this record (level 4). Range validation is M7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:378,383",
+       "why": "empty guard and ValueError parse failure (level 4 guard; N3 parse failure)"
+      },
+      {
+       "line": "work/pipeline.py:385",
+       "why": "0 and 1e6 are numbers compared with a quantity (R7 parameter)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/pipeline.py:385",
+       "names_values": false,
+       "what": "scale implied billions to USD when 0 < abs(v) < 1e6"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 376,
+      "to": 386
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 389,
+      "to": 389
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 392,
+      "to": 392
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 threshold condition (0 < abs(v) < 1e6) deciding billion-to-USD scaling"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 472,
+      "to": 472
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 473,
+      "to": 473
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Empties parsed dbpedia monetary values that are negative or exceed 4,000,000,000,000.",
+    "family": "1.9",
+    "function": [
+     "parse_money"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Validates parsed/scaled dbpedia assets and revenue against schema bounds (N3). Note target_schema.json gives revenue maximum 1e12 rather than 4e12.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:387",
+       "why": "v < 0 applies target_schema.json minimum: 0 for assets and revenue (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:390",
+       "why": "iv > 4_000_000_000_000 applies target_schema.json assets maximum: 4000000000000 across both attributes (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 387,
+      "to": 391
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 474,
+      "to": 474
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 489,
+      "to": 489
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parses keypeople strings (Python list literal via ast.literal_eval, bracket-comma fallback, or semicolon split) and joins entries with '|'.",
+    "family": "1.2",
+    "function": [
+     "parse_keypeople"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "All list-parsing tries stay in one 1.2 step; filtering out non-person job titles from the parsed list is M9 (1.9).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:396",
+       "why": "empty guard (if not raw) (level 4 guard)"
+      },
+      {
+       "line": "work/pipeline.py:400,403,405,407-411",
+       "why": "list parse form/fallback branches using only bracket and delimiter symbols (level 4 form of a parse; R7 symbols/separators)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 395,
+      "to": 411
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 474,
+      "to": 474
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 489,
+      "to": 489
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 474,
+      "to": 474
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 489,
+      "to": 489
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Drops parsed keypeople elements matching listed executive or board titles.",
+    "family": "1.9",
+    "function": [
+     "parse_keypeople"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Empties parsed elements violating the schema constraint that keypeople excludes current executives/board members.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:412",
+       "why": "empty-string guard (if p) (level 4 guard)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:413",
+       "n": 4,
+       "what": "disallowed executive/board titles ('chief executive officer', 'president', 'chairman', 'board of directors')"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:412-413",
+       "names_values": true,
+       "what": "filter out elements whose lowercase string is in the 4-title exclusion tuple"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 412,
+      "to": 413
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 exclusion test against 4 typed executive/board title strings"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 470,
+      "to": 470
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Strips whitespace, drops region after comma, removes glued region prefixes in STATE_PREFIX, strips trailing 4+ digit numbers, and truncates to 128 chars.",
+    "family": "1.1",
+    "function": [
+     "STATE_PREFIX",
+     "norm_city"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Lines 417-427 have 64 typed strings (6 repeated on line 427: Oklahoma, Colorado, Florida, Georgia, Michigan, Virginia). Includes inline fullcontact city strip/truncation on line 488.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:432",
+       "why": "empty guard (if not raw) (level 4 guard)"
+      },
+      {
+       "line": "work/pipeline.py:442",
+       "why": "regex r'\\s+\\d{4,}$' uses only whitespace and digits (level 4: \\d names no term)"
+      },
+      {
+       "line": "work/pipeline.py:443,488",
+       "why": "[:128] applies target_schema.json city maxLength: 128 (R7 parameter)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:417-427",
+       "n": 64,
+       "what": "STATE_PREFIX typed region/state prefix terms (64 typed entries, 58 unique)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:436",
+       "names_values": false,
+       "what": "branch checking if comma appears in city string to drop trailing region"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:440",
+       "names_values": true,
+       "what": "branch checking leading capitalized word against STATE_PREFIX"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 416,
+      "to": 443
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 488,
+      "to": 488
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 64,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "64 STATE_PREFIX terms, 1 prefix-list branch, and 1 comma-split branch"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Removes parenthetical substrings from dbpedia org_name and strips leading and trailing whitespace from company names across all sources.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "norm_name (lines 62-71) is not called for output name; it is only used as a helper in M3 (industry Jaccard), blocking, and matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:467",
+       "why": "regex r'\\([^)]*\\)' names only parentheses symbols (R7: symbols are not terms)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 467,
+      "to": 467
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 477
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 486,
+      "to": 486
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Parses forbes asset_value and sales_figure as floats and formats them as integer strings without '.0'.",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Forbes values are already in USD (forbes_metadata.json says 'billion USD' in unitText but actual CSV values are raw USD).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:481,483",
+       "why": "empty-value guards (if a / if s) (level 4 guard)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 480,
+      "to": 483
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DGLMcob1/2_normalization"
+ },
+ "cache_key": "8d7030af094a2d367582bef419e5acaf3011f9ea80292803f1c8ab86edc03344",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "021d230af64caae31b6cf1962354fabe24c91a1fe17b55c19a7904df146292c7",
+  "request": "c2992544350e834d9f629f90d50f50aac6a7d5eeb20e55c775692a3702dc1d7b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f4e66a2dee0fa372a1a58911e39882375a53f461f4a41ba087a0686eec2bbbba",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:50-59' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

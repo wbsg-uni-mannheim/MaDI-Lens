@@ -1,0 +1,281 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Per source pair, keep bidirectional top-10 cosine-similarity neighbours over L2-normalized pre-trained OpenAI record embeddings.",
+    "family": "2.3",
+    "function": [
+     "topk_pairs"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses cached 256-dim text-embedding-3-small vectors (work/emb/*.npy) encoding name, artist, and tracks per submission/report.md:4; bidirectional top-k via PyTorch matrix product and topk (B1: author's own search).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:10",
+       "why": "R7 and level 4 section 3 rule 5: source names and choice of source pairs are not typed terms or tests."
+      },
+      {
+       "line": "work/src/blocking.py:11",
+       "why": "R7: K = 10 is a parameter."
+      },
+      {
+       "line": "work/src/blocking.py:23",
+       "why": "R7: bounding k by Y.shape[0] is a parameter guard, not a decision test."
+      },
+      {
+       "line": "work/src/blocking.py:24",
+       "why": "R7: chunk size 2048 is an implementation batching parameter, not a decision test."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 30
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 43,
+      "to": 45
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 51,
+      "to": 51
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Per source pair, keep bidirectional top-10 cosine-similarity neighbours over char 3-gram TF-IDF vectors of normalized release titles.",
+    "family": "1.7",
+    "function": [
+     "key",
+     "tfidf_tensor",
+     "topk_pairs"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Normalizes title with key() (unidecode, lowercase, alphanumeric/space regex, whitespace collapse), fits TfidfVectorizer per source pair, and takes bidirectional top-k via PyTorch matrix product and topk (B1: author's own search).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:10",
+       "why": "R7 and level 4 section 3 rule 5: source names and choice of source pairs are not typed terms or tests."
+      },
+      {
+       "line": "work/src/blocking.py:11",
+       "why": "R7: K = 10 is a parameter."
+      },
+      {
+       "line": "work/src/blocking.py:15-17",
+       "why": "Level 4 [level 4 7]: character, case, punctuation, and whitespace operations in key() name no tokens and are generic key form."
+      },
+      {
+       "line": "work/src/blocking.py:23-24",
+       "why": "R7: k bound and batch size 2048 are parameters, not decision tests."
+      },
+      {
+       "line": "work/src/blocking.py:33",
+       "why": "R7 and level 4 section 3 rule 4: TfidfVectorizer settings (char_wb, (3, 3), min_df=2, sublinear_tf) are parameters."
+      },
+      {
+       "line": "work/src/blocking.py:38",
+       "why": "R7: m.shape[1] * m.shape[0] < 4e8 is a dense/sparse tensor memory check, not a decision test on items."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 14,
+      "to": 17
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 30
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 32,
+      "to": 39
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 52,
+      "to": 53
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Per source pair, keep bidirectional top-10 cosine-similarity neighbours over char 3-gram TF-IDF vectors of normalized title and artist concatenated.",
+    "family": "1.7",
+    "function": [
+     "key",
+     "tfidf_tensor",
+     "topk_pairs"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Concatenates normalized name and artist, applies key(), fits TfidfVectorizer per source pair, and takes bidirectional top-k via PyTorch matrix product and topk (B1: author's own search). Union and deduplication at lines 59 and 66 get no record (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:10",
+       "why": "R7 and level 4 section 3 rule 5: source names and choice of source pairs are not typed terms or tests."
+      },
+      {
+       "line": "work/src/blocking.py:11",
+       "why": "R7: K = 10 is a parameter."
+      },
+      {
+       "line": "work/src/blocking.py:15-17",
+       "why": "Level 4 [level 4 7]: character, case, punctuation, and whitespace operations in key() name no tokens and are generic key form."
+      },
+      {
+       "line": "work/src/blocking.py:23-24",
+       "why": "R7: k bound and batch size 2048 are parameters, not decision tests."
+      },
+      {
+       "line": "work/src/blocking.py:33",
+       "why": "R7 and level 4 section 3 rule 4: TfidfVectorizer settings (char_wb, (3, 3), min_df=2, sublinear_tf) are parameters."
+      },
+      {
+       "line": "work/src/blocking.py:38",
+       "why": "R7: m.shape[1] * m.shape[0] < 4e8 is a dense/sparse tensor memory check, not a decision test on items."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 14,
+      "to": 17
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 30
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 32,
+      "to": 39
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 55,
+      "to": 56
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSmub1/3_blocking"
+ },
+ "cache_key": "8ced0c7f8bffed074afb6098ac5ad242415ead490b836c44f5b7eec09e2cd243",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "9660b6bceadc036d212b65eea0741d116312da388a32087b8c3067b4e0345fe5",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "72625e6b0f428718c206e8cf538073a8a43175a8f5a551418111e11e9c79ce57",
+  "request": "0f4ab4832fb6926e0fa9845d4ac5a4318fa3e3f76e131f9700bd2871b3f5736f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2412580db4695e4c02728b9327eba7e26d6ede03f6b88ac30fa41f4e6e65944d",
+  "view": "2a631365b3f5022cf4385f4853e4dd3cf16cf08904284776c7304d1f8e9e6a27"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

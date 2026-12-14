@@ -1,0 +1,398 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "MAP column map excluded as schema matching phase; no normalization record for it.",
+    "problem": "Boundary between schema matching and normalization in same file",
+    "where": "work/src/normalize.py:6-18 MAP"
+   },
+   {
+    "case": "RETR stripping, fold, tokens, title_key excluded as matching keys, not normalization output.",
+    "problem": "Helpers that clean/fold titles only for matching features, B3 boundary unclear in cut",
+    "where": "work/src/features.py:39-76, work/src/common.py:18-29"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 96
+     }
+    ],
+    "attributes": [
+     "authors",
+     "cited_by_count",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "referenced_works_count",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Strips HTML tags, unescapes entities, collapses whitespace, empties null markers.",
+    "family": "1.1",
+    "function": [
+     "clean_text"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "MAP table in same file is schema matching, excluded here. Helper called by M2-M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:28",
+       "why": "Null-marker words are general-fact missing-value terms, a parameter under R7; empty guard is no test."
+      },
+      {
+       "line": "work/src/normalize.py:22",
+       "why": "TAG pattern names no typed term; symbols and character operations are generic."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 24,
+      "to": 37
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 87,
+      "to": 88
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Cleans title and removes dblp trailing period.",
+    "family": "1.1",
+    "function": [
+     "norm_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "clean_text part counted in M1 only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:41",
+       "why": "Source name and period symbols are no typed terms under R7; source branch chooses method."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 39,
+      "to": 43
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 89,
+      "to": 90
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Cleans author names, removes dblp homonym numbers, writes JSON list.",
+    "family": "1.1",
+    "function": [
+     "norm_authors"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "List serialization is carrying out the cleaned names; no vocabulary mapping.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:52",
+       "why": "Digit pattern names no typed term under level 4 number rule; source name excluded."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 45,
+      "to": 55
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 95,
+      "to": 96
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "issue",
+     "last_page",
+     "volume"
+    ],
+    "does": "Removes float artefact .0 from volume, issue and page codes.",
+    "family": "1.2",
+    "function": [
+     "norm_code"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Type parsing/conversion of numeric strings to target notation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:59",
+       "why": "Digit pattern names no typed term; number compared is a parameter."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 57,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 91,
+      "to": 92
+     }
+    ],
+    "attributes": [
+     "cited_by_count",
+     "publication_year",
+     "referenced_works_count"
+    ],
+    "does": "Parses years and counts via int(float) to integer strings, empties unparseable.",
+    "family": "1.2",
+    "function": [
+     "norm_int"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "No typed terms or tests beyond parse failure.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:63",
+       "why": "Plain int/float cast is author code per level 4 rule 4; emptying unparseable belongs to parsing step N3."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 63,
+      "to": 70
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "type"
+    ],
+    "does": "Lowercases type and empties values not in target schema enum.",
+    "family": "1.9",
+    "function": [
+     "main"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Validation step of its own per N3 after clean_text cleanup in M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:19",
+       "why": "TYPES copied as it stands from target schema enum, a parameter under R7."
+      },
+      {
+       "line": "work/src/normalize.py:86",
+       "why": "Test only applies schema allowed values, so no test under R7; lowercasing is generic 1.1 preparation."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 19,
+      "to": 20
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 86
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DOPUSpab1/2_normalization"
+ },
+ "cache_key": "7c3d90a9f9cd7d3c4ecae49c7b305b84378622a3ab77f1bbfcbb9582c70ecb2f",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "b314ce2a78740e8f81394aa62fb173e67aeefc397ad87d8c1f4b3a3db5f3f81a",
+  "request": "c6ad0e16dddceb1004bf070fbc4fb56571874fa7d30d215773180fae7288b7f0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

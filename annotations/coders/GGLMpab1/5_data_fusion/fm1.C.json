@@ -1,0 +1,524 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/fuse.py:99 (SRC_PRIO followed by len(t[0])) recorded as M7 (1.2) and M8 (1.5) following the literal exclusion.",
+    "problem": "D5 states a source order cannot tie when the rebuild code lets no cluster hold two records of one source, while explicitly excluding 'a one-to-one filter on pairs'. Here, cross-source blocking plus global greedy one-to-one matching (work/matching.py:81-91) restricts every cluster to at most two records from different sources, so SRC_PRIO cannot actually tie, yet literal exclusion of one-to-one pai",
+    "where": "D5 (master line 905)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Picks the member's author list with the most entries.",
+    "family": "1.5",
+    "function": [],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "work/fuse.py:25-50 builds connected components via union-find (entity matching 4.4, D6); lines 60-64 parse JSON lists from normalization; lines 68, 105-120 write _id, membership and provenance (no record, level 4 rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:72",
+       "why": "branch on attribute name is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:73",
+       "why": "len() is the value property named by family 1.5, a parameter (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 72,
+      "to": 75
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Breaks ties among equal-length author lists using written source priority (crossref > dblp > open_alex).",
+    "family": "1.2",
+    "function": [
+     "SRC_PRIO"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Second level of the max() sort key for authors; SRC_PRIO is shared across M2, M4 and M7 and counted in each (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:72",
+       "why": "branch on attribute name is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:73",
+       "why": "implicit first-maximum tie-break of max() follows another tie-break (D5, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:14",
+       "n": 3,
+       "what": "SRC_PRIO written source priority table (crossref: 0, dblp: 1, open_alex: 2)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 14,
+      "to": 14
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 72,
+      "to": 75
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority table SRC_PRIO"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "referenced_works_count"
+    ],
+    "does": "Picks the largest non-empty integer count across cluster members.",
+    "family": "1.5",
+    "function": [],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Separate 1.5 record from M1 because it decides maximum integer count rather than longest author list (level 4 section 5 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:78",
+       "why": "branch on attribute names is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:79",
+       "why": "dropping empty values prepares the decision (level 4 section 5 rule 1, R7)"
+      },
+      {
+       "line": "work/fuse.py:80",
+       "why": "guard checking whether candidates exist is no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 78,
+      "to": 85
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "cited_by_count",
+     "referenced_works_count"
+    ],
+    "does": "Breaks ties among equal maximum counts using written source priority (crossref > dblp > open_alex).",
+    "family": "1.2",
+    "function": [
+     "SRC_PRIO"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second level of the max() sort key for referenced_works_count and cited_by_count.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:78",
+       "why": "branch on attribute names is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:81",
+       "why": "implicit first-maximum tie-break of max() follows another tie-break (D5, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:14",
+       "n": 3,
+       "what": "SRC_PRIO written source priority table (crossref: 0, dblp: 1, open_alex: 2)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 14,
+      "to": 14
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 78,
+      "to": 85
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority table SRC_PRIO"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Picks the most frequent non-empty publication year across cluster members.",
+    "family": "1.3",
+    "function": [],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Majority vote via collections.Counter (plain Python stdlib, so coding_agent per R6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:86",
+       "why": "branch on attribute name is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:87",
+       "why": "dropping empty values prepares the decision (level 4 section 5 rule 1, R7)"
+      },
+      {
+       "line": "work/fuse.py:88",
+       "why": "guard checking whether candidates exist is no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 86,
+      "to": 95
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Breaks vote ties for publication_year by choosing the earliest (smallest) year value.",
+    "family": "1.5",
+    "function": [],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Second level v in min(c, key=lambda v: (-c[v], v)) chooses the earliest year on a vote tie.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:86",
+       "why": "branch on attribute name is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:90",
+       "why": "minimum year value in min() key is the property named by family 1.5, a parameter (level 4)"
+      },
+      {
+       "line": "work/fuse.py:91",
+       "why": "next() selects a member record for provenance only (level 4 section 5 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 86,
+      "to": 95
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Picks the non-empty candidate from the highest-priority source (crossref > dblp > open_alex).",
+    "family": "1.2",
+    "function": [
+     "SRC_PRIO"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "First level of the min() sort key for the remaining seven attributes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:96",
+       "why": "else branch on remaining attribute names is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:97",
+       "why": "dropping empty values prepares the decision (level 4 section 5 rule 1, R7)"
+      },
+      {
+       "line": "work/fuse.py:98",
+       "why": "guard checking whether candidates exist is no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fuse.py:14",
+       "n": 3,
+       "what": "SRC_PRIO written source priority table (crossref: 0, dblp: 1, open_alex: 2)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 14,
+      "to": 14
+     },
+     {
+      "file": "work/fuse.py",
+      "from": 96,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority table SRC_PRIO"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Tie-break on source priority: picks the shortest non-empty string.",
+    "family": "1.5",
+    "function": [],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Included as first tie-break because D5 excludes a one-to-one filter on pairs from preventing ties, although global 1-1 matching over cross-source pairs leaves clusters with at most two distinct-source records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:96",
+       "why": "else branch on remaining attribute names is method selection (level 4, R1, R7)"
+      },
+      {
+       "line": "work/fuse.py:99",
+       "why": "len(t[0]) is the value property named by family 1.5, a parameter (level 4)"
+      },
+      {
+       "line": "work/fuse.py:99",
+       "why": "implicit first-minimum tie-break of min() follows another tie-break (D5, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 96,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GGLMpab1/5_data_fusion"
+ },
+ "cache_key": "7041260bb280b248b46dfa143e6f9c0308ad85b0f816c58ad282d7c24b5ad611",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ee7324a401bc07b3324909178570c499fcd1ea86ab6973a8fbb744684e51581f",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "d595f55423c7bbde9d8f15d102130b99aab1d305c0b6830561107a1f7fb063e5",
+  "request": "807c8d238e84dd034da8835cf9a600c70806d4553687639876732a899d0b1ca8",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "88b3b32ada07f9167f3f00ce319ae50b402a425a5622a26f3bc361f96ac3b815",
+  "view": "665e9ca91d9665883d60cd39084a5e4e500e02e0a38757c08ac45c1d6cef6beb"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "document_problems problem: text cut at its limit"
+ ]
+}

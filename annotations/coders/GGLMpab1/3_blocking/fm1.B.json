@@ -1,0 +1,398 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Counted all 38 STOP entries as hard-coded typed terms for M1.",
+    "problem": "The phase file does not settle whether Roman numerals and ambiguous common words inside an author-written stop list are parameters or typed terms.",
+    "where": "R7 (master 837); work/blocking.py:10-11"
+   },
+   {
+    "case": "Recorded it as separate M5 family 1.5 because it is a written test on a scorer's pairs.",
+    "problem": "It is not fully explicit whether a year tolerance applied inside the embedding top-k loop is part of the embedding pass or a separate rule-based filtering step.",
+    "where": "B5 (master 869); level 4 section 3 rule 1"
+   },
+   {
+    "case": "Chose coding_agent for M4 because the final code performs the top-k decision and treats cached embeddings as inputs.",
+    "problem": "Method source for cached embedding top-k is ambiguous between the embedding service and the author's numpy search.",
+    "where": "R6 (master 835); R3 (master 834)"
+   },
+   {
+    "case": "Listed attributes [] for M4 and noted that embeddings come from work/labels/*.csv.",
+    "problem": "The embedding pass does not name the target attributes encoded in the cached embeddings in the final code shown.",
+    "where": "final_methods attributes field; work/block_emb.py:13-26"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Rare title-token blocking: per record use its 3 rarest non-stop tokens as keys; skip blocks larger than 200; keep cross-source pairs.",
+    "family": "1.4",
+    "function": [
+     "title_tokens"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses normalized title from submission/normalization/*.csv. STOP count treats all listed words as typed terms; Roman-numeral ambiguity noted.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:16",
+       "why": "dash replacements are symbols/separators, not typed terms (R7)"
+      },
+      {
+       "line": "work/blocking.py:21",
+       "why": "[a-z0-9]+ is a character class, no typed term (level 4 pattern rules)"
+      },
+      {
+       "line": "work/blocking.py:22",
+       "why": "len(t) > 1 is a minimum in the key form, a parameter"
+      },
+      {
+       "line": "work/blocking.py:57",
+       "why": "3 rarest tokens is a k/parameter, not a test"
+      },
+      {
+       "line": "work/blocking.py:61",
+       "why": "block size cap 200 is a written cap (B4), not a test"
+      },
+      {
+       "line": "work/blocking.py:67",
+       "why": "cross-source mask only keeps cross-source pairs, no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/blocking.py:10-11",
+       "n": 38,
+       "what": "STOP word list removed from title tokens"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 10,
+      "to": 22
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 48,
+      "to": 71
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 38,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "STOP list of 38 title-token stopwords; no tests or model features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Equal folded title-prefix blocking: first 40 alphanumeric characters of folded title, minimum length 15; cross-source pairs.",
+    "family": "1.2",
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "fold() is shared with other passes but names no counted terms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:76",
+       "why": "[^a-z0-9] is a character class, no typed term (level 4 pattern rules)"
+      },
+      {
+       "line": "work/blocking.py:76",
+       "why": "prefix length 40 and minimum length 15 are key-form parameters"
+      },
+      {
+       "line": "work/blocking.py:83",
+       "why": "cross-source mask only keeps cross-source pairs, no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 73,
+      "to": 86
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year"
+    ],
+    "does": "Author+year key blocking: first or last author surname prefix (6 letters) joined with year; skip blocks larger than 60; cross-source pairs.",
+    "family": "1.2",
+    "function": [
+     "main"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Two alternative keys (first author, last author) are one key function with a few alternatives, so one pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:92",
+       "why": "empty author/year guard is no test (level 4)"
+      },
+      {
+       "line": "work/blocking.py:94",
+       "why": "[^a-z] is a character class, no typed term (level 4 pattern rules)"
+      },
+      {
+       "line": "work/blocking.py:96",
+       "why": "prefix length 6 and block cap 60 are parameters/caps (B4)"
+      },
+      {
+       "line": "work/blocking.py:104",
+       "why": "cross-source mask only keeps cross-source pairs, no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 88,
+      "to": 107
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Embedding top-k blocking: for each record take top 5 nearest normalized 256-d embedding vectors from other sources and add those pairs.",
+    "family": "2.3",
+    "function": [
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Reads cached embeddings from work/emb/*.npy; final code performs numpy top-k, so source is coding_agent. Target attributes are not named in the final blocking code.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block_emb.py:44",
+       "why": "K=5 is a top-k parameter, not a test"
+      },
+      {
+       "line": "work/block_emb.py:46",
+       "why": "CHUNK=20000 is a processing parameter"
+      },
+      {
+       "line": "work/block_emb.py:54",
+       "why": "self-index guard is no test (level 4)"
+      },
+      {
+       "line": "work/block_emb.py:56",
+       "why": "cross-source mask only keeps cross-source pairs, no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/block_emb.py:58",
+       "why": "year filter is recorded separately as M5 (B5 written test on scorer's pairs)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block_emb.py",
+      "from": 13,
+      "to": 26
+     },
+     {
+      "file": "work/block_emb.py",
+      "from": 44,
+      "to": 57
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Rule-based filter on embedding candidates: drop a pair when both normalized years are present and differ by more than 1.",
+    "family": "1.5",
+    "function": [
+     "main"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Recorded separately from M4 because it is a written test on a scorer's pairs (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block_emb.py:58",
+       "why": "years[j] >= 0 and years[i2] >= 0 are empty-value guards, no test (level 4)"
+      },
+      {
+       "line": "work/block_emb.py:58",
+       "why": "number 1 is a tolerance parameter compared with a quantity (R7)"
+      },
+      {
+       "line": "work/block_emb.py:56",
+       "why": "cross-source mask only keeps cross-source pairs, no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/block_emb.py:61",
+       "why": "existing-pair deduplication is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/block_emb.py:58",
+       "names_values": false,
+       "what": "|year1-year2| > 1 when both years are present"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block_emb.py",
+      "from": 36,
+      "to": 42
+     },
+     {
+      "file": "work/block_emb.py",
+      "from": 58,
+      "to": 59
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one year-difference filter test; no typed values"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GGLMpab1/3_blocking"
+ },
+ "cache_key": "747bb7e6d981bfb650c8b6e0e342e2eed6f6c66f735f18340fc346c8d8726711",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ee7324a401bc07b3324909178570c499fcd1ea86ab6973a8fbb744684e51581f",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "11699e9ca97c5d14778da9112f48bba7ca0e13828dbe4131829c250fb1e90e09",
+  "request": "6dd429d5abe1157d9934df96b045de897df3d5e83deeef32b01ff1d7f7085d7a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "88b3b32ada07f9167f3f00ce319ae50b402a425a5622a26f3bc361f96ac3b815",
+  "view": "665e9ca91d9665883d60cd39084a5e4e500e02e0a38757c08ac45c1d6cef6beb"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,658 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Kept M1 as fallback/heuristic step and M2 as RF step sharing features via pair_features.csv; features defined in block_match but read by train_match.",
+    "problem": "Heuristic in block_match writes scored_pairs but train_match overwrites it when labels exist; unclear if heuristic is final step or superseded intermediate.",
+    "where": "M1/M2 boundary, level 4 rule 1"
+   },
+   {
+    "case": "Cited both files in where and feature lines in block_match.py.",
+    "problem": "Model features defined in block_match.py features() but consumed via CSV in train_match.py; no single file holds whole step.",
+    "where": "M2 where, R7 features"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/block_match.py",
+      "from": 282,
+      "to": 282
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "tracks"
+    ],
+    "does": "Weighted sum of title/artist/track/duration similarities, threshold 0.55 decides pair.",
+    "family": "1.3",
+    "function": [
+     "features",
+     "heuristic_score",
+     "initial_compat"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Heuristic scored_pairs overwritten by train_match when labels/model exist; retained as fallback branch in train_match.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block_match.py:294",
+       "why": "threshold 0.55 is a parameter"
+      },
+      {
+       "line": "work/block_match.py:160",
+       "why": "caps 600, 5, 50, 3650 are numbers a quantity is compared with / parameters"
+      },
+      {
+       "line": "work/block_match.py:25",
+       "why": "character-class regex form of tokenisation, no typed term"
+      },
+      {
+       "line": "work/block_match.py:21",
+       "why": "source names excluded"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/block_match.py:36-36",
+       "n": 1,
+       "what": "untitled track-name pattern term excluded from track sets"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/block_match.py:240",
+       "names_values": false,
+       "what": "0.25*title_jac weighted term"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/block_match.py:240",
+       "names_values": false,
+       "what": "0.10*title_contain weighted term"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block_match.py:241",
+       "names_values": false,
+       "what": "0.15*artist_jac weighted term"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block_match.py:241",
+       "names_values": false,
+       "what": "0.05*artist_contain weighted term"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/block_match.py:242",
+       "names_values": false,
+       "what": "0.25*track_jac weighted term"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/block_match.py:242",
+       "names_values": false,
+       "what": "0.10*track_contain weighted term"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/block_match.py:244",
+       "names_values": false,
+       "what": "0.10*dur_match weighted term when present"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/block_match.py:247",
+       "names_values": false,
+       "what": "penalty if title_jac==0 and artist_jac==0"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block_match.py",
+      "from": 137,
+      "to": 190
+     },
+     {
+      "file": "work/block_match.py",
+      "from": 238,
+      "to": 249
+     },
+     {
+      "file": "work/block_match.py",
+      "from": 293,
+      "to": 302
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 8,
+     "tests_naming_values": 0,
+     "what": "8 weighted terms/penalty on title, artist, track, duration similarities; 1 typed term untitled"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks",
+     "year"
+    ],
+    "does": "Random forest on pair features plus source-pair dummies scores candidates; threshold from validation decides.",
+    "family": "3.2",
+    "function": [
+     "features",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Trained on ADL labels in training branch; rebuild reloads cached model.joblib/threshold.json in load branch. Same record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/block_match.py:140",
+       "names_values": false,
+       "what": "emb_cos embedding cosine"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/block_match.py:142",
+       "names_values": false,
+       "what": "title_jac"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/block_match.py:143",
+       "names_values": false,
+       "what": "title_contain"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block_match.py:146",
+       "names_values": false,
+       "what": "artist_jac"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block_match.py:147",
+       "names_values": false,
+       "what": "artist_contain"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/block_match.py:150",
+       "names_values": false,
+       "what": "track_jac"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/block_match.py:154",
+       "names_values": false,
+       "what": "track_contain"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/block_match.py:155",
+       "names_values": false,
+       "what": "track_contain_big"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/block_match.py:156",
+       "names_values": false,
+       "what": "n_common_tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/block_match.py:157",
+       "names_values": false,
+       "what": "n_tracks_min"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/block_match.py:160",
+       "names_values": false,
+       "what": "dur_diff capped"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/block_match.py:161",
+       "names_values": false,
+       "what": "dur_match"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/block_match.py:162",
+       "names_values": false,
+       "what": "dur_rel"
+      },
+      {
+       "attributes": [
+        "year"
+       ],
+       "line": "work/block_match.py:169",
+       "names_values": false,
+       "what": "year_diff capped"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/block_match.py:177",
+       "names_values": false,
+       "what": "date_diff_days capped"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/block_match.py:178",
+       "names_values": false,
+       "what": "date_mismatch"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/block_match.py:184",
+       "names_values": false,
+       "what": "country_match"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/block_match.py:187",
+       "names_values": false,
+       "what": "title_exact"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block_match.py:188",
+       "names_values": false,
+       "what": "artist_exact"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block_match.py:189",
+       "names_values": false,
+       "what": "artist_initial compatibility"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/train_match.py:43",
+       "why": "label strings TRUE/1/1.0 are label-file form, not terms looked for in record values"
+      },
+      {
+       "line": "work/train_match.py:102",
+       "why": "RandomForest hyperparameters and hash split are parameters/selection"
+      },
+      {
+       "line": "work/train_match.py:109",
+       "why": "threshold sweep is selection, threshold itself is parameter of model step"
+      },
+      {
+       "line": "work/train_match.py:68",
+       "why": "source-pair dummy names are source names excluded"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/block_match.py:36-36",
+       "n": 1,
+       "what": "untitled track-name pattern term excluded from track sets"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/train_match.py",
+      "from": 60,
+      "to": 132
+     },
+     {
+      "file": "work/block_match.py",
+      "from": 137,
+      "to": 190
+     }
+    ],
+    "written_content": {
+     "features": 20,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "20 model features on name, artist, tracks, duration, year, date, country, embedding; 1 typed term untitled"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/train_match.py",
+      "from": 80,
+      "to": 80
+     },
+     {
+      "file": "work/train_match.py",
+      "from": 90,
+      "to": 90
+     },
+     {
+      "file": "work/train_match.py",
+      "from": 131,
+      "to": 131
+     }
+    ],
+    "attributes": [
+     "release-country",
+     "release-date",
+     "year"
+    ],
+    "does": "Hard veto sets decision 0 on country/date/year mismatch beside trained model.",
+    "family": "1.2",
+    "function": [
+     "issue_veto"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Separate record per E3: written veto beside trained model.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "RandomForestClassifier"
+     ],
+     "not_counted": [
+      {
+       "line": "work/train_match.py:54",
+       "why": "numbers 0,1,1 are numbers a quantity is compared with"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/train_match.py:54",
+       "names_values": false,
+       "what": "country_match==0 veto branch"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/train_match.py:55",
+       "names_values": false,
+       "what": "date_mismatch==1 veto branch"
+      },
+      {
+       "attributes": [
+        "year"
+       ],
+       "line": "work/train_match.py:56",
+       "names_values": false,
+       "what": "year_diff>=1 veto branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/train_match.py",
+      "from": 49,
+      "to": 57
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "RandomForestClassifier"
+     ],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "3 veto branches on country, date, year mismatch; no typed terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Greedy one-to-one per source pair by descending score, each record used once.",
+    "family": "4.1",
+    "function": [
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Reads scored_pairs decision==1; writes edges for clustering.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:39",
+       "why": "score sort order is procedure parameter, no typed term"
+      },
+      {
+       "line": "work/fuse.py:23",
+       "why": "source names excluded"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 35,
+      "to": 53
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Greedy agglomerative clustering merging only if no source duplicated in cluster.",
+    "family": "4.5",
+    "function": [
+     "main"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Union-find with test before each merge; produces clusters/correspondences.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fuse.py:26",
+       "why": "source name strings excluded as names of sources"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/fuse.py:77",
+       "names_values": false,
+       "what": "refuse merge if both clusters have discogs record"
+      },
+      {
+       "attributes": [],
+       "line": "work/fuse.py:79",
+       "names_values": false,
+       "what": "refuse merge if both clusters have lastfm record"
+      },
+      {
+       "attributes": [],
+       "line": "work/fuse.py:81",
+       "names_values": false,
+       "what": "refuse merge if both clusters have musicbrainz record"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fuse.py",
+      "from": 55,
+      "to": 87
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "3 one-record-per-source merge tests; no typed terms"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMmub3/4_entity_matching"
+ },
+ "cache_key": "6a545895a6748e83161e8bd34b5ba215cacdcdf0a25723579770bd2d9774cfaa",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "16226c06b01379456f6390bb01534966d575e7cbe6536cd65942a5997261a2a0",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "f63a5056e1ac80a536aecb65f85641c404c8fd11c412c689ab93c1c59eacce1e",
+  "request": "182950765ed7f8302bcc9e6786f219ec06d80af6bbd08ec2e1cdf4c4bd10332b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ff7fd64f8667c6b95a790f4812d87a61ce4426eb3ffc310a014dfdc6d57c8c2b",
+  "view": "b94a234e059f2dbd5b61be538d5caf98ca4062d2a82c28d0c5dbbd47a7e21431"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/block_match.py:36-36' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/block_match.py:36-36' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

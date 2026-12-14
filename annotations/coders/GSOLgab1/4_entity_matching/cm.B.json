@@ -1,0 +1,459 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "releaseyear",
+     "source",
+     "userscore"
+    ],
+    "does": "Heuristic weighted title/developer/year/ratio score decides candidate pairs.",
+    "family": "1.3",
+    "fate": {
+     "by": "C6",
+     "call": 51,
+     "kind": "replaced",
+     "what": "Added embedding cosine to the pair feature vector.",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Initial pre-label matcher; later superseded by trained model.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 29 score heuristic total, high-similarity boost, threshold .85",
+    "written_call": 29,
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "29 pair features; four weighted terms, one high-similarity boost, threshold .85."
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "platform",
+     "source"
+    ],
+    "does": "Accept branch: compact-exact title and equal platform boosts score.",
+    "family": "1.2",
+    "fate": {
+     "by": "C8",
+     "call": 110,
+     "kind": "replaced",
+     "what": "Anchor set to 1.0 and non-anchor scores capped.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "constrain"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Branch action changed; condition largely same.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32,
+     58,
+     72,
+     96,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 29 exact compact title/platform anchor with homonym exception",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Exact anchor and same-source homonym exception; no typed terms."
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "platform",
+     "source"
+    ],
+    "does": "Groups repeated same-source title-platform projections before cross-source matching.",
+    "family": "1.1",
+    "fate": {
+     "by": "M6",
+     "call": 47,
+     "kind": "replaced",
+     "what": "Added aggregate-page exclusion to duplicate grouping.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Later key-form change to identity treated as parameter.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 29 same-source duplicate grouping by source/platform/title/year",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Key-based grouping; no explicit pair tests."
+    }
+   },
+   {
+    "attributes": [
+     "id",
+     "name",
+     "platform",
+     "source"
+    ],
+    "does": "Merges accepted pairs with same-source title and platform conflict tests.",
+    "family": "4.5",
+    "fate": {
+     "by": "M7",
+     "call": 103,
+     "kind": "replaced",
+     "what": "Same-source conflict test switched to raw-title identity.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Merge order by score unchanged.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     32,
+     58,
+     72,
+     96,
+     100
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 29 constrained merge over accepted pairs",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Same-source distinct-title and platform-conflict merge tests."
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Veto: explicit list/series/collection pages receive near-zero scores.",
+    "family": "1.2",
+    "fate": {
+     "by": "M5",
+     "call": 130,
+     "kind": "replaced",
+     "what": "Added numeric/episode/collection vetoes and alias exception.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "constrain"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Aggregate detection introduced call 45; veto call 46.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     58,
+     72,
+     96,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 46 aggregate-page veto in score/constrain",
+    "written_call": 46,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Aggregate regex terms: List of, series, collections; one veto."
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "embedding",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "releaseyear",
+     "source",
+     "userscore"
+    ],
+    "does": "Heuristic weighted score now includes cached embedding cosine.",
+    "family": "1.3",
+    "fate": {
+     "by": "C7",
+     "call": 99,
+     "kind": "replaced",
+     "what": "Saved trained model loaded instead of heuristic total.",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "score"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Code path existed; model artifact activated at call 99.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     58,
+     72,
+     96
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 51 heuristic score with embedding cosine feature",
+    "written_call": 51,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "30 pair features; same heuristic weighted terms and boost."
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "embedding",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "releaseyear",
+     "source",
+     "userscore"
+    ],
+    "does": "Trains ExtraTrees on 30 pair features; saved model scores pairs.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 134,
+     "kind": "replaced",
+     "what": "Added five title/episode/collection features and retrained.",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "main"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Later label/split changes did not alter features or written tests.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     99,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 57 train_matcher fits and saves model; pipeline score loads it",
+    "written_call": 57,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "30 model features; threshold .5 selected on validation."
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "platform",
+     "source"
+    ],
+    "does": "Accept branch: exact title/platform anchor fixed at 1.0, others capped.",
+    "family": "1.2",
+    "fate": {
+     "by": "M3",
+     "call": 156,
+     "kind": "replaced",
+     "what": "Homonym exception uses raw-title identity key.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "constrain"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Call 110 action change treated as branch rewrite.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     134,
+     153
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 110 exact anchor set 1.0; other scores capped .999",
+    "written_call": 110,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Exact anchor and homonym exception; cap is fixed action."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "C1/C2 recorded as feature additions because the same pair-feature vector later feeds C7/M1.",
+    "problem": "Whether heuristic pair features before a trained model exist count as model features for creation records.",
+    "where": "Level 4 section 4 rule 1; R7 model features"
+   },
+   {
+    "case": "C2 is marked replaced at call 99, when train_matcher.py created matcher.joblib, although pipeline.py code was unchanged.",
+    "problem": "No single answer for the call that changes a pipeline step when only a saved model artifact appears.",
+    "where": "Level 4 creation process; E4"
+   },
+   {
+    "case": "Recorded C2 to C8 as a tests change.",
+    "problem": "Changing an exact-anchor score from max .995 to fixed 1.0 plus cap .999 could be parameter or branch rewrite.",
+    "where": "Level 4 section 4 rule 1; R7 parameters vs tests"
+   },
+   {
+    "case": "Call 102 omitted as key form; call 156 recorded as test because it changes the merge exception condition.",
+    "problem": "M6 key changed from title_text/year to identity at call 102, and M3 homonym key changed at call 156; boundary between form and test is unclear.",
+    "where": "Level 4 creation process: key or feature form changes are notes"
+   },
+   {
+    "case": "No creation records for call 105/106/107, call 149, or call 157 retraining.",
+    "problem": "Training-script changes to labels, weights, and validation split did not change family, source, tests, or model features.",
+    "where": "Level 4 section 4 rule 5; train_matcher.py versions"
+   },
+   {
+    "case": "C5 rows set to three aggregate regex terms; later final M5 terms not separately counted in creation records.",
+    "problem": "The exact count of typed terms in aggregate detection and episode/collection lists is ambiguous under pattern/term rules.",
+    "where": "R7 hard-coded values in regex and word lists"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLgab1/4_entity_matching"
+ },
+ "cache_key": "3b5745565acc60e4d316fbc73199eee3e4406628b8bd8f61c0a58092e9bd283a",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "31f4f670a6e5cd316fbdc2f6755e5712ce3f0c97ee79ea7dd56f90f84701ee6a",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "6f2b03148f42e0c6c9892573711068e4a5ecbb8cf8e5a3fe9f9187b4ad0436a5",
+  "request": "ab3cff8f2668a35ecfa4d825d14237c8bb3f723a5e9b67ae44a69ce1c769f58a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "0160e40e56679e99af0d53c8df43a1dc3c4e8ab36ebd10bc1bd103e41fa852e6",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

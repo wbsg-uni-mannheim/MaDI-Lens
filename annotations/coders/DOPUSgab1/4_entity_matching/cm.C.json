@@ -1,0 +1,369 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Scores pairs by fuzzy title similarity minus year-gap penalties and accepts pairs at threshold 0.88.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 17,
+     "kind": "replaced",
+     "what": "Replaced raw tsim/100 with title_score (exact, numeric, token-set, variant-word, subset branches) and added dbpedia-aware year_gap penalties.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "key_title",
+     "score_pair",
+     "stage_block_match",
+     "year_gap"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Written at call 11; call 12 crashed in build_units before reaching it. _ROMAN in key_title holds Roman numerals (general facts, not counted).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     13,
+     15
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:103-115; work/pipeline.py:107-110, 113-126, 129, 158-162",
+    "written_call": 11,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "1 removed word ('the') in key_title; 2 weighted terms (fuzzy title similarity, year_gap penalty)"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily merges accepted pairs best-first by score, refusing merges that put two units from one source in a cluster.",
+    "family": "4.5",
+    "fate": {
+     "by": "M3",
+     "call": 29,
+     "kind": "replaced",
+     "what": "Added dbpedia-second sort level (metacritic-sales first) and accepted consistent triangle edges (ri == rj) into correspondences.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Written at call 11; call 28 switched input from grouped dbpedia units to single-record units before call 29 changed cluster itself.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     13,
+     15,
+     17,
+     20,
+     23,
+     24,
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:175-200",
+    "written_call": 11,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test (one-record-per-source cluster constraint)"
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Groups dbpedia rows sharing normalized title key and platform into single entity units before cross-source matching.",
+    "family": "1.1",
+    "fate": {
+     "by": "",
+     "call": 28,
+     "kind": "dropped",
+     "what": "Demoted to blocking-only grouping (gunits) after self_check rejected oversized clusters; EM now matches and clusters individual records via record_units.",
+     "why": ""
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "build_units"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Written at call 11, fixed at call 13 after call 12 crash. Calls 15 and 26 updated platform aliases and call 20 updated key_title upstream.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     13,
+     15,
+     17,
+     20,
+     23,
+     24,
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:91-104",
+    "written_call": 13,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Scores pairs using title_score (numeric check, token-set, _VARIANT subset, short-title checks) and dbpedia-aware year-gap penalties.",
+    "family": "1.3",
+    "fate": {
+     "by": "C5",
+     "call": 20,
+     "kind": "replaced",
+     "what": "Removed 9 words from _VARIANT list (rewriting the _VARIANT subset test), reduced non-dbpedia gap<=3 penalty, and folded apostrophes in key_title.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "key_title",
+     "score_pair",
+     "stage_block_match",
+     "title_score",
+     "year_gap"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Of 84 _VARIANT entries, 'ii' (Roman numeral), 'zero' (number word), and 'racing' (taxonomy Genre Name) are excluded as parameters under R7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:103-115; work/pipeline.py:107-110, 113-160, 163, 191-196",
+    "written_call": 17,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 82,
+     "tests": 7,
+     "tests_naming_values": 1,
+     "what": "82 typed terms ('the' in key_title + 81 of 84 _VARIANT words); 7 tests (6 title_score branches/terms, 1 year_gap term)"
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Scores pairs with pruned _VARIANT list, reduced non-dbpedia gap<=3 penalty (0.08), and apostrophe-folded key_title.",
+    "family": "1.3",
+    "fate": {
+     "by": "C6",
+     "call": 23,
+     "kind": "replaced",
+     "what": "Split non-variant subset branch into prefix (0.86) vs non-prefix (0.92) and checked distinct token count < 2.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "key_title",
+     "score_pair",
+     "stage_block_match",
+     "title_score",
+     "year_gap"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Call 20 removed 9 terms (including 'racing') from _VARIANT; 'ii' and 'zero' remain excluded as general facts, and possessive 's adds 's' in key_title.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     20
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:103-116; work/pipeline.py:107-110, 113-160, 163, 191-196",
+    "written_call": 20,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 75,
+     "tests": 7,
+     "tests_naming_values": 1,
+     "what": "75 typed terms ('the', 's' in key_title + 73 of 75 _VARIANT words); 7 tests (6 title_score branches/terms, 1 year_gap term)"
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Scores pairs with prefix-vs-non-prefix subset distinction in title_score and dbpedia-aware year-gap penalties.",
+    "family": "1.3",
+    "fate": {
+     "by": "C7",
+     "call": 24,
+     "kind": "replaced",
+     "what": "Changed _NUM regex from ^\\d+$ to \\d (search) and split non-prefix subset branch into suffix (0.92) vs infix (0.86).",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "key_title",
+     "score_pair",
+     "stage_block_match",
+     "title_score",
+     "year_gap"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Call 23 also introduced the weak-pair fallback (M2), whose own code and tests never changed afterwards.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     23
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:103-116; work/pipeline.py:107-110, 113-164, 167, 196-200",
+    "written_call": 23,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 75,
+     "tests": 8,
+     "tests_naming_values": 1,
+     "what": "75 typed terms ('the', 's' in key_title + 73 _VARIANT words); 8 tests (7 title_score branches/terms, 1 year_gap term)"
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Scores pairs with any-digit token mismatch check, prefix/suffix/infix subset scoring, and year-gap penalties.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 28,
+     "kind": "replaced",
+     "what": "Added +0.003 genre-overlap tie-break in score_records on individual record units (call 32 later tuned dbpedia gap==1 penalty from 0.0 to 0.01).",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "key_title",
+     "score_pair",
+     "stage_block_match",
+     "title_score",
+     "year_gap"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Call 26 added platform aliases to normalize.py and ran via work/rebuild.sh.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     24,
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/normalize.py:103-116; work/pipeline.py:107-110, 113-167, 170, 199-201",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 75,
+     "tests": 9,
+     "tests_naming_values": 1,
+     "what": "75 typed terms ('the', 's' in key_title + 73 _VARIANT words); 9 tests (8 title_score branches/terms, 1 year_gap term)"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUSgab1/4_entity_matching"
+ },
+ "cache_key": "6113ab07f7f020f65a7b4eeab0df0b630b70057d8d9e6fae78befcdc2eaa607a",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "db31030528fb0abc899b1a9eed8bc2298bac7bddcae44fcdd3ad57b50cbec6ee",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "3adc0cc844958a9a63ea4b6f8de418fbc933117ab0455f9e4e8fdecaf71e8f34",
+  "request": "d74a3a902c32eae1656fc558a04896ac1d0a4f63f1266977959dc7c29c088bc4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "e51863634cacc8ebc58b857d6dd4224310c1ebbdd6de41fd31a4d4233a0f0887",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

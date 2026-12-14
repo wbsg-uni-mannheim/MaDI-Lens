@@ -1,0 +1,748 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M2/M3 n given as pa/ga row count (62/46); per-term count would be larger. Recorded as rows per task summary.",
+    "problem": "Alias table rows vs typed terms per row ambiguous for n",
+    "where": "R7 rows counting, master 837"
+   },
+   {
+    "case": "M10/M11 kept as single 1.2 records; separate 1.9 would share same lines.",
+    "problem": "Score/date range emptying intertwined with parse in one branch, no separate 1.9 code",
+    "where": "Level 4 section 2 rule 1, validation split"
+   },
+   {
+    "case": "M12 recorded as normalization 1.6 in fusion code; union/cap could be fusion only.",
+    "problem": "Genre parent/generic step in fusion code boundary unclear",
+    "where": "D6 / pipeline.py cluster_and_fuse"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 106,
+      "to": 106
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Unicode NFC, whitespace collapse and strip for all translated values",
+    "family": "1.1",
+    "function": [
+     "clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "key() at 18-19 is preparation for alias lookup, counted in M2/M3, not here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:21",
+       "why": "character operations naming no token are generic (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 20,
+      "to": 21
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Map platform aliases/abbreviations to canonical platform names via PLAT table",
+    "family": "1.6",
+    "function": [
+     "PLAT",
+     "pa"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "MAP translation at 7-11,106 is schema matching, not a normalization record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:25",
+       "why": "taxonomy file loaded, not typed rows; loading vocabulary is no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/normalize.py:26-61",
+       "why": "canonical values written by rows are what code writes, not counted beside alias terms (R7); taxonomy canonical spellings are task terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:26-61",
+       "n": 62,
+       "what": "PLAT pa() rows: canonical platform plus its alias spellings/abbreviations"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 22,
+      "to": 61
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 108,
+      "to": 108
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 62,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "62 platform alias rows e.g. PC/Windows to Windows PC, PSn to PlayStation n, NES/SNES, Xbox and Sega aliases"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Split genre lists and map genre aliases to canonical taxonomy genre/subgenre terms",
+    "family": "1.6",
+    "function": [
+     "GEN",
+     "ga",
+     "norm_gen"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "List split is parse of parts the mapping builds term from, stays in this record (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:63-65",
+       "why": "taxonomy file loaded, not typed rows (level 4 rule 5)"
+      },
+      {
+       "line": "work/normalize.py:97",
+       "why": "split separators ,|; are separators, no terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:69-95",
+       "n": 46,
+       "what": "GEN ga() rows: canonical genre plus alias spellings e.g. RPG, Action game, Shooter game"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 62,
+      "to": 98
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 116,
+      "to": 116
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 46,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "46 genre alias rows mapping variant spellings to canonical genre terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strip video-game disambiguation, year and platform suffixes from display name",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:110",
+       "why": "digit pattern names no term (level 4 number rule)"
+      },
+      {
+       "line": "work/normalize.py:111-112",
+       "why": "platform suffix compared via PLAT lookup counted in M2; no new typed term"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:109-109",
+       "n": 1,
+       "what": "pattern term 'video game' in bracketed suffix"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 109,
+      "to": 112
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "bracketed 'video game' suffix pattern"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer"
+    ],
+    "does": "Strip company disambiguator suffix from developer name",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [
+      {
+       "lines": "work/normalize.py:113-113",
+       "n": 3,
+       "what": "suffix alternatives company, video game company, game developer"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 113,
+      "to": 113
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "company/video game company/game developer suffixes"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer"
+    ],
+    "does": "Empty developer values that are platform/OS names",
+    "family": "1.9",
+    "function": [
+     "normalize"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Validation emptying (N3), separate from M5 suffix strip.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:115",
+       "why": "PLAT membership uses M2 table, counted there (level 4 where)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:115-115",
+       "n": 6,
+       "what": "BlackBerry, Ouya, OnLive, Symbian, Windows Mobile, Windows Phone"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/normalize.py:115",
+       "names_values": true,
+       "what": "developer in platform/OS set or in PLAT empties value"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 115,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "six OS/platform names treated as missing developer"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "publisher"
+    ],
+    "does": "Turn publisher null markers into empty",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "1.1 includes turning null markers to empty.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:107",
+       "why": "unknown/n/a/null/none are words for a missing value, general-fact parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "publisher"
+       ],
+       "line": "work/normalize.py:107",
+       "names_values": false,
+       "what": "publisher casefold in null-marker set empties value"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 107,
+      "to": 107
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "null-marker set for publisher"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Map ESRB K-A alias to E",
+    "family": "1.6",
+    "function": [
+     "normalize"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:117",
+       "why": "E is value written by row, not counted beside key (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:117-117",
+       "n": 1,
+       "what": "K-A to E alias row"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 117,
+      "to": 117
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "K-A alias to E"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Empty ESRB values outside allowed taxonomy codes",
+    "family": "1.9",
+    "function": [
+     "normalize"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Validation (N3) separate from M8 mapping.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:118",
+       "why": "allowed ESRB list is task taxonomy terms, parameter; test only applying it is no test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 118,
+      "to": 118
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "userscore"
+    ],
+    "does": "Parse scores as floats and write in target notation, emptying unparseable/out-of-range",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Range emptying is part of this parse branch; no separate 1.9 record split in code as written.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:119-122",
+       "why": "100/10 are numbers a quantity is compared with, parameters (R7); float() is author source (level 4 rule 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 119,
+      "to": 123
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Extract year and write YYYY-01-01, emptying out-of-range years",
+    "family": "1.2",
+    "function": [
+     "normalize"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Date reduced to year and completed with filler is 1.2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:125",
+       "why": "1960/2024 are numbers a quantity is compared with and schema range, parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 124,
+      "to": 125
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Add taxonomy parent genres and drop generic genres over 10 in fused output",
+    "family": "1.6",
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "In fusion code but reads/changes one value by itself (D6); union itself is fusion, not recorded here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:229",
+       "why": "PARENTS built from task taxonomy file, not typed rows"
+      },
+      {
+       "line": "work/pipeline.py:232",
+       "why": "10 is schema maxItems, parameter (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:230-230",
+       "n": 11,
+       "what": "generic genre terms General, Miscellaneous, Vehicle, Modern, Historic, First-Person, Third-Person, 2D, 3D, Tactics, Arcade"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:230",
+       "names_values": true,
+       "what": "len>10 and generic in vals removes generic"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 227,
+      "to": 232
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "11 generic genre terms dropped on overflow"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GSOLgab1/2_normalization"
+ },
+ "cache_key": "65bc467b5765b825c1bbf5da1aebc4f025aeb519f3e42c8b257857dfd8cd2c09",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "ff6cc76bee61a269ff275b8d3838628c6cc55a87fa383bca49e78578cbb6563d",
+  "request": "c0310d92f0256d94aaa4cf75a48aeb72c5f8606bd022efe8df31939a1dc5b52a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "314249224bb29255ea09ce9480bff5701924f0c91567f70d1e518bb8f4a13d44",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

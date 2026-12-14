@@ -1,0 +1,295 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "block() uses token_sort_ratio with cutoff 75 and token_set_ratio with cutoff 90, then ORs them; coded as two 1.6 passes.",
+    "problem": "The text can be read as either two similarity passes or one cut over two scores.",
+    "where": "level 4 section 3 rule 1, bullets Union and One cut over several scores; master lines 869-876"
+   },
+   {
+    "case": "pipeline.py:215-216 expands blocking candidates; pipeline.py:217-223 scoring and decisions were treated as entity matching, not blocking.",
+    "problem": "The code that expands group candidates to record pairs is inside score_records, which also performs entity matching.",
+    "where": "B2 and level 4 section 3 rule 1; master lines 861-869"
+   },
+   {
+    "case": "key_title terms were counted in each similarity pass.",
+    "problem": "key_title is built in normalization but used by blocking and matching; the phase file does not say which blocking record should carry its terms when several passes share it.",
+    "where": "B3; master lines 863-866"
+   },
+   {
+    "case": "Coded no blocking record for build_units, following the rule that row merging by exact key before pairs is entity matching.",
+    "problem": "build_units groups dbpedia rows by exact title key and platform before candidate pairs exist, which could be seen as a blocking key step.",
+    "where": "level 4 section 3 rule 5; master lines 80-85"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 360,
+      "to": 361
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Group blocking units by normalized platform and source pair, then assemble and expand candidate pairs.",
+    "family": "1.2",
+    "function": [
+     "block"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "build_units groups dbpedia rows by title key and platform before pairs; level 4 rule 5 gives no blocking record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:188",
+       "why": "Empty-platform guard is a test whether a value is empty, not a counted test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:191-194",
+       "why": "Loop over source pairs is selection of source pairs to block, no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/normalize.py:6-75",
+       "why": "Platform alias table is normalization because platform reaches output (B3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 185,
+      "to": 195
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 202,
+      "to": 208
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 215,
+      "to": 216
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Candidate pairs whose normalized title key has token_sort_ratio at least 75 within each platform group.",
+    "family": "1.6",
+    "function": [
+     "block"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "key_title also feeds entity matching; B3 gives its terms to both phases.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:199",
+       "why": "score_cutoff=75 is a similarity threshold parameter (R7)."
+      },
+      {
+       "line": "work/normalize.py:106-106",
+       "why": "Roman numeral mappings are general facts/parameters (R7)."
+      },
+      {
+       "line": "work/normalize.py:113-116",
+       "why": "Symbols, separators, and character operations are not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:206-207",
+       "why": "Score adjustment affects matcher score, not blocking candidate inclusion."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:94-94",
+       "n": 4,
+       "what": "Title-key disambiguator pattern alternatives: video game, game, series, franchise."
+      },
+      {
+       "lines": "work/normalize.py:117-117",
+       "n": 1,
+       "what": "Leading title token 'the' removed in key_title."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 198,
+      "to": 200
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title-key terms from key_title; token_sort_ratio threshold is a parameter."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Candidate pairs whose normalized title key has token_set_ratio at least 90 within each platform group.",
+    "family": "1.6",
+    "function": [
+     "block"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "This pass adds token_set-only pairs through the OR at line 202; the later score change is entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:201",
+       "why": "score_cutoff=90 is a similarity threshold parameter (R7)."
+      },
+      {
+       "line": "work/normalize.py:106-106",
+       "why": "Roman numeral mappings are general facts/parameters (R7)."
+      },
+      {
+       "line": "work/normalize.py:113-116",
+       "why": "Symbols, separators, and character operations are not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:206-207",
+       "why": "Score adjustment affects matcher score, not candidate inclusion."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:94-94",
+       "n": 4,
+       "what": "Title-key disambiguator pattern alternatives: video game, game, series, franchise."
+      },
+      {
+       "lines": "work/normalize.py:117-117",
+       "n": 1,
+       "what": "Leading title token 'the' removed in key_title."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 201,
+      "to": 202
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title-key terms from key_title; token_set_ratio threshold is a parameter."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DOPUSgab1/3_blocking"
+ },
+ "cache_key": "c8d2cb096befd9be0ff1cee5f0992ba78d0b3b3a9a6e5f615757f20be17dc95c",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "43a080e227b585511cd5ea71cdbc14ad1b12624995dd39d650280ac1797fda15",
+  "request": "347306515fef1d22eb0d1f5bfff5392475542fad792aa449d9655fbde2df19c9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[1] (M2): r7_items lines 'work/normalize.py:94-94' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/normalize.py:117-117' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/normalize.py:94-94' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/normalize.py:117-117' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

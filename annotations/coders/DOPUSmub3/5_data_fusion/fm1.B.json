@@ -1,0 +1,386 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "fuse_duration lines 38-42; recorded M3 1.13 and M4 1.2 as a cascade.",
+    "problem": "Whether a source order that selects the first supported candidate in a similarity vote is a separate 1.2 step or part of 1.13.",
+    "where": "D5, master 905"
+   },
+   {
+    "case": "fuse.py line 48; treated as preparation inside M1, not a separate fusion record.",
+    "problem": "Whether full_date computation is a normalization step or fusion preparation.",
+    "where": "D6, master 907; level 4 section 5 rule 1"
+   },
+   {
+    "case": "PREF rows counted as table rows; duration source order counted as one row.",
+    "problem": "How to count written source orders when source names are not typed terms.",
+    "where": "R7, master 837"
+   },
+   {
+    "case": "Recorded M2 as separate 1.6 quality gate.",
+    "problem": "The duration lastfm tracklist gate could be read as part of source preference or as a separate quality gate before the vote.",
+    "where": "5.1 families 1.6 and 1.13; D1, master 895"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "First non-empty member value in per-attribute source order wins.",
+    "family": "1.2",
+    "function": [
+     "main (PREF loop)"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cluster union-find lines 55-69 is entity matching (D6). full_date line 48 is raw-date validation/preparation, no separate fusion record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:94",
+       "why": "non-empty guard, no test (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:81",
+       "why": "branch on attribute name duration, choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:48",
+       "why": "computed full_date ids; computed rows are not hard-coded (R7), raw-date validation/preparation (D6)"
+      },
+      {
+       "line": "work/src/fuse.py:9-16",
+       "why": "source names are not typed terms outside schema matching (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:16",
+       "why": "duration PREF row not applied by this record"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:9-15",
+       "n": 7,
+       "what": "source orders for non-duration attributes"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/fuse.py:88-91",
+       "names_values": false,
+       "what": "discogs_full order entry requires discogs record in full_date set"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 8,
+      "to": 17
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 48,
+      "to": 48
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 87,
+      "to": 97
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "per-attribute source orders; full-date discogs filter"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 29,
+      "to": 35
+     }
+    ],
+    "attributes": [
+     "duration",
+     "tracks"
+    ],
+    "does": "Excludes lastfm duration when its tracklist is shorter than max in multi-source cluster.",
+    "family": "1.6",
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Gate on cluster's other field tracks is fusion 1.6 (D6); vote after it separate.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:31",
+       "why": "empty duration guard, no test (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:36-37",
+       "why": "default return, no test (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:29",
+       "why": "source names are not typed terms (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:27",
+       "why": "nmax computed; no hard-coded values (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/src/fuse.py:33-34",
+       "names_values": false,
+       "what": "lastfm candidate skipped if multi-source and ntracks < nmax"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 27,
+      "to": 27
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 33,
+      "to": 34
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "lastfm duration completeness gate"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 29,
+      "to": 35
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Chooses first duration candidate having a later candidate within 5 seconds.",
+    "family": "1.13",
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Similarity vote by numeric tolerance; source order tie-break separate (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:39",
+       "why": "5-second numeric tolerance is a parameter, not counted (R7)"
+      },
+      {
+       "line": "work/src/fuse.py:42",
+       "why": "source-order fallback recorded as M4 (D5)"
+      },
+      {
+       "line": "work/src/fuse.py:29",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/fuse.py:40",
+       "names_values": false,
+       "what": "if any later candidate agrees within tolerance, return current value"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 38,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "duration agreement within 5s"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 38,
+      "to": 41
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Written source order lastfm, discogs, musicbrainz picks first candidate when no agreement or as order among candidates.",
+    "family": "1.2",
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Fallback for duration cells left open by M3 (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/fuse.py:29",
+       "why": "source names are not typed terms; the order counts as one row"
+      },
+      {
+       "line": "work/src/fuse.py:36-37",
+       "why": "default empty return, no test (level 4)"
+      },
+      {
+       "line": "work/src/fuse.py:16",
+       "why": "PREF duration row not applied; line 29 used"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/fuse.py:29",
+       "n": 1,
+       "what": "duration source order lastfm, discogs, musicbrainz"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/fuse.py",
+      "from": 29,
+      "to": 29
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 35,
+      "to": 35
+     },
+     {
+      "file": "work/src/fuse.py",
+      "from": 42,
+      "to": 42
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "duration source preference order"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSmub3/5_data_fusion"
+ },
+ "cache_key": "5be00dd085c5c9b656a3ba9188f20fd6f9fe829b1d9677ec0307bccd6f02990d",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ce334b40e8ede81b7bb59153a0758ef90de1190f62286027c4cf6961b9f6e63e",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "51947e74968c7566ecd003af154b856ed0bbd7b7d160df4d2f4b4a2490c1a3e8",
+  "request": "db00c4ae72dc1a810d85d0bd7fdb07196f107d49e9fa9083597cd93ab86db0a0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8cd7a05710d3c1d5bd416117a16ff5fda06129d731320a7702e8046f84dd080e",
+  "view": "d9faeb4fced97ec5c8113f8d390f3c66baebc3dec1f8f752175a953c5919be4a"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

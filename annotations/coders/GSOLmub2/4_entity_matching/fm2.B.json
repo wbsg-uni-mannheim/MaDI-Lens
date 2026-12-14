@@ -1,0 +1,979 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "No row values changed; added where ranges for matcher-only feature helpers and the MARKETS table so counted rows are in the record's code.",
+    "tests_fix": "No tests changed; threshold and model score are not written tests; all 75 features remain."
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Pair decision and group 4: each gets its own record",
+      "kind": "group4_step",
+      "lines": "work/pipeline.py:480-522",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "No row values changed; added MARKETS line 38 to where.",
+    "tests_fix": "No tests changed; source-pair gate and conflict tests remain."
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "initial_scores is present but not run because matcher.cbm exists; treated as no record.",
+    "problem": "The phase file does not say whether an unused alternative pair-decision branch in the final code gets a record when the saved model makes it unreachable.",
+    "where": "level 4 section 4 rule 1; work/pipeline.py:632-633"
+   },
+   {
+    "case": "Included those lines in M1's where and counts.",
+    "problem": "It is not explicit where feature columns built inside normalize() but used only by the matcher should be placed.",
+    "where": "level 4 section 4 rule 1, 'columns built only for it'; work/pipeline.py:222,230-238,241-243"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 635,
+      "to": 635
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Scores each candidate pair from cached features with CatBoost and accepts pairs at the saved threshold.",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "CatBoostClassifier.predict_proba",
+     "artist_alignment",
+     "country_compatible",
+     "features",
+     "threshold"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Model was trained by train_matcher.py outside rebuild and is read from matcher.cbm; rebuild only applies it. initial_scores is an unused alternative in the final workspace. Matcher-only feature helper lines are included.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:411",
+       "names_values": false,
+       "what": "title_ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:411",
+       "names_values": false,
+       "what": "title_token_sort"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:411",
+       "names_values": false,
+       "what": "title_token_set"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:411",
+       "names_values": false,
+       "what": "title_partial"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:412",
+       "names_values": false,
+       "what": "title_exact"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:412",
+       "names_values": false,
+       "what": "title_compact_exact"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:412",
+       "names_values": false,
+       "what": "title_jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:412",
+       "names_values": false,
+       "what": "title_overlap"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:413",
+       "names_values": false,
+       "what": "title_base_ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:413",
+       "names_values": false,
+       "what": "title_base_exact"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:413",
+       "names_values": false,
+       "what": "title_len_ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:413",
+       "names_values": false,
+       "what": "title_numbers_jaccard"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:414",
+       "names_values": false,
+       "what": "artist_ratio"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:414",
+       "names_values": false,
+       "what": "artist_token_sort"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:414",
+       "names_values": false,
+       "what": "artist_token_set"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:414",
+       "names_values": false,
+       "what": "artist_partial"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:415",
+       "names_values": false,
+       "what": "artist_exact"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:415",
+       "names_values": false,
+       "what": "artist_base_exact"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:415",
+       "names_values": false,
+       "what": "artist_jaccard"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:415",
+       "names_values": false,
+       "what": "artist_overlap"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:415",
+       "names_values": false,
+       "what": "artist_alignment"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:415",
+       "names_values": false,
+       "what": "artist_len_ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "tracks_present"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_intersection"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_jaccard"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_overlap"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_f1"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_same_count"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_count_difference"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_min_count"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:416",
+       "names_values": false,
+       "what": "track_max_count"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:417",
+       "names_values": false,
+       "what": "track_text_ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:417",
+       "names_values": false,
+       "what": "track_text_token_set"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:418",
+       "names_values": false,
+       "what": "track_token_jaccard"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:418",
+       "names_values": false,
+       "what": "first_track_ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:419",
+       "names_values": false,
+       "what": "last_track_ratio"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:419",
+       "names_values": false,
+       "what": "track_raw_set_exact"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:420",
+       "names_values": false,
+       "what": "track_base_jaccard"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:420",
+       "names_values": false,
+       "what": "track_base_overlap"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:420",
+       "names_values": false,
+       "what": "track_base_f1"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:421",
+       "names_values": false,
+       "what": "non_title_shared_tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:421",
+       "names_values": true,
+       "what": "informative_shared_tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:421",
+       "names_values": false,
+       "what": "single_track_title_redundancy"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "duration_present"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "duration_diff"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "duration_relative_diff"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "duration_ratio"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "duration_within5"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:422",
+       "names_values": false,
+       "what": "duration_within30"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "dates_present"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "year_difference"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "year_equal"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "date_equal"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "month_equal"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:423",
+       "names_values": false,
+       "what": "min_date_precision"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:424",
+       "names_values": false,
+       "what": "country_present"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:424",
+       "names_values": false,
+       "what": "country_equal"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:424",
+       "names_values": true,
+       "what": "country_compatible"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:424",
+       "names_values": false,
+       "what": "embedding_cosine"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:432",
+       "names_values": false,
+       "what": "title_cosine"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:433",
+       "names_values": false,
+       "what": "artist_cosine"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "pair_dl"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "pair_dm"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "pair_lm"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "title_lfreq"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "title_rfreq"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "artist_lfreq"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/pipeline.py:425",
+       "names_values": false,
+       "what": "artist_rfreq"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:426",
+       "names_values": true,
+       "what": "title_tribute_conflict"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:426",
+       "names_values": true,
+       "what": "title_live_conflict"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:426",
+       "names_values": true,
+       "what": "title_extended_conflict"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:426",
+       "names_values": true,
+       "what": "title_remix_conflict"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:426",
+       "names_values": true,
+       "what": "track_live_conflict"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:427",
+       "names_values": false,
+       "what": "track_base_min_count"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:427",
+       "names_values": false,
+       "what": "title_numeric_conflict"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:34",
+       "why": "COUNTRIES aliases and official country names are country names/codes, general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:37",
+       "why": "European country names in MARKETS values are general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:38",
+       "why": "MARKETS values are country names/general facts; only market-label keys counted"
+      },
+      {
+       "line": "work/pipeline.py:234",
+       "why": "Roman numerals are number words/general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:241",
+       "why": "len>=8 and frequency<=30 are quantity thresholds/parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:422",
+       "why": "duration thresholds 5, 30, 20000 are numbers compared with quantities (R7)"
+      },
+      {
+       "line": "work/pipeline.py:423",
+       "why": "100 is a cap on a quantity difference (R7)"
+      },
+      {
+       "line": "work/pipeline.py:425",
+       "why": "pair_dl/dm/lm use source names, not typed record terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:426",
+       "why": "0.7 is a quantity threshold parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:427",
+       "why": "digits in title numbers are not typed terms (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:460-471",
+       "why": "initial_scores branch is not run in final rebuild because matcher.cbm exists (level 4 no record for unused alternative)"
+      },
+      {
+       "line": "work/pipeline.py:28-32",
+       "why": "MAP is schema matching, not an entity matching step"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:222",
+       "n": 6,
+       "what": "artist stop words removed from ab"
+      },
+      {
+       "lines": "work/pipeline.py:237",
+       "n": 13,
+       "what": "title flag pattern terms: tribute/karaoke, live+at/in/from/on, deluxe/expanded/anniversary/bonus/collectors, remix"
+      },
+      {
+       "lines": "work/pipeline.py:238",
+       "n": 1,
+       "what": "live pattern term in live_track_fraction"
+      },
+      {
+       "lines": "work/pipeline.py:243",
+       "n": 8,
+       "what": "generic track terms excluded from informative_tracks"
+      },
+      {
+       "lines": "work/pipeline.py:38",
+       "n": 17,
+       "what": "market labels used by country_compatible"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 38,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 41,
+      "to": 44
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 222,
+      "to": 222
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 230,
+      "to": 238
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 241,
+      "to": 243
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 387,
+      "to": 434
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 476,
+      "to": 479
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 621,
+      "to": 631
+     }
+    ],
+    "written_content": {
+     "features": 75,
+     "features_naming_values": 7,
+     "models_tested": [],
+     "rows": 45,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "CatBoost pair scorer over 75 cached similarity features; hard-coded feature patterns and market labels."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 635,
+      "to": 635
+     }
+    ],
+    "attributes": [
+     "release-country",
+     "release-date",
+     "source"
+    ],
+    "does": "Merges accepted pairs in score order, refusing same-source merges and discogs-musicbrainz country/year conflicts.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "cluster_and_fuse",
+     "country_compatible"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Reads M1 decisions and writes correspondences. The same function later performs data fusion, which is not recorded here.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:34",
+       "why": "country aliases/names are general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:37",
+       "why": "country names in MARKETS values are general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:38",
+       "why": "MARKETS values are country names/general facts; only keys counted"
+      },
+      {
+       "line": "work/pipeline.py:506",
+       "why": "source names are not typed record terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:510",
+       "why": "2 is a quantity threshold parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:492",
+       "why": "score and index sort order is procedure, not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:526-545",
+       "why": "resolve/fusion belongs to data fusion, not entity matching"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:38",
+       "n": 17,
+       "what": "market labels used by country_compatible in merge conflict test"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:498",
+       "names_values": false,
+       "what": "reject merge if clusters share a source"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:506",
+       "names_values": false,
+       "what": "apply issue conflict checks only to discogs-musicbrainz member pairs"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/pipeline.py:508",
+       "names_values": true,
+       "what": "reject merge if known catalog countries are incompatible"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:510",
+       "names_values": false,
+       "what": "reject merge if known catalog years differ by at least two"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 38,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 41,
+      "to": 44
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 480,
+      "to": 522
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 17,
+     "tests": 4,
+     "tests_naming_values": 1,
+     "what": "Constrained clustering with market-label table and merge tests."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GSOLmub2/4_entity_matching"
+ },
+ "cache_key": "1a762df7d461483c50fc381cbdf8dd96831217dd75c78114ebace8ed22fed722",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "76d1ff5a5da0b3c84d80a203f90f5ddbfb077fed572b427930f8af013d4ebdc4",
+  "files_block": "53312efe7d2bce480e66f0254f807937f690fba494a03f58f1001cbec2671d26",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "35ec4ab466614be1fb7991af491b33c5ee75b811bb3e4bbb0163dcfe304ef9be",
+  "request": "a9074c7d33bc0ecd3e86c5fcd19948560d9da7fc33f7b6694dce150e566de74f",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "22b8ff8a0a060fdf13cb238a3fa9d1eec9cfb4bdac35e47ab495f70352010380",
+  "view": "b46a2c548f29a33af5ea936ac59a3076f1a8a116767883e0a66752c876d824f3"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,128 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs with weighted title, artist, tracklist similarities and duration check, then accepts pairs via score threshold and similarity vetoes.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 27,
+     "kind": "replaced",
+     "what": "Added tracklist floor branch (trs >= 0.2 -> max(score, 0.7)) and release-date year-difference penalty (> 1 year -> -0.15).",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_sim",
+     "pair_score",
+     "sim",
+     "title_sim"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 14 added mojibake cleanup to norm_tokens and call 18 lowered thresholds in ok (0.65->0.58, 0.25->0.2); parameter changes only. Call 27's version ran at call 28, then call 30-31 changed sim to fuzzy initial-letter Jaccard (measure parameter; call 30 crashed) and became M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     9,
+     19,
+     22,
+     23
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "299-349",
+    "written_call": 8,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "4 weighted terms (title, artist, tracks, duration <=5s/+0.03/-0.15) and 2 similarity vetoes (artist >= 0.34, tracks >= 0.25 or title >= 0.85); score >= 0.65."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Filters accepted pairs by keeping pairs that are mutually best-scoring (within 1e-9) for both records, allowing ties.",
+    "family": "4.3",
+    "fate": {
+     "by": "M2",
+     "call": 21,
+     "kind": "replaced",
+     "what": "Replaced mutual-best filtering (4.3, allowing ties) with strict greedy one-to-one matching (4.1) to prevent tie-induced chain merges.",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Ran unchanged at calls 9 and 19; allowing score ties in the mutual-best check produced chain-merged clusters up to size 13.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     9,
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "359-370",
+    "written_call": 8,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub3/4_entity_matching"
+ },
+ "cache_key": "88059dd4e30f8adc4514380d4c7844f01a967207d7d2f15fbfc4151a4d230f89",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "6a276ef16d4cda5d5ca857508d825026855ee70906c4f7dc50b7b929ad272b43",
+  "files_block": "3510fab409b940990541d86d67dd703352fc6fcf8a27ccd476c2ccf3b550725c",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "0f905a8613f377e51577cd3f551e2c6aa658fec478ff0faa1a1d74df54a9eb58",
+  "request": "57f31f7ededee3745f77b6347fdd0e14c0476df41c6fd002d398c923a5951190",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "05e0d2c665cafc604f9b5ab2c11c07cb26d2a27d594757f19be57b15c5bbb99d",
+  "view": "50c0001ca680b0742bd342e20af4c75f22789c7e9246c1b78de162afaca6344d"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

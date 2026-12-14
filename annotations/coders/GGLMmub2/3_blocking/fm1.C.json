@@ -1,0 +1,331 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Bidirectional top-8 cosine nearest-neighbor search with minimum cosine 0.55 over cached 256-d record embeddings across all three source pairs.",
+    "family": "2.3",
+    "function": [],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Loads and L2-normalizes cached text-embedding-3-small vectors from work/emb2/*.npy at work/block.py:26-41; submission/report.md:34 states they encode name+artist+tracks.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:44",
+       "why": "NN_K = 8 is a k parameter (R7, level 4)"
+      },
+      {
+       "line": "work/block.py:45",
+       "why": "COS_MIN = 0.55 is a similarity threshold parameter (R7, level 4)"
+      },
+      {
+       "line": "work/block.py:46",
+       "why": "sides lists source names, which are not typed terms (R7)"
+      },
+      {
+       "line": "work/block.py:53",
+       "why": "row[j] >= COS_MIN is the pass similarity threshold, not a test (level 4)"
+      },
+      {
+       "line": "work/block.py:60",
+       "why": "col[i] >= COS_MIN is the pass similarity threshold, not a test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 43,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact key-based blocking on lowercased alphanumeric-normalized title across sources.",
+    "family": "1.2",
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:70",
+       "why": "lowercasing and replacing non-alphanumerics with space is generic key form (R7, level 4)"
+      },
+      {
+       "line": "work/block.py:71",
+       "why": "if t: is an empty-key guard, not a test (level 4)"
+      },
+      {
+       "line": "work/block.py:76",
+       "why": "len(srcs) > 1 only keeps cross-source blocks (level 4 rule 5)"
+      },
+      {
+       "line": "work/block.py:81",
+       "why": "sa != sb only keeps cross-source pairs (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 67,
+      "to": 83
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Rare-token overlap blocking requiring at least two shared title tokens with token block size capped at 60.",
+    "family": "1.6",
+    "function": [
+     "toks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Reads STOP at line 4 via toks. The artist compatibility filter inside the loop (lines 101-113) is recorded as M4 per B5 (written test on a scorer's pairs).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:4",
+       "why": "'&', '-', \"'\" in STOP are symbols, not typed terms (R7)"
+      },
+      {
+       "line": "work/block.py:16",
+       "why": "re.findall(r'[a-z0-9]+', ...) is generic tokenization form (level 4)"
+      },
+      {
+       "line": "work/block.py:92",
+       "why": "2 <= len(m) <= 60 is a minimum pair count and written block-size cap (B4, level 4)"
+      },
+      {
+       "line": "work/block.py:99",
+       "why": "sa == sb only keeps cross-source pairs (level 4 rule 5)"
+      },
+      {
+       "line": "work/block.py:100",
+       "why": "len(ta & tb) >= 2 is the overlap threshold of family 1.6, not a test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/block.py:4",
+       "n": 5,
+       "what": "stopwords in STOP (the, a, an, of, and) read by toks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 15,
+      "to": 16
+     },
+     {
+      "file": "work/block.py",
+      "from": 86,
+      "to": 100
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 stopwords in STOP (the, a, an, of, and)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Filters M3 candidate pairs by requiring non-empty artist tokens with a shared token or a >=3-char token prefix match.",
+    "family": "1.5",
+    "function": [
+     "atoks"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Reads STOP at line 4 via atoks (counted once for the pair's two identical atoks calls per level 4). Filters M3's 1.6 pairs.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:4",
+       "why": "'&', '-', \"'\" in STOP are symbols, not typed terms (R7)"
+      },
+      {
+       "line": "work/block.py:20",
+       "why": "re.findall(r'[a-z0-9]+', ...) is generic tokenization form (level 4)"
+      },
+      {
+       "line": "work/block.py:104",
+       "why": "if aa and ab: is an empty-value guard, not a test (level 4)"
+      },
+      {
+       "line": "work/block.py:109",
+       "why": "3 in len(x) >= 3 and len(y) >= 3 is a number compared with a quantity, parameter (R7)"
+      },
+      {
+       "line": "work/block.py:112",
+       "why": "if ok: applies the boolean result of lines 105 and 109, not an extra test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/block.py:4",
+       "n": 5,
+       "what": "stopwords in STOP (the, a, an, of, and) read by atoks"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block.py:105",
+       "names_values": false,
+       "what": "artist tokens share at least one token (aa & ab)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/block.py:109",
+       "names_values": false,
+       "what": "artist tokens of length >= 3 have a prefix match (x.startswith(y) or y.startswith(x))"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 18,
+      "to": 20
+     },
+     {
+      "file": "work/block.py",
+      "from": 101,
+      "to": 113
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "5 stopwords in STOP (the, a, an, of, and); 2 tests on artist tokens (shared token; >=3-char prefix match)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GGLMmub2/3_blocking"
+ },
+ "cache_key": "4cc76bc7dab9940b0da467cfff8b24a17b31af30dbe429596b2f3703f7f91d39",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "c683407e24d100f62390f598f5ac4b40dd1c675cf8f63477ecc117de3c4be6fb",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "bd1d15c8d818339d1a3b0ea84d7781d556979cd4be1b5b6e1aabba78b9003a4e",
+  "request": "64e35c977d5466096dc1b7b09e06ba8bedd27b4a074ebdadba128c9029dbbb1e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7b8a2d9806379f8eb3c9ac5c986887008f9ba337067a75a2fbac8992cee1b9ee",
+  "view": "b94d4c696dc7435091aef96ab5414893e61bcb0e346c557e48bf5b202c9d1f0f"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[2] (M3): r7_items lines 'work/block.py:4' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/block.py:4' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

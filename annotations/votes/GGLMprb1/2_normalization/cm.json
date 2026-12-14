@@ -1,0 +1,347 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "B+C": 1
+  },
+  "dropped": 3,
+  "final": 1,
+  "items": 1,
+  "outcomes": {
+   "decided": 1
+  },
+  "presence": 3,
+  "unresolved": 0
+ },
+ "dispute": "4 differing items",
+ "document_problems": [
+  {
+   "case": "Calls 19-20 patches to cap_candidates, norm_brand, norm_bus and norm_iface in work/scripts/normalize.py",
+   "from": "A",
+   "problem": "No single answer whether cap_candidates guards, brand fallback search change and PCIe gen parsing are form/parameter changes (note only) or test rewrites; coded PCIe/interface as tests and cap/brand as form/table-row notes with no record.",
+   "where": "level 4 section 2 rule 1, R7 form vs tests"
+  },
+  {
+   "case": "norm_bus and norm_iface versions before calls 19 and 20",
+   "from": "A",
+   "problem": "Phase file gives counting rules but no per-version r7_items in trace; counts for C1-C3 are computed from the version text as shown at calls 14 and 19 and may differ in exact term totals.",
+   "where": "R7 written_content counts for creation versions"
+  },
+  {
+   "case": "Call 19 norm_iface vs/typec and norm_bus PCIe gen changes were treated as form, not records; call 20 new serialata/otg terms recorded.",
+   "from": "B",
+   "problem": "Unclear whether alias/taxonomy keyword branches are tests or extraction/mapping form for minor cleanup changes.",
+   "where": "level 4 section 2 rule 1/R7, master lines 837; [level 4 7]"
+  },
+  {
+   "case": "Call 19 cap_candidates >100000/>100 filters were treated as extraction form, no creation record.",
+   "from": "B",
+   "problem": "Unclear whether range filters added to cap_candidates are a separate validation step or part of extraction form.",
+   "where": "N3, master lines 855; level 4 section 2 rule 1"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "bus_type"
+    ],
+    "does": "Canonicalize bus values to SATA/SAS/USB/PCIe forms, PCIe gen from first digit",
+    "family": "1.6",
+    "fate": {
+     "by": "M8",
+     "call": 19,
+     "kind": "replaced",
+     "what": "added gen-pattern branch and single-digit gen .0 rewrite for PCIe",
+     "why": "tests"
+    },
+    "file": "work/scripts/normalize.py",
+    "function": [
+     "norm_bus"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 19 patch rewrote PCIe gen test; other call 19 changes to this function were form only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     15
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scripts/normalize.py:151-201",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 18,
+     "tests": 8,
+     "tests_naming_values": 7,
+     "what": "bus keyword branches sata/sas/usb/thunderbolt/firewire/pcie and bare-number branches"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C2",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "interface_type"
+    ],
+    "does": "Map interface values to canonical SATA/NVMe/USB forms on raw string",
+    "family": "1.6",
+    "fate": {
+     "by": "C3",
+     "call": 19,
+     "kind": "replaced",
+     "what": "rewrote all branches to test space/hyphen-stripped value",
+     "why": "tests"
+    },
+    "file": "work/scripts/normalize.py",
+    "function": [
+     "norm_iface"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 19 introduced vs stripped string for every interface test.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     15
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scripts/normalize.py:211-223",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 8,
+     "tests_naming_values": 8,
+     "what": "interface keyword branches msata/sata/nvme/sas/lightning/usb/pcie on unstripped value"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L3",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "brand",
+     "title"
+    ],
+    "does": "Recovers brand from title prefix or first word.",
+    "family": "1.7",
+    "fate": {
+     "by": "M24",
+     "call": 19,
+     "kind": "replaced",
+     "what": "Added LINE_BRAND fallback and changed brand search.",
+     "why": "tests"
+    },
+    "file": "work/scripts/normalize.py",
+    "function": [
+     "norm_brand"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "No model or product-line fallback yet.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     15
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 14 version: norm_brand KNOWN_BRANDS title-prefix/first-word recovery",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 44,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "KNOWN_BRANDS alias terms searched in title; one prefix test."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "rows": {
+      "A": 11,
+      "B": 9,
+      "C": 9,
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 8,
+      "B": 7,
+      "C": 7,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": 8,
+      "B": 7,
+      "C": 7,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "B+C",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "interface_type"
+     ],
+     "family": "1.6",
+     "fate": [
+      "replaced",
+      20
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 9,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 7,
+     "tests_naming_values": 7
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "interface_type"
+     ],
+     "does": "Map interface values on stripped string to canonical forms",
+     "family": "1.6",
+     "fate": {
+      "by": "M10",
+      "call": 20,
+      "kind": "replaced"
+     },
+     "file": "work/scripts/normalize.py",
+     "function": [
+      "norm_iface"
+     ],
+     "id": "C3",
+     "member_sources": [],
+     "notes": "Call 20 added two naming-value branches to the 1.6 mapping.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/scripts/normalize.py:211-223",
+     "written_call": 19,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 9,
+      "tests": 7,
+      "tests_naming_values": 7,
+      "what": "interface keyword branches on stripped value, without serialata/otg"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C3",
+     "B": "C2",
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C3",
+   "B": "C2",
+   "C": "C1",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.5
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "2_normalization",
+ "run": "GGLMprb1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "B": 3
+ },
+ "unit": "GGLMprb1/2_normalization",
+ "unresolved": []
+}

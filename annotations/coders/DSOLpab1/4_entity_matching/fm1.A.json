@@ -1,0 +1,489 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "decide() uses ordered accept branches and vetoes with no weighted total threshold, so coded 1.2; score is ordering/confidence only",
+    "problem": "No single answer in text for a decision list that also computes a continuous score for ordering and rejection",
+    "where": "4.1 family 1.2 vs 1.3, master lines 447-626"
+   },
+   {
+    "case": "prepare() included in M1 as columns built only for matcher per R1/B3; blocking passes themselves get no record here",
+    "problem": "prepare() also serves blocking, boundary between phases not explicit for shared feature construction",
+    "where": "level 4 section 4 rule 1, prepare/feature helpers"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Scores each candidate pair with title/author/year/venue/bibliographic comparisons, accept branches and vetoes, writes scored_pairs.",
+    "family": "1.2",
+    "function": [
+     "author_similarity",
+     "decide",
+     "feature",
+     "hard_conflict",
+     "matching",
+     "prepare"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Decision list with vetoes, not a weighted total with one threshold, hence 1.2 over 1.3. prepare/feature helpers belong to this pair step; blocking TF-IDF and fusion preference are other phases.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:207",
+       "why": "erratum is a target-schema enum term, a parameter under R7"
+      },
+      {
+       "line": "work/pipeline.py:208",
+       "why": "preprint and posted-content are target-schema enum terms, parameters under R7"
+      },
+      {
+       "line": "work/pipeline.py:95",
+       "why": "i, iv, v are Roman numerals, general facts and parameters under R7"
+      },
+      {
+       "line": "work/pipeline.py:217",
+       "why": "numeric thresholds and year tolerances are parameters, not typed terms, under R7"
+      },
+      {
+       "line": "work/pipeline.py:190",
+       "why": "volume, issue, first_page, last_page are column names, no terms outside schema matching under R7"
+      },
+      {
+       "line": "work/pipeline.py:201",
+       "why": "dblp is a source name, no term under R7"
+      },
+      {
+       "line": "work/pipeline.py:179",
+       "why": "feature and author-similarity construction is form of the feature, no test under level 4"
+      },
+      {
+       "line": "work/pipeline.py:101",
+       "why": "venue alias votes and thresholds are computed from data, rows that code computed do not count under R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:95",
+       "n": 1,
+       "what": "part marker in title pattern"
+      },
+      {
+       "lines": "work/pipeline.py:99",
+       "n": 5,
+       "what": "proceedings phrases searched in journal for venue kind"
+      },
+      {
+       "lines": "work/pipeline.py:100",
+       "n": 4,
+       "what": "conference words searched in journal for venue kind"
+      },
+      {
+       "lines": "work/pipeline.py:248",
+       "n": 8,
+       "what": "extended-abstract and correction phrases searched in title"
+      },
+      {
+       "lines": "work/pipeline.py:256",
+       "n": 1,
+       "what": "supplement searched in issue"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "journal"
+       ],
+       "line": "work/pipeline.py:196",
+       "names_values": false,
+       "what": "journal similarity below 0.5 veto"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "last_page",
+        "volume"
+       ],
+       "line": "work/pipeline.py:198",
+       "names_values": false,
+       "what": "volume differs without both pages agreeing veto"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "journal",
+        "last_page"
+       ],
+       "line": "work/pipeline.py:199",
+       "names_values": false,
+       "what": "both pages differ veto unless DBLP page spans agree"
+      },
+      {
+       "attributes": [
+        "journal",
+        "type"
+       ],
+       "line": "work/pipeline.py:206",
+       "names_values": false,
+       "what": "venue kinds differ veto"
+      },
+      {
+       "attributes": [
+        "type"
+       ],
+       "line": "work/pipeline.py:207",
+       "names_values": false,
+       "what": "erratum status differs veto"
+      },
+      {
+       "attributes": [
+        "type"
+       ],
+       "line": "work/pipeline.py:208",
+       "names_values": false,
+       "what": "preprint status differs veto"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:217",
+       "names_values": false,
+       "what": "exact long title with author and year support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:220",
+       "names_values": false,
+       "what": "exact short title with author and year support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:222",
+       "names_values": false,
+       "what": "prefix or missing title with unique authors and same year"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:224",
+       "names_values": false,
+       "what": "main title agrees with author and year support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:226",
+       "names_values": false,
+       "what": "title ratio at least 0.93 with author and year support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:228",
+       "names_values": false,
+       "what": "title ratio at least 0.85 with strong author and year support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:230",
+       "names_values": false,
+       "what": "token-set ratio at least 0.96 with author, length and year support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "publication_year",
+        "title"
+       ],
+       "line": "work/pipeline.py:232",
+       "names_values": false,
+       "what": "title prefix with author and year support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:234",
+       "names_values": false,
+       "what": "near-identical long title with venue, bibliographic or missing-author support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "journal",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:236",
+       "names_values": false,
+       "what": "missing or short title with strong authors, volume and venue support"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:238",
+       "names_values": false,
+       "what": "missing or short title with strong authors and two bibliographic agreements"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:246",
+       "names_values": false,
+       "what": "different numbered title parts veto"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:249",
+       "names_values": true,
+       "what": "different extended-abstract or correction phrase veto"
+      },
+      {
+       "attributes": [
+        "journal",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:250",
+       "names_values": false,
+       "what": "weak title similarity with year difference veto"
+      },
+      {
+       "attributes": [
+        "authors",
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "publication_year",
+        "title",
+        "volume"
+       ],
+       "line": "work/pipeline.py:252",
+       "names_values": false,
+       "what": "weak title similarity without venue or bibliographic support veto"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/pipeline.py:253",
+       "names_values": false,
+       "what": "different part identifiers veto"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "title"
+       ],
+       "line": "work/pipeline.py:254",
+       "names_values": true,
+       "what": "issue differs without page support veto unless supplement or substring"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 123
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 160,
+      "to": 193
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 195,
+      "to": 274
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 19,
+     "tests": 23,
+     "tests_naming_values": 2,
+     "what": "19 typed terms in venue, part, extended-abstract and supplement lists; 23 branch and veto tests, 2 naming values; no model features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "_source",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "type",
+     "volume"
+    ],
+    "does": "Merges accepted pairs in score order only if clusters share no source and no cross-pair hard conflict; writes correspondences and clusters.",
+    "family": "4.5",
+    "function": [
+     "cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Constrained clustering: one-record-per-source plus hard-conflict test before each merge, hence 4.5 not 4.4. Score order stays in this step.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:289",
+       "why": "hard_conflict internal tests count in M1 only, code a step only calls counts in that record under level 4"
+      },
+      {
+       "line": "work/pipeline.py:282",
+       "why": "score ordering is not a test, it only orders merges under E1"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "_source"
+       ],
+       "line": "work/pipeline.py:285",
+       "names_values": false,
+       "what": "merge refused if clusters share a source"
+      },
+      {
+       "attributes": [
+        "first_page",
+        "issue",
+        "journal",
+        "last_page",
+        "type",
+        "volume"
+       ],
+       "line": "work/pipeline.py:289",
+       "names_values": false,
+       "what": "merge refused if any cross-cluster pair has hard conflict"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 276,
+      "to": 298
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "generic; no typed terms, 2 merge tests, no model features"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DSOLpab1/4_entity_matching"
+ },
+ "cache_key": "32316185059fee35c5afb53ed73ec0d3707d2cb81b19f79b73355e8678626b2f",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "3719ecb0a76183348274231847cf41475e020ad6a41a114e9c67927c0e959f87",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "11637e79021b45aaa0799e511c79ba323aa9d4302c9e22c16ffb74cc5558f2c3",
+  "request": "a852a9dbbd9f923f21800d4918df7e782d4e2566ae8bb7decac9e4250d7ce3ad",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "08f7386c250e2a32937426dce4f1bd3a84876d34820522d035a5b170bb9b6898",
+  "view": "d79d8b1d0618f7e173d119a6dc1a3c0ed2c5ca071fd062761ec231378d1128e6"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

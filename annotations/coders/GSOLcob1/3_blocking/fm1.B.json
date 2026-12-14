@@ -1,0 +1,647 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Records M1-M6 are coded from block() as the provenance of the cached candidate set.",
+    "problem": "The final rebuild can use cached candidate pairs and features instead of executing block(); level 4 says to read passes from code, but the cache branch's status is not fully shown in the cut.",
+    "where": "work/pipeline.py:487-491"
+   },
+   {
+    "case": "M2 attributes are recorded as name, but the embedded text may have included description or other columns.",
+    "problem": "The cut shows only truncated embed_records.py commands, not the text columns used for embeddings.",
+    "where": "calls 11-13"
+   },
+   {
+    "case": "They were counted in each blocking pass that reads the key function, with task-given terms excluded as parameters.",
+    "problem": "It is ambiguous whether name-cleanup terms in strip_legal/core should be counted in each blocking pass or assigned mainly to normalization.",
+    "where": "R7 and level 4 shared-helper counting"
+   },
+   {
+    "case": "Source was recorded as coding_agent, following level 4's author rule for numpy top-k over embeddings.",
+    "problem": "The embedding vectors came from an external authorized embeddings service, but the final blocking step compares cached vectors with author's numpy top-k.",
+    "where": "R6, B1 for M2"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 484,
+      "to": 497
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Bidirectional TF-IDF character n-gram top-k candidate pairs over normalized names.",
+    "family": "1.7",
+    "function": [
+     "add_top",
+     "block",
+     "prepare"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Final rebuild may load cached pairs; this is the cached pass provenance (R2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37",
+       "why": "task-given legal suffixes Ltd/Inc/Corp/LLC/SE/GmbH/AG/SARL/SAS are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:260",
+       "why": "char_wb n-gram range, min_df and sublinear_tf are key/vectorizer form or parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:286",
+       "why": "k=12 and threshold=0.08 are the pass cut/parameters (1.7, B4)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "character replacements and inserted separators and/plus are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37",
+       "n": 31,
+       "what": "non-task legal-form suffix alternatives removed by namekey"
+      },
+      {
+       "lines": "work/pipeline.py:74",
+       "n": 12,
+       "what": "descriptive parenthetical terms removed by strip_legal"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 260,
+      "to": 261
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 280
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 284,
+      "to": 286
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 288,
+      "to": 293
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 295,
+      "to": 296
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 43,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Name cleanup terms plus TF-IDF top-k; no tests or model features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 484,
+      "to": 497
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Bidirectional top-k nearest neighbours over cached record embeddings.",
+    "family": "2.3",
+    "function": [
+     "add_top",
+     "block",
+     "prepare"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Embeddings were made through the authorized embeddings endpoint; final code compares cached vectors with author's numpy top-k.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:262",
+       "why": "cached embeddings are inputs, not hard-coded values (R3, R7)"
+      },
+      {
+       "line": "work/pipeline.py:287",
+       "why": "k=15/20 are top-k cuts/parameters (2.3, B4)"
+      },
+      {
+       "line": "work/pipeline.py:263",
+       "why": "vector normalization is carry-out computation, not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 262,
+      "to": 263
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 280
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 284,
+      "to": 287
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 288,
+      "to": 296
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Generic embedding top-k blocking; no hard-coded values, tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 484,
+      "to": 497
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact equality blocking on the normalized name key.",
+    "family": "1.2",
+    "function": [
+     "block",
+     "key",
+     "namekey",
+     "prepare",
+     "strip_legal"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "One of the three exact-key views in the vals loop (level 4 line 81).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37",
+       "why": "task-given legal suffixes are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "character replacements and inserted separators are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "truthy key guard is not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "space removal is key form, a parameter (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37",
+       "n": 31,
+       "what": "non-task legal-form suffix alternatives removed by namekey"
+      },
+      {
+       "lines": "work/pipeline.py:74",
+       "n": 12,
+       "what": "descriptive parenthetical terms removed by strip_legal"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 254
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 43,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Exact normalized-name key pass; hard-coded cleanup terms only."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 484,
+      "to": 497
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact equality blocking on the core name key after generic tokens are removed.",
+    "family": "1.2",
+    "function": [
+     "block",
+     "core",
+     "key",
+     "namekey",
+     "prepare",
+     "strip_legal"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second exact-key view in the vals loop.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37",
+       "why": "task-given legal suffixes are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:38",
+       "why": "task-given suffix-like generic terms inc/corp/ltd/ag/se are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "character replacements and inserted separators are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "truthy key guard is not a test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37",
+       "n": 31,
+       "what": "non-task legal-form suffix alternatives removed by namekey"
+      },
+      {
+       "lines": "work/pipeline.py:74",
+       "n": 12,
+       "what": "descriptive parenthetical terms removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:38",
+       "n": 15,
+       "what": "non-task generic tokens removed by core"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 87
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 255
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 58,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Exact core-name key pass; legal, parenthetical and generic cleanup terms."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 484,
+      "to": 497
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Exact equality blocking on URI-derived or name aliases.",
+    "family": "1.2",
+    "function": [
+     "block",
+     "key",
+     "namekey",
+     "prepare",
+     "strip_legal"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Third exact-key view in the vals loop.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37",
+       "why": "task-given legal suffixes are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:258",
+       "why": "URI last-segment parsing and underscore replacement are key form (R7)"
+      },
+      {
+       "line": "work/pipeline.py:259",
+       "why": "regex removes any parenthetical; no typed term is named"
+      },
+      {
+       "line": "work/pipeline.py:300",
+       "why": "truthy key guard is not a test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37",
+       "n": 31,
+       "what": "non-task legal-form suffix alternatives removed by namekey"
+      },
+      {
+       "lines": "work/pipeline.py:74",
+       "n": 12,
+       "what": "descriptive parenthetical terms removed by strip_legal"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 69
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 256,
+      "to": 259
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 43,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Exact alias/URI-name key pass; cleanup terms from namekey only."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 484,
+      "to": 497
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Shared core-token blocking with a written block-size cap of 1500 products.",
+    "family": "1.4",
+    "function": [
+     "block",
+     "core",
+     "prepare"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "The cap is written, so it stays in the 1.4 pass (B4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:38",
+       "why": "task-given suffix-like generic terms inc/corp/ltd/ag/se are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:306",
+       "why": "len(t)>2 is a token minimum in the key form (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:311",
+       "why": "1500 is a written block-size cap, not a separate step (B4)"
+      },
+      {
+       "line": "work/pipeline.py:306",
+       "why": "len(t)>2 is not a test; it builds the token key"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:38",
+       "n": 15,
+       "what": "non-task generic tokens removed before token keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 87
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 253,
+      "to": 255
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 303,
+      "to": 312
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Token-based pass using core tokens and a written cap; generic terms counted."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GSOLcob1/3_blocking"
+ },
+ "cache_key": "e55ceda5cc237371b10f3f1b40ec1309c9da37cda4d6650167da7d89f87826cb",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "1eafd0ee97982ec086697f9945feda5083fbc6482891dfe7c3a1be1b65d4ea93",
+  "request": "55ae8a1a658f062119c81d58a289d2ba7b37b2197fc59580e800bba02f8b5517",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9d511ae51efb05e4608ffdff14f7739620c449673f7670d6a1ab3b59108a101f",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:37' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:74' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:37' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/pipeline.py:37' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/pipeline.py:38' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[4] (M5): r7_items lines 'work/pipeline.py:37' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[5] (M6): r7_items lines 'work/pipeline.py:38' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Scores candidate pairs with max(Jaccard, Jaro-Winkler) name similarity plus country, founding year, assets ratio, and city weights, cutting at 0.72.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 14,
+     "kind": "replaced",
+     "what": "Replaced inline Jaccard/JW name similarity in score_pair with name_sim including a short-name (<=2 tokens) JW branch.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "SUFFIX_TOKENS",
+     "jaro_winkler",
+     "match",
+     "norm_name",
+     "score_pair",
+     "strip_accents"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "SUFFIX_TOKENS has 73 typed entries (71 distinct strings). Threshold 0.72 is in match(); norm_name/SUFFIX_TOKENS also called by normalization and blocking.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     10,
+     12
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:45-71, 78-116, 549-586",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 73,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "73 typed legal/generic suffix tokens in SUFFIX_TOKENS (71 distinct); 5 weighted attribute comparisons/penalties on name, country, founded, assets, and city."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily selects accepted pairs in descending score order, keeping at most one edge per record.",
+    "family": "4.1",
+    "fate": {
+     "by": "M2",
+     "call": 20,
+     "kind": "replaced",
+     "what": "Replaced per-record greedy one-to-one matching (4.1) with union-find clustering enforcing at most one record per source (4.5).",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "match"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Replaced by source-consistent union-find clustering (M2) at call 20 (bugfixed at call 21 before running at call 21).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     10,
+     12,
+     17,
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:587-600",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Scores candidate pairs using token-JW/Jaccard name_sim (with <=2-token JW branch) plus country, founded, assets, and city weights, cutting at 0.72 then 0.76.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 18,
+     "kind": "replaced",
+     "what": "Changed max(jac, tok) to 0.6*jac + 0.4*tok and added 1-extra-token containment branch (0.85) in name_sim.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "SUFFIX_TOKENS",
+     "jaro_winkler",
+     "match",
+     "name_sim",
+     "norm_name",
+     "score_pair",
+     "strip_accents"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 15 ran score_pair on pseudo-positive pairs. Call 16 raised THRESH from 0.72 to 0.76 (parameter change, noted here) before call 17.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     15,
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:45-71, 78-116, 549-603",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 73,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "73 typed tokens in SUFFIX_TOKENS (71 distinct); 5 weighted attribute comparisons on name, country, founded, assets, and city, plus short-name (<=2 tokens) JW branch."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Scores candidate pairs using weighted Jaccard/token-JW name_sim (with short-name and 1-token containment branches) plus attribute weights, cutting at 0.76.",
+    "family": "1.3",
+    "fate": {
+     "by": "C5",
+     "call": 25,
+     "kind": "replaced",
+     "what": "Restricted short-name JW branch to <=10 chars (call 24) and restricted containment branch to extra_ok terms (call 25).",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "SUFFIX_TOKENS",
+     "jaro_winkler",
+     "match",
+     "name_sim",
+     "norm_name",
+     "score_pair",
+     "strip_accents"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 24 modified short-name JW branch before call 25 modified containment branch; combined edit recorded as C5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     21
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:45-71, 78-116, 549-606",
+    "written_call": 18,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 73,
+     "tests": 7,
+     "tests_naming_values": 0,
+     "what": "73 typed tokens in SUFFIX_TOKENS (71 distinct); 5 weighted attribute comparisons, short-name JW branch, and 1-extra-token containment branch."
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Scores candidate pairs using weighted Jaccard/token-JW name_sim (with <=10-char JW and extra_ok containment branches) plus attribute weights, cutting at 0.76.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 29,
+     "kind": "replaced",
+     "what": "Rewrote short-name Jaro-Winkler branch from char length <= 10 to single-token names (len(s1) == 1 and len(s2) == 1).",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "SUFFIX_TOKENS",
+     "jaro_winkler",
+     "match",
+     "name_sim",
+     "norm_name",
+     "score_pair",
+     "strip_accents"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Call 24 edited <=2-token branch to <=10 chars; call 25 added extra_ok (25 terms: 16 counted, 9 country parameters). Replaced by M1 at call 29.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:45-71, 78-116, 549-612",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 89,
+     "tests": 7,
+     "tests_naming_values": 1,
+     "what": "73 tokens in SUFFIX_TOKENS (71 distinct) + 16 counted terms in extra_ok (9 country terms excluded); 5 attribute comparisons, char-length<=10 JW branch, and extra_ok containment branch."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMcob1/4_entity_matching"
+ },
+ "cache_key": "0b659b36dce647ad7d0b8e26a6cefb8321a3fe1dd94cabd72d03516770829277",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "63ab2548d5b76e1072563fe35366c00ca682d26fe8004efacad1ec34426ea3db",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8435b6922add06f000b9b840f062d7992c62dce3c3a4c39fdc9635815f1e1471",
+  "request": "f63ffe7e24a0e337231afab3691c8504b285de3e00b3470d47a067d4a16c8ada",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d6bab5673d8d67e7bbe848c088fc9e5aa78f47d28a92c4964996d37884cadfa7",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

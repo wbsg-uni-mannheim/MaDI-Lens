@@ -1,0 +1,314 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 154,
+      "to": 157
+     },
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 179,
+      "to": 183
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using title, artist, tracks, duration similarities and edition/year checks; decides matches via Boolean threshold and veto/branch rules.",
+    "family": "1.2",
+    "function": [
+     "EDITION",
+     "STOP",
+     "fix_mojibake",
+     "jac",
+     "key_toks",
+     "load_norm",
+     "score",
+     "stem",
+     "toks"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Weighted score s only ranks pairs in correspondences.csv for clustering; Boolean conditions at lines 141-149 decide match/non-match, so family is 1.2 (E2). STOP and tokenization helpers (lines 13-57) are shared with blocking (B3). Lines 186-192 write correspondences.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/block_match.py:17",
+       "why": "Character-level mojibake unescaping checks naming no token (level 4)"
+      },
+      {
+       "line": "work/scripts/block_match.py:28",
+       "why": "Morphological suffix stripping ('s, s) in stem is key/feature form, not a word or code (level 4)"
+      },
+      {
+       "line": "work/scripts/block_match.py:38",
+       "why": "Regex split pattern on non-alphanumeric characters is separator/form, no typed terms (R7, level 4)"
+      },
+      {
+       "line": "work/scripts/block_match.py:46",
+       "why": "Empty-set guard in jac (R7, level 4)"
+      },
+      {
+       "line": "work/scripts/block_match.py:92-99",
+       "why": "Computed title and artist similarities (ts, asim) counted at their weighted terms and decision gate"
+      },
+      {
+       "line": "work/scripts/block_match.py:102",
+       "why": "Empty-value guard if a['tr'] or b['tr'] (level 4)"
+      },
+      {
+       "line": "work/scripts/block_match.py:110-112",
+       "why": "Empty-value guard if da and db and computed duration tolerance variable dok counted where applied; 30 and 0.15 are numeric comparison parameters (R7)"
+      },
+      {
+       "line": "work/scripts/block_match.py:119-120",
+       "why": "Symmetric edition_conflict variable counted once in EDITION rows and where applied at lines 134 and 141 (level 4)"
+      },
+      {
+       "line": "work/scripts/block_match.py:123",
+       "why": "Computed date_conflict variable counted where applied at lines 136 and 141"
+      },
+      {
+       "line": "work/scripts/block_match.py:148-149",
+       "why": "Default else branch (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/block_match.py:13",
+       "n": 11,
+       "what": "STOP stopword list removed from name and artist tokens"
+      },
+      {
+       "lines": "work/scripts/block_match.py:115-117",
+       "n": 19,
+       "what": "EDITION words checked for edition conflict between titles"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:105",
+       "names_values": false,
+       "what": "Boost tracks similarity to at least 0.9 if one tracklist is a subset of the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/block_match.py:125",
+       "names_values": false,
+       "what": "Weighted score term 0.45 * ts on title similarity"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scripts/block_match.py:125",
+       "names_values": false,
+       "what": "Weighted score term 0.25 * asim on artist similarity"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:126",
+       "names_values": false,
+       "what": "Weighted score term 0.20 * tr (or 0.10 neutral when missing) on tracks similarity"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scripts/block_match.py:130",
+       "names_values": false,
+       "what": "Weighted score term 0.08 * dok (or 0.04 neutral when missing) on duration tolerance"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/block_match.py:134",
+       "names_values": true,
+       "what": "Weighted score penalty -0.15 when edition_conflict holds on EDITION words"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/block_match.py:136",
+       "names_values": false,
+       "what": "Weighted score penalty -0.25 when release-date years differ"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "release-date"
+       ],
+       "line": "work/scripts/block_match.py:141",
+       "names_values": true,
+       "what": "Decision gate requiring ts >= 0.85, asim >= 0.75, no date_conflict, and no edition_conflict"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:142",
+       "names_values": false,
+       "what": "Accept branch when tracks missing/tr >= 0.5 or duration missing/within tolerance"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:144",
+       "names_values": false,
+       "what": "Accept branch when durations disagree (dok == 0.0) requiring track similarity >= 0.4"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 13,
+      "to": 64
+     },
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 91,
+      "to": 150
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 30,
+     "tests": 10,
+     "tests_naming_values": 2,
+     "what": "11 stopwords (STOP), 19 edition words (EDITION), 1 tracks subset check, 6 weighted score terms, and 3 Boolean decision branches across 5 attributes"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Merges accepted pairs in descending score order via union-find while enforcing at most one Discogs and one MusicBrainz record per cluster.",
+    "family": "4.5",
+    "function": [
+     "LIMIT",
+     "find",
+     "src_counts"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes clusters to submission/membership.csv at fuse.py:117-125, 152-153. Unlike some runs, correspondences.csv only holds accepted pairs before clustering (block_match.py:182-192) and candidates.csv is not back-filled.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:69",
+       "why": "Valid record_id membership guard (level 4)"
+      },
+      {
+       "line": "work/scripts/fuse.py:90",
+       "why": "Union-find same-component check ri == rj (level 4)"
+      },
+      {
+       "line": "work/scripts/fuse.py:99",
+       "why": "Merge execution branch if ok (applies the result of lines 94-98)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:76",
+       "n": 3,
+       "what": "LIMIT per-source record cap table (discogs: 1, musicbrainz: 1, lastfm: None)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/scripts/fuse.py:94-98",
+       "names_values": false,
+       "what": "Merge constraint rejecting union if combined cluster count for any source exceeds LIMIT[s]"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 106
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "3-row per-source limit table (LIMIT) and 1 per-merge source cardinality test"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub2/4_entity_matching"
+ },
+ "cache_key": "69ebf7dec293a044c75a589b571084967b75c178b47f22d7b88582a945b4fe62",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a255b4f791c6150623affb5f909cf5d4b6cc682c46c7d17595cf9d7cb7fc3577",
+  "request": "5558535835a61afa76ffe6dca41f1e3c7b66fde53524ea9f5d9acf09c4785ef9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "1b2f35d90471ab0353389709c3ed9ab7c5ca6a7e1f5ffc1ae1512ea89672b8b7",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

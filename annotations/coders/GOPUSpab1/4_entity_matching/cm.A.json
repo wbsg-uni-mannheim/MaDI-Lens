@@ -1,0 +1,238 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "title"
+    ],
+    "does": "Heuristic weighted title/author/embedding score thresholds candidate pairs at 0.8",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 38,
+     "kind": "replaced",
+     "what": "heuristic replaced by pooled XGBoost trained on teacher labels",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "heur",
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Per-pair model branch present but no model file existed, so heuristic decided.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py heur/score as written at call 26, run at call 26",
+    "written_call": 26,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "weighted terms for title, author token overlap and embedding cosine"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Pooled XGBoost over similarity features scores pairs, threshold from validation",
+    "family": "3.2",
+    "fate": {
+     "by": "C3",
+     "call": 40,
+     "kind": "replaced",
+     "what": "added t_colon colon-prefix title feature",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Features include a_tok added at call 24; threshold changes are selection, no record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     38
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py and work/match.py pooled-model version written at calls 36-38, run at call 38",
+    "written_call": 38,
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "26 similarity/rank features plus 3 source-pair indicators; type inproceedings features name a value"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Pooled XGBoost with colon-prefix title feature scores pairs",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 46,
+     "kind": "replaced",
+     "what": "added t_colon2 and split t_colon definition",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Retrained at call 43 with same features; label-set changes at calls 64 and 75 are not feature/test changes.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py t_colon and work/match.py FEATS version written at call 40, run at call 43",
+    "written_call": 40,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "previous features plus t_colon"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Pooled XGBoost with two colon-prefix features scores pairs",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 67,
+     "kind": "replaced",
+     "what": "added a_str fuzzy author-string feature; nt form change is a note",
+     "why": "features"
+    },
+    "file": "work/match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Final M1 adds a_str at call 67 and runs it at call 68; veto M2 added at call 67 is separate and unchanged thereafter, cluster M3 unchanged, so neither gets a creation record.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     46
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py t_colon/t_colon2 and work/match.py FEATS version written at call 46, run at call 46",
+    "written_call": 46,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "previous features plus t_colon2"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Treated as training-data/selection changes, not as a new M1 version; only feature additions create records.",
+    "problem": "No single answer whether changes to the teacher-label correction rule in work/train.py (calls 64, 75) count as tests/features of the final M1 step, whose where covers only features.py and match.py",
+    "where": "level 4 creation rule, train.py relabel rule"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSpab1/4_entity_matching"
+ },
+ "cache_key": "03525bdb2702f0719cff31285c70c2882b833684486bed8cc57d164c29620582",
+ "coder": "A",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "ae9266f756d09e44b9f964c3ffa32927a290da33498b977c047b28892d296a37",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "51b0c7b8a58c7c8ea5e6c9f080e1f570eeec6555d2db37c12947d001d97407c1",
+  "request": "dfea4c9bc8e2f77693c4ba20884646a4e242b8920d801b38403c4ce34db862c5",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f272d0bf863a8a0a239ee65a2a02ea4245bfbfd741ab81585a724fe2b3c11653",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "cm",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

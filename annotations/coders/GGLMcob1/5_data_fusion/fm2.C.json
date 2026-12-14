@@ -1,0 +1,379 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A tie-break for a written source order that cannot tie (e.g. a further level of the key, the first maximum that a loop or a call keeps, the order that a stable sort or an inner loop leaves) decides nothing: it is no step and counts with the order's step.",
+      "kind": "first_maximum",
+      "lines": "work/stage4_fuse.py:112",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A tie-break for a written source order that cannot tie (e.g. a further level of the key, the first maximum that a loop or a call keeps, the order that a stable sort or an inner loop leaves) decides nothing: it is no step and counts with the order's step.",
+      "kind": "first_maximum",
+      "lines": "work/stage4_fuse.py:116",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Combines cluster members' keypeople lists by set union with casefold deduplication.",
+    "family": "1.9",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Iterates members in sorted record_id order, extends a list, and keeps the first spelling per casefold key.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:78",
+       "why": "branch on attribute name (choice of method, R1 and level 4)"
+      },
+      {
+       "line": "work/stage4_fuse.py:84",
+       "why": "case-folding operation without named tokens (generic, level 4)"
+      },
+      {
+       "line": "work/stage4_fuse.py:85",
+       "why": "deduplication check carrying out set union (level 4 section 5 rule 1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 78,
+      "to": 88
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "industry"
+    ],
+    "does": "Selects the most frequent non-empty value across cluster members for founded, country, city, and industry.",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Counts votes over normalized member values; ties are broken by M3 (-best_rank[v]).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:100",
+       "why": "branch on attribute names (choice of method, R1 and level 4)"
+      },
+      {
+       "line": "work/stage4_fuse.py:104",
+       "why": "loop filter over sources (prepares vote, level 4 section 5 rule 1)"
+      },
+      {
+       "line": "work/stage4_fuse.py:107",
+       "why": "empty-value guard (not a test, level 4)"
+      },
+      {
+       "line": "work/stage4_fuse.py:111",
+       "why": "empty check / fallback trigger (not a test, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 100,
+      "to": 114
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "industry"
+    ],
+    "does": "Breaks vote ties using a per-attribute source priority order (PRIORITY) for founded, country, city, and industry.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "PRIORITY",
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Tie-break level (-best_rank[v]) of M2. Because cluster() allows at most one record per source and each record holds one scalar value, distinct values cannot tie on best_rank (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:17,22-23",
+       "why": "PRIORITY rows for name, assets, and revenue belong to M4"
+      },
+      {
+       "line": "work/stage4_fuse.py:112",
+       "why": "implicit first-maximum tie-break of max() cannot tie because cluster() enforces at most one record per source (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/stage4_fuse.py:18-21",
+       "n": 4,
+       "what": "per-attribute source priority lists in PRIORITY for founded, country, city, industry"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 18,
+      "to": 21
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 92,
+      "to": 92
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 101,
+      "to": 112
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "4-row source priority table (PRIORITY) for founded, country, city, industry"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "name",
+     "revenue"
+    ],
+    "does": "Selects the first non-empty value following a per-attribute source priority order (PRIORITY) for name, assets, and revenue.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "PRIORITY",
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Branch for non-voted attributes (id excluded per rule 6). Cannot tie since cluster() keeps at most one record per source (D5). cluster() at lines 25-66 is entity matching (4.5), not fusion.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage4_fuse.py:18-21",
+       "why": "PRIORITY rows for founded, country, city, and industry belong to M3"
+      },
+      {
+       "line": "work/stage4_fuse.py:90",
+       "why": "source priority list for output attribute id gets no record (level 4 section 5 rule 6)"
+      },
+      {
+       "line": "work/stage4_fuse.py:96,98",
+       "why": "source loop filter and empty-value guard (level 4)"
+      },
+      {
+       "line": "work/stage4_fuse.py:116",
+       "why": "empty-value fallback and sorted(mem) order cannot tie because cluster() enforces one record per source (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/stage4_fuse.py:17,22-23",
+       "n": 3,
+       "what": "per-attribute source priority lists in PRIORITY for name, assets, revenue"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 17,
+      "to": 17
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 22,
+      "to": 23
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 91,
+      "to": 99
+     },
+     {
+      "file": "work/stage4_fuse.py",
+      "from": 115,
+      "to": 116
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority table (PRIORITY) for name, assets, revenue"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GGLMcob1/5_data_fusion"
+ },
+ "cache_key": "7ce8cc7531dae29d1f67440237fe7400afe627eddc11812f89a531527a82a396",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a00f683a86f1ba2283184e20f4e2dac5e749d93444f6e61711b64afaed556084",
+  "files_block": "1dc762b279e07ac9f7b06a0a876c1c9519e18b6d6c1b597987a6eb2114dc6105",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "18a4fac6bfcdba143c6d7abad08d5ea55c64b173860058c388a8fc6f53bdcd2d",
+  "request": "c150fc2e1942be667e797274b277df3ab76bf02b2d6b611deda3d8f6610ffba1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f95e894b206a6551603b7e330f7f1119b28b576a76af31d991567370bd60592b",
+  "view": "4210edc9806d5c13c822a2f2b1a50d73f2da1f8a471ea81a117c2e2377ca70ad"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[3] (M4): r7_items lines 'work/stage4_fuse.py:17,22-23' is not file:lines"
+ ]
+}

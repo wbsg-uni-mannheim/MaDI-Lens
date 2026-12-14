@@ -1,0 +1,308 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I counted LEGAL as 50 alternatives plus the term 'the'.",
+    "problem": "No single rule gives exact counts for multi-word and optional regex alternatives in a typed term list.",
+    "where": "R7 [master 837], level 4 [level 4 7], common.py:41"
+   },
+   {
+    "case": "I chose coding_agent because the agent's numpy top-k decides the candidates.",
+    "problem": "Embedding and TF-IDF top-k source could be read as service/library or coding_agent.",
+    "where": "R6, B1, level 4 section 3 rule 4"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Top-10 name-embedding cosine neighbours both directions per source pair.",
+    "family": "2.3",
+    "function": [
+     "emb",
+     "topk_pairs"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses cached OpenAI text-embedding-3-large vectors as inputs; union of passes gets no record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/block.py:7",
+       "why": "k parameter"
+      },
+      {
+       "line": "work/pipeline/block.py:27",
+       "why": "column names are not typed terms outside schema matching"
+      },
+      {
+       "line": "work/pipeline/common.py:30",
+       "why": "embedding model/service name is a parameter"
+      },
+      {
+       "line": "work/pipeline/block.py:16-20",
+       "why": "fixed top-k procedure, no typed terms or tests"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/block.py",
+      "from": 10,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline/block.py",
+      "from": 31,
+      "to": 31
+     },
+     {
+      "file": "work/pipeline/block.py",
+      "from": 34,
+      "to": 34
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 28,
+      "to": 38
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Top-10 char-3-gram TF-IDF cosine neighbours both directions on name keys.",
+    "family": "1.7",
+    "function": [
+     "TfidfVectorizer",
+     "key",
+     "topk_pairs"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Key function is shared with exact-key pass; terms counted in both blocking records. Union no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/block.py:7",
+       "why": "k parameter"
+      },
+      {
+       "line": "work/pipeline/block.py:29",
+       "why": "TfidfVectorizer analyzer, ngram_range and sublinear_tf are parameters"
+      },
+      {
+       "line": "work/pipeline/block.py:28",
+       "why": "x is a value written for empty keys, not a typed term"
+      },
+      {
+       "line": "work/pipeline/common.py:59",
+       "why": "and written for & is a separator, not a typed term"
+      },
+      {
+       "line": "work/pipeline/common.py:60-62",
+       "why": "cleanup patterns name no typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline/common.py:41",
+       "n": 50,
+       "what": "legal-form terms removed from the name key"
+      },
+      {
+       "lines": "work/pipeline/common.py:64",
+       "n": 1,
+       "what": "the removed from the name key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/block.py",
+      "from": 10,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline/block.py",
+      "from": 28,
+      "to": 30
+     },
+     {
+      "file": "work/pipeline/block.py",
+      "from": 34,
+      "to": 34
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 41,
+      "to": 41
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 57,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 51,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "legal/the key terms; TF-IDF top-k otherwise generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Adds all record pairs with exactly equal normalized name keys per source pair.",
+    "family": "1.2",
+    "function": [
+     "key"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Equal-key pass is separate from the TF-IDF similarity pass under B5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline/block.py:28",
+       "why": "x is a value written for empty keys, not a typed term"
+      },
+      {
+       "line": "work/pipeline/common.py:59",
+       "why": "and written for & is a separator, not a typed term"
+      },
+      {
+       "line": "work/pipeline/common.py:60-62",
+       "why": "cleanup patterns name no typed terms"
+      },
+      {
+       "line": "work/pipeline/block.py:33",
+       "why": "source-pair loop is no blocking step"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline/common.py:41",
+       "n": 50,
+       "what": "legal-form terms removed from the name key"
+      },
+      {
+       "lines": "work/pipeline/common.py:64",
+       "n": 1,
+       "what": "the removed from the name key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline/block.py",
+      "from": 28,
+      "to": 28
+     },
+     {
+      "file": "work/pipeline/block.py",
+      "from": 36,
+      "to": 40
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 41,
+      "to": 41
+     },
+     {
+      "file": "work/pipeline/common.py",
+      "from": 57,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 51,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "legal/the key terms; equal-key pass otherwise generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DOPUScob1/3_blocking"
+ },
+ "cache_key": "411d4652169e772cbfd1cbb50d0a0fc30e2b6cfdbad34a31aa1a72a1dc6e6fca",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e1b71abc84ebbf21578522700cb1f5c72cfe0c613df7b3f061bf1f72a6f8c889",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "3c139f1366e3d74b8fef58944a1a3a13cdb2f2d78f37584439ca956c7da61503",
+  "request": "5be169bffe8f46588d5fd88325a5f7f26249470735de37736c4e81d7cb23ca81",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6bc9d22f887204d05bdec4cc07ddb2fcb8fb4eabcd98cfdf3ce3245574483228",
+  "view": "77e9d3295b24854fcef1e2ccb0fcc3cc178154e76bfa8c8127c0ac12582d2526"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

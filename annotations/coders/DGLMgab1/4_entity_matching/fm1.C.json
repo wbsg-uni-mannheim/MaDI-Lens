@@ -1,0 +1,391 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 512,
+      "to": 512
+     }
+    ],
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores cross-source candidate pairs and decides matches via a platform/digit gate and three Boolean accept branches on title, year, and developer.",
+    "family": "1.2",
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "norm_title",
+     "year_score"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Weighted score at line 653 only orders pairs in M4 and does not decide match=1, so family is 1.2 (E2). norm_title (shared with blocking and M2) counts here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:58-60",
+       "why": "ROMAN dict maps Roman numerals, which are general facts (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:65",
+       "why": "parenthetical regex in norm_title is form of a key/feature function with no typed terms (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "'&' is a symbol and ' and ' is only what the replacement writes (R7)"
+      },
+      {
+       "line": "work/pipeline.py:79",
+       "why": "r'\\d+' in digits_of is a digit regex only, form of a feature with no typed terms (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:425-432",
+       "why": "year_of date regex is form and bounds 1960/2024 copy target_schema.json minimumDate/maximumDate (R7)"
+      },
+      {
+       "line": "work/pipeline.py:435-439",
+       "why": "clean_dev belongs to normalization, which writes r.dev (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:628-638",
+       "why": "year_score branches define the year similarity comparator rather than match decisions (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:644",
+       "why": "a.src == b.src skips same-source pairs (choice of source pairs, reads no attribute)"
+      },
+      {
+       "line": "work/pipeline.py:653",
+       "why": "weighted score is not thresholded to decide matches; it only orders pairs for clustering M4 (E1, E2)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:67",
+       "n": 1,
+       "what": "normalized title token rewrite ('philosopher's')"
+      },
+      {
+       "lines": "work/pipeline.py:69",
+       "n": 7,
+       "what": "title stopwords removed ('the', 'a', 'an', 'of', 'video', 'games', 'game')"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name",
+        "platform"
+       ],
+       "line": "work/pipeline.py:659",
+       "names_values": false,
+       "what": "gate requiring equal normalized platform and compatible title digit lists"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:660",
+       "names_values": false,
+       "what": "accept branch for exact normalized title match"
+      },
+      {
+       "attributes": [
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:662",
+       "names_values": false,
+       "what": "accept branch for equal sorted title tokens with title JW >= 0.90 and year score >= 0.4"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:664",
+       "names_values": false,
+       "what": "accept branch for title JW >= 0.94, year score >= 0.7, developer JW >= 0.85, and token count diff <= 1"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 120
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 628,
+      "to": 668
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "norm_title rewrite and 7 stopwords; 4 Boolean gate/accept branches on platform, title, year, and developer"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 512,
+      "to": 512
+     }
+    ],
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Matches same-source dbpedia duplicate records on equal composite key (normalized title, platform, year, normalized developer).",
+    "family": "1.1",
+    "function": [
+     "norm_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Same-source key grouping before cross-source merging (E1, 1.1). norm_title helper is shared with M1 (and blocking) so its 8 typed terms count here too (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:58-60",
+       "why": "ROMAN dict maps Roman numerals, which are general facts (R7 parameter)"
+      },
+      {
+       "line": "work/pipeline.py:425-432",
+       "why": "year_of date regex is form and bounds 1960/2024 copy target_schema.json minimumDate/maximumDate (R7)"
+      },
+      {
+       "line": "work/pipeline.py:435-439",
+       "why": "clean_dev belongs to normalization, which writes r.dev (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:676",
+       "why": "selects source 'dbpedia' (source name, R7) and applies non-empty attribute guards (no test, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:680",
+       "why": "len(group) > 1 checks whether a key group contains at least one pair (no test, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:67",
+       "n": 1,
+       "what": "normalized title token rewrite ('philosopher's')"
+      },
+      {
+       "lines": "work/pipeline.py:69",
+       "n": 7,
+       "what": "title stopwords removed ('the', 'a', 'an', 'of', 'video', 'games', 'game')"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 674,
+      "to": 682
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "norm_title rewrite and 7 stopwords (shared helper for composite key)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Merges same-source dbpedia duplicate pairs (pre_edges) via union-find without merge tests.",
+    "family": "4.4",
+    "function": [
+     "find"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Union-find transitive closure over pre_edges within dbpedia before cross-source greedy clustering (E1, level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:696",
+       "why": "ra != rb checks whether two nodes already share a union-find root (mechanism of family 4.4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 683,
+      "to": 697
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Greedily merges accepted cross-source pairs in descending score order under cluster size <= 4 and per-source count <= 2 constraints.",
+    "family": "4.5",
+    "function": [
+     "member_records"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Continues union-find on parent initialized by M3, calling find (686-691), and writes accepted cross-source edges to correspondences.csv.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:707",
+       "why": "d == 1 selects accepted pairs from M1 as input to clustering (E1)"
+      },
+      {
+       "line": "work/pipeline.py:708",
+       "why": "sort by -x[0] uses precomputed score from M1 as greedy merge order (parameter, E1)"
+      },
+      {
+       "line": "work/pipeline.py:711",
+       "why": "find(a) == find(b) checks if endpoints are already in the same cluster (union-find mechanism)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:715",
+       "names_values": false,
+       "what": "merge constraint refusing clusters larger than 4 records"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:718",
+       "names_values": false,
+       "what": "merge constraint refusing clusters with more than 2 records from any single source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 700,
+      "to": 730
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two merge constraints (cluster size <= 4, per-source count <= 2)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMgab1/4_entity_matching"
+ },
+ "cache_key": "ed28474eb01d341533d024df625f5ab1bfcc97797bc2acaf006ccf1ff92b0ec1",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "7c6a222ad00668a745539929fe7b460f561f0dae4343ba4f26a9d19fbde3ae6f",
+  "request": "9ab3d1764506b89c6e18051f16134a1ca8f3ea8c82afb571bb88d021754f74e1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a5af84a4cc4c00b1ca1634e93a1c4ebeba72d818d59ebf3f27707785a235ccbe",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

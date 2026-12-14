@@ -1,0 +1,1524 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/matcher.py",
+      "from": 129,
+      "to": 136
+     },
+     {
+      "file": "work/infer.py",
+      "from": 25,
+      "to": 25
+     }
+    ],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "height_mm",
+     "interface_type",
+     "length_mm",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Computes 141 similarity features per candidate pair, scores them with a trained CatBoost classifier, and thresholds scores at 0.45 to decide matches.",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "Evidence.__init__",
+     "Evidence.features",
+     "Evidence.matrix",
+     "code_tokens",
+     "main",
+     "resolve",
+     "tokens"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "CatBoost model work/matcher.cbm and threshold 0.45 in work/model_config.json were trained offline by work/train.py. embcos reads cached OpenAI embeddings from work/emb/*.npy. chipset_name_eq is assigned identically at lines 79 and 89 (141 features total). code_tokens [23456]d counted as 5 terms (2d-6d) though len(x)>=5 prevents matching.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "brand",
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/matcher.py:73",
+       "names_values": false,
+       "what": "wordcos (TF-IDF word cosine)"
+      },
+      {
+       "attributes": [
+        "brand",
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/matcher.py:73",
+       "names_values": false,
+       "what": "charcos (TF-IDF char n-gram cosine)"
+      },
+      {
+       "attributes": [],
+       "line": "work/matcher.py:73",
+       "names_values": false,
+       "what": "embcos (precomputed embedding cosine)"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title",
+        "url"
+       ],
+       "line": "work/matcher.py:75",
+       "names_values": false,
+       "what": "identified_code_overlap"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title",
+        "url"
+       ],
+       "line": "work/matcher.py:76",
+       "names_values": false,
+       "what": "identified_code_jac"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title",
+        "url"
+       ],
+       "line": "work/matcher.py:77",
+       "names_values": false,
+       "what": "identified_code_maxfuzz"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "brand_eq"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "brand_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "product_type_eq"
+      },
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "product_type_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "storage_gb_eq"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "storage_gb_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "vram_gb_eq"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "vram_gb_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "memory_type_eq"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "memory_type_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "interface_type_eq"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "interface_type_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "bus_type_eq"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "bus_type_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "form_factor_eq"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "form_factor_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "color"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "color_eq"
+      },
+      {
+       "attributes": [
+        "color"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "color_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:79",
+       "names_values": false,
+       "what": "chipset_name_eq"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:80",
+       "names_values": false,
+       "what": "chipset_name_sim (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:83",
+       "names_values": false,
+       "what": "title_jac"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:84",
+       "names_values": false,
+       "what": "title_contain"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:87",
+       "names_values": false,
+       "what": "title_ratio (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:88",
+       "names_values": false,
+       "what": "title_partial (fuzz.partial_ratio)"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:89",
+       "names_values": false,
+       "what": "title_eq"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:91",
+       "names_values": false,
+       "what": "title_numeq"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:92",
+       "names_values": false,
+       "what": "title_numjac"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:83",
+       "names_values": false,
+       "what": "model_jac"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:84",
+       "names_values": false,
+       "what": "model_contain"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:87",
+       "names_values": false,
+       "what": "model_ratio (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:88",
+       "names_values": false,
+       "what": "model_partial (fuzz.partial_ratio)"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:89",
+       "names_values": false,
+       "what": "model_eq"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:91",
+       "names_values": false,
+       "what": "model_numeq"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:92",
+       "names_values": false,
+       "what": "model_numjac"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:83",
+       "names_values": false,
+       "what": "model_number_jac"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:84",
+       "names_values": false,
+       "what": "model_number_contain"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:87",
+       "names_values": false,
+       "what": "model_number_ratio (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:88",
+       "names_values": false,
+       "what": "model_number_partial (fuzz.partial_ratio)"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:89",
+       "names_values": false,
+       "what": "model_number_eq"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:91",
+       "names_values": false,
+       "what": "model_number_numeq"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:92",
+       "names_values": false,
+       "what": "model_number_numjac"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:83",
+       "names_values": false,
+       "what": "chipset_name_jac"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:84",
+       "names_values": false,
+       "what": "chipset_name_contain"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:87",
+       "names_values": false,
+       "what": "chipset_name_ratio (fuzz.ratio)"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:88",
+       "names_values": false,
+       "what": "chipset_name_partial (fuzz.partial_ratio)"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:91",
+       "names_values": false,
+       "what": "chipset_name_numeq"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/matcher.py:92",
+       "names_values": false,
+       "what": "chipset_name_numjac"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/matcher.py:83",
+       "names_values": false,
+       "what": "description_jac"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/matcher.py:84",
+       "names_values": false,
+       "what": "description_contain"
+      },
+      {
+       "attributes": [
+        "url"
+       ],
+       "line": "work/matcher.py:83",
+       "names_values": false,
+       "what": "url_jac"
+      },
+      {
+       "attributes": [
+        "url"
+       ],
+       "line": "work/matcher.py:84",
+       "names_values": false,
+       "what": "url_contain"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "storage_gb_relative"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "vram_gb_relative"
+      },
+      {
+       "attributes": [
+        "read_speed_mb_s"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "read_speed_mb_s_relative"
+      },
+      {
+       "attributes": [
+        "write_speed_mb_s"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "write_speed_mb_s_relative"
+      },
+      {
+       "attributes": [
+        "width_mm"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "width_mm_relative"
+      },
+      {
+       "attributes": [
+        "length_mm"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "length_mm_relative"
+      },
+      {
+       "attributes": [
+        "height_mm"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "height_mm_relative"
+      },
+      {
+       "attributes": [
+        "weight_g"
+       ],
+       "line": "work/matcher.py:95",
+       "names_values": false,
+       "what": "weight_g_relative"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_mpn_mpn"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:102",
+       "names_values": false,
+       "what": "code_mpn_jaccard"
+      },
+      {
+       "attributes": [
+        "model_number"
+       ],
+       "line": "work/matcher.py:103",
+       "names_values": false,
+       "what": "code_mpn_maxfuzz"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_mpn_title"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "url"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_mpn_url"
+      },
+      {
+       "attributes": [
+        "description",
+        "model_number"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_mpn_desc"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_title_title"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:102",
+       "names_values": false,
+       "what": "code_title_jaccard"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:103",
+       "names_values": false,
+       "what": "code_title_maxfuzz"
+      },
+      {
+       "attributes": [
+        "title",
+        "url"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_title_url"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_title_desc"
+      },
+      {
+       "attributes": [
+        "url"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_url_url"
+      },
+      {
+       "attributes": [
+        "url"
+       ],
+       "line": "work/matcher.py:102",
+       "names_values": false,
+       "what": "code_url_jaccard"
+      },
+      {
+       "attributes": [
+        "url"
+       ],
+       "line": "work/matcher.py:103",
+       "names_values": false,
+       "what": "code_url_maxfuzz"
+      },
+      {
+       "attributes": [
+        "description",
+        "url"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_url_desc"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/matcher.py:100",
+       "names_values": false,
+       "what": "codes_desc_desc"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/matcher.py:102",
+       "names_values": false,
+       "what": "code_desc_jaccard"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/matcher.py:103",
+       "names_values": false,
+       "what": "code_desc_maxfuzz"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:106",
+       "names_values": false,
+       "what": "title_weighted_jac"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:107",
+       "names_values": false,
+       "what": "title_weighted_contain"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:108",
+       "names_values": false,
+       "what": "title_rare_shared"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:106",
+       "names_values": false,
+       "what": "model_weighted_jac"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:107",
+       "names_values": false,
+       "what": "model_weighted_contain"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/matcher.py:108",
+       "names_values": false,
+       "what": "model_rare_shared"
+      },
+      {
+       "attributes": [
+        "model",
+        "title",
+        "url"
+       ],
+       "line": "work/matcher.py:111",
+       "names_values": false,
+       "what": "model_in_other"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title",
+        "url"
+       ],
+       "line": "work/matcher.py:111",
+       "names_values": false,
+       "what": "model_number_in_other"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:118",
+       "names_values": false,
+       "what": "title_capacity_overlap"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:119",
+       "names_values": false,
+       "what": "title_capacity_eq"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/matcher.py:118",
+       "names_values": false,
+       "what": "description_capacity_overlap"
+      },
+      {
+       "attributes": [
+        "description"
+       ],
+       "line": "work/matcher.py:119",
+       "names_values": false,
+       "what": "description_capacity_eq"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_super"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_ti"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_xt"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_oc"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_pro"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_plus"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_evo"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_qvo"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_gaming"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_x"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_ultra"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_dual"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_mini"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_low"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_profile"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_lp"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_windforce"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_aorus"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_strix"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_rog"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_tuf"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_phoenix"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_ventus"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_armor"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_mech"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_nitro"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_pulse"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_touch"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_heatsink"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_rgb"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_v2"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_v3"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_sff"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_lff"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": false,
+       "what": "marker_sas"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": false,
+       "what": "marker_sata"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": false,
+       "what": "marker_nvme"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_portable"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": false,
+       "what": "marker_external"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_red"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_blue"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_black"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_white"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_silver"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_gold"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/matcher.py:122",
+       "names_values": true,
+       "what": "marker_purple"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/matcher.py:10",
+       "why": "level 4: trademark symbols ® and ™ are symbols, not tokens"
+      },
+      {
+       "line": "work/matcher.py:12",
+       "why": "R7: unit symbols gb, tb, mb are general facts (parameters)"
+      },
+      {
+       "line": "work/matcher.py:13",
+       "why": "level 4: re.sub token normalization inside feature helper is form (parameter), not a test"
+      },
+      {
+       "line": "work/matcher.py:16",
+       "why": "R7 & level 4: unit names/symbols gb, tb, mb, rpm, mhz, mm, bit, mbps are general facts; len(x)>=5 is feature form (parameter)"
+      },
+      {
+       "line": "work/matcher.py:37",
+       "why": "level 4: len(key)>=7 and digit check are form of feature extraction (parameter)"
+      },
+      {
+       "line": "work/matcher.py:85",
+       "why": "level 4: branch on attribute names ['description','url'] is no test"
+      },
+      {
+       "line": "work/matcher.py:89",
+       "why": "R7: chipset_name_eq overwrites identical key from line 79 (one feature in model)"
+      },
+      {
+       "line": "work/matcher.py:115",
+       "why": "R7: TB, GB are unit symbols (general facts, parameters)"
+      },
+      {
+       "line": "work/matcher.py:121",
+       "why": "R7: sas, sata, nvme, external are terms given in target_schema.json (parameters)"
+      },
+      {
+       "line": "work/resolve.py:19",
+       "why": "R7: threshold cut on model probabilities is a parameter"
+      },
+      {
+       "line": "work/normalize.py:13",
+       "why": "level 4: key() is generic alphanumeric lowercase cleanup without typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/matcher.py:13-13",
+       "n": 4,
+       "what": "GPU series prefix tokens in tokens(): gtx, rtx, rx, gt"
+      },
+      {
+       "lines": "work/matcher.py:16-16",
+       "n": 5,
+       "what": "Excluded dimension tokens [23456]d in code_tokens(): 2d, 3d, 4d, 5d, 6d"
+      },
+      {
+       "lines": "work/matcher.py:121-121",
+       "n": 42,
+       "what": "Title marker tokens (46 minus 4 schema terms sas, sata, nvme, external): super, ti, xt, oc, pro, plus, evo, qvo, gaming, x, ultra, dual, mini, low, profile, lp, windforce, aorus, strix, rog, tuf, phoenix, ventus, armor, mech, nitro, pulse, touch, heatsink, rgb, v2, v3, sff, lff, portable, red, blue, black, white, silver, gold, purple"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/matcher.py",
+      "from": 9,
+      "to": 41
+     },
+     {
+      "file": "work/matcher.py",
+      "from": 71,
+      "to": 127
+     },
+     {
+      "file": "work/infer.py",
+      "from": 9,
+      "to": 14
+     },
+     {
+      "file": "work/resolve.py",
+      "from": 19,
+      "to": 20
+     }
+    ],
+    "written_content": {
+     "features": 141,
+     "features_naming_values": 42,
+     "models_tested": [],
+     "rows": 51,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "141 similarity features (42 naming marker tokens) and 51 typed terms (4 GPU prefixes, 5 code exclusions, 42 title marker tokens)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/infer.py",
+      "from": 14,
+      "to": 14
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "form_factor",
+     "product_type",
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Sorts positive pairs by descending score and merges clusters via union-find only if sources do not overlap and attributes are compatible.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "compatible",
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes accepted edges to submission/correspondences.csv and final clusters to submission/membership.csv. Form factor terms 2.5-inch, 3.5-inch, M.2, mSATA appear in target_schema.json so only M.2 2280 (twice) and AIC count as hard-coded terms.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/resolve.py:11",
+       "why": "R7: 0.02 relative tolerance is a number compared with a quantity (parameter)"
+      },
+      {
+       "line": "work/resolve.py:14-15",
+       "why": "R7: 2.5-inch, 3.5-inch, M.2 (twice), mSATA are terms given in target_schema.json (parameters)"
+      },
+      {
+       "line": "work/resolve.py:26",
+       "why": "level 4: sort key (-scores[i], tuple(pairs[i])) is merge order parameter"
+      },
+      {
+       "line": "work/resolve.py:28",
+       "why": "level 4: ra != rb union-find guard checks if already in same cluster (no test)"
+      },
+      {
+       "line": "work/normalize.py:13",
+       "why": "level 4: key() is generic alphanumeric lowercase cleanup without typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/resolve.py:12-12",
+       "n": 2,
+       "what": "Brand merge exception: HP, HPE"
+      },
+      {
+       "lines": "work/resolve.py:14-15",
+       "n": 3,
+       "what": "Non-schema form factor terms in physical set and exception: M.2 2280 (twice), AIC"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/resolve.py:7-8",
+       "names_values": false,
+       "what": "Reject merge if filled product_type differs"
+      },
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/resolve.py:7-8",
+       "names_values": false,
+       "what": "Reject merge if filled vram_gb differs"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/resolve.py:7-8",
+       "names_values": false,
+       "what": "Reject merge if filled chipset_name differs"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/resolve.py:9-11",
+       "names_values": false,
+       "what": "Reject merge if storage_gb differs by more than 2% relative tolerance"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/resolve.py:12",
+       "names_values": true,
+       "what": "Reject merge if filled brand differs, except {HP, HPE}"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/resolve.py:13-15",
+       "names_values": true,
+       "what": "Reject merge if both form_factors are in physical set and differ, except {M.2, M.2 2280}"
+      },
+      {
+       "attributes": [],
+       "line": "work/resolve.py:30-31",
+       "names_values": false,
+       "what": "Reject merge if clusters share a source table (one-record-per-source constraint)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/resolve.py",
+      "from": 6,
+      "to": 16
+     },
+     {
+      "file": "work/resolve.py",
+      "from": 21,
+      "to": 35
+     },
+     {
+      "file": "work/resolve.py",
+      "from": 37,
+      "to": 39
+     },
+     {
+      "file": "work/resolve.py",
+      "from": 70,
+      "to": 70
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 7,
+     "tests_naming_values": 2,
+     "what": "7 merge constraints (2 naming values) and 5 typed terms (HP, HPE, M.2 2280 x2, AIC)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GSOLprb1/4_entity_matching"
+ },
+ "cache_key": "057f8eca904a45a826814afb1e024e02b6be80b710bd6a4f191a5d2ffff6c74c",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "bace8bdf9e6fb559e0c6c0a225be56a86aa4ca88eb1e7d3cb1a60bac294cfe1e",
+  "files_block": "3b93f4efcd9e43629adb6be3b9e4aabab433e1dfb46081818790f85b783683b1",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "4ad92896a31d33c2089b512aae292832d3e249918d4e3e1f91f33052566c551e",
+  "request": "498ba7f93f60a8e81735b4c87f9153761d8d69fba0e24059c8578ee41a0af3de",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "acc039c1c40406423605b960282f233126f13da8766b9d9cf00619997829e1f5",
+  "view": "4be4eaf0b2f4e407adee6dc1d497600071fa2c402cf0d9a313e2ca90c26641b4"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

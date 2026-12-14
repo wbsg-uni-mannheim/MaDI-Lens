@@ -1,0 +1,1768 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Grouped as one M17 record; clean has no typed terms or tests so counts unaffected",
+    "problem": "No single answer whether clean/norm_txt/norm_model are one 1.1 record or separate records, and whether helper clean counts in each caller",
+    "where": "Level 4 section 2 rule 1, master lines 859-876"
+   },
+   {
+    "case": "Treated as parameter numbers in M3 not_counted; alternative would add 20 rows",
+    "problem": "Whether a list of typical TB sizes checked by membership counts as typed terms or as numbers a quantity is compared with",
+    "where": "R7 master line 837, TB_SIZES in norm_capacity"
+   },
+   {
+    "case": "Chose 1.6 as it maps values to canonical chipset names by named tokens",
+    "problem": "Chipset vendor stripping could be text cleanup 1.1 or alias mapping 1.6",
+    "where": "Family 1.6 vs 1.1 for norm_chip"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "height_mm",
+     "length_mm",
+     "price",
+     "read_speed_mb_s",
+     "storage_gb",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Parse numeric strings to floats, removing commas, emptying non-parsing values",
+    "family": "1.2",
+    "function": [
+     "norm_price",
+     "num"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "norm_price at 153-154 only calls num; float() is author source per level 4 rule 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:55",
+       "why": "Comma is a separator symbol, no typed term (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "height_mm",
+        "length_mm",
+        "price",
+        "read_speed_mb_s",
+        "storage_gb",
+        "vram_gb",
+        "weight_g",
+        "width_mm",
+        "write_speed_mb_s"
+       ],
+       "line": "work/pipeline.py:53",
+       "names_values": false,
+       "what": "Reject NaN or infinite parsed numbers"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 49,
+      "to": 59
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "height_mm",
+     "length_mm",
+     "price",
+     "read_speed_mb_s",
+     "storage_gb",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Write numbers in target notation without trailing .0",
+    "family": "1.2",
+    "function": [
+     "fmt_num"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writer record per level 4 rule 1; also used for fused values in fuse().",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:64",
+       "why": "1e-9 is a number a quantity is compared with, parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "height_mm",
+        "length_mm",
+        "price",
+        "read_speed_mb_s",
+        "storage_gb",
+        "vram_gb",
+        "weight_g",
+        "width_mm",
+        "write_speed_mb_s"
+       ],
+       "line": "work/pipeline.py:64",
+       "names_values": false,
+       "what": "Near-integer values written as integers"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 66
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "description",
+     "product_type",
+     "storage_gb",
+     "title"
+    ],
+    "does": "Convert TB-denominated storage values to GB using text and size checks",
+    "family": "1.3",
+    "function": [
+     "norm_capacity"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Unit implied by value size and other attributes stays 1.3 per N2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:78",
+       "why": "TB_SIZES numbers are quantities compared with, parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:79",
+       "why": "tb/terabyte are unit names, general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:83",
+       "why": "USB_STICK/HDD/SSD gate is record type given by target schema, no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "product_type",
+        "storage_gb"
+       ],
+       "line": "work/pipeline.py:84",
+       "names_values": false,
+       "what": "USB_STICK values at least 1000 divided by 1000"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "storage_gb"
+       ],
+       "line": "work/pipeline.py:87",
+       "names_values": false,
+       "what": "HDD/SSD values above 40 left as GB"
+      },
+      {
+       "attributes": [
+        "description",
+        "storage_gb",
+        "title"
+       ],
+       "line": "work/pipeline.py:90",
+       "names_values": false,
+       "what": "Value matching a TB figure in title/description multiplied by 1000"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "storage_gb"
+       ],
+       "line": "work/pipeline.py:91",
+       "names_values": false,
+       "what": "Typical TB size for HDD multiplied by 1000"
+      },
+      {
+       "attributes": [
+        "storage_gb"
+       ],
+       "line": "work/pipeline.py:92",
+       "names_values": false,
+       "what": "Listed fractional TB sizes multiplied by 1000"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 94
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "TB size list and TB text matching for storage conversion"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "product_type",
+     "vram_gb"
+    ],
+    "does": "Convert MB-denominated VRAM values to GB",
+    "family": "1.3",
+    "function": [
+     "norm_vram"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "GPU gate applies schema applicability for vram_gb.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:98",
+       "why": "1000, 1024 and 100 are numbers quantities are compared with (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:98",
+       "names_values": false,
+       "what": "Values at least 1000 divided by 1024"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "vram_gb"
+       ],
+       "line": "work/pipeline.py:99",
+       "names_values": false,
+       "what": "GPU values below 100 whose MB equivalent is multiple of 1024 renormalized"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 96,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "description",
+     "height_mm",
+     "length_mm",
+     "title",
+     "width_mm"
+    ],
+    "does": "Convert inch dimensions below 2 to millimetres",
+    "family": "1.3",
+    "function": [
+     "_dim_norm"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Fallback multiplication at line 114 belongs to this mapping per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:105",
+       "why": "inch/inches are unit names, general facts (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "height_mm",
+        "length_mm",
+        "width_mm"
+       ],
+       "line": "work/pipeline.py:111",
+       "names_values": false,
+       "what": "Values at least 2 left as millimetres"
+      },
+      {
+       "attributes": [
+        "description",
+        "height_mm",
+        "length_mm",
+        "title",
+        "width_mm"
+       ],
+       "line": "work/pipeline.py:113",
+       "names_values": false,
+       "what": "Value matching an inch figure in text multiplied by 25.4"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 105,
+      "to": 114
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "description",
+     "product_type",
+     "title",
+     "weight_g"
+    ],
+    "does": "Convert kg or oz weights below 5 to grams using text",
+    "family": "1.3",
+    "function": [
+     "norm_weight"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Default kg multiplication at line 125 belongs to this step per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:106",
+       "why": "oz/ounces/kg/kilograms are unit names, general facts (R7)"
+      },
+      {
+       "line": "work/pipeline.py:119",
+       "why": "1000.0 and 28.3495 are conversion factors, parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "weight_g"
+       ],
+       "line": "work/pipeline.py:118",
+       "names_values": false,
+       "what": "Values below 5 treated as kg or oz"
+      },
+      {
+       "attributes": [
+        "description",
+        "title",
+        "weight_g"
+       ],
+       "line": "work/pipeline.py:121",
+       "names_values": false,
+       "what": "Value matching kg or oz figure in text converted by its factor"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "weight_g"
+       ],
+       "line": "work/pipeline.py:123",
+       "names_values": false,
+       "what": "USB_STICK small values treated as ounces"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 106,
+      "to": 126
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand"
+    ],
+    "does": "Map brand aliases to canonical brand names",
+    "family": "1.6",
+    "function": [
+     "norm_brand"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Table lookup with default returning original brand belongs to mapping per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:129-139",
+       "why": "Canonical values are what code only writes, not counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:129-139",
+       "n": 38,
+       "what": "BRAND_ALIAS alias keys for 38 brand spellings"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 129,
+      "to": 144
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 38,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "38 brand alias spellings mapped to canonical brands"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "product_type"
+    ],
+    "does": "Map product category variants to GPU/SSD/HDD/USB_STICK",
+    "family": "1.6",
+    "function": [
+     "norm_pt"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Uppercasing and underscore replacement are cleanup preparing the mapping.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:149",
+       "why": "GPU/SSD/HDD are target schema allowed values, parameter and no test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:150",
+       "n": 4,
+       "what": "USB, STICK, FLASH, PENDRIVE keywords implying USB_STICK"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "product_type"
+       ],
+       "line": "work/pipeline.py:150",
+       "names_values": true,
+       "what": "Category containing USB/STICK/FLASH/PENDRIVE mapped to USB_STICK"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 146,
+      "to": 151
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "4 keywords implying USB_STICK"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "pricecurrency"
+    ],
+    "does": "Uppercase currency codes and empty non ISO alpha-3 codes",
+    "family": "1.5",
+    "function": [
+     "norm_cur"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Currency code normalization is family 1.5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:160",
+       "why": "Three-letter pattern copied from target schema, parameter and no test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 156,
+      "to": 160
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "bus_type"
+    ],
+    "does": "Canonicalize bus strings to PCIe/SATA/SAS/USB/Thunderbolt forms",
+    "family": "1.6",
+    "function": [
+     "norm_bus"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Generation digits spell versions and are counted in branch tests.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:162-201",
+       "why": "Canonical bus values are what code only writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:168-201",
+       "n": 10,
+       "what": "thunderbolt, firewire, sas, sata, serial ata, pcie, pci, pci-e, usb and related bus keywords"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:168",
+       "names_values": true,
+       "what": "Thunderbolt branch with optional generation digit"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:171",
+       "names_values": true,
+       "what": "FireWire branch with optional generation"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:174",
+       "names_values": true,
+       "what": "SAS without SATA branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:177",
+       "names_values": true,
+       "what": "SATA or serial ATA branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:178",
+       "names_values": true,
+       "what": "SATA 6Gb/s generation branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:179",
+       "names_values": true,
+       "what": "SATA 3Gb/s generation branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:180",
+       "names_values": true,
+       "what": "SATA 1.5Gb/s generation branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:182",
+       "names_values": true,
+       "what": "PCIe/PCI branch with generation and lanes"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:193",
+       "names_values": true,
+       "what": "USB 3.2 Gen 2x2 branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:194",
+       "names_values": true,
+       "what": "USB Gen 2 branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:195",
+       "names_values": true,
+       "what": "USB 3.2 branch folded to USB 3.0"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:196",
+       "names_values": true,
+       "what": "USB 3.1 branch folded to USB 3.0"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:197",
+       "names_values": true,
+       "what": "USB 3.0 branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:198",
+       "names_values": true,
+       "what": "USB 2.0 branch"
+      },
+      {
+       "attributes": [
+        "bus_type"
+       ],
+       "line": "work/pipeline.py:199",
+       "names_values": true,
+       "what": "USB 1.1 branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 162,
+      "to": 201
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 15,
+     "tests_naming_values": 15,
+     "what": "Bus keywords and USB/SATA generation patterns"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "interface_type"
+    ],
+    "does": "Canonicalize interface strings to NVMe/SATA/USB/PCIe etc.",
+    "family": "1.6",
+    "function": [
+     "norm_iface"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Keyword rules map whole values to canonical names, family 1.6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:203-220",
+       "why": "Canonical interface values are what code only writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:207-219",
+       "n": 20,
+       "what": "nvme, msata, mini sata, micro usb, lightning, type-c/c, usb-c, type-a/a, usb-a, thunderbolt, sas, sata, serial ata, usb, pcie, pci"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:207",
+       "names_values": true,
+       "what": "NVMe branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:208",
+       "names_values": true,
+       "what": "mSATA branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:209",
+       "names_values": true,
+       "what": "Micro USB branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:210",
+       "names_values": true,
+       "what": "Lightning branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:211",
+       "names_values": true,
+       "what": "USB-C branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:212",
+       "names_values": true,
+       "what": "USB-A branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:213",
+       "names_values": true,
+       "what": "Thunderbolt branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:216",
+       "names_values": true,
+       "what": "SAS without SATA branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:217",
+       "names_values": true,
+       "what": "SATA branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:218",
+       "names_values": true,
+       "what": "USB branch"
+      },
+      {
+       "attributes": [
+        "interface_type"
+       ],
+       "line": "work/pipeline.py:219",
+       "names_values": true,
+       "what": "PCIe branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 203,
+      "to": 220
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 20,
+     "tests": 11,
+     "tests_naming_values": 11,
+     "what": "20 interface keywords"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "storage_connection_type"
+    ],
+    "does": "Build storage connection tokens from size and connector keywords",
+    "family": "1.6",
+    "function": [
+     "norm_conn"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Part-by-part building of canonical term is 1.6 per family text.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:222-241",
+       "why": "Canonical tokens written are what code only writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:227-240",
+       "n": 21,
+       "what": "3.5/2.5 sizes, m.2, msata, u.2, usb-c, usb, sas, sata, serial ata, nvme, pcie, pci, sff, internal, external"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:227",
+       "names_values": true,
+       "what": "3.5-inch size branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:228",
+       "names_values": true,
+       "what": "2.5-inch size branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:229",
+       "names_values": true,
+       "what": "M.2 branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:230",
+       "names_values": true,
+       "what": "mSATA branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:231",
+       "names_values": true,
+       "what": "U.2 branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:232",
+       "names_values": true,
+       "what": "USB-C branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:233",
+       "names_values": true,
+       "what": "USB branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:234",
+       "names_values": true,
+       "what": "SAS branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:235",
+       "names_values": true,
+       "what": "SATA branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:236",
+       "names_values": true,
+       "what": "NVMe branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:237",
+       "names_values": true,
+       "what": "PCIe branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:238",
+       "names_values": true,
+       "what": "SFF token branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:239",
+       "names_values": true,
+       "what": "Internal token branch"
+      },
+      {
+       "attributes": [
+        "storage_connection_type"
+       ],
+       "line": "work/pipeline.py:240",
+       "names_values": true,
+       "what": "External token branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 222,
+      "to": 241
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 21,
+     "tests": 14,
+     "tests_naming_values": 14,
+     "what": "Size and connector keywords building connection tokens"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "memory_type"
+    ],
+    "does": "Canonicalize memory technology strings to GDDR/HBM/DDR/NAND forms",
+    "family": "1.6",
+    "function": [
+     "norm_mem"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "Bare GDDR emptying is mapping default, not separate validation per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:243-272",
+       "why": "Canonical memory values are what code only writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:247-271",
+       "n": 27,
+       "what": "GDDR, HBM, LPDDR, DDR, MLC, TLC, SLC, QLC, XPoint, NAND keywords"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:247",
+       "names_values": true,
+       "what": "GDDR6X branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:248",
+       "names_values": true,
+       "what": "GDDR6 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:249",
+       "names_values": true,
+       "what": "GDDR5X branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:250",
+       "names_values": true,
+       "what": "GDDR5 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:251",
+       "names_values": true,
+       "what": "GDDR4 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:252",
+       "names_values": true,
+       "what": "GDDR3 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:253",
+       "names_values": true,
+       "what": "Bare GDDR emptied branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:254",
+       "names_values": true,
+       "what": "HBM3e branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:255",
+       "names_values": true,
+       "what": "HBM3 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:256",
+       "names_values": true,
+       "what": "HBM2e branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:257",
+       "names_values": true,
+       "what": "HBM2 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:258",
+       "names_values": true,
+       "what": "LPDDR5X branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:259",
+       "names_values": true,
+       "what": "LPDDR5 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:260",
+       "names_values": true,
+       "what": "LPDDR4X branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:261",
+       "names_values": true,
+       "what": "LPDDR4 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:262",
+       "names_values": true,
+       "what": "DDR5 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:263",
+       "names_values": true,
+       "what": "DDR4 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:264",
+       "names_values": true,
+       "what": "DDR3L branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:265",
+       "names_values": true,
+       "what": "DDR3 branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:266",
+       "names_values": true,
+       "what": "MLC branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:267",
+       "names_values": true,
+       "what": "TLC branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:268",
+       "names_values": true,
+       "what": "SLC branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:269",
+       "names_values": true,
+       "what": "QLC branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:270",
+       "names_values": true,
+       "what": "XPoint branch"
+      },
+      {
+       "attributes": [
+        "memory_type"
+       ],
+       "line": "work/pipeline.py:271",
+       "names_values": true,
+       "what": "NAND branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 243,
+      "to": 272
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 27,
+     "tests": 25,
+     "tests_naming_values": 25,
+     "what": "27 memory technology keywords"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "chipset_name"
+    ],
+    "does": "Strip chipset vendor prefixes and normalize SUPER/Ti casing",
+    "family": "1.6",
+    "function": [
+     "norm_chip"
+    ],
+    "id": "M14",
+    "member_sources": [],
+    "notes": "Rewriting named tokens is a test naming values per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:278-283",
+       "n": 7,
+       "what": "nvidia, amd, ati, geforce, radeon, super, ti named tokens"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:278",
+       "names_values": true,
+       "what": "Remove nvidia/amd/ati vendor tokens"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:279",
+       "names_values": true,
+       "what": "Remove geforce/radeon tokens"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:282",
+       "names_values": true,
+       "what": "Rewrite super token to SUPER"
+      },
+      {
+       "attributes": [
+        "chipset_name"
+       ],
+       "line": "work/pipeline.py:283",
+       "names_values": true,
+       "what": "Rewrite ti token to Ti"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 274,
+      "to": 284
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 4,
+     "tests_naming_values": 4,
+     "what": "7 vendor and variant tokens removed or rewritten"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "form_factor",
+     "product_type"
+    ],
+    "does": "Canonicalize form factor strings to 2.5/3.5-inch, M.2, ATX etc.",
+    "family": "1.6",
+    "function": [
+     "norm_ff"
+    ],
+    "id": "M15",
+    "member_sources": [],
+    "notes": "2280 digits spell a model/size code, counted per level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:286-304",
+       "why": "Canonical form factor values are what code only writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:290-303",
+       "n": 9,
+       "what": "msata, low profile, u.2, 2.5, 3.5, m.2, m2, external, atx"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:290",
+       "names_values": true,
+       "what": "mSATA branch"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:291",
+       "names_values": true,
+       "what": "Low Profile branch"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:292",
+       "names_values": true,
+       "what": "U.2 branch"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:294",
+       "names_values": true,
+       "what": "2.5/3.5-inch size pattern branch"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:298",
+       "names_values": true,
+       "what": "M.2 branch with 2280 check"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:301",
+       "names_values": true,
+       "what": "Bare 2280 mapped to M.2 2280"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:302",
+       "names_values": true,
+       "what": "External branch"
+      },
+      {
+       "attributes": [
+        "form_factor"
+       ],
+       "line": "work/pipeline.py:303",
+       "names_values": true,
+       "what": "ATX branch"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 286,
+      "to": 304
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 8,
+     "tests_naming_values": 8,
+     "what": "Form factor keywords and size codes"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "color"
+    ],
+    "does": "Map color spellings to canonical capitalized colors",
+    "family": "1.6",
+    "function": [
+     "norm_color"
+    ],
+    "id": "M16",
+    "member_sources": [],
+    "notes": "Table lookup with original as default belongs to mapping per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:310-311",
+       "why": "Canonical capitalized values are what code only writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:310-311",
+       "n": 10,
+       "what": "black, white, silver, blue, red, green, zilver, gold, grey, gray color keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 306,
+      "to": 312
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 10,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "10 color spellings mapped to canonical colors"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "description",
+     "model",
+     "title",
+     "url"
+    ],
+    "does": "Strip strings, collapse whitespace and truncate to schema lengths",
+    "family": "1.1",
+    "function": [
+     "clean",
+     "norm_model",
+     "norm_txt"
+    ],
+    "id": "M17",
+    "member_sources": [],
+    "notes": "clean is helper for other steps; its generic operations counted here once.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:323",
+       "why": "Max lengths 512/10000/2048 copied from target schema, parameter and no test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:44-47",
+       "why": "Empty guard is no test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 44,
+      "to": 47
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 314,
+      "to": 324
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DGLMprb1/2_normalization"
+ },
+ "cache_key": "09cd765f94c99d49c23356e314365ba99afd51114efc376b480657d0d6940471",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e3d36479cb1aa788d6a30289d886ca41b7904a188d254a87dcf65699bfe516a7",
+  "phase_file": "fc177a1364747702e5f70d3c136ed596026c9b7964df95334eb5a7a103dbdabf",
+  "prefix": "7bbd5ce150bcc7d4767d9d23f296abfe372ffb8beb0909b699fa04e466afc578",
+  "request": "92b9b6f2fe6dfcb42d2599d960b6004a0d10bc9e3017bd1a3e46531af58a53d9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f0eb3a3c8b4a7c3299b00de8ce016553298545bf6d768979e9d0e5773aeaaf55",
+  "view": "642fc0c8da1b11f4996c60fe9a50c0c0a6254ef9190634463e6e356bdadc6890"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

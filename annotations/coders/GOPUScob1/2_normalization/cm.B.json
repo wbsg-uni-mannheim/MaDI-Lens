@@ -1,0 +1,194 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "industry"
+    ],
+    "does": "Builds source-industry to GICS map by embedding nearest-neighbour over taxonomy anchors.",
+    "family": "2.3",
+    "fate": {
+     "by": "M2",
+     "call": 17,
+     "kind": "replaced",
+     "what": "one-time embedding build replaced by cached mapping read by normalize.py",
+     "why": "source"
+    },
+    "file": "work/src/industry_map_build.py",
+    "function": [
+     "emb",
+     "main"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Output work/industry_map_auto.csv feeds final M2; script itself is not in rebuild.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     14
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/industry_map_build.py:1-23",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic embedding nearest-neighbour build"
+    }
+   },
+   {
+    "attributes": [
+     "city"
+    ],
+    "does": "Initial city split and candidate selection from run-together headquarters strings.",
+    "family": "1.1",
+    "fate": {
+     "by": "M9",
+     "call": 19,
+     "kind": "replaced",
+     "what": "added region terms to candidate filter and Washington D.C. cleanup",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "build_city_norm",
+     "split_concat"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 19 added REGIONS entries checked by the candidate filter; pattern changes are treated as form.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/normalize.py:103-138 (initial version)",
+    "written_call": 17,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 103,
+     "tests": 5,
+     "tests_naming_values": 3,
+     "what": "region/state terms, prefix patterns, digit and New York City checks"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Initial dbpedia money scaling: below 1000 as billions, otherwise USD.",
+    "family": "1.4",
+    "fate": {
+     "by": "M12",
+     "call": 41,
+     "kind": "replaced",
+     "what": "added millions branch for values 1000 to 1e6",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "dbp_money"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Change was measured against matched Forbes rows (call 40).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17,
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/normalize.py:173-178 (initial version)",
+    "written_call": 17,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one branch scales values below 1000 as billions"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "C1 industry_map_build.py recorded as replaced by M2 at call 17, why source.",
+    "problem": "No clear fate for a one-off script whose cached output the final pipeline reads.",
+    "where": "level 4, creation process; task instruction"
+   },
+   {
+    "case": "C1 uses OpenAI embeddings but the author's argmax decides; recorded coding_agent.",
+    "problem": "Whether an embedding nearest-neighbour build is sourced to the agent or the embedding service.",
+    "where": "R6, N1"
+   },
+   {
+    "case": "Call 81 digit split treated as form, no record; call 19 REGIONS terms treated as test terms.",
+    "problem": "Whether regex alternatives or specific string rewrites change tests or only extraction form.",
+    "where": "level 4, creation process; R7 terms a test names"
+   },
+   {
+    "case": "C2 counts subnational names as terms and excludes U.S., UK, USA, US.",
+    "problem": "Ambiguous whether state/region names and US/UK codes are typed terms or country-name parameters.",
+    "where": "R7 general facts"
+   },
+   {
+    "case": "No country creation record; call 19 CMAP additions treated as table rows.",
+    "problem": "Whether CMAP alias additions are table rows or terms named by lookup tests.",
+    "where": "R7 table rows vs tests"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "GOPUScob1/2_normalization"
+ },
+ "cache_key": "60b5fa5b0cc7434acdf9693fa55fdd28756036f33c827c1ee364f15be25c47d0",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "46df8fca30e340a106cb52bf998cc0e262e9ab1ee3990a32ed4fdba85f69691f",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "0d0a959054d93944be0a8eec71d605608a1bc7a454fa54d00ca3b019bf326873",
+  "request": "38200ae48dcce5e212d4995028ea202966dfa0f95efb9bc319a9fbc268eca894",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "c7306193f17e8ceb09deaebf1e5db7b378c1a11f3fb217394056ca17b293b629",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

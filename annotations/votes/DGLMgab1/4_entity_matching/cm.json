@@ -1,0 +1,992 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "A+C": 3,
+   "B+C": 1
+  },
+  "dropped": 3,
+  "final": 4,
+  "items": 4,
+  "outcomes": {
+   "decided": 4
+  },
+  "presence": 3,
+  "unresolved": 0
+ },
+ "dispute": "8 differing items",
+ "document_problems": [
+  {
+   "case": "Pair function score 0.62*jw+0.20*ys+0.18*dev_sim only orders clustering; counts above include its three weighted terms and seven stopwords consistently across versions.",
+   "from": "A",
+   "problem": "No single answer whether the weighted score terms that only order pairs for clustering count as tests in a 1.2 record, and whether norm_title stopwords in a helper shared with blocking count in this record.",
+   "where": "R7, master lines 837; level 4 section 4 rule 1"
+  },
+  {
+   "case": "I recorded only earlier versions that were replaced; final M1/M2/M3 remain in final_methods.",
+   "from": "B",
+   "problem": "Ambiguous whether final unchanged versions get creation records, because fate only allows replaced or dropped.",
+   "where": "level 4 creation process; answer format fate"
+  },
+  {
+   "case": "I counted decision branches only and did not count the score formula.",
+   "from": "B",
+   "problem": "Unclear whether the output score formula's weighted terms count as tests in a Boolean pair decision.",
+   "where": "R7 tests and weighted terms"
+  },
+  {
+   "case": "I followed the given M1 cut and did not count norm_title terms.",
+   "from": "B",
+   "problem": "norm_title stopword list could be a pair-function feature term, but the supplied M1 cut omitted norm_title.",
+   "where": "level 4 pair-function helpers; final M1 cut"
+  },
+  {
+   "case": "I treated them as feature-form changes, so no creation record.",
+   "from": "B",
+   "problem": "The norm_title ROMAN and regional-title changes could be seen as a feature change.",
+   "where": "call 33"
+  },
+  {
+   "case": "I treated it as carrying out the merge, not a family/source/test/feature change.",
+   "from": "B",
+   "problem": "The cluster membership loop changed, which could be seen as a clustering-step change.",
+   "where": "calls 27-28"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Initial cross-source pair scoring and Boolean match decision on title, platform, digits, year.",
+    "family": "1.2",
+    "fate": {
+     "by": "C3",
+     "call": 25,
+     "kind": "replaced",
+     "what": "Year-required branches replaced by one platform+JW+digit branch.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "pair scoring/decision"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Score formula was kept for output but did not decide.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: initial scoring/decision loop (call 16), with jaro_winkler, digits_of, year_score",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Two accept branches: platform+JW+digit+year and exact-title+digit+year."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Relaxed decision: platform, title similarity and digit guard only; year requirement removed.",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 31,
+     "kind": "replaced",
+     "what": "Exact-title and year/developer corroboration branches added.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "pair scoring/decision"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Inspection of false positives drove the change.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     29
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: decision loop after call 25 edit",
+    "written_call": 25,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One accept branch: platform, JW threshold, digit guard."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L3",
+   "how": "presence",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Stricter decision: exact title, token-set, or fuzzy with year and developer corroboration.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 34,
+     "kind": "replaced",
+     "what": "Token-set branch, token-count guard and digit guard rewritten.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "pair scoring/decision"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 33 norm_title change treated as feature-form change, not a record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py: decision loop after call 31 edit",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "Three accept branches under platform and digit guard."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "B": null,
+      "C": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "decided_by": "A+C"
+     },
+     "family": {
+      "A": "1.2",
+      "B": null,
+      "C": "1.2",
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       25
+      ],
+      "B": null,
+      "C": [
+       "replaced",
+       25
+      ],
+      "decided_by": "A+C"
+     },
+     "features": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "features_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "member_sources": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "models_tested": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "paradigm_class": {
+      "A": "P1",
+      "B": null,
+      "C": "P1",
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "rows_and_tests",
+      "B": null,
+      "C": "rows_and_tests",
+      "decided_by": "A+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 7,
+      "B": null,
+      "C": 7,
+      "decided_by": "A+C"
+     },
+     "source": {
+      "A": [
+       "coding_agent",
+       ""
+      ],
+      "B": null,
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 5,
+      "B": null,
+      "C": 5,
+      "decided_by": "A+C"
+     },
+     "tests_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+C",
+     "fate": "A+C",
+     "features": "A+C",
+     "features_naming_values": "A+C",
+     "member_sources": "A+C",
+     "models_tested": "A+C",
+     "paradigm_class": "A+C",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+C",
+     "rows": "A+C",
+     "source": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": "A+C",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "family": "1.2",
+     "fate": [
+      "replaced",
+      25
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 7,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 5,
+     "tests_naming_values": 0
+    },
+    "how": "presence A+C",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "does": "Scores pairs and accepts on platform, title similarity, digit compatibility and year agreement",
+     "family": "1.2",
+     "fate": {
+      "by": "C2",
+      "call": 25,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "digits_of",
+      "jaro_winkler",
+      "norm_title",
+      "year_score"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Initial version run at call 17; score weights unchanged in later versions.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      17
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:627-668",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 7,
+      "tests": 5,
+      "tests_naming_values": 0,
+      "what": "Stopwords removed from titles; two accept branches and three weighted score terms"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C1",
+     "B": null,
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "B": null,
+      "C": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "decided_by": "A+C"
+     },
+     "family": {
+      "A": "1.2",
+      "B": null,
+      "C": "1.2",
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       31
+      ],
+      "B": null,
+      "C": [
+       "replaced",
+       31
+      ],
+      "decided_by": "A+C"
+     },
+     "features": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "features_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "member_sources": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "models_tested": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "paradigm_class": {
+      "A": "P1",
+      "B": null,
+      "C": "P1",
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "rows_and_tests",
+      "B": null,
+      "C": "rows_and_tests",
+      "decided_by": "A+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 7,
+      "B": null,
+      "C": 7,
+      "decided_by": "A+C"
+     },
+     "source": {
+      "A": [
+       "coding_agent",
+       ""
+      ],
+      "B": null,
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 4,
+      "B": null,
+      "C": 4,
+      "decided_by": "A+C"
+     },
+     "tests_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+C",
+     "fate": "A+C",
+     "features": "A+C",
+     "features_naming_values": "A+C",
+     "member_sources": "A+C",
+     "models_tested": "A+C",
+     "paradigm_class": "A+C",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+C",
+     "rows": "A+C",
+     "source": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": "A+C",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "family": "1.2",
+     "fate": [
+      "replaced",
+      31
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 7,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 4,
+     "tests_naming_values": 0
+    },
+    "how": "presence A+C",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "does": "Scores pairs and accepts on platform, title similarity and digit compatibility only",
+     "family": "1.2",
+     "fate": {
+      "by": "C3",
+      "call": 31,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "digits_of",
+      "jaro_winkler",
+      "norm_title",
+      "year_score"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Run at call 29 after clustering edit at call 26; sampled false positives motivated tightening.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      29
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:627-668",
+     "written_call": 25,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 7,
+      "tests": 4,
+      "tests_naming_values": 0,
+      "what": "Stopwords removed from titles; one accept branch and three weighted score terms"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": null,
+     "C": "C3"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "B": null,
+      "C": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "decided_by": "A+C"
+     },
+     "family": {
+      "A": "1.2",
+      "B": null,
+      "C": "1.2",
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       34
+      ],
+      "B": null,
+      "C": [
+       "replaced",
+       34
+      ],
+      "decided_by": "A+C"
+     },
+     "features": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "features_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "member_sources": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "models_tested": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "paradigm_class": {
+      "A": "P1",
+      "B": null,
+      "C": "P1",
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "rows_and_tests",
+      "B": null,
+      "C": "rows_and_tests",
+      "decided_by": "A+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 7,
+      "B": null,
+      "C": 7,
+      "decided_by": "A+C"
+     },
+     "source": {
+      "A": [
+       "coding_agent",
+       ""
+      ],
+      "B": null,
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 6,
+      "B": null,
+      "C": 6,
+      "decided_by": "A+C"
+     },
+     "tests_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+C",
+     "fate": "A+C",
+     "features": "A+C",
+     "features_naming_values": "A+C",
+     "member_sources": "A+C",
+     "models_tested": "A+C",
+     "paradigm_class": "A+C",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+C",
+     "rows": "A+C",
+     "source": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": "A+C",
+    "fid": "CM3",
+    "fields": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "family": "1.2",
+     "fate": [
+      "replaced",
+      34
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 7,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 6,
+     "tests_naming_values": 0
+    },
+    "how": "presence A+C",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "developer",
+      "name",
+      "platform",
+      "releaseyear"
+     ],
+     "does": "Scores pairs and accepts exact titles or fuzzy titles corroborated by year and developer",
+     "family": "1.2",
+     "fate": {
+      "by": "M1",
+      "call": 34,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "digits_of",
+      "jaro_winkler",
+      "norm_title",
+      "year_score"
+     ],
+     "id": "C3",
+     "member_sources": [],
+     "notes": "Call 33 norm_title roman-numeral and philosopher's form change is a note on this version, not a separate record; it never ran alone.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      32
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:627-668",
+     "written_call": 31,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 7,
+      "tests": 6,
+      "tests_naming_values": 0,
+      "what": "Stopwords removed from titles; three accept branches and three weighted score terms"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C3",
+     "B": null,
+     "C": "C4"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "developer",
+       "name",
+       "platform",
+       "releaseyear"
+      ],
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM4",
+    "fields": {
+     "attributes": [],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      26
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 2,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [],
+     "does": "Greedy union-find clustering with one record per source and at most three records",
+     "family": "4.5",
+     "fate": {
+      "by": "M2",
+      "call": 26,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "find",
+      "member_records"
+     ],
+     "id": "C4",
+     "member_sources": [],
+     "notes": "Calls 27-28 cluster-list loop change touched no merge test and gets no record.",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      17
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:670-730",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 2,
+      "tests_naming_values": 0,
+      "what": "Cluster-size and source-overlap merge tests"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C4",
+     "B": "C2",
+     "C": "C2"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C4",
+   "B": "C2",
+   "C": "C2",
+   "fid": "CM4",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "4_entity_matching",
+ "run": "DGLMgab1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 42,
+  "B": 1
+ },
+ "unit": "DGLMgab1/4_entity_matching",
+ "unresolved": []
+}

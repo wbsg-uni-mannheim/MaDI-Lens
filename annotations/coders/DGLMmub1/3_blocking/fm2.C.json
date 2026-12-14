@@ -1,0 +1,302 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 476,
+      "to": 476
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Blocks records on sorted normalized title tokens, skipping blocks larger than 60 records.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "blocking"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Calls token_set and norm_text (lines 20-31). The block cap (>60) is a parameter (B4). Union into cand (lines 277, 283) gets no record (B5, level 4 rule 5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:271",
+       "why": "empty-key guard (if tk:), no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:279",
+       "why": "written block-size cap (len(g) > 60), parameter not a test (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:20-26",
+       "why": "norm_text empty guard and character normalization with no named tokens, generic (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:29-31",
+       "why": "token_set empty guard and tokenization form, parameter (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 266,
+      "to": 266
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 268,
+      "to": 272
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 278,
+      "to": 283
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 476,
+      "to": 476
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Blocks records on exact normalized artist name, keeping blocks of size 2 to 40.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "blocking"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Calls norm_text (lines 20-26). The block cap (<=40) and singleton skip (1<) are parameters (B4). Union into cand (lines 277, 288) gets no record (B5, level 4 rule 5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:274",
+       "why": "empty-key guard (if ak:), no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:285",
+       "why": "singleton guard (1 < len(g)) and written block-size cap (len(g) <= 40), parameter not a test (R7, B4, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:20-26",
+       "why": "norm_text empty guard and character normalization with no named tokens, generic (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 267,
+      "to": 269
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 275
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 284,
+      "to": 288
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 476,
+      "to": 476
+     }
+    ],
+    "attributes": [
+     "name",
+     "tracks"
+    ],
+    "does": "Filters the union candidate set, keeping pairs with title token Jaccard >= 0.34 or track Jaccard >= 0.3.",
+    "family": "1.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "blocking"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Applies two similarity threshold tests on the union of M1 and M2 (family 1.5, B5, level 4 rule 1). Calls jaccard, token_set, and norm_text (lines 20-38). Deduplication of cand gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:20-26",
+       "why": "norm_text empty guard and character normalization with no named tokens, generic (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:29-31",
+       "why": "token_set empty guard and tokenization form, parameter (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:34-38",
+       "why": "jaccard empty guard and similarity measure computation, parameter (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:297",
+       "names_values": false,
+       "what": "title token Jaccard >= 0.34"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:297",
+       "names_values": false,
+       "what": "track Jaccard >= 0.3"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 291,
+      "to": 298
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two Jaccard similarity threshold tests (name >= 0.34 or tracks >= 0.3)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DGLMmub1/3_blocking"
+ },
+ "cache_key": "0b53f6aa9eb6b56fbcd7fd04c8cc88e5bebd070527ba2208f65985cbc6e5d5c9",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "0379efb94766aab14e2ab85207e1c3e63f2d80c88a63935e8b075fb833abc7ad",
+  "files_block": "d4e088ff6d594b30955590e89cecb836118472088b6ce694bc4f2d0ba0785024",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "3b208c76ad258e0e32e1966e462952ea22cef2c13b080137476c4b071fb4095a",
+  "request": "8b5e4a2ced177a45d3f75fb0ac33ebd45d272d9d443e731a320f202ca58cc9a4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9b19c30abe15cf1a24b2b1ccc85fd0cccae21ab2e78924ac8a335ca24611c379",
+  "view": "a644f94b4eb6b3c72a0a8d5d9458d4e504505c8126b45050d76119be33a2f2c5"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

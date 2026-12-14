@@ -1,0 +1,345 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/block.py:34-46,51-59,67-68",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/block.py:18-21,28,34-46,53-54,60-66,67-68",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/block.py:18-21,29,34-46,53-54,60-66,67-68",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Top-10 nearest neighbours in both directions over cached record embeddings.",
+    "family": "2.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "topk"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Embeddings are cached from OpenAI text-embedding-3-small over name, artist, tracks (report.md:40-42). Union and deduplication get no record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:15",
+       "why": "k=10 is a method parameter."
+      },
+      {
+       "line": "work/block.py:44",
+       "why": "v>0 is the top-k pass's own similarity cut, not a separate test."
+      },
+      {
+       "line": "work/block.py:51",
+       "why": "cached embedding vectors are inputs, not hard-coded values."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 34,
+      "to": 46
+     },
+     {
+      "file": "work/block.py",
+      "from": 51,
+      "to": 59
+     },
+     {
+      "file": "work/block.py",
+      "from": 67,
+      "to": 68
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Top-10 char-3gram TF-IDF nearest neighbours in both directions over title+artist.",
+    "family": "1.7",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "TfidfVectorizer",
+     "key",
+     "topk"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Text view is key(name)+' '+key(artist). Both directions and all source pairs stay in this pass; union and deduplication get no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:18-21",
+       "why": "Key patterns name no typed terms; they are form/parameters."
+      },
+      {
+       "line": "work/block.py:15",
+       "why": "k=10 is a method parameter."
+      },
+      {
+       "line": "work/block.py:44",
+       "why": "v>0 is the top-k pass's own similarity cut, not a separate test."
+      },
+      {
+       "line": "work/block.py:60",
+       "why": "char_wb, ngram_range, min_df and sublinear_tf are TF-IDF parameters."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 18,
+      "to": 21
+     },
+     {
+      "file": "work/block.py",
+      "from": 28,
+      "to": 28
+     },
+     {
+      "file": "work/block.py",
+      "from": 34,
+      "to": 46
+     },
+     {
+      "file": "work/block.py",
+      "from": 53,
+      "to": 54
+     },
+     {
+      "file": "work/block.py",
+      "from": 60,
+      "to": 66
+     },
+     {
+      "file": "work/block.py",
+      "from": 67,
+      "to": 68
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Top-5 word TF-IDF nearest neighbours in both directions over track lists.",
+    "family": "1.7",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "TfidfVectorizer",
+     "key",
+     "topk"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Text view is key() applied to each track in the JSON track list. Both directions and all source pairs stay in this pass; union and deduplication get no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/block.py:18-21",
+       "why": "Key patterns name no typed terms; they are form/parameters."
+      },
+      {
+       "line": "work/block.py:15",
+       "why": "k=5 is a method parameter."
+      },
+      {
+       "line": "work/block.py:29",
+       "why": "Empty-track guard is not a test."
+      },
+      {
+       "line": "work/block.py:44",
+       "why": "v>0 is the top-k pass's own similarity cut, not a separate test."
+      },
+      {
+       "line": "work/block.py:61",
+       "why": "word analyzer, min_df and sublinear_tf are TF-IDF parameters."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/block.py",
+      "from": 18,
+      "to": 21
+     },
+     {
+      "file": "work/block.py",
+      "from": 29,
+      "to": 29
+     },
+     {
+      "file": "work/block.py",
+      "from": 34,
+      "to": 46
+     },
+     {
+      "file": "work/block.py",
+      "from": 53,
+      "to": 54
+     },
+     {
+      "file": "work/block.py",
+      "from": 60,
+      "to": 66
+     },
+     {
+      "file": "work/block.py",
+      "from": 67,
+      "to": 68
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GOPUSmub2/3_blocking"
+ },
+ "cache_key": "0b79390d4cad59279e0a6f1f63f326fd582b3c6df5cc4a04837289b2170e76c9",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "b9fc0e925d2e0064d982af13d44c376f67ce54feb6f2114d82e60f3b00ec6038",
+  "files_block": "3ebf0636876b5f60e4f6cc442606366e34b9e3b6b37d6ccf7459b8627e8d8bb8",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "dcc6316a65aec728a28c94aa620beeece69b0814af868a11b37dd37bbaa7e67a",
+  "request": "cd164158756035fe419d1b9338f675f9cbe247745d050d73e813d651a9a0917a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d95a0f850bf1302b02e3b7383410271ecf5b441a5337cca07b90c5248e063da8",
+  "view": "82ce734625fd617feb2b1a455f5e69189119832e0846d3d5fecb5993878f481d"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

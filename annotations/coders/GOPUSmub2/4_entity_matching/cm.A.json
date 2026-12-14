@@ -1,0 +1,192 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "HistGradientBoosting on 30 pair features trained on rule-made pseudo-labels, threshold decides",
+    "family": "2.1",
+    "fate": {
+     "by": "M1",
+     "call": 39,
+     "kind": "replaced",
+     "what": "added month_eq, day_diff, prec_min, cty_market; retrained at call 43 on judged teacher labels, family 2.1 to 3.2",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "feats_for",
+     "main"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Pseudo-labels at call 32 by t_tsr/a_abbr/rank/track rule, nobody judged pairs. LightGBM version at call 26 never ran (call 32 import failure), no record.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     33
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:31-109 (v1); work/train_matcher.py:55-93 (v1); work/match.py:9-19",
+    "written_call": 33,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "title/artist fuzzy and Levenshtein, embedding cosine, date/country/duration equality and differences, track Jaccard, candidate-context ranks"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Second-stage HistGradientBoosting adding stage-1 score and rival-candidate context features, evaluated on validation",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 57,
+     "kind": "dropped",
+     "what": "no validation gain (F1 0.817 vs 0.821), not adopted",
+     "why": ""
+    },
+    "file": "work/exp_stage2.py",
+    "function": [],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Ran only in experiment script printing validation F1 per variant; never entered rebuild pipeline.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     57
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/exp_stage2.py:1-37",
+    "written_call": 57,
+    "written_content": {
+     "features": 39,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "final 34 features plus p1, c_rank and c_rival per side; cty_market names release-market country values"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "tracks"
+    ],
+    "does": "Written accept branch rescuing mutual-best pairs with strong title/artist/track/duration agreement below model threshold",
+    "family": "1.2",
+    "fate": {
+     "by": "",
+     "call": 61,
+     "kind": "dropped",
+     "what": "teacher rejected most rescued pairs, rule not adopted",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Only computed rescued set and checked teacher labels at call 61; never applied in pipeline. Counted as measured decision script.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     61
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "inline python -c at call 61: mutual-best strong-content rescue rule",
+    "written_call": 61,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "HistGradientBoosting matcher (M1)"
+     ],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "mutual-best rank, t_tsr>=90, artist>=0.8, tr_wjacc>=0.7, duration agreement conditions"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "C1 fate call set to 39 (features), family change to 3.2 noted in what.",
+    "problem": "Feature change at call 39 and family change on retraining at call 43 are separate changes ending the pseudo-label version; no single call covers both.",
+    "where": "level 4 creation cut, C1 fate call"
+   },
+   {
+    "case": "Recorded as dropped 1.2 beside-model branch; alternative is no record.",
+    "problem": "Rescue rule at call 61 only measured rescued pairs against teacher labels and was never applied; unclear if it is a step that ran or evaluation/inspection with no record.",
+    "where": "level 4 rule 5 / E3, C3"
+   },
+   {
+    "case": "Counted as 1 feature naming values in C2/M1 features; rows left 0.",
+    "problem": "Whether release-market country terms in features.py count as typed terms naming values or as task-given parameters is not single-answer from phase file.",
+    "where": "R7, cty_market MARKET list"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSmub2/4_entity_matching"
+ },
+ "cache_key": "92c7217072fd70e34da0f2096ab9f913722c2f93fc34a3aae7d938c2907040f9",
+ "coder": "A",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "69a1474490a2365dc3a6e7195c6e9571ce55dde6daabb4b01ea14d8a6517ac77",
+  "files_block": "3ebf0636876b5f60e4f6cc442606366e34b9e3b6b37d6ccf7459b8627e8d8bb8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8560b86d5d86e990864ab7614447566d318b977fd98c56caf5dd8269ae4f04cf",
+  "request": "75c842b0c5d94a40b161233baa392d7fa6a2a4e866ff03484b7bdb4f9b38c533",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "433de8303e0892acec8c8b2c9056f054a1029087c4ddbf0147b9158fea89fa10",
+  "view": "82ce734625fd617feb2b1a455f5e69189119832e0846d3d5fecb5993878f481d"
+ },
+ "list": "cm",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "GOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

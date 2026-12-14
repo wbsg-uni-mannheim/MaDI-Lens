@@ -1,0 +1,854 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "Normalized attribute casing in features to target_schema.json (releaseYear, criticScore, userScore)."
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "Normalized attribute casing in features to target_schema.json (releaseYear)."
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "Normalized attribute casing in test to target_schema.json (releaseYear)."
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Score and classify sales-metacritic candidate pairs using a saved HistGradientBoostingClassifier trained on 24 similarity features.",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Trained in train.py on LLM teacher labels (sm_train.csv), threshold 0.30 tuned on sm_val.csv. VARIANT set has 53 unique terms (deluxe, edition typed twice). match.py:18-21 heuristic fallback is dead code.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "exact title token sequence match"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:72",
+       "names_values": false,
+       "what": "Jaccard similarity of title tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:73",
+       "names_values": false,
+       "what": "token set containment of title tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:74",
+       "names_values": false,
+       "what": "rapidfuzz ratio on title keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:75",
+       "names_values": false,
+       "what": "rapidfuzz token_sort_ratio on title keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:76",
+       "names_values": false,
+       "what": "rapidfuzz partial_ratio on title keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:77",
+       "names_values": false,
+       "what": "absolute difference in title token counts"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:79",
+       "names_values": false,
+       "what": "whether extracted title digit sets differ"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:80",
+       "names_values": false,
+       "what": "whether both titles have digits and they differ"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "minimum release year difference capped at 10 (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "developer",
+        "publisher"
+       ],
+       "line": "work/src/features.py:89",
+       "names_values": true,
+       "what": "max rapidfuzz token_set_ratio over dev_key-cleaned developer/publisher sets"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/src/features.py:93",
+       "names_values": false,
+       "what": "Jaccard similarity of genre sets (-1 if missing)"
+      },
+      {
+       "attributes": [],
+       "line": "work/src/features.py:104",
+       "names_values": false,
+       "what": "cosine similarity of normalized record embeddings"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:106",
+       "names_values": false,
+       "what": "whether one normalized title token string prefixes the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:107",
+       "names_values": false,
+       "what": "count of extra title tokens in left record"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:108",
+       "names_values": false,
+       "what": "count of extra title tokens in right record"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:110",
+       "names_values": true,
+       "what": "whether unmatched title tokens contain any VARIANT word"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:111",
+       "names_values": false,
+       "what": "whether one title has a digit token absent from the other"
+      },
+      {
+       "attributes": [
+        "criticscore"
+       ],
+       "line": "work/src/features.py:112",
+       "names_values": false,
+       "what": "absolute difference in criticScore (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "userscore"
+       ],
+       "line": "work/src/features.py:113",
+       "names_values": false,
+       "what": "absolute difference in userScore (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "rank of tsort among candidates of g1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "gap from max tsort among candidates of g1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "rank of tsort among candidates of g2"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "gap from max tsort among candidates of g2"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:7",
+       "why": "R7: ROMAN numeral map is general facts (Roman numerals)"
+      },
+      {
+       "line": "work/src/features.py:13",
+       "why": "R7: duplicate occurrences of 'deluxe' and 'edition' inside the same VARIANT set literal"
+      },
+      {
+       "line": "work/src/common.py:228-235",
+       "why": "level 4 / R7: norm_key form of a key; (19|20)\\d\\d is a number pattern, '&' is a symbol, ' and ' is only written"
+      },
+      {
+       "line": "work/src/features.py:84",
+       "why": "R7: cap 10 and missing sentinel -1 are parameters"
+      },
+      {
+       "line": "work/src/features.py:96-103",
+       "why": "R7: ydiff_rec and dev_rec are not in sm.pkl FEATS (used only by M4)"
+      },
+      {
+       "line": "work/src/match.py:15",
+       "why": "R7: decision threshold M['thr'] is a parameter"
+      },
+      {
+       "line": "work/src/match.py:18-21",
+       "why": "level 4 rule 5: dead code heuristic fallback (sm.pkl exists)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:10-13",
+       "n": 53,
+       "what": "VARIANT word set of edition/version/release qualifier tokens"
+      },
+      {
+       "lines": "work/src/features.py:26",
+       "n": 12,
+       "what": "dev_key regex terms stripped from developer/publisher names (inc, ltd, co, corp, corporation, entertainment, studio, games, software, interactive, llc, the)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 7,
+      "to": 17
+     },
+     {
+      "file": "work/src/train.py",
+      "from": 9,
+      "to": 11
+     },
+     {
+      "file": "work/src/train.py",
+      "from": 47,
+      "to": 50
+     },
+     {
+      "file": "work/src/train.py",
+      "from": 54,
+      "to": 68
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 7,
+      "to": 128
+     }
+    ],
+    "written_content": {
+     "features": 24,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 65,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "53 VARIANT edition/qualifier words, 12 dev_key corporate/generic suffixes, and 24 pairwise similarity/rank/embedding features (2 naming values)."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear"
+    ],
+    "does": "Score and classify sales-dbpedia and metacritic-dbpedia candidate pairs using one saved RandomForestClassifier trained on 22 similarity features.",
+    "family": "3.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Trained in train.py on pooled sd/md/sd3/md3 teacher labels, threshold 0.40 tuned on val (DB_THR env override). VARIANT has 53 unique terms (55 tokens). dbpedia attributes aggregate over title+platform duplicates.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "exact title token sequence match"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:72",
+       "names_values": false,
+       "what": "Jaccard similarity of title tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:73",
+       "names_values": false,
+       "what": "token set containment of title tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:74",
+       "names_values": false,
+       "what": "rapidfuzz ratio on title keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:75",
+       "names_values": false,
+       "what": "rapidfuzz token_sort_ratio on title keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:76",
+       "names_values": false,
+       "what": "rapidfuzz partial_ratio on title keys"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:77",
+       "names_values": false,
+       "what": "absolute difference in title token counts"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:79",
+       "names_values": false,
+       "what": "whether extracted title digit sets differ"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:80",
+       "names_values": false,
+       "what": "whether both titles have digits and they differ"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "minimum release year difference capped at 10 (-1 if missing)"
+      },
+      {
+       "attributes": [
+        "developer",
+        "publisher"
+       ],
+       "line": "work/src/features.py:89",
+       "names_values": true,
+       "what": "max rapidfuzz token_set_ratio over dev_key-cleaned developer/publisher sets"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/src/features.py:93",
+       "names_values": false,
+       "what": "Jaccard similarity of genre sets (-1 if missing)"
+      },
+      {
+       "attributes": [],
+       "line": "work/src/features.py:104",
+       "names_values": false,
+       "what": "cosine similarity of normalized record embeddings"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:106",
+       "names_values": false,
+       "what": "whether one normalized title token string prefixes the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:107",
+       "names_values": false,
+       "what": "count of extra title tokens in left record"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:108",
+       "names_values": false,
+       "what": "count of extra title tokens in right record"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:110",
+       "names_values": true,
+       "what": "whether unmatched title tokens contain any VARIANT word"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:111",
+       "names_values": false,
+       "what": "whether one title has a digit token absent from the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "rank of tsort among candidates of g1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "gap from max tsort among candidates of g1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "rank of tsort among candidates of g2"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "gap from max tsort among candidates of g2"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:7",
+       "why": "R7: ROMAN numeral map is general facts (Roman numerals)"
+      },
+      {
+       "line": "work/src/features.py:13",
+       "why": "R7: duplicate occurrences of 'deluxe' and 'edition' inside the same VARIANT set literal"
+      },
+      {
+       "line": "work/src/common.py:228-235",
+       "why": "level 4 / R7: norm_key form of a key; (19|20)\\d\\d is a number pattern, '&' is a symbol, ' and ' is only written"
+      },
+      {
+       "line": "work/src/features.py:38-44",
+       "why": "level 4: dbpedia duplicate-key aggregation form; '||' is a separator (R7)"
+      },
+      {
+       "line": "work/src/features.py:84",
+       "why": "R7: cap 10 and missing sentinel -1 are parameters"
+      },
+      {
+       "line": "work/src/features.py:96-103",
+       "why": "R7: ydiff_rec and dev_rec are not in db.pkl DBFEATS (used only by M4)"
+      },
+      {
+       "line": "work/src/features.py:112-113",
+       "why": "R7: csdiff and usdiff are excluded from DBFEATS"
+      },
+      {
+       "line": "work/src/match.py:15",
+       "why": "R7: decision threshold M['thr'] / DB_THR is a parameter"
+      },
+      {
+       "line": "work/src/match.py:18-21",
+       "why": "level 4 rule 5: dead code heuristic fallback (db.pkl exists)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:10-13",
+       "n": 53,
+       "what": "VARIANT word set of edition/version/release qualifier tokens"
+      },
+      {
+       "lines": "work/src/features.py:26",
+       "n": 12,
+       "what": "dev_key regex terms stripped from developer/publisher names (inc, ltd, co, corp, corporation, entertainment, studio, games, software, interactive, llc, the)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 7,
+      "to": 17
+     },
+     {
+      "file": "work/src/train.py",
+      "from": 9,
+      "to": 11
+     },
+     {
+      "file": "work/src/train.py",
+      "from": 28,
+      "to": 29
+     },
+     {
+      "file": "work/src/train.py",
+      "from": 51,
+      "to": 68
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 7,
+      "to": 128
+     }
+    ],
+    "written_content": {
+     "features": 22,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 65,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "53 VARIANT edition/qualifier words, 12 dev_key corporate/generic suffixes, and 22 pairwise similarity/rank/embedding features (2 naming values)."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 68,
+      "to": 68
+     }
+    ],
+    "attributes": [],
+    "does": "Greedily match accepted sales-metacritic pairs one-to-one in descending score order, building initial clusters.",
+    "family": "4.1",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "one_to_one"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Keeps at most one partner per record via used1/used2 sets and initializes cl clusters. cluster() at cluster_fuse.py:28-50 is dead code.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:19",
+       "why": "R7: selection of decision == 1 accepted pairs for sales-metacritic"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:22",
+       "why": "R7 / 4.1: greedy 1:1 used-record check belongs to the family"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:68-69",
+       "why": "R7: source names ('sales', 'metacritic', 'dbpedia') are not typed terms"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:28-50",
+       "why": "level 4 rule 5: cluster() is dead code (never called)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 18,
+      "to": 25
+     },
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 69,
+      "to": 71
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer",
+     "releaseyear"
+    ],
+    "does": "Greedily attach each dbpedia record one-to-one to at most one sales/metacritic cluster by max adjusted pair score.",
+    "family": "4.1",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "dev_key",
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Requires at least one accepted pair (decision == 1) per (cluster, dbpedia) pair; orders by score plus year/developer tie-break bonuses. Reads dev_key via dev_rec.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:74",
+       "why": "R7: source name 'dbpedia' is not a typed term"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:79",
+       "why": "R7: dec == 1 selects accepted pairs"
+      },
+      {
+       "line": "work/src/cluster_fuse.py:82",
+       "why": "R7 / 4.1: greedy 1:1 usedc/usedd check belongs to the family"
+      },
+      {
+       "line": "work/src/common.py:228-235",
+       "why": "level 4 / R7: norm_key form called by dev_key has no typed terms that count"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:26",
+       "n": 12,
+       "what": "dev_key regex terms stripped from developer names (inc, ltd, co, corp, corporation, entertainment, studio, games, software, interactive, llc, the)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/src/cluster_fuse.py:77",
+       "names_values": false,
+       "what": "weighted tie-break bonus 0.02 * (ydiff_rec == 0) for exact own release-year match"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/src/cluster_fuse.py:77",
+       "names_values": true,
+       "what": "weighted tie-break bonus 0.01 * dev_rec.clip(lower=0) for own developer similarity"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 74,
+      "to": 89
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 24,
+      "to": 27
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 58,
+      "to": 58
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 96,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "12 dev_key corporate/generic suffixes and 2 weighted tie-break terms (releaseYear exact match bonus, developer similarity bonus naming dev_key values)."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GOPUSgab1/4_entity_matching"
+ },
+ "cache_key": "6f6337bd23dc7ae09719ced53d6a8b1560cb0b8cb9ff900d44eec7a2d09a566a",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "cdec315c87be551effdeea28679f13145e921d2b529c329950af7ec17174b4d2",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "0a8db298cdf1e0965504943f93eef00c69fe96f7c0f356b2327e0a3fa0c7cdbc",
+  "request": "edbdcbf3d372ec386d7c589001c8aec2e5600b2e8877ab86575d6b1a4e1c909e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6ed0119e359eae7c3e76b4b1936f4e32cc641582d5e8505559332d5b5c00d160",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,284 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "block_match.py score() lines 125-149: s computed and stored, decision at 141-149 uses thresholds/vetoes, s used only to sort edges in fuse.py.",
+    "problem": "Code computes a weighted total but decision is by boolean conditions; E2 sentence on score only ordering later step supports 1.2, but weighted terms could suggest 1.3.",
+    "where": "E2 / family 1.2 vs 1.3"
+   },
+   {
+    "case": "block_match.py lines 13-64 used by block() (blocking) and score() (entity matching); counted here for matching record only.",
+    "problem": "toks/key_toks/STOP serve both blocking and matching; boundary between phases for shared code is not single-answer in phase file.",
+    "where": "B3 shared helpers"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 179,
+      "to": 183
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores title/artist/track/duration similarity and accepts pairs by boolean thresholds and vetoes.",
+    "family": "1.2",
+    "function": [
+     "fix_mojibake",
+     "jac",
+     "key_toks",
+     "load_norm",
+     "score",
+     "stem",
+     "toks"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Weighted score does not decide; conditions decide and score only orders later clustering, so 1.2 per E2. Blocking block() in same file is another phase, no record here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/block_match.py:17",
+       "why": "mojibake symbols, not typed word terms (R7)"
+      },
+      {
+       "line": "work/scripts/block_match.py:28",
+       "why": "stemming suffix form of token feature, no word term (level 4 form)"
+      },
+      {
+       "line": "work/scripts/block_match.py:96",
+       "why": "difflib similarity used as tool inside author's rule (E7); thresholds are parameters (R7)"
+      },
+      {
+       "line": "work/scripts/block_match.py:155",
+       "why": "source and column names not counted outside schema matching (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/block_match.py:13-13",
+       "n": 11,
+       "what": "stopwords removed from title/artist tokens"
+      },
+      {
+       "lines": "work/scripts/block_match.py:115-117",
+       "n": 19,
+       "what": "edition words indicating a different issue"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:105",
+       "names_values": false,
+       "what": "one tracklist subset of other raises track agreement"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scripts/block_match.py:112",
+       "names_values": false,
+       "what": "duration agreement within max(30s,15%)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scripts/block_match.py:119",
+       "names_values": true,
+       "what": "edition-word conflict veto"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/block_match.py:123",
+       "names_values": false,
+       "what": "release-year conflict veto"
+      },
+      {
+       "attributes": [
+        "artist",
+        "duration",
+        "name",
+        "release-date",
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:125",
+       "names_values": true,
+       "what": "weighted score terms for title, artist, tracks, duration and penalties"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "release-date"
+       ],
+       "line": "work/scripts/block_match.py:141",
+       "names_values": false,
+       "what": "accept if title>=0.85, artist>=0.75, no date or edition conflict"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:142",
+       "names_values": false,
+       "what": "accept if track>=0.5 or duration agrees or duration missing"
+      },
+      {
+       "attributes": [
+        "duration",
+        "tracks"
+       ],
+       "line": "work/scripts/block_match.py:147",
+       "names_values": false,
+       "what": "duration-disagreement accept only if track>=0.4"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 13,
+      "to": 64
+     },
+     {
+      "file": "work/scripts/block_match.py",
+      "from": 91,
+      "to": 150
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 30,
+     "tests": 8,
+     "tests_naming_values": 2,
+     "what": "11 stopwords, 19 edition words; boolean accept thresholds with date/edition vetoes and weighted score for ordering"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "record_id",
+     "score",
+     "source"
+    ],
+    "does": "Merges accepted edges by descending score into clusters allowing at most one Discogs/MusicBrainz record each.",
+    "family": "4.5",
+    "function": [
+     "find",
+     "main",
+     "src_counts"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Union-find with test before each merge is constrained clustering 4.5, not plain closure 4.4.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:71",
+       "why": "score ordering only, no test (R7)"
+      },
+      {
+       "line": "work/scripts/fuse.py:90",
+       "why": "same-cluster guard, no test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:76-76",
+       "n": 3,
+       "what": "per-source cluster limits (1,1,unlimited)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/scripts/fuse.py:94",
+       "names_values": false,
+       "what": "refuse merge if combined per-source count exceeds limit"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 102
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "per-source limit table; one-record-per-source merge test before each union-find merge"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub2/4_entity_matching"
+ },
+ "cache_key": "7487827ac1fc0c9e6badd3725140ae10160b2200cfa4c1f3075c73694bf98358",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a255b4f791c6150623affb5f909cf5d4b6cc682c46c7d17595cf9d7cb7fc3577",
+  "request": "5558535835a61afa76ffe6dca41f1e3c7b66fde53524ea9f5d9acf09c4785ef9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "1b2f35d90471ab0353389709c3ed9ab7c5ca6a7e1f5ffc1ae1512ea89672b8b7",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

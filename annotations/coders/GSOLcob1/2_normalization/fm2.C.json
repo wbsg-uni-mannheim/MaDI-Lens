@@ -1,0 +1,1349 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M7",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M8",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M9",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M10",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M11",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M12",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M13",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M14",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M15",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Repairs corrupt DBpedia names with replacement characters by extracting and unquoting the resource name from the URI id.",
+    "family": "1.7",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Repairs mojibake in DBpedia names by extracting from id (entity_uri) rather than decoding broken characters directly.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:213",
+       "why": "R7: 'dbpedia' is a source name; replacement characters are symbols without letters or digits"
+      },
+      {
+       "line": "work/pipeline.py:214",
+       "why": "level 4: regex stripping trailing parentheses and replacing '_' with space are extraction form with symbols only"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:213",
+       "names_values": false,
+       "what": "extract name from URI id when source is dbpedia and name contains replacement characters"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 213,
+      "to": 214
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 branch checking dbpedia source and replacement characters before URI name extraction"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 210,
+      "to": 210
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 215,
+      "to": 215
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Unescapes HTML, collapses whitespace, and strips trailing parenthetical disambiguators and international legal-form suffixes from company names.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "strip_legal",
+     "text"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "text() at line 210 also runs on other columns only as preparation for their own normalizers; row['id'] is overwritten by record_id at line 212.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:37",
+       "why": "R7: 9 legal alternatives (ag, s.a., s.e., b.v., co., a/s, a.s., as, kg) match CLDR_Country_Taxonomy.csv Territory Code cells in lowercase alphanumerics"
+      },
+      {
+       "line": "work/pipeline.py:74",
+       "why": "R7: 'software' matches target_schema.json industry example and GICS_Industry_Taxonomy.csv cell 'Software'"
+      },
+      {
+       "line": "work/pipeline.py:76",
+       "why": "level 4: while old != s is a loop convergence check, not a decision test"
+      },
+      {
+       "line": "work/pipeline.py:79",
+       "why": "level 4: s or text(old) is an empty-value fallback guard"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37",
+       "n": 31,
+       "what": "31 legal-form suffix regex alternatives in LEGAL (40 total minus 9 matching CLDR Territory Code cells)"
+      },
+      {
+       "lines": "work/pipeline.py:74",
+       "n": 11,
+       "what": "11 parenthetical disambiguator terms stripped (12 total minus 'software' matching target_schema/GICS)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 37
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 42,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 legal-form suffix terms and 11 parenthetical disambiguator terms stripped from company names"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 216,
+      "to": 216
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Maps country values onto CLDR canonical Country Names using taxonomy aliases and 49 hand-written alias mappings, emptying unmapped values.",
+    "family": "1.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Uses key() for accent-folded alphanumeric lookup; unmapped values default to empty string.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:95-96",
+       "why": "R7: CLDR_Country_Taxonomy.csv rows are given by the task"
+      },
+      {
+       "line": "work/pipeline.py:97-112",
+       "why": "R7: 40 alias rows whose keys are country, constituent-country, or historical-state names (general facts)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:108-114",
+       "n": 9,
+       "what": "9 non-country alias rows (Upper Canada, Württemberg, Republika Srpska, Spanish protectorate in Morocco, Guanxi/Mailiao/Canton Road, 2 Wikipedia phrases)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 95,
+      "to": 116
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "9 non-country alias rows (subnational regions, protectorate, townships, street, Wikipedia phrases) mapped to CLDR countries"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 217,
+      "to": 217
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Maps industry values to GICS Industry Names using taxonomy names/sub-industries and crosswalk tables in industry_rules.json and industry_extra.json.",
+    "family": "1.6",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Exact term count in work/industry_rules.json is not shown in the truncated FACTS summary; 66 is the number of target keys as a lower bound.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:117-121",
+       "why": "R7: GICS_Industry_Taxonomy.csv rows are given by the task"
+      },
+      {
+       "line": "work/pipeline.py:123",
+       "why": "level 4: assert statement is not a test"
+      },
+      {
+       "line": "work/pipeline.py:126",
+       "why": "R7/level 4: file-existence check for optional file is not a value test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/industry_rules.json",
+       "n": 66,
+       "what": "crosswalk rules across 66 target GICS Industry keys (list lengths truncated in final-files summary)"
+      },
+      {
+       "lines": "work/industry_extra.json",
+       "n": 65,
+       "what": "65 extra industry string-to-GICS mappings"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 117,
+      "to": 127
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 131,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "crosswalk mappings in industry_rules.json (66 target keys, full lists not shown) and industry_extra.json (65 entries)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city",
+     "country"
+    ],
+    "does": "Empties null markers, cuts comma suffixes, strips parentheticals, state/region/country attachments, normalizes uppercase cities to title case, and truncates to 128 chars.",
+    "family": "1.1",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "city_norm"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Lines 182-183 rerun state/country stripping as a fallback regex when earlier stripping and M6 extraction left the city unchanged.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:39",
+       "why": "R7: NULLS words are general facts (words for a missing value) and '' is empty"
+      },
+      {
+       "line": "work/pipeline.py:128",
+       "why": "R7: 'Georgia' matches CLDR_Country_Taxonomy.csv Country Name"
+      },
+      {
+       "line": "work/pipeline.py:131",
+       "why": "R7: 'England', 'Scotland', 'Wales' are general facts (country names)"
+      },
+      {
+       "line": "work/pipeline.py:132",
+       "why": "R7: 'New York' matches target_schema.json city example 'New York'"
+      },
+      {
+       "line": "work/pipeline.py:134-137",
+       "why": "R7: CLDR country names and 40 general-fact country aliases in country_fragments are parameters"
+      },
+      {
+       "line": "work/pipeline.py:156,159,184",
+       "why": "level 4: comma split and parenthetical regex name only symbols and whitespace"
+      },
+      {
+       "line": "work/pipeline.py:183,185",
+       "why": "R7: 12 country names are general facts; states counted once via line 128 within this step"
+      },
+      {
+       "line": "work/pipeline.py:188",
+       "why": "R7: 128 is target_schema.json city maxLength parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:128",
+       "n": 53,
+       "what": "53 US state and Canadian province names in states (54 minus 'Georgia' in CLDR)"
+      },
+      {
+       "lines": "work/pipeline.py:131-133",
+       "n": 153,
+       "what": "153 region names in regions (41 on line 131, 47 on line 132, 65 on line 133; minus England, Scotland, Wales, New York)"
+      },
+      {
+       "lines": "work/pipeline.py:108-114",
+       "n": 9,
+       "what": "9 non-country alias keys read through country_fragments at lines 134-137 and 160-164"
+      },
+      {
+       "lines": "work/pipeline.py:157",
+       "n": 3,
+       "what": "3 bracketed prefix terms (district, state, Cairo suburb)"
+      },
+      {
+       "lines": "work/pipeline.py:158",
+       "n": 3,
+       "what": "3 administrative prefix patterns (Province of, State of, County of)"
+      },
+      {
+       "lines": "work/pipeline.py:166",
+       "n": 1,
+       "what": "1 exception suffix (' City')"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:153",
+       "names_values": false,
+       "what": "return empty string if lowercased city is in NULLS"
+      },
+      {
+       "attributes": [
+        "city",
+        "country"
+       ],
+       "line": "work/pipeline.py:161",
+       "names_values": true,
+       "what": "strip leading country_fragments entry when followed by uppercase letter"
+      },
+      {
+       "attributes": [
+        "city",
+        "country"
+       ],
+       "line": "work/pipeline.py:163",
+       "names_values": true,
+       "what": "strip trailing country_fragments entry when length leaves more than 2 chars"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:166",
+       "names_values": true,
+       "what": "strip leading region unless followed by ' City'"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:168",
+       "names_values": true,
+       "what": "strip trailing region when length leaves more than 2 chars"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:182",
+       "names_values": false,
+       "what": "apply fallback state/country regex only if value stayed equal to comma-split original"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:187",
+       "names_values": false,
+       "what": "convert all-uppercase city longer than 3 chars to title case"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 39,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 128,
+      "to": 128
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 131,
+      "to": 137
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 151,
+      "to": 169
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 182,
+      "to": 185
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 187,
+      "to": 188
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 222,
+     "tests": 7,
+     "tests_naming_values": 4,
+     "what": "53 states, 153 regions, 9 non-country aliases, 7 prefix/suffix/exception terms, and 7 cleanup conditions"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city",
+     "country"
+    ],
+    "does": "Extracts a city from concatenated or numeric city strings using regexes built from clean source city values per country, scored by frequency.",
+    "family": "1.7",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "city_norm"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Runs on suspicious city strings ([a-z][A-Z]|[0-9]) using a country-conditioned gazetteer built from clean source city rows.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:128,131-132,138",
+       "why": "R7: 'Georgia' (CLDR), 'England'/'Scotland'/'Wales' (general facts), 'New York'/'new york' (target_schema city example), and CLDR Country Names are parameters"
+      },
+      {
+       "line": "work/pipeline.py:146,170-177",
+       "why": "level 4: conditions and regexes building the gazetteer and filtering city pattern matches are extraction form, not tests"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:128",
+       "n": 53,
+       "what": "53 state/province terms read via regions and geographic_noise"
+      },
+      {
+       "lines": "work/pipeline.py:131-133",
+       "n": 153,
+       "what": "153 region terms read via geographic_noise"
+      },
+      {
+       "lines": "work/pipeline.py:138",
+       "n": 1,
+       "what": "'washington' kept in geographic_noise exclusion set"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 128,
+      "to": 128
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 131,
+      "to": 133
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 138,
+      "to": 150
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 170,
+      "to": 181
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 207,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "53 state terms, 153 region terms, and 'washington' in geographic_noise exclusion set for gazetteer extraction"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Maps 14 hard-coded city aliases and exonyms onto canonical city spellings via city_map.",
+    "family": "1.6",
+    "from": [
+     "M7"
+    ],
+    "function": [
+     "city_norm"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Also folds accent/punctuation-only entries (Zürich->Zurich, St. Louis->St Louis) inside the same mapping table.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:129",
+       "n": 14,
+       "what": "14 city alias mappings in city_alias"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 129,
+      "to": 130
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 186
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 14,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "14 city alias mappings in city_alias"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 218,
+      "to": 218
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Falls back to key-collision grouping over clean source city values (city_forms) to unify spelling, accent, and case variants.",
+    "family": "1.12",
+    "from": [
+     "M8"
+    ],
+    "function": [
+     "city_norm"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Fallback after M7 city_map lookup; maps key(v) to the first non-uppercase spelling observed in raw city values.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:146,149",
+       "why": "level 4: M6 holds the gazetteer loop 138-150 that filters with geographic_noise; M8 only reads the resulting city_forms dict"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 149,
+      "to": 149
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 186
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 219
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Empties literal null strings and strips parentheticals and honorific prefixes (Dr, Mr, Mrs) from keypeople entries.",
+    "family": "1.1",
+    "from": [
+     "M9"
+    ],
+    "function": [
+     "founder_norm"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:39",
+       "why": "R7: NULLS words are general facts (words for a missing value) and '' is empty"
+      },
+      {
+       "line": "work/pipeline.py:199",
+       "why": "level 4: parenthetical regex names only symbols and whitespace"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:200",
+       "n": 3,
+       "what": "3 honorific prefixes stripped (Dr, Mr, Mrs)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:190",
+       "names_values": false,
+       "what": "return empty string if keypeople text is in NULLS"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 39,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 190,
+      "to": 191
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 199,
+      "to": 200
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "NULLS check and 3 honorific prefixes (Dr, Mr, Mrs) stripped from keypeople"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 219
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parses list-formatted keypeople strings with ast.literal_eval, deduplicates by key, caps at 20 items, and serializes as JSON.",
+    "family": "1.2",
+    "from": [
+     "M10"
+    ],
+    "function": [
+     "founder_norm"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:193-196",
+       "why": "level 4: '[' prefix check and isinstance check are parse form and type coercion"
+      },
+      {
+       "line": "work/pipeline.py:202",
+       "why": "level 4: non-empty check and key deduplication are not decision tests"
+      },
+      {
+       "line": "work/pipeline.py:203",
+       "why": "R7/level 4: 20 is target_schema.json keypeople maxItems parameter; if clean else '' is an empty-value guard"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 192,
+      "to": 196
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 202,
+      "to": 203
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 219
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Drops keypeople entries matching 6 non-person job/role titles or exceeding the schema maximum length of 120 characters.",
+    "family": "1.9",
+    "from": [
+     "M11"
+    ],
+    "function": [
+     "founder_norm"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:202",
+       "why": "R7: len(val)<=120 applies target_schema.json keypeople.items.maxLength (120)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:201",
+       "n": 6,
+       "what": "6 non-person role titles dropped (chief executive officer, president, doctor of medicine, founder, ceo, chairman)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/pipeline.py:201",
+       "names_values": true,
+       "what": "skip keypeople entry if normalized key matches role-title list"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 201,
+      "to": 202
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 test dropping 6 role/title terms (chief executive officer, president, doctor of medicine, founder, ceo, chairman)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Parses ISO dates or 4-digit years (filled to -01-01) and empties unparseable founded values.",
+    "family": "1.2",
+    "from": [
+     "M12"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:224-225",
+       "why": "level 4: regex (\\d{4}) has only digits and '-01-01' is a written filler default"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 220,
+      "to": 221
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 223,
+      "to": 225
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Empties parsed founding dates outside the target schema consistency range 1700-01-01 to 2016-12-31.",
+    "family": "1.9",
+    "from": [
+     "M13"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:222,225",
+       "why": "R7: 1700-01-01 to 2016-12-31 applies target_schema.json founded x-pydi-consistency date_range rule"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 222,
+      "to": 222
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 225,
+      "to": 225
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Strips thousands commas, parses assets and revenue as floats, rounds to integer strings, and empties unparseable values.",
+    "family": "1.2",
+    "from": [
+     "M14"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M14",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:228",
+       "why": "R7: ',' is a separator symbol"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 226,
+      "to": 230
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Empties parsed assets and revenue values that are non-finite or outside schema bounds [0, 4e12] and [0, 1e12].",
+    "family": "1.9",
+    "from": [
+     "M15"
+    ],
+    "function": [
+     "normalize"
+    ],
+    "id": "M15",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:226,229",
+       "why": "R7: 0..4e12 and 0..1e12 apply target_schema.json minimum/maximum for assets and revenue; math.isfinite guards round() against inf/nan"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 226,
+      "to": 226
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 229,
+      "to": 229
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "GSOLcob1/2_normalization"
+ },
+ "cache_key": "a20bc2059804a25626589c5db372d7a66767c08a15d2b18424e16c43986d6a30",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "14abee20f677f4a2f641d23a2b31c0a83287c602794f4634476f22dbee196982",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "6d067a421a9884e19549858384021b32cc7d483f92b77c494dc94c182567e053",
+  "request": "28a3d1f3cf48b84f761f91c90247cf28bde104072ccdcd8eac693669799f6f38",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9d511ae51efb05e4608ffdff14f7739620c449673f7670d6a1ab3b59108a101f",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[3] (M4): r7_items lines 'work/industry_rules.json' is not file:lines",
+  "final_methods[3] (M4): r7_items lines 'work/industry_extra.json' is not file:lines",
+  "final_methods[4] (M5): r7_items lines 'work/pipeline.py:108-114' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

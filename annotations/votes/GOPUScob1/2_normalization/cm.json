@@ -1,0 +1,379 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "A+B": 1,
+   "A+C,B+C,median": 1
+  },
+  "dropped": 1,
+  "final": 2,
+  "items": 2,
+  "outcomes": {
+   "decided": 1,
+   "median": 1
+  },
+  "presence": 1,
+  "unresolved": 0
+ },
+ "dispute": "2 differing items",
+ "document_problems": [
+  {
+   "case": "City step reads CMAP built in M1 and REGIONS; adding region names at call 19 treated as test rewrite, while table-row and form changes treated as notes.",
+   "from": "A",
+   "problem": "No single count for shared CMAP/REGIONS typed terms and form terms in split_concat; counted REGIONS/US_STATES and prefix terms as rows, country names in CMAP as general-fact parameters.",
+   "where": "R7 / level 4 section 2 rule 1, REGIONS list in M10/C1"
+  },
+  {
+   "case": "C1 industry_map_build.py recorded as replaced by M2 at call 17, why source.",
+   "from": "B",
+   "problem": "No clear fate for a one-off script whose cached output the final pipeline reads.",
+   "where": "level 4, creation process; task instruction"
+  },
+  {
+   "case": "C1 uses OpenAI embeddings but the author's argmax decides; recorded coding_agent.",
+   "from": "B",
+   "problem": "Whether an embedding nearest-neighbour build is sourced to the agent or the embedding service.",
+   "where": "R6, N1"
+  },
+  {
+   "case": "Call 81 digit split treated as form, no record; call 19 REGIONS terms treated as test terms.",
+   "from": "B",
+   "problem": "Whether regex alternatives or specific string rewrites change tests or only extraction form.",
+   "where": "level 4, creation process; R7 terms a test names"
+  },
+  {
+   "case": "C2 counts subnational names as terms and excludes U.S., UK, USA, US.",
+   "from": "B",
+   "problem": "Ambiguous whether state/region names and US/UK codes are typed terms or country-name parameters.",
+   "where": "R7 general facts"
+  },
+  {
+   "case": "No country creation record; call 19 CMAP additions treated as table rows.",
+   "from": "B",
+   "problem": "Whether CMAP alias additions are table rows or terms named by lookup tests.",
+   "where": "R7 table rows vs tests"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "industry"
+    ],
+    "does": "Builds source-industry to GICS map by embedding nearest-neighbour over taxonomy anchors.",
+    "family": "2.3",
+    "fate": {
+     "by": "M2",
+     "call": 17,
+     "kind": "replaced",
+     "what": "one-time embedding build replaced by cached mapping read by normalize.py",
+     "why": "source"
+    },
+    "file": "work/src/industry_map_build.py",
+    "function": [
+     "emb",
+     "main"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Output work/industry_map_auto.csv feeds final M2; script itself is not in rebuild.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     14
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/industry_map_build.py:1-23",
+    "written_call": 14,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic embedding nearest-neighbour build"
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "family": {
+      "A": "1.7",
+      "B": "1.1",
+      "C": "1.1",
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 106,
+      "B": 103,
+      "C": 101,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 3,
+      "B": 5,
+      "C": 4,
+      "decided_by": "median"
+     },
+     "tests_naming_values": {
+      "A": 2,
+      "B": 3,
+      "C": 2,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "B+C",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": "A+C,B+C,median",
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": "1.1",
+     "fate": [
+      "replaced",
+      19
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 103,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 4,
+     "tests_naming_values": 2
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "city"
+     ],
+     "does": "Split concatenated dbpedia headquarters, drop region/country/digit segments, pick most frequent remaining segment",
+     "family": "1.1",
+     "fate": {
+      "by": "M10",
+      "call": 19,
+      "kind": "replaced"
+     },
+     "file": "work/src/normalize.py",
+     "function": [
+      "REGIONS",
+      "US_STATES",
+      "build_city_norm",
+      "split_concat"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Call 19 also changed split form and Washington handling, form only. Call 81 digit split is form only, no record.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      17,
+      18
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/src/normalize.py:102-138",
+     "written_call": 17,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 103,
+      "tests": 4,
+      "tests_naming_values": 2,
+      "what": "region/state exclusion list and name-prefix list; New York City special case"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C1",
+     "B": "C2",
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "family": "1.4",
+     "fate": [
+      "replaced",
+      41
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 1,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "does": "Scale dbpedia money by value size: under 1000 billions, else as-is",
+     "family": "1.4",
+     "fate": {
+      "by": "M9",
+      "call": 41,
+      "kind": "replaced"
+     },
+     "file": "work/src/normalize.py",
+     "function": [
+      "dbp_money"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Original version scaled only <1000 by 1e9; call 41 added 1e6 branch after checking matched forbes rows.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      17,
+      19,
+      50
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/src/normalize.py:173-178",
+     "written_call": 17,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 1,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": "C3",
+     "C": "C2"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C2",
+   "C": "C1",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 0.5,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "C2",
+   "B": "C3",
+   "C": "C2",
+   "fid": "CM2",
+   "list": "creation_methods",
+   "overlap": 0.6667,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "2_normalization",
+ "run": "GOPUScob1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 1,
+  "B": 1,
+  "neither": 2
+ },
+ "unit": "GOPUScob1/2_normalization",
+ "unresolved": []
+}

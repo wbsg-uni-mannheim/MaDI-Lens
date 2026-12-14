@@ -1,0 +1,269 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "storage_gb",
+     "vram_gb"
+    ],
+    "does": "Extracts capacity mentions from title and description text and converts TB to GB.",
+    "family": "1.7",
+    "fate": {
+     "by": "M5",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added a branch dropping bare G values below 16.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "text_caps"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Calls 17 and 36 changed only pattern terms/form; treated as notes on this version.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     36
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "text_caps (CAP_RE before the G<16 filter)",
+    "written_call": 36,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "description",
+     "product_type",
+     "storage_gb",
+     "title"
+    ],
+    "does": "Corrects TB-as-GB storage values and binary TB sizes using parsed value and title capacities.",
+    "family": "1.3",
+    "fate": {
+     "by": "M6",
+     "call": 17,
+     "kind": "replaced",
+     "what": "Added title-capacity fallback inside the TB correction branch.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "norm_storage"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Product-type terms are target-schema allowed values, so tests_naming_values is zero.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     16
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "norm_storage (initial v<30 and binary-TB branches)",
+    "written_call": 13,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "TB-as-GB and binary TB conversion branches"
+    }
+   },
+   {
+    "attributes": [
+     "bus_type"
+    ],
+    "does": "Maps bus-type strings to canonical PCIe, SATA, SAS, USB and Thunderbolt forms.",
+    "family": "1.6",
+    "fate": {
+     "by": "M14",
+     "call": 15,
+     "kind": "replaced",
+     "what": "Added USB gen1 branch and broadened PCI branch.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "norm_bus"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Counted non-given aliases; task-given family and USB-IF rename terms treated as parameters.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     14,
+     16
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "norm_bus (initial alias branches)",
+    "written_call": 13,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 15,
+     "tests_naming_values": 8,
+     "what": "bus alias mapping branches for PCIe, SATA, SAS, USB, Thunderbolt"
+    }
+   },
+   {
+    "attributes": [
+     "chipset_name",
+     "product_type",
+     "title"
+    ],
+    "does": "Canonicalizes chipset names and replaces generic vendor strings.",
+    "family": "1.6",
+    "fate": {
+     "by": "M13",
+     "call": 87,
+     "kind": "replaced",
+     "what": "Added title-versus-field precedence logic.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "norm_chipset"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "extract_chipset terms are counted in M12, not here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     14,
+     16,
+     19,
+     27,
+     41,
+     43
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "norm_chipset (initial canonicalization)",
+    "written_call": 13,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 21,
+     "tests": 3,
+     "tests_naming_values": 3,
+     "what": "chipset token map and prefix branches"
+    }
+   },
+   {
+    "attributes": [
+     "chipset_name",
+     "product_type",
+     "title"
+    ],
+    "does": "Canonicalizes chipset names, preferring the extracted field when more specific than title.",
+    "family": "1.6",
+    "fate": {
+     "by": "M13",
+     "call": 117,
+     "kind": "replaced",
+     "what": "Rewrote precedence so title is primary and field only refines it.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "norm_chipset"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Same hard-coded token map as C4; one added comparison test.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     87,
+     88,
+     92,
+     100,
+     102,
+     104,
+     114,
+     118
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "norm_chipset (call 87 title-precedence version)",
+    "written_call": 87,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 21,
+     "tests": 4,
+     "tests_naming_values": 3,
+     "what": "chipset token map, prefix branches, and field-specificity test"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "DOPUSprb1/2_normalization"
+ },
+ "cache_key": "a8a5d212a9ce4924582772bcb2ef91ac459d2f5766e010f8379da5525732f64d",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "2bb3024642125be7f2e49bbd13d960e7d8aab75d5bde3788d7ed2834239f3e93",
+  "files_block": "be16ae780128de4d6e9c709c29b433db9e70343eaf44b4fc40d8779a128ca7b8",
+  "phase_file": "fc177a1364747702e5f70d3c136ed596026c9b7964df95334eb5a7a103dbdabf",
+  "prefix": "cbac5f4052a4eda7a256bd66b8386f39e4a733aa86b7b65af69f9e79b9009edc",
+  "request": "0360fa3faaf71f346b0a02eaeba1e592d9dad1914ac3cc4fbe3b8424cdc3de4a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6d83bdff1f20f8d73a5ca41b2497afa328edbb82820c6d87979700a0c5a28d0e",
+  "view": "2efb68e534618892afcf8af45f436d29b493a528192bfaf34a82385591df8df8"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

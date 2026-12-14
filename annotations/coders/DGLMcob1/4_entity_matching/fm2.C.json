@@ -1,0 +1,287 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 759,
+      "to": 759
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "name"
+    ],
+    "does": "Scores candidate pairs using normalized name similarity plus country, founding year, assets ratio, and city weights, cutting at threshold 0.76.",
+    "family": "1.3",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "SUFFIX_TOKENS",
+     "jaro_winkler",
+     "match",
+     "name_sim",
+     "norm_name",
+     "score_pair",
+     "strip_accents"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "norm_name and SUFFIX_TOKENS are also called by blocking (build_candidates) and count in both phases per B3 and level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:583-586",
+       "why": "10 country names/codes in extra_ok (usa, us, uk, canada, india, china, deutschland, suisse, italia, france) are general facts (R7) or CLDR taxonomy terms"
+      },
+      {
+       "line": "work/pipeline.py:64, 570, 576, 598, 603, 606, 612, 617",
+       "why": "empty-value guards (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:66-70",
+       "why": "character/case/accent normalization, punctuation regexes, and suffix removal form inside norm_name (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:74-75",
+       "why": "name_tokens is dead code (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:78-116",
+       "why": "standard Jaro-Winkler similarity algorithm and parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:580, 589, 604, 608, 610, 612, 614, 615, 617, 618, 628, 631",
+       "why": "numeric weights, thresholds (0.76, 0.92), and quantity comparisons ('0', 5) are parameters (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:50-59",
+       "n": 73,
+       "what": "73 typed entries in SUFFIX_TOKENS (70 unique after lowercasing) stripped by norm_name"
+      },
+      {
+       "lines": "work/pipeline.py:583-586",
+       "n": 15,
+       "what": "15 non-country descriptor tokens in extra_ok (international, worldwide, global, america, americas, europe, asia, pacific, north, south, east, west, online, com, net)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:600-601",
+       "names_values": false,
+       "what": "base weighted name similarity score (0.6*jac + 0.4*symmetric best-token JW)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:587-589",
+       "names_values": true,
+       "what": "containment branch raising name_sim to 0.85 if single extra token is in extra_ok"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:591-592",
+       "names_values": false,
+       "what": "single-token whole-string Jaro-Winkler branch"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/pipeline.py:604",
+       "names_values": false,
+       "what": "country match/mismatch weight (+0.06 if equal else -0.18)"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/pipeline.py:607-610",
+       "names_values": false,
+       "what": "founded year match/mismatch weight (+0.04 if equal else -0.20)"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/pipeline.py:612-615",
+       "names_values": false,
+       "what": "non-zero assets ratio > 5 penalty (-0.10)"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/pipeline.py:617-618",
+       "names_values": false,
+       "what": "city Jaro-Winkler > 0.92 bonus (+0.03)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 45,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 116
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 567,
+      "to": 631
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 88,
+     "tests": 7,
+     "tests_naming_values": 1,
+     "what": "73 suffix tokens in SUFFIX_TOKENS, 15 descriptor tokens in extra_ok, and 7 scoring terms/branches over name, country, founded, assets, and city."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 759,
+      "to": 759
+     }
+    ],
+    "attributes": [],
+    "does": "Greedily merges accepted pairs in descending score order via union-find, rejecting merges that would place two records from the same source in one cluster.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "match"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "clusters_of (lines 671-693, called at 760) only reconstructs the clusters from M2's accepted edges and gets no separate 4.4 record (level 4).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:649",
+       "why": "stops at M1 acceptance threshold THRESH = 0.76 (parameter, R7)"
+      },
+      {
+       "line": "work/pipeline.py:652",
+       "why": "union-find same-root check (ra == rb) is part of component tracking, not an added test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:658",
+       "names_values": false,
+       "what": "one-record-per-source cluster conflict test before merging"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 632,
+      "to": 667
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source cluster conflict check before each merge; no hard-coded values."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DGLMcob1/4_entity_matching"
+ },
+ "cache_key": "42f9f6c84229553c5f4c0daac19519d035df6e15aa558ba58712f948428507cc",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "fd1368db26edb57b66397ffe3bc715f2f7f5fe2575e7f23a96ae54ed3c292775",
+  "files_block": "6775e33137f0591c213ceabab1d547411d897f21d2ea82beda5010c378f066d6",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "9babd31d14fc00e95d21082da11f56695155dd8d9f66656306c363c510195331",
+  "request": "0a4d308766ee914abf4f0e9f0f5c582591eb1d7b911a5561fd2182e0434e8d89",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f4e66a2dee0fa372a1a58911e39882375a53f461f4a41ba087a0686eec2bbbba",
+  "view": "7602eff8e5b6f1394d0f7b541e102aae10fd6b387f3d1a90576c3ac4b89785a9"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

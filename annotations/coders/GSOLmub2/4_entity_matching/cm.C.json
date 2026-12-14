@@ -1,0 +1,289 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using two title/artist/track boolean accept branches, a Discogs-MusicBrainz country conflict veto, and a weighted ranking score.",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 161,
+     "kind": "replaced",
+     "what": "provisional written rule (1.2) replaced by trained CatBoost classifier (3.2) after final --initial run",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_alignment",
+     "initial_scores",
+     "jac",
+     "overlap"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Provisional rule run via --initial at calls 39, 87, 107, 121 (before C3) and 150 (after 6 features added). Dead code in final pipeline.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     39,
+     87,
+     107,
+     121,
+     150
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "initial_scores(), features() title/artist/track/country/pair features, r['ab'] key construction, and main() --initial branch",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "2 OR-ed accept branches and 1 Discogs-MusicBrainz country conflict veto (plus 3 weighted ranking terms); 6 typed stopwords removed in r['ab']"
+    }
+   },
+   {
+    "attributes": [
+     "release-country",
+     "release-date"
+    ],
+    "does": "Greedily merges clusters in descending score order with one-record-per-source and exact Discogs-MusicBrainz country/year conflict constraints.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 52,
+     "kind": "replaced",
+     "what": "rewrote Discogs-MusicBrainz release-country inequality check to use country_compatible market-set overlap",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Ran in call 39's initial pipeline before calls 49 and 52 introduced MARKETS/country_compatible and rewrote the release-country check.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     39
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "cluster_and_fuse() greedy descending-score union-find with one-per-source check and exact Discogs-MusicBrainz country/year conflict checks",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "4 conditions: same-source check, Discogs-MusicBrainz pair check, exact release-country inequality veto, and >=2-year difference veto"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using CatBoost v1 trained on 62 features (including country_compatible) and applies validation-selected threshold 0.1.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 148,
+     "kind": "replaced",
+     "what": "added 6 subtitle-stripped and non-title/informative track features (62 to 68 features)",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CatBoostClassifier",
+     "artist_alignment",
+     "country_compatible",
+     "features",
+     "jac",
+     "overlap"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Model matcher.cbm v1 trained at call 121 by train_matcher.py (calls 42, 82, 97-102, 113) using 98 seed snapshot, 95 manual, and 5,627 weak labels.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     121
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "FEATURES (62 features), features(), country_compatible()/MARKETS, r['ab'] key construction, and main() CatBoost inference branch",
+    "written_call": 51,
+    "written_content": {
+     "features": 62,
+     "features_naming_values": 10,
+     "models_tested": [],
+     "rows": 23,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "62 model features (10 naming values: 9 artist ab features and country_compatible); 23 typed terms (6 ab stopwords, 17 MARKETS keys)"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using CatBoost v2 trained on 68 features (adding subtitle-stripped and non-title track features) and threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 184,
+     "kind": "replaced",
+     "what": "added 5 title/track variant conflict features (68 to 73 features)",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CatBoostClassifier",
+     "artist_alignment",
+     "country_compatible",
+     "features",
+     "jac",
+     "overlap"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Features added at calls 142, 147-148; train_matcher.py updated at calls 151-159 (adding same_artist_different_title weak negatives) and run at call 161 (341 non-weak, 9,268 weak labels).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     161
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "FEATURES (68 features), features(), track_base_set/informative_tracks, country_compatible()/MARKETS, r['ab'], and main() CatBoost inference branch",
+    "written_call": 148,
+    "written_content": {
+     "features": 68,
+     "features_naming_values": 11,
+     "models_tested": [],
+     "rows": 31,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "68 model features (11 naming values: 9 artist ab features, country_compatible, informative_shared_tracks); 31 typed terms (23 from C3 plus 8 generic track words)"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using CatBoost v3 trained on 73 features (adding tribute/live/extended/remix conflict flags) and threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 206,
+     "kind": "replaced",
+     "what": "added track_base_min_count and title_numeric_conflict features (73 to 75 features)",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CatBoostClassifier",
+     "artist_alignment",
+     "country_compatible",
+     "features",
+     "jac",
+     "overlap"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Features added at calls 182-184 and extended in cache at call 189; train_matcher.py updated at calls 186-188 and run at call 189 (352 non-weak, 10,401 weak labels).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     189
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "FEATURES (73 features), features(), title_flags/live_track_fraction, informative_tracks, country_compatible()/MARKETS, r['ab'], and main() CatBoost branch",
+    "written_call": 184,
+    "written_content": {
+     "features": 73,
+     "features_naming_values": 16,
+     "models_tested": [],
+     "rows": 47,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "73 model features (16 naming values: 11 from C4 plus 5 title/track variant conflict features); 47 typed terms (31 from C4 plus 16 variant regex terms)"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLmub2/4_entity_matching"
+ },
+ "cache_key": "83c9d9df9ceecadc68d05396b3f11f96a9048e52bd76415a52491e9c100ea260",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "1ec9b0c8f8e866b72a9ec9173a2706eb3848427aac29b8a11a422ae5ebc9431d",
+  "files_block": "53312efe7d2bce480e66f0254f807937f690fba494a03f58f1001cbec2671d26",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "4473ff91f42671f52c860548fbf631f3bd4cb17de021239f4113482bfb03e4e3",
+  "request": "577f4237df209fff7a7cc21bb8892c842bc94902075c9f94b09b21a368b31b59",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "3470fe0390b7b27760898061ed007535e2231bad04919433123d8fb7f2193c54",
+  "view": "b46a2c548f29a33af5ea936ac59a3076f1a8a116767883e0a66752c876d824f3"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

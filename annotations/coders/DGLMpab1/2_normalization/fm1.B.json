@@ -1,0 +1,704 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Coded M9 as a 1.1 step for journal, volume, and issue.",
+    "problem": "The phase file does not say whether trivial trim/copy of string attributes is a normalization step or mere carrying out.",
+    "where": "level 4 section 2 rule 1"
+   },
+   {
+    "case": "Split into M5 parsing and M6 range validation.",
+    "problem": "clean_year combines parsing and a hard-coded range; N3 can support one parsing step or separate validation.",
+    "where": "N3 validation"
+   },
+   {
+    "case": "Recorded the step as 1.9 but counted no test.",
+    "problem": "clean_page enforces a pattern copied from the target schema; whether the emptying test counts is not fully settled.",
+    "where": "R7 target-schema patterns"
+   },
+   {
+    "case": "Did not record json.dumps authors or integer empty serialization as a separate normalization step.",
+    "problem": "A writer that changes a value's form can be normalization, but CSV/fused serialization may also be treated as output formatting.",
+    "where": "D6 and level 4 section 5 rule 5"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 23,
+      "to": 23
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 55,
+      "to": 55
+     }
+    ],
+    "attributes": [
+     "type"
+    ],
+    "does": "Map crossref/openalex type values to target enum via alias table.",
+    "family": "1.6",
+    "function": [
+     "CR_TYPE",
+     "norm_type"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "DBLP branch is recorded separately as validation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:14-16",
+       "why": "TYPE_ENUM is target schema allowed values; R7 task description parameter"
+      },
+      {
+       "line": "work/scripts/common.py:20-27",
+       "why": "right-hand values are mapped terms, not looked for; R7"
+      },
+      {
+       "line": "work/scripts/common.py:30-31",
+       "why": "empty-value guard; no test"
+      },
+      {
+       "line": "work/scripts/common.py:35-36",
+       "why": "allowed-value check only applies target schema; no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/common.py:19-27",
+       "n": 16,
+       "what": "crossref/openalex source type alias keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 19,
+      "to": 27
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 35,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 16,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "CR_TYPE alias table rows; no counted tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 39,
+      "to": 39
+     }
+    ],
+    "attributes": [
+     "type"
+    ],
+    "does": "Keep DBLP type only if already in target enum; empty otherwise.",
+    "family": "1.9",
+    "function": [
+     "norm_type"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "No counted content because the allowed list is copied from the target schema.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:14-16",
+       "why": "TYPE_ENUM is target schema allowed values; R7 parameter"
+      },
+      {
+       "line": "work/scripts/common.py:30-31",
+       "why": "empty-value guard; no test"
+      },
+      {
+       "line": "work/scripts/common.py:33-34",
+       "why": "test only applies target schema allowed values; no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 33,
+      "to": 34
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 24,
+      "to": 24
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 40,
+      "to": 40
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Clean titles: unescape HTML, strip tags, remove trailing punctuation, collapse spaces.",
+    "family": "1.1",
+    "function": [
+     "clean_title",
+     "strip_trailing_dot"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "DBLP trailing-dot cleanup is folded with title cleaning.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:85",
+       "why": "TAGS pattern names markup symbols, not typed terms; R7"
+      },
+      {
+       "line": "work/scripts/common.py:112",
+       "why": "STOPPUNCT names punctuation symbols, not typed terms; R7"
+      },
+      {
+       "line": "work/scripts/common.py:64",
+       "why": "whitespace collapse is generic character operation"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 60,
+      "to": 64
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 112,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 25,
+      "to": 25
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 41,
+      "to": 41
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 57,
+      "to": 57
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Clean author names: trim, drop four-digit DBLP suffixes and parenthetical aliases, collapse spaces.",
+    "family": "1.1",
+    "function": [
+     "clean_name",
+     "norm_authors"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Applies to all sources; DBLP-specific suffix removal is a generic pattern.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:38",
+       "why": "DISAMBIG uses digits only; level 4 pattern rule names no term"
+      },
+      {
+       "line": "work/scripts/common.py:39",
+       "why": "PAREN names punctuation, not typed terms; R7"
+      },
+      {
+       "line": "work/scripts/step1_normalize.py:15",
+       "why": "empty-name guard; no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 41,
+      "to": 45
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 12,
+      "to": 15
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 26,
+      "to": 26
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 42,
+      "to": 42
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 58,
+      "to": 58
+     }
+    ],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Parse publication_year to integer; empty if not parseable.",
+    "family": "1.2",
+    "function": [
+     "clean_year"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Only the int cast is recorded here.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:48-49",
+       "why": "emptying a value that does not parse belongs to parsing; N3"
+      },
+      {
+       "line": "work/scripts/common.py:50",
+       "why": "range validation recorded as M6"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 47,
+      "to": 49
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 26,
+      "to": 26
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 42,
+      "to": 42
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 58,
+      "to": 58
+     }
+    ],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Empty parsed publication years outside 1990-2030.",
+    "family": "1.9",
+    "function": [
+     "clean_year"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Split from M5 because N3 treats range emptying as validation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:50",
+       "why": "1990 and 2030 are numbers a quantity is compared with; R7 parameters"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/scripts/common.py:50",
+       "names_values": false,
+       "what": "parsed year must be between 1990 and 2030"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 50,
+      "to": 50
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one range test; numbers are parameters"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 34,
+      "to": 35
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 66,
+      "to": 67
+     }
+    ],
+    "attributes": [
+     "cited_by_count",
+     "referenced_works_count"
+    ],
+    "does": "Parse count attributes to integer; empty if not parseable.",
+    "family": "1.2",
+    "function": [
+     "clean_count"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "No range validation is applied to counts.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:55-58",
+       "why": "emptying a value that does not parse belongs to parsing; N3"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 54,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 32,
+      "to": 33
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 48,
+      "to": 49
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 64,
+      "to": 65
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "last_page"
+    ],
+    "does": "Clean pages: trim, drop null markers, empty values failing schema pattern.",
+    "family": "1.9",
+    "function": [
+     "clean_page"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Pattern validation is treated as schema enforcement, not counted test.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:70",
+       "why": "null markers are words for missing values or symbols; R7 parameters"
+      },
+      {
+       "line": "work/scripts/common.py:72",
+       "why": "pattern is copied from target schema; test only applies schema; R7"
+      },
+      {
+       "line": "work/scripts/common.py:67-69",
+       "why": "guard and strip are generic"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 66,
+      "to": 74
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "issue",
+     "journal",
+     "volume"
+    ],
+    "does": "Copy journal/volume/issue as trimmed strings; convert None to empty.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "No separate cleaning function exists for these attributes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step1_normalize.py:27-31",
+       "why": "column names are not typed terms outside schema matching; R7"
+      },
+      {
+       "line": "work/scripts/step1_normalize.py:28-31",
+       "why": "None default and str/strip are generic"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 27,
+      "to": 31
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 43,
+      "to": 47
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 59,
+      "to": 63
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DGLMpab1/2_normalization"
+ },
+ "cache_key": "f31da8236dbf70e0208836d3951a1c168340247f6cf3437efe1136f531129b40",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "99945429bae6c3a84e4bfad50ccceddb964f2f1a85320386ad2d272f661bff93",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "00dab4ea10d556ea7a0d0adcaa00819a9b15984dcff01891bee6fbd1274e3b0a",
+  "request": "2bf9ddb1d973ae74911644b60ff12e877723a7c679a3410b8622c52984155261",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d580cb654bfe69d83e3fc1c81b59302446a000146c6c044df512f7620d5b7fc5",
+  "view": "4c3855fcd504d5a338d0913ec707fec5cddd856ea1032b4951c00625a55da199"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

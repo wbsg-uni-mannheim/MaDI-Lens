@@ -1,0 +1,762 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "features.py is treated as pair-function helper code: no separate record, but its features are counted in M1 and M2.",
+    "problem": "Unclear whether a separate feature-computation script that feeds two saved models gets its own record or is counted inside each model record.",
+    "where": "level 4 section 4, rule 1 and 5; R1"
+   },
+   {
+    "case": "The ydiff_rec==0 and dev_rec bonuses in M4 are counted as two weighted-term tests.",
+    "problem": "Unclear whether score bonuses inside a group-4 assignment count as tests or merely parameters.",
+    "where": "R7 tests; level 4 weighted terms"
+   },
+   {
+    "case": "It is treated as inherent to family 4.1 and not counted in M3 or M4.",
+    "problem": "Unclear whether the core one-record-per-side check of a greedy one-to-one step counts as an added test.",
+    "where": "level 4 section 4, rule 1; family 4.1"
+   },
+   {
+    "case": "No record is given for the fallback heuristic.",
+    "problem": "The final code contains a heuristic fallback branch, but saved models make it unused; dead-code status is inferred from the final workspace.",
+    "where": "level 4 rule 5; match.py:18-21"
+   },
+   {
+    "case": "Recorded as 4.1 because the code sorts candidate links and keeps each cluster and dbpedia record once.",
+    "problem": "Attaching records to existing clusters by greedy score could be read as 4.1 or constrained clustering 4.5.",
+    "where": "group 4 families 4.1 and 4.5"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Apply saved HistGradientBoosting model to sales-metacritic feature vectors and threshold scores.",
+    "family": "3.2",
+    "function": [
+     "match.py sm model application; feats; rank features"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Model trained by train.py on ADL labels; rebuild applies saved sm.pkl. Heuristic fallback match.py:18-21 unused. block.py candidates are blocking.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "normalized title token equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:72",
+       "names_values": false,
+       "what": "title token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:73",
+       "names_values": false,
+       "what": "title token containment"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:74",
+       "names_values": false,
+       "what": "rapidfuzz ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:75",
+       "names_values": false,
+       "what": "rapidfuzz token sort ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:76",
+       "names_values": false,
+       "what": "rapidfuzz partial ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:77",
+       "names_values": false,
+       "what": "title token count difference"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:79",
+       "names_values": false,
+       "what": "numeric token sets differ"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:80",
+       "names_values": false,
+       "what": "both sides have conflicting numbers"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/src/features.py:82-86",
+       "names_values": false,
+       "what": "minimum year difference capped at 10"
+      },
+      {
+       "attributes": [
+        "developer",
+        "publisher"
+       ],
+       "line": "work/src/features.py:88-91",
+       "names_values": true,
+       "what": "maximum developer/publisher similarity"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/src/features.py:92-95",
+       "names_values": false,
+       "what": "genre set Jaccard"
+      },
+      {
+       "attributes": [
+        "criticscore"
+       ],
+       "line": "work/src/features.py:112",
+       "names_values": false,
+       "what": "absolute critic score difference"
+      },
+      {
+       "attributes": [
+        "userscore"
+       ],
+       "line": "work/src/features.py:113",
+       "names_values": false,
+       "what": "absolute user score difference"
+      },
+      {
+       "attributes": [
+        "embedding"
+       ],
+       "line": "work/src/features.py:104",
+       "names_values": false,
+       "what": "record embedding cosine"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:106",
+       "names_values": false,
+       "what": "one title is prefix of the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:107",
+       "names_values": false,
+       "what": "tokens only in left title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:108",
+       "names_values": false,
+       "what": "tokens only in right title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:110",
+       "names_values": true,
+       "what": "extra token is a VARIANT edition word"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:111",
+       "names_values": false,
+       "what": "symmetric numeric token difference"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "left record rank by tsort among alternatives"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "left record gap from best tsort"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "right record rank by tsort among alternatives"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "right record gap from best tsort"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:7",
+       "why": "Roman numeral map is general facts (R7 parameters)."
+      },
+      {
+       "line": "work/src/features.py:21",
+       "why": "digit extraction is feature form/number parameter."
+      },
+      {
+       "line": "work/src/match.py:15",
+       "why": "saved threshold/DB_THR is a parameter (selection)."
+      },
+      {
+       "line": "work/src/features.py:84",
+       "why": "cap 10 is a parameter."
+      },
+      {
+       "line": "work/src/common.py:228-235",
+       "why": "norm_key patterns/separators are form, no counted terms."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:10-13",
+       "n": 53,
+       "what": "VARIANT edition/variant tokens used by variant_extra"
+      },
+      {
+       "lines": "work/src/features.py:26",
+       "n": 12,
+       "what": "company suffix tokens removed in dev_key for dev/dev_rec"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 9,
+      "to": 17
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 66,
+      "to": 114
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 123,
+      "to": 125
+     }
+    ],
+    "written_content": {
+     "features": 24,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 65,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "GBM on title/year/dev/genre/score/embedding/rank features; saved threshold."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear"
+    ],
+    "does": "Apply saved pooled RandomForest model to sales-dbpedia and metacritic-dbpedia features and threshold scores.",
+    "family": "3.2",
+    "function": [
+     "match.py db model application; feats; rank features"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "One db.pkl serves sales-dbpedia and metacritic-dbpedia. Heuristic fallback match.py:18-21 unused. ADL labels are artifact, not method.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "normalized title token equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:72",
+       "names_values": false,
+       "what": "title token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:73",
+       "names_values": false,
+       "what": "title token containment"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:74",
+       "names_values": false,
+       "what": "rapidfuzz ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:75",
+       "names_values": false,
+       "what": "rapidfuzz token sort ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:76",
+       "names_values": false,
+       "what": "rapidfuzz partial ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:77",
+       "names_values": false,
+       "what": "title token count difference"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:79",
+       "names_values": false,
+       "what": "numeric token sets differ"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:80",
+       "names_values": false,
+       "what": "both sides have conflicting numbers"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/src/features.py:82-86",
+       "names_values": false,
+       "what": "minimum year difference capped at 10"
+      },
+      {
+       "attributes": [
+        "developer",
+        "publisher"
+       ],
+       "line": "work/src/features.py:88-91",
+       "names_values": true,
+       "what": "maximum developer/publisher similarity"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/src/features.py:92-95",
+       "names_values": false,
+       "what": "genre set Jaccard"
+      },
+      {
+       "attributes": [
+        "embedding"
+       ],
+       "line": "work/src/features.py:104",
+       "names_values": false,
+       "what": "record embedding cosine"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:106",
+       "names_values": false,
+       "what": "one title is prefix of the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:107",
+       "names_values": false,
+       "what": "tokens only in left title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:108",
+       "names_values": false,
+       "what": "tokens only in right title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:110",
+       "names_values": true,
+       "what": "extra token is a VARIANT edition word"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:111",
+       "names_values": false,
+       "what": "symmetric numeric token difference"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "left record rank by tsort among alternatives"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "left record gap from best tsort"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:124",
+       "names_values": false,
+       "what": "right record rank by tsort among alternatives"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:125",
+       "names_values": false,
+       "what": "right record gap from best tsort"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:7",
+       "why": "Roman numeral map is general facts (R7 parameters)."
+      },
+      {
+       "line": "work/src/features.py:21",
+       "why": "digit extraction is feature form/number parameter."
+      },
+      {
+       "line": "work/src/match.py:15",
+       "why": "saved threshold/DB_THR is a parameter (selection)."
+      },
+      {
+       "line": "work/src/features.py:84",
+       "why": "cap 10 is a parameter."
+      },
+      {
+       "line": "work/src/common.py:228-235",
+       "why": "norm_key patterns/separators are form, no counted terms."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:10-13",
+       "n": 53,
+       "what": "VARIANT edition/variant tokens used by variant_extra"
+      },
+      {
+       "lines": "work/src/features.py:26",
+       "n": 12,
+       "what": "company suffix tokens removed in dev_key for dev/dev_rec"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 9,
+      "to": 17
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 66,
+      "to": 114
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 123,
+      "to": 125
+     }
+    ],
+    "written_content": {
+     "features": 22,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 65,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "RF without score differences on title/year/dev/genre/embedding/rank features; saved threshold."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 67,
+      "to": 71
+     }
+    ],
+    "attributes": [],
+    "does": "Greedy one-to-one assignment over accepted sales-metacritic pairs by descending score.",
+    "family": "4.1",
+    "function": [
+     "one_to_one"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Reads M1 accepted pairs. Produces metacritic-keyed clusters for dbpedia attachment.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:19",
+       "why": "decision==1 and source names are inherent filters/parameters."
+      },
+      {
+       "line": "work/src/cluster_fuse.py:22",
+       "why": "used-record check is the family 4.1 method, not an added test."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 18,
+      "to": 25
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 85,
+      "to": 89
+     }
+    ],
+    "attributes": [
+     "developer",
+     "releaseyear"
+    ],
+    "does": "Greedy one-to-one attach of dbpedia records to sales/metacritic clusters using best adjusted member score.",
+    "family": "4.1",
+    "function": [
+     "main (dbpedia attach)"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Reads M2 accepted dbpedia pairs. cluster_fuse.py:28-50 union cluster function is dead code.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster_fuse.py:77",
+       "why": "weights 0.02 and 0.01 are parameters."
+      },
+      {
+       "line": "work/src/cluster_fuse.py:78",
+       "why": "decision==1 filter is inherent to reading accepted pairs."
+      },
+      {
+       "line": "work/src/cluster_fuse.py:82",
+       "why": "used-cluster/used-record check is family 4.1 method."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "ydiff_rec"
+       ],
+       "line": "work/src/cluster_fuse.py:77",
+       "names_values": false,
+       "what": "bonus if record year difference is zero"
+      },
+      {
+       "attributes": [
+        "dev_rec"
+       ],
+       "line": "work/src/cluster_fuse.py:77",
+       "names_values": false,
+       "what": "bonus from record developer similarity"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster_fuse.py",
+      "from": 74,
+      "to": 84
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "greedy attach with year/developer bonuses; no typed values."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GOPUSgab1/4_entity_matching"
+ },
+ "cache_key": "ca0269f3923875cd9f61e7a5a6e1eb58d2990606ab6863b14ea50920e82088e5",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "0a8db298cdf1e0965504943f93eef00c69fe96f7c0f356b2327e0a3fa0c7cdbc",
+  "request": "c537befd94d67e07da6bd41d64364a703c9e34e42be30f16bb359545d1b88b0c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6ed0119e359eae7c3e76b4b1936f4e32cc641582d5e8505559332d5b5c00d160",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/src/features.py:10-13' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): r7_items lines 'work/src/features.py:26' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/src/features.py:10-13' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/src/features.py:26' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): written_content.features_naming_values 3 replaced by 2, computed from r7_items",
+  "final_methods[1] (M2): written_content.features_naming_values 3 replaced by 2, computed from r7_items"
+ ]
+}

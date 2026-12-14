@@ -1,0 +1,215 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 611,
+      "to": 611
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "id",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Maps source columns of dbpedia, metacritic, and sales to internal target-aligned fields using a typed per-source dictionary.",
+    "family": "1.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "load_sources"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Lines 378-396 also invoke normalization functions (year regex, clean_name, clean_company, norm_platform, norm_genres, fmt_int, fmt_float, norm_esrb) and blocking/matching tokenization (title_tokens), which belong to Phases 2-4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:362,366,370",
+       "why": "7 None placeholders for unmapped target attributes (pub, cs, us, esrb, pub, series, series); not column correspondences (R7)"
+      },
+      {
+       "line": "work/pipeline.py:363,367,371",
+       "why": "gsplit separator parameter for genre splitting; belongs to normalization and is a separator parameter (R1, R7)"
+      },
+      {
+       "line": "work/pipeline.py:389-393",
+       "why": "Guards checking if m['pub'], m['cs'], m['us'], m['esrb'], m['series'] are truthy; emptiness guards are no tests (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:360-372",
+       "n": 26,
+       "what": "Typed column correspondences in spec (7 dbpedia, 9 metacritic, 10 sales)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 360,
+      "to": 372
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 373,
+      "to": 395
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 26,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "26 typed column correspondences in spec mapping source columns to internal target fields"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 614,
+      "to": 614
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "id",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Writes the 26 hardcoded (source_dataset, source_column, target_dataset, target_column, score) correspondences to submission/sm_mapping.csv.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "write_sm_mapping"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Duplicates the 26 correspondences of M1 (load_sources spec) using target schema attribute names and confidence scores to produce submission/sm_mapping.csv. write_normalization (441-453) uses TARGET_ATTRS (12-13) from target_schema.json and writes already-mapped fields (Phase 2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:437",
+       "why": "CSV header columns copied from submission spec; output format parameter (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:403-433",
+       "n": 26,
+       "what": "Typed correspondence rows with confidence scores (7 dbpedia, 9 metacritic, 10 sales)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 402,
+      "to": 439
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 26,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "26 typed correspondence rows with confidence scores in rows"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "1. Schema matching",
+  "unit": "GGLMgab1/1_schema_matching"
+ },
+ "cache_key": "80df5b402d2aefb477d58d0e655f986a4ecd35764b041e9b7c198a83041825d3",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "6c394fce7b5cda861697d083c708a2fc8d635a9778ba6e64d3e3f234140e847f",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "5b08949a58d5e6248e9d36f7740065bc5e0b0cec8a94426bf2785b4ed68fb825",
+  "prefix": "2a66ac4d61e42a5776992bf05ec67074787c6bd9281130c07d750e0206f257e1",
+  "request": "c34f29ce993e84a032d6412b2807a69f1889b7e8e0b81ea3e514be6f09f2668c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "1_schema_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

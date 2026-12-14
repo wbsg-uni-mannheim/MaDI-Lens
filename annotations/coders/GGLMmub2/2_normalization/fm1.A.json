@@ -1,0 +1,436 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "No prep record coded; final normalized tables come from work/normalize.py, prep output is pipeline input format",
+    "problem": "Prep duplicates clean/mojibake/duration/prefix logic for flat files used by embeddings/labelling; boundary between porting (no record) and normalization is unclear",
+    "where": "level 4 section 2 rule 5, work/prep.py"
+   },
+   {
+    "case": "Coded as table application with no tests; alternative coder may count two tests naming values",
+    "problem": "Phase file gives no single answer whether alias-table membership checks count as tests beside table rows",
+    "where": "R7 tests, work/normalize.py:56-57"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses track list strings to lists for joining into target form",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied to tracks in all three source loops; join separator is carry-out of this parse.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:6",
+       "why": "Empty guard is no test (level 4); ast.literal_eval is plain Python author code"
+      },
+      {
+       "line": "work/normalize.py:100",
+       "why": "'|' separator is a symbol, no typed term (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 5,
+      "to": 11
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "label",
+     "name"
+    ],
+    "does": "Repairs mojibake by iterated cp1252 to utf-8 decoding and strips text",
+    "family": "1.1",
+    "function": [
+     "clean",
+     "mojibake"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Character operations name no token, generic under level 4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:16",
+       "why": "Codec names cp1252/utf-8 are not typed terms looked for in record values (R7)"
+      },
+      {
+       "line": "work/normalize.py:14",
+       "why": "Loop bound 3 is a parameter, not a typed term or test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 13,
+      "to": 26
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps country name variants to standard full country names",
+    "family": "1.5",
+    "function": [
+     "COUNTRY_MAP",
+     "norm_country"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Table rows are general-fact country mappings, hence not counted as hard-coded values.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:28-35",
+       "why": "Country names and codes are general facts, a parameter (R7); mapped values are what code only writes"
+      },
+      {
+       "line": "work/normalize.py:79",
+       "why": "Empty guard is no test (level 4); dict get is table application, not an added test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 28,
+      "to": 35
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 77,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps first genre token via alias table to taxonomy top-level term",
+    "family": "1.6",
+    "function": [
+     "GENRE_MAP",
+     "norm_genre"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Taxonomy gives terms but not this mapping, so rows count (R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:55",
+       "why": "Separators |/, are symbols, no typed terms (R7)"
+      },
+      {
+       "line": "work/normalize.py:56-58",
+       "why": "Membership checks are table application and mapping default belongs to mapping (N3), not added tests"
+      },
+      {
+       "line": "work/normalize.py:38-49",
+       "why": "Mapped values are what code only writes, not counted beside keys (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:37-50",
+       "n": 12,
+       "what": "GENRE_MAP alias rows mapping source genre terms to taxonomy terms"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 37,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "12-row GENRE_MAP alias table from source genre terms to taxonomy terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Keeps only full YYYY-MM-DD dates within schema range, empties others",
+    "family": "1.2",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Emptying non-parsing values belongs to parsing step (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:62",
+       "why": "Date pattern is input format/form of parse, a parameter (N1, level 4)"
+      },
+      {
+       "line": "work/normalize.py:64",
+       "why": "1900-2016 copied from target schema consistency rule; test only applying it is no test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 60,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parses duration as number, empties non-positive, writes integer seconds",
+    "family": "1.2",
+    "function": [
+     "norm_dur"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "No unit conversion: source and target both seconds per metadata/schema.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:74",
+       "why": "0 compared with quantity and schema zero_as_missing rule are parameters; test only applying schema is no test (R7)"
+      },
+      {
+       "line": "work/normalize.py:71",
+       "why": "float/int casts are author plain Python (level 4 rule 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 67,
+      "to": 75
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name"
+    ],
+    "does": "Strips artist prefix from lastfm album title when prefix matches artist",
+    "family": "1.1",
+    "function": [],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Cutting part off own value keeping rest is 1.1 per family 1.7 text.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:108",
+       "why": "Dash separators are symbols, no typed terms (R7)"
+      },
+      {
+       "line": "work/normalize.py:109",
+       "why": "Artist-match condition is form of extraction picking the kept part, a parameter (level 4); '.' is a symbol"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 107,
+      "to": 110
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMmub2/2_normalization"
+ },
+ "cache_key": "747ded0183d13dc1214ab74a75aa8705a7b5f2b10d7bb1d33db794b271d1363b",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "c683407e24d100f62390f598f5ac4b40dd1c675cf8f63477ecc117de3c4be6fb",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "b35f1d1d6a605110753daa8e63dfac49b48bae1a33f4879aba7fd06faf3f02cc",
+  "request": "cbd5628a2c30cc90762a025552cdd48f064294838cd62c1bfc34258f80be2013",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7b8a2d9806379f8eb3c9ac5c986887008f9ba337067a75a2fbac8992cee1b9ee",
+  "view": "b94d4c696dc7435091aef96ab5414893e61bcb0e346c557e48bf5b202c9d1f0f"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google",
+ "run": "GGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

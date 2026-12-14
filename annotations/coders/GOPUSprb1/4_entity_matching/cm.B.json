@@ -1,0 +1,529 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Score every candidate pair with a written weighted sum of similarities, accept at a fixed threshold.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 37,
+     "kind": "replaced",
+     "what": "A GBM trained on teacher labels replaced the written total.",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "heuristic"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Heuristic branch stayed in match.py but was never used once work/state/matcher.pkl existed.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:10-14 (version at call 29); features of call 24",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 42,
+     "tests": 10,
+     "tests_naming_values": 0,
+     "what": "Ten weighted comparison terms with their written weights, plus the VARIANT keyword list inside the features the total reads."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Union-find merge of decided edges in score order, refusing a merge when a source would appear twice.",
+    "family": "4.5",
+    "fate": {
+     "by": "C6",
+     "call": 52,
+     "kind": "replaced",
+     "what": "Replaced by a Hungarian cluster assignment (4.2).",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "cluster"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Report later says this assumption is false here; the assignment variant lost recall.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:29-48 (version at call 29)",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One-record-per-source test before each merge; score order only."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Train HistGradientBoosting on the teacher-labelled train split and score candidates with it.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 39,
+     "kind": "replaced",
+     "what": "Five features added (gpu_m, rpm_rel, cache_rel, tcap_rel, tfidf_desc) after FN/FP inspection.",
+     "why": "features"
+    },
+    "file": "work/train.py",
+    "function": [
+     "main"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Val F1 0.739 at threshold 0.2; ran in train.py, which prints its decisions.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train.py:42-54 (version at call 37); match.score model branch call 29; features of call 24",
+    "written_call": 37,
+    "written_content": {
+     "features": 26,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 42,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "26 written similarity/equality features for the GBM; VARIANT list inside them."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Train and score the GBM over the expanded 31-feature set.",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 52,
+     "kind": "replaced",
+     "what": "A cached cross-encoder score joined the decision, making a supervised ensemble.",
+     "why": "family"
+    },
+    "file": "work/features.py",
+    "function": [
+     "build"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Feature additions were made by editing features.py at call 39; the GBM itself was unchanged.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     39,
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/features.py:32-119 (version at call 39); work/train.py:42-54; work/match.py:16-20",
+    "written_call": 39,
+    "written_content": {
+     "features": 31,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 49,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 features; typed terms are the 42 VARIANT words plus the 7 GPU_RE family words."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Blend the DeBERTa-v3-base cross-encoder score with the GBM probability at a fitted weight and threshold.",
+    "family": "3.4",
+    "fate": {
+     "by": "C9",
+     "call": 82,
+     "kind": "replaced",
+     "what": "CE member changed from deberta-v3-base (ce/ce2) to deberta-v3-large (ce3).",
+     "why": "features"
+    },
+    "file": "work/train.py",
+    "function": [
+     "main"
+    ],
+    "id": "C5",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Weight 0.9 and threshold 0.1 chosen on the validation split (call 61).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     52,
+     61
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:16-26 (ce blend at call 48/50); work/train.py:58-79; work/ce.py:16-24",
+    "written_call": 50,
+    "written_content": {
+     "features": 32,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 49,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 GBM features plus the CE score; serialized pair text names 14 attribute labels; VARIANT and GPU_RE terms."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Place each source's records into clusters at once by Hungarian assignment on mean pairwise score, with a mean-score floor.",
+    "family": "4.2",
+    "fate": {
+     "by": "C7",
+     "call": 64,
+     "kind": "replaced",
+     "what": "Abandoned one-per-source assignment for average-linkage clustering.",
+     "why": "family"
+    },
+    "file": "work/match.py",
+    "function": [
+     "assign_clusters"
+    ],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Val closure F1 0.836-0.84; report says the one-record-per-source assumption is false here.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     52,
+     61
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:54-95 (version at call 51/52)",
+    "written_call": 51,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "ASSIGN_MIN floor on the mean score, zeroing matrix entries below it; two re-assignment rounds."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedy average-linkage merge of decided edges in score order when the mean cross-source score clears a floor.",
+    "family": "4.5",
+    "fate": {
+     "by": "C8",
+     "call": 68,
+     "kind": "replaced",
+     "what": "Added a low-score veto and a color/model-number conflict veto after inspecting giant clusters.",
+     "why": "tests"
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Swept AVG_MIN 0.15-0.5 at calls 64-65 (selection, no record); 0.3 kept.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     64,
+     65,
+     69
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:134-160 (version at call 64, before the vetoes)",
+    "written_call": 64,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "AVG_MIN mean-score merge test; non-candidate pairs count as 0."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "color",
+     "model_number",
+     "title"
+    ],
+    "does": "Average-linkage merge with a low-score veto plus a combined color and model-number conflict veto.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 71,
+     "kind": "replaced",
+     "what": "Vetoes split into ATTR_VETO bit flags and the final default keeps only the color veto.",
+     "why": "tests"
+    },
+    "file": "work/match.py",
+    "function": [
+     "avg_link",
+     "conflict",
+     "signature"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Call 70 showed the model-number veto dropping 48 true pairs; ATTR_VETO=1 chosen at call 71/73.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     68,
+     69,
+     70,
+     71
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/match.py:100-132,134-160 (combined-veto version at call 68)",
+    "written_call": 68,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 25,
+     "tests": 4,
+     "tests_naming_values": 2,
+     "what": "Mean floor, VETO low-score test, color conflict test, model-number conflict test; 18 COLORS terms and 6 regional-suffix terms."
+    }
+   },
+   {
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "interface_type",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "vram_gb",
+     "write_speed_mb_s"
+    ],
+    "does": "Blend the GBM with the mean of the ce3 (large) and ce4 (base) cross-encoder scores.",
+    "family": "3.4",
+    "fate": {
+     "by": "",
+     "call": 88,
+     "kind": "dropped",
+     "what": "After the side-by-side sweep at call 87, only the single ce3 ensemble (M1) was rerun and kept.",
+     "why": ""
+    },
+    "file": "work/train.py",
+    "function": [
+     "main"
+    ],
+    "id": "C9",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Closure F1 0.905 at AVG_MIN 0.4 vs 0.901 for ce3; the recall-leaning single-CE option was kept.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     87
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train.py:58-67 (multi-tag CE mean at call 82); work/match.py:16-26",
+    "written_call": 82,
+    "written_content": {
+     "features": 33,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 49,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "31 GBM features plus two CE scores; VARIANT and GPU_RE terms."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "C5 replaced by C9 at call 82 and C5's lineage replaced by final M1 at call 87 recorded as why features.",
+    "problem": "The text does not say whether swapping one ensemble member (a fine-tuned checkpoint) is a feature change or a parameter change.",
+    "where": "level 4, section 4, creation process (paragraph quoted in the checklist)"
+   },
+   {
+    "case": "C9 (ce3+ce4 mean) recorded as a creation step with fate dropped at call 88.",
+    "problem": "An alternative that also ran and scored every candidate is both a selection candidate and a pair function.",
+    "where": "level 4, section 4, rule 5 (no record: selection among matchers, filters, thresholds)"
+   },
+   {
+    "case": "Recorded as C1 with fate replaced at call 37.",
+    "problem": "The unused heuristic branch in match.py:10-14 is dead code once matcher.pkl exists, but its version did decide pairs at call 30.",
+    "where": "level 4, section 4, rule 1 (fallback) and E3"
+   },
+   {
+    "case": "Counted in written_content.rows for C4, C5, C8, C9 as approximate.",
+    "problem": "The phase file does not decide whether words inside a feature's regex (GPU_RE families) and inside a disabled veto branch count.",
+    "where": "R7 typed terms"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSprb1/4_entity_matching"
+ },
+ "cache_key": "aac0b81587e35123c6003520f201136d75734ca2876871dfd6bd0c1022296a6d",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "ccd1044b609f3f24ab8eb322564b96d88566b78f20976bfac88b8e02ba3c6916",
+  "files_block": "f153dd296d051ba95b2835ad3cb5549a3aeafc1f8804d581f7c8d66fb62f20cb",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "e3bcfac02f5525240c36db868b9c8378e6bcb6404244a2d99a775a72784f9fe8",
+  "request": "638359371d7356ff8416c750cb12295b69655d7fa93d673915f004f10ea19900",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "39a41e3892973a34ed20423adde9a22d066d3c164ad13d820db053201a2e6208",
+  "view": "29f7aad17e4c56c5befae61ddc30d5ddd5024f788a5bca37d0e7cb3533e3a87a"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

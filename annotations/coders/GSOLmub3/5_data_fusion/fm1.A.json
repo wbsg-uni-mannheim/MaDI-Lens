@@ -1,0 +1,426 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "resolve tracks lines 548-549: counts, length and source levels; coded as one 1.13 record per level 4 1.13 example, source level in M6",
+    "problem": "No single answer whether modal-count template selection is a separate 1.3/1.5 chain or part of 1.13 aligned vote",
+    "where": "level 4 section 5 rule 1 / D5, tracks template"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "label"
+    ],
+    "does": "Union of pipe-separated labels from members, deduplicated in order",
+    "family": "1.9",
+    "function": [
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Set union for list-valued label; no vote or source order decides.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:544",
+       "why": "Separator '|' is a symbol/separator, no typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:543",
+       "why": "Attribute name 'label' is schema/branch name, no test (level 4 rule 6)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 543,
+      "to": 545
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Align member tracklists to modal-count template and vote per slot",
+    "family": "1.13",
+    "function": [
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Level 4 1.13 example: one list voted on among elements aligned by fuzz.ratio.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:555",
+       "why": "Positional threshold 0.85 is a similarity threshold/number parameter, not a counted test term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:553",
+       "why": "fuzz.ratio is a tool inside author's alignment (D8); thresholds are parameters"
+      },
+      {
+       "line": "work/pipeline.py:549",
+       "why": "Source-order level counted in M6, not here (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/pipeline.py:557",
+       "names_values": false,
+       "what": "Include aligned track if similarity >=0.84 or positional and >=0.65"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 546,
+      "to": 566
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Alignment inclusion test on track similarity; no typed terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Pick observed duration with most members within 5 seconds",
+    "family": "1.13",
+    "function": [
+     "resolve"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Similarity vote by numeric tolerance (1.13, D1); source tie-break in M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:580",
+       "why": "5 is a number a quantity is compared with / tolerance parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:580",
+       "why": "Source-order level counted in M6 (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/pipeline.py:580",
+       "names_values": false,
+       "what": "Count support where absolute duration difference <=5"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 578,
+      "to": 581
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Numeric tolerance grouping test; no typed terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "genre",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Majority vote on raw or token-sorted key; release-date first votes on year",
+    "family": "1.3",
+    "function": [
+     "resolve"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Counter vote (1.3); key function prepares candidates and stays in record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:583",
+       "why": "Vote key (sorted tokens / year prefix) is form of key, not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:571",
+       "why": "Earliest-year level is tie-break after year vote; source/value levels in M5/M6 (D5)"
+      },
+      {
+       "line": "work/pipeline.py:585",
+       "why": "Source-order level counted in M6 (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 567,
+      "to": 572
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 582,
+      "to": 588
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Keep only max-precision dates, preferring non-January-1 placeholder",
+    "family": "1.5",
+    "function": [
+     "resolve"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Value-property selection by date precision (level 4 1.5) before vote in M4.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:573",
+       "why": "Date precision (day over year) is the 1.5 property, not a test term"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:576",
+       "n": 1,
+       "what": "Placeholder suffix '-01-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:576",
+       "names_values": true,
+       "what": "Exclude dates ending '-01-01' when non-placeholder exists"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 573,
+      "to": 577
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Placeholder suffix '-01-01' in non-placeholder test"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Source-order tie-break after vote/support/template counts",
+    "family": "1.2",
+    "function": [
+     "resolve"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Written source order as tie-break (D5); clusters may hold two lastfm, so order can tie.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:549",
+       "why": "Source names in SOURCES are names of sources, no typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:580",
+       "why": "Same source order as generic vote; one 1.2 record (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 549,
+      "to": 549
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 563,
+      "to": 563
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 580,
+      "to": 580
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 585,
+      "to": 587
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "GSOLmub3/5_data_fusion"
+ },
+ "cache_key": "6931560f0a3f9a8f4869842e44ae79d066dd9d81f0245178886b6187dff2b182",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "000bdd6d52c8d1664a52d100c7d315ad44959d3688ef3ae999fdbf41b75e02ed",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "89e57ee65eda8bcd20eb393fe6aeff2a0adee3e708abfc77028614a021475eee",
+  "request": "1e70213b5e327e0694c87a1796983f496fbcd9992c692c40bf8485ff5ec575f4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ee88920468f7daf6a4f4833fcc5aba0db492c213e77dec063069a3ccda474a83",
+  "view": "d896e0a0aac8fab6d604b9443603cec4a724dfd91102f29331d34132b9171454"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

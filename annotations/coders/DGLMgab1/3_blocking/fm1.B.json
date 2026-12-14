@@ -1,0 +1,271 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I counted norm_title terms in both M1 and M2 as a helper called by two records of the same phase.",
+    "problem": "The phase file does not decide whether a shared key helper used by two blocking passes and the matcher should be counted in each pass or only once.",
+    "where": "level 4 section 3 rule 1 / B3"
+   },
+   {
+    "case": "I chose 1.2 because the first token picked by position is the key and the overlap test refines that key pass.",
+    "problem": "The first-token pass with a token-set overlap condition could be read as token-based blocking; no single answer.",
+    "where": "families 1.2 vs 1.4"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Blocks by normalized platform plus first two normalized title tokens; emits all cross-source pairs in blocks of size <=60.",
+    "family": "1.2",
+    "function": [
+     "first_two_token_block",
+     "norm_title"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Shared norm_title key helper counted in both blocking passes (B3/level4). Platform normalization is output attribute, not counted here (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:65",
+       "why": "parenthetical pattern has no letter/digit term (level4 pattern rules)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "symbol/separator replacement; written 'and' is not looked for (R7)"
+      },
+      {
+       "line": "work/pipeline.py:68",
+       "why": "non-alphanumeric split pattern, no term"
+      },
+      {
+       "line": "work/pipeline.py:58-60",
+       "why": "Roman numerals are general facts/parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:591",
+       "why": "empty-platform guard, not a test"
+      },
+      {
+       "line": "work/pipeline.py:594",
+       "why": "empty-title guard, not a test"
+      },
+      {
+       "line": "work/pipeline.py:597",
+       "why": "key-form condition for second token, not an added test"
+      },
+      {
+       "line": "work/pipeline.py:602",
+       "why": "branch selects this pass, not a pair test"
+      },
+      {
+       "line": "work/pipeline.py:605",
+       "why": "written block-size cap, parameter (B4)"
+      },
+      {
+       "line": "work/pipeline.py:609",
+       "why": "cross-source mask, no record/test (level4 rule5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:69",
+       "n": 7,
+       "what": "title stopword list the/a/an/of/video/games/game"
+      },
+      {
+       "lines": "work/pipeline.py:67",
+       "n": 1,
+       "what": "regional title variant philosopher's"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 593,
+      "to": 598
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 601,
+      "to": 610
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Norm_title stopword and variant terms; block-size cap and cross-source mask are parameters/no record."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Blocks by normalized platform plus first normalized title token; emits cross-source pairs whose title token sets overlap.",
+    "family": "1.2",
+    "function": [
+     "first_token_block",
+     "norm_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Token overlap refines the first-token key pass and stays in it (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:65",
+       "why": "parenthetical pattern has no letter/digit term (level4 pattern rules)"
+      },
+      {
+       "line": "work/pipeline.py:66",
+       "why": "symbol/separator replacement; written 'and' is not looked for (R7)"
+      },
+      {
+       "line": "work/pipeline.py:68",
+       "why": "non-alphanumeric split pattern, no term"
+      },
+      {
+       "line": "work/pipeline.py:58-60",
+       "why": "Roman numerals are general facts/parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:591",
+       "why": "empty-platform guard, not a test"
+      },
+      {
+       "line": "work/pipeline.py:594",
+       "why": "empty-title guard, not a test"
+      },
+      {
+       "line": "work/pipeline.py:596",
+       "why": "first-token key equality is the pass, not an added test"
+      },
+      {
+       "line": "work/pipeline.py:602",
+       "why": "branch selects this pass, not a pair test"
+      },
+      {
+       "line": "work/pipeline.py:617",
+       "why": "cross-source mask, no record/test (level4 rule5)"
+      },
+      {
+       "line": "work/pipeline.py:619",
+       "why": "token-set construction, not a test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:69",
+       "n": 7,
+       "what": "title stopword list the/a/an/of/video/games/game"
+      },
+      {
+       "lines": "work/pipeline.py:67",
+       "n": 1,
+       "what": "regional title variant philosopher's"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:620",
+       "names_values": false,
+       "what": "title token sets overlap"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 63,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 593,
+      "to": 598
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 611,
+      "to": 621
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Norm_title stopword and variant terms plus one token-overlap test; cross-source mask and guards are not counted."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DGLMgab1/3_blocking"
+ },
+ "cache_key": "953adf921c84f55491cd26538622d4bda81e438402ab5de17ff33501280489e7",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "73e5de3bd753c1674dbcabd505155ac01ca97b3adf32a73b94db676adde6749d",
+  "request": "867b3241f002522aba79963e3482cd6f72e4fd837738cb5484b23efcdb4da214",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a5af84a4cc4c00b1ca1634e93a1c4ebeba72d818d59ebf3f27707785a235ccbe",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

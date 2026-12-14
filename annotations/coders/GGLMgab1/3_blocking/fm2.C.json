@@ -1,0 +1,472 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Generates candidate pairs sharing normalized platform and any non-stopword title token, skipping blocks over 400 records.",
+    "family": "1.4",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "ROMAN",
+     "STOP",
+     "gen_candidates",
+     "norm_str",
+     "title_tokens"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Reads raw name via norm_str/title_tokens (shared with entity matching under B3) and normalized platform from normalization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:17-21",
+       "why": "level 4: generic character/spacing ops, symbol replacements ('&', '+'), and key form regexes"
+      },
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "R7: ROMAN is a table of general facts (Roman numerals)"
+      },
+      {
+       "line": "work/pipeline.py:34-36",
+       "why": "level 4: key form (Roman numeral lookup, stopword removal, empty-token guard len(t)==0)"
+      },
+      {
+       "line": "work/pipeline.py:460",
+       "why": "R7/level 4: re-filters the same STOP list already counted in rows (lines 28-29)"
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "B4/level 4: written block-size cap (len(idxs) > 400), a parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP title stopwords: the, a, an, of, and, game, games, videogame, video, edition, new"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 16,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 396,
+      "to": 396
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 456,
+      "to": 463
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 475,
+      "to": 486
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 title stopwords in STOP (lines 28-29)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Blocks records on composite key of normalized platform and first two sorted non-stopword title tokens, capped at 400.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "ROMAN",
+     "STOP",
+     "gen_candidates",
+     "norm_str",
+     "title_tokens"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Key-based pass using '#' namespace prefix inside by_key; shares STOP and title_tokens helper with M1 and entity matching (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:17-21",
+       "why": "level 4: generic character/spacing ops, symbol replacements ('&', '+'), and key form regexes"
+      },
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "R7: ROMAN is a table of general facts (Roman numerals)"
+      },
+      {
+       "line": "work/pipeline.py:34-36",
+       "why": "level 4: key form (Roman numeral lookup, stopword removal, empty-token guard len(t)==0)"
+      },
+      {
+       "line": "work/pipeline.py:460",
+       "why": "R7/level 4: re-filters the same STOP list already counted in rows (lines 28-29)"
+      },
+      {
+       "line": "work/pipeline.py:464-465",
+       "why": "level 4: key form (first two sorted tokens) and empty-key guard (if tt)"
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "B4/level 4: written block-size cap (len(idxs) > 400), a parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP title stopwords: the, a, an, of, and, game, games, videogame, video, edition, new"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 16,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 396,
+      "to": 396
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 456,
+      "to": 461
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 464,
+      "to": 466
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 475,
+      "to": 486
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 title stopwords in STOP (lines 28-29)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Blocks records on exact composite key of normalized platform and all sorted non-stopword title tokens, capped at 400.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "ROMAN",
+     "STOP",
+     "gen_candidates",
+     "norm_str",
+     "title_tokens"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Key-based pass using '@' namespace prefix inside by_key; reads r['toks'] built via title_tokens (shared with M1, M2, entity matching).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:17-21",
+       "why": "level 4: generic character/spacing ops, symbol replacements ('&', '+'), and key form regexes"
+      },
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "R7: ROMAN is a table of general facts (Roman numerals)"
+      },
+      {
+       "line": "work/pipeline.py:34-36",
+       "why": "level 4: key form (Roman numeral lookup, stopword removal, empty-token guard len(t)==0)"
+      },
+      {
+       "line": "work/pipeline.py:468-469",
+       "why": "level 4: key form (sorted full tokens) and empty-key guard (if full)"
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "B4/level 4: written block-size cap (len(idxs) > 400), a parameter"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP title stopwords: the, a, an, of, and, game, games, videogame, video, edition, new"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 16,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 396,
+      "to": 396
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 456,
+      "to": 459
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 461,
+      "to": 461
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 467,
+      "to": 470
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 475,
+      "to": 486
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 title stopwords in STOP (lines 28-29)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Blocks records on normalized platform and 4-character normalized title prefix (minimum length 3), capped at 400.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "gen_candidates",
+     "norm_str"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Key-based pass using '$' namespace prefix inside by_key; calls norm_str directly (not title_tokens/STOP).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:17-21",
+       "why": "level 4: generic character/spacing ops, symbol replacements ('&', '+'), and key form regexes"
+      },
+      {
+       "line": "work/pipeline.py:472-473",
+       "why": "level 4: key form (4-char prefix and minimum length >= 3 for extracted key)"
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "B4/level 4: written block-size cap (len(idxs) > 400), a parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 16,
+      "to": 21
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 456,
+      "to": 459
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 461,
+      "to": 461
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 471,
+      "to": 486
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GGLMgab1/3_blocking"
+ },
+ "cache_key": "a8273927625fa3a0cea68e1546277de2424ac3eeb1ede42401f11b5a901c4c99",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "d6ef8b7f325b4e384ce2d23876e4415d99f1a9983f1f78d1ef167e7d66563981",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "51ad31287e4aa77b5f0769d370a98ad7017a06a188159fbb0cd6bd07515d6bea",
+  "request": "9106dfc25c321105f3dc251395784eed0a21879df86774ee34627bd19ecf2ec4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,1208 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "The same table tried again on parts of the value stays in its record",
+      "kind": "fallback",
+      "lines": "work/src/normalize.py:43-45",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "cleanup so that a value parses",
+      "kind": "second_purpose",
+      "lines": "work/src/normalize.py:80",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "remove founded range test; it is recorded in M7"
+   },
+   {
+    "id": "M7",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "drop founded range test (only applies the schema's consistency rule, R7); keep money guard; it now also holds M8's validation part"
+   },
+   {
+    "id": "M8",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "validation",
+      "lines": "work/src/normalize.py:98-99",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "money guard moved out of the writer record into M7 (N3)"
+   },
+   {
+    "id": "M9",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "The same table tried again on parts of the value stays in its record",
+      "kind": "fallback",
+      "lines": "work/src/normalize.py:134",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "add the sort-key test at line 135 (frequency level tests the value); keep lines 133, 134, 136"
+   },
+   {
+    "id": "M10",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M11",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M12",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Branches that bring one quantity from other units or scales into the target unit repair one kind of defect",
+      "kind": "other_defect",
+      "lines": "work/src/normalize.py:176-178",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M7 keeps founded's 1700-2016 range as a 1.9 step but does not count its test.",
+    "problem": "Whether a validation that only applies schema-declared bounds counts as a test is unclear.",
+    "where": "R7 [master 837], N3 [master 855]"
+   },
+   {
+    "case": "M1 and M9 counted the 83 typed alias rows as rows.",
+    "problem": "Country alias rows could be parameters since country names are general facts.",
+    "where": "R7 [master 837] general facts vs table rows"
+   },
+   {
+    "case": "M9 kept 1.1.",
+    "problem": "City normalization sits between 1.1 (cutting listed parts) and 1.14 (column frequency picks the kept segment).",
+    "where": "N2 [master 854], level 4 section 2 rule 1"
+   },
+   {
+    "case": "M2 recorded as 2.3 with source coding_agent.",
+    "problem": "Final code reads an embedding-derived table with no embedding call; family and source are ambiguous.",
+    "where": "level 4 section 2 rule 3, R2"
+   },
+   {
+    "case": "M4 kept pass-1's folded count of 43.",
+    "problem": "Whether duplicated dotted legal-suffix spellings count apart from their plain forms is unclear.",
+    "where": "level 4 pattern rules [level 4 7]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 157,
+      "to": 157
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 161,
+      "to": 161
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 164,
+      "to": 164
+     }
+    ],
+    "attributes": [
+     "country"
+    ],
+    "does": "Maps country names to CLDR standard names via taxonomy-derived table plus agent-typed alias table; unmapped emptied.",
+    "family": "1.5",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "CMAP",
+     "norm_country"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Alias terms are country names; R7's general-facts clause could make this generic (document_problems).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:10-14",
+       "why": "CLDR Name/Short/Variant rows copied from the task's taxonomy — parameter (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:37",
+       "why": "CLDR_NAMES set is unused by the final code (code belonging to no record)"
+      },
+      {
+       "line": "work/src/normalize.py:41",
+       "why": "bracket-strip pattern spells no letter/digit term (level 4 pattern rules)"
+      },
+      {
+       "line": "work/src/normalize.py:43-45",
+       "why": "'&'/'and' fold only prepares the lookup (R1 parts that prepare)"
+      },
+      {
+       "line": "work/src/normalize.py:46",
+       "why": "empty return is the mapping's default (N3)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/normalize.py:15-35",
+       "n": 83,
+       "what": "manual country alias rows (England/Scotland/Wales, ISO long names, historic states) typed by the agent"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 10,
+      "to": 46
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 83,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "83 typed alias rows over the CLDR taxonomy; no tests, no features"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 158,
+      "to": 158
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 162,
+      "to": 162
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Replaces each source industry value with its nearest GICS industry/sub-industry by cached embedding cosine argmax.",
+    "family": "2.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "IMAP",
+     "auto",
+     "norm_industry"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Table built by work/src/industry_map_build.py (OpenAI embeddings as a tool, author's argmax); source per R2/R6.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:49",
+       "why": "industry_map_auto.csv rows were computed by code, not typed — rows that code computed do not count (R7)"
+      },
+      {
+       "line": "work/src/industry_map_build.py:11-16",
+       "why": "GICS anchors read from the task's taxonomy — parameter (R7)"
+      },
+      {
+       "line": "work/src/industry_map_build.py:20",
+       "why": "'Company industry: ' is text the code writes, not a term it looks for (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:53",
+       "why": "empty result is the mapping's default (N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 49,
+      "to": 53
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic: cached embedding nearest-neighbour table applied as is"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 158,
+      "to": 158
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 162,
+      "to": 162
+     }
+    ],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Typed alias table overriding embedding-map results for frequent or obviously wrong source industry values.",
+    "family": "1.6",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "OVR"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Own step: a fallback deciding what M2 got wrong (R1); report.md:25-26.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/industry_overrides.py:3-26",
+       "why": "the GICS names the rows write are what the code writes, not terms it looks for (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/industry_overrides.py:1-27",
+       "n": 67,
+       "what": "source-value keys mapped to GICS industry names (Automotive industry, Fast food, E-commerce, …)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/industry_overrides.py",
+      "from": 1,
+      "to": 27
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 50,
+      "to": 50
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 67,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "67 typed override rows"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 156,
+      "to": 156
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 161,
+      "to": 161
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 163,
+      "to": 163
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips parentheticals and iteratively removes legal-form suffixes and trailing separators from company names.",
+    "family": "1.1",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "LEGAL",
+     "LEG_RE",
+     "norm_name"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "features.py clean/STOP and match_cluster.py:26 key are matcher/clustering columns, not normalization (B3, E1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:57",
+       "why": "wrapper pattern spells only whitespace/comma symbols"
+      },
+      {
+       "line": "work/src/normalize.py:60",
+       "why": "parenthetical regex names no letter/digit term"
+      },
+      {
+       "line": "work/src/normalize.py:66",
+       "why": "'&' is a symbol, not a term (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:67",
+       "why": "'s or v.strip()' is a default return (R7 no test)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/normalize.py:56",
+       "n": 43,
+       "what": "legal-suffix alternatives in LEGAL (inc, incorporated, corp, co, ltd, llc, plc, se, gmbh, ag, sa, sarl, sas, spa, nv, bv, oyj, oy, ab, asa, as, a/s, kgaa, kg, pte, pty, lp, llp, dd, doo, srl, sabdecv, bhd, berhad, tbk, pcl, kk, coltd, holding, xx)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 56,
+      "to": 67
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 43,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "43 typed legal-suffix terms; no tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 159,
+      "to": 159
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 165,
+      "to": 165
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Parses python-list or single strings into a deduplicated JSON list of names, dropping parentheticals, capped at 20.",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "norm_people"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:74",
+       "why": "startswith('[') is a form check triggering the parse, not a test (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:80",
+       "why": "parenthetical regex names no term; cleanup so that the value parses"
+      },
+      {
+       "line": "work/src/normalize.py:82",
+       "why": "20 is a cap, a parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 70,
+      "to": 82
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic list parsing and rewriting"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 157,
+      "to": 157
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 163,
+      "to": 163
+     }
+    ],
+    "attributes": [
+     "founded"
+    ],
+    "does": "Reads ISO dates or bare years and writes YYYY-MM-DD, filling a bare year with 01-01; unparseable emptied.",
+    "family": "1.2",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "norm_date"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Emptying on parse failure stays with the parse (N3); the range test is in M7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:86",
+       "why": "pattern spells only digits; a number names no term (level 4)"
+      },
+      {
+       "line": "work/src/normalize.py:88",
+       "why": "year-only pattern spells only digits"
+      },
+      {
+       "line": "work/src/normalize.py:90",
+       "why": "'-01-01' is text the code writes, not a term it looks for (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 91
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic date parsing/completion"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 157,
+      "to": 157
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 161,
+      "to": 162
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 163,
+      "to": 163
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 178,
+      "to": 178
+     }
+    ],
+    "attributes": [
+     "assets",
+     "founded",
+     "revenue"
+    ],
+    "does": "Empties founded dates outside the schema's range and money values that are non-finite or negative.",
+    "family": "1.9",
+    "from": [
+     "M7",
+     "M8"
+    ],
+    "function": [
+     "norm_date",
+     "norm_money"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Validation split off from both parse/writer records (N3); holds M8's emptied-value guard.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:92",
+       "why": "bounds copied from the target schema's x-pydi-consistency rule; a test that only applies it is no test (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:98",
+       "why": "0 is a number a quantity is compared with — parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/src/normalize.py:98",
+       "names_values": false,
+       "what": "non-finite or negative money emptied"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 92,
+      "to": 92
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 98,
+      "to": 99
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "range guards on founded and money; only the money guard counts as a test"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 161,
+      "to": 162
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 178,
+      "to": 178
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Writes parsed money numbers as rounded integer USD strings (the writer for all money attributes).",
+    "family": "1.2",
+    "from": [
+     "M8"
+    ],
+    "function": [
+     "norm_money"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Writer record; its validation part split to M7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:96",
+       "why": "float cast only feeds the writer (level 4 rule 1)"
+      },
+      {
+       "line": "work/src/normalize.py:98",
+       "why": "the emptying guard is a validation step recorded in M7 (N3)"
+      },
+      {
+       "line": "work/src/normalize.py:100",
+       "why": "rounding/int cast is the writer's form (level 4 rule 1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 95,
+      "to": 97
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 99,
+      "to": 100
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic numeric writer"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 149,
+      "to": 149
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 157,
+      "to": 157
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Splits run-together headquarters strings, drops region/country/digit segments, keeps the segment most often seen as a standalone city.",
+    "family": "1.1",
+    "from": [
+     "M9"
+    ],
+    "function": [
+     "REGIONS",
+     "US_STATES",
+     "build_city_norm",
+     "split_concat"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Family doubt with 1.14 (column frequency picks the segment) and 1.7; 1.1 kept as the rules cut listed parts off the value.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:124",
+       "why": "condition only limits what feeds the frequency count (R1 preparation)"
+      },
+      {
+       "line": "work/src/normalize.py:113",
+       "why": "boundary regex spells no letter/digit term"
+      },
+      {
+       "line": "work/src/normalize.py:130",
+       "why": "parenthetical regex names no term"
+      },
+      {
+       "line": "work/src/normalize.py:135",
+       "why": "position in the candidate list is a sort-key property, a parameter (level 4)"
+      },
+      {
+       "line": "work/src/normalize.py:112",
+       "why": "'Washington' is the value the code writes (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/normalize.py:103-105",
+       "n": 55,
+       "what": "US_STATES names used as an exclusion list"
+      },
+      {
+       "lines": "work/src/normalize.py:106-109",
+       "n": 52,
+       "what": "REGIONS additions (UK parts, Canadian provinces, Australian states, German Länder, Chinese/Indian regions)"
+      },
+      {
+       "lines": "work/src/normalize.py:15-35",
+       "n": 83,
+       "what": "CMAP alias table re-read here as a country exclusion list (counts where read, level 4)"
+      },
+      {
+       "lines": "work/src/normalize.py:116",
+       "n": 9,
+       "what": "prefixes kept with the next token (Mc, Mac, De, La, Le, Di, Du, Van, O)"
+      },
+      {
+       "lines": "work/src/normalize.py:112",
+       "n": 2,
+       "what": "'Washington, D.C.' and 'D.C.' strings the code searches for"
+      },
+      {
+       "lines": "work/src/normalize.py:136",
+       "n": 1,
+       "what": "'New York City' compared with the chosen segment"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/normalize.py:133",
+       "names_values": true,
+       "what": "drop segments that are regions, countries or contain digits"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/normalize.py:134",
+       "names_values": true,
+       "what": "fallback candidate set: keep segments that are not country names"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/normalize.py:135",
+       "names_values": false,
+       "what": "sort key prefers segments seen standalone in the column"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/normalize.py:136",
+       "names_values": true,
+       "what": "special-case New York City"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 103,
+      "to": 138
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 202,
+     "tests": 4,
+     "tests_naming_values": 3,
+     "what": "region/country/prefix word lists (202 terms) plus four segment-selection tests"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 164,
+      "to": 164
+     }
+    ],
+    "attributes": [
+     "city"
+    ],
+    "does": "Takes the part before the first comma as the city and title-cases ALL-CAPS values.",
+    "family": "1.1",
+    "from": [
+     "M10"
+    ],
+    "function": [
+     "fc_city_norm"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:142",
+       "why": "comma is a separator, not a term (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:143",
+       "why": "3 is a number a length is compared with — parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/normalize.py:143",
+       "names_values": false,
+       "what": "title-case only values that are all upper and longer than 3"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 140,
+      "to": 144
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one case/length test; no typed terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 156,
+      "to": 156
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "For broken dbpedia names, rebuilds the name from the entity URI (percent-decoded, underscores to spaces).",
+    "family": "1.7",
+    "from": [
+     "M11"
+    ],
+    "function": [
+     "dname"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Split from M4: a fallback taking the value from another attribute repairs another defect (level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:153",
+       "why": "guard that triggers the fallback; the replacement character is a symbol, not a term (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:154",
+       "why": "rsplit('/') and '_' replacement use symbols only"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 151,
+      "to": 155
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic extraction from another attribute"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 158,
+      "to": 158
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Scales dbpedia money by the value's size: below 1000 billions, 1000 to 1e6 millions, larger kept as USD.",
+    "family": "1.4",
+    "from": [
+     "M12"
+    ],
+    "function": [
+     "dbp_money"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Comment 173-175 says thresholds were measured against matched forbes rows (a creation read, not final written content).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:178",
+       "why": "1e9/1e6 are scale factors — general facts, parameters (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:178",
+       "why": "1000 and 1e6 are numbers a quantity is compared with — parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/src/normalize.py:178",
+       "names_values": false,
+       "what": "values below 1000 read as billions"
+      },
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/src/normalize.py:178",
+       "names_values": false,
+       "what": "values from 1000 to 1e6 read as millions"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 173,
+      "to": 178
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two scale branches keyed on value size; factors and bounds are parameters"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "2. Normalization",
+  "unit": "GOPUScob1/2_normalization"
+ },
+ "cache_key": "20ace5b601e4a745d8be4dea7451fd639a5f7f58e487e12ce6b990c5df1994cc",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "209d764d77bb840f2484ef2c4853847991f7a7563f1c040609267cee9cec48ec",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "d04d92fb23270dcba691b369bd1c732da9a0051e477b7444f397667450d69b41",
+  "request": "ee3181b3d37370172ab68befe7912b9322da4b691e02dd4e5cf8c5fc5491ef80",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "afbf62837eb5f1c66fad5b357b7b3f876509a3a9d1657d916b405e6b7782b32c",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": [
+  "final_methods[8] (M9): r7_items lines 'work/src/normalize.py:15-35' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

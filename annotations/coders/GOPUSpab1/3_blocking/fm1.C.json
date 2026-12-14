@@ -1,0 +1,264 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/blocking.py",
+      "from": 36,
+      "to": 36
+     }
+    ],
+    "attributes": [
+     "authors",
+     "journal",
+     "publication_year",
+     "title"
+    ],
+    "does": "Finds bidirectional top-10 cosine nearest neighbours per source pair using FAISS IndexFlatIP over precomputed 256-d record embeddings.",
+    "family": "2.3",
+    "function": [
+     "knn_emb"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Reads cached OpenAI text-embedding-3-small vectors from work/emb/*.npy (reported in submission/report.md:22 as encoding title, authors, venue, and year). Bidirectional k=10 search across all three source pairs stays in one pass (B5).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:4",
+       "why": "PAIRS is source names and choice of source pairs (R7, level 4 section 3 rule 5)"
+      },
+      {
+       "line": "work/blocking.py:5",
+       "why": "K_EMB=10 is parameter k (R7)"
+      },
+      {
+       "line": "work/blocking.py:12",
+       "why": "L2 normalization prepares vectors for cosine similarity via inner product (R1, R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "faiss"
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 10,
+      "to": 15
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/blocking.py",
+      "from": 37,
+      "to": 37
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Finds bidirectional top-10 character 3-gram TF-IDF title nearest neighbours per source pair with cosine > 0.",
+    "family": "1.7",
+    "function": [
+     "knn_tfidf",
+     "nt"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Source is coding_agent because top-k is computed by numpy argpartition over the matrix product and checked against >0 (B1, level 4 section 3 rule 4). Shared helper nt (lines 6-8) is included here and in M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:5",
+       "why": "K_TF=10 is parameter k (R7)"
+      },
+      {
+       "line": "work/blocking.py:6-8",
+       "why": "nt performs generic NFKD, ASCII, lowercasing and punctuation-to-space cleanup with no typed terms, and is key/text form (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:17",
+       "why": "TfidfVectorizer analyzer, ngram_range, min_df and sublinear_tf are parameters (R7, level 4 section 3 rule 4)"
+      },
+      {
+       "line": "work/blocking.py:23",
+       "why": "np.argpartition top-k selection uses parameter k (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:26",
+       "why": "S[r,j]>0 is a minimum similarity threshold parameter (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 6,
+      "to": 8
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 16,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/blocking.py",
+      "from": 38,
+      "to": 38
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Matches records per source pair by exact normalized title key of length >= 10 with block cap <= 5.",
+    "family": "1.2",
+    "function": [
+     "exact",
+     "nt"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Union of M1, M2, M3 at line 39 gets no record (B5). Line 33's block cap <=5 stays part of M3 and is not counted as a test (B4, level 4); minimum key length >=10 tests at lines 32 and 33 count as tests on title.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:6-8",
+       "why": "nt performs generic character, case and punctuation cleanup with no typed terms, and is key form (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:29",
+       "why": "re.sub(' ','',nt(t)) is generic whitespace removal in key form (R7, level 4)"
+      },
+      {
+       "line": "work/blocking.py:33",
+       "why": "len(d.get(k,[]))<=5 is a written block-size cap (B4, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/blocking.py:32",
+       "names_values": false,
+       "what": "require normalized title key length >= 10 on right-side index"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/blocking.py:33",
+       "names_values": false,
+       "what": "require normalized title key length >= 10 on left-side lookup"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 6,
+      "to": 8
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 28,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "2 tests (minimum title key length >= 10 on right and left keys), no hard-coded values"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSpab1/3_blocking"
+ },
+ "cache_key": "7d9d20b6b5e594f81bb933567cc515ea08fe119297c7c85f926e15a9946c9144",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "471bff8f90f9b6fa58447abee09f29aa2c0dfce99a75645cf53d71d79ab687d6",
+  "request": "40f6f27230d00051843387273497dcb9769f80ee38cc353e98086805561e2305",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8a0bdaa441e72e223c4b7b43a6eb8c868aaa88d2eb3835aec2242c03afad4386",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

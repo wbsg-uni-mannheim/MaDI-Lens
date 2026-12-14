@@ -1,0 +1,548 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Written terms that the code adds to a trained model's score, or factors above zero that it multiplies the score by, before its cut (bonuses, penalties, also under a condition) override nothing, also where they keep a pair below the cut whatever the model says, because only a branch that sets a fixed score or decision overrides the model: they stay in the model's step as hard-coded rules (R7)",
+      "kind": "veto_beside_model",
+      "lines": "work/src/match.py:23-30,68-69",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 11
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 77,
+      "to": 78
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Featurizes candidate pairs (29 features), scores with LightGBM trained on relabeled teacher pairs, boosts score via content_rule, and cuts at 0.5.",
+    "family": "3.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "artist_sim",
+     "content_rule",
+     "featurize",
+     "key",
+     "load_records",
+     "score"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Model work/cache/model.txt was trained by match.py:36-60 (not run in rebuild.sh) on LLM-teacher train splits with Last.fm pairs relabeled by content_rule. features.py:32 loads label into dict but featurize never uses it. emb_cos reads name+artist+tracks per report.md:4.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [],
+       "line": "work/src/features.py:55",
+       "names_values": false,
+       "what": "pair_type indicator for source pair"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:58",
+       "names_values": false,
+       "what": "name_ratio fuzz.ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:59",
+       "names_values": false,
+       "what": "name_tsr fuzz.token_set_ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:60",
+       "names_values": false,
+       "what": "name_tsort fuzz.token_sort_ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:61",
+       "names_values": false,
+       "what": "name_partial fuzz.partial_ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:62",
+       "names_values": false,
+       "what": "name_exact exact equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:63",
+       "names_values": false,
+       "what": "name_jw Jaro-Winkler similarity"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:64",
+       "names_values": false,
+       "what": "core_ratio fuzz.ratio on title without parentheticals/brackets"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:66",
+       "names_values": false,
+       "what": "name_jac token Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:67",
+       "names_values": false,
+       "what": "name_len_diff character length difference"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:68",
+       "names_values": false,
+       "what": "artist_tsr fuzz.token_set_ratio via artist_sim"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:68",
+       "names_values": false,
+       "what": "artist_abbr initial-abbreviation match via artist_sim"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:69",
+       "names_values": false,
+       "what": "artist_ratio fuzz.ratio"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/src/features.py:70",
+       "names_values": true,
+       "what": "artist_various presence of 'various' in artist"
+      },
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "emb_cos cosine similarity of pre-computed OpenAI embeddings"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:75",
+       "names_values": false,
+       "what": "tr_jac exact track-set Jaccard"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:76",
+       "names_values": false,
+       "what": "tr_cov_min exact track overlap over shorter list"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:77",
+       "names_values": false,
+       "what": "tr_tsr fuzz.token_set_ratio on joined tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:78",
+       "names_values": false,
+       "what": "tr_tsort fuzz.token_sort_ratio on joined tracks"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "tr_fuzzy_cov fuzzy per-track coverage over shorter list"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:85",
+       "names_values": false,
+       "what": "tr_fuzzy_cov_max fuzzy per-track coverage over longer list"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:90",
+       "names_values": false,
+       "what": "ntr_diff track count difference"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/src/features.py:91",
+       "names_values": false,
+       "what": "ntr_eq track count equality"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/features.py:97",
+       "names_values": false,
+       "what": "dur_diff absolute duration difference"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/src/features.py:98",
+       "names_values": false,
+       "what": "dur_rel relative duration difference"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/features.py:104",
+       "names_values": false,
+       "what": "year_diff absolute release year difference"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/features.py:106",
+       "names_values": false,
+       "what": "date_exact exact full date equality"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/src/features.py:107",
+       "names_values": false,
+       "what": "month_eq year-month equality when precision >= 2"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/src/features.py:111",
+       "names_values": false,
+       "what": "country_eq exact release-country equality"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/features.py:14-16",
+       "why": "character/case/spacing/symbol normalization in key() naming no tokens (level 4)"
+      },
+      {
+       "line": "work/src/features.py:30",
+       "why": "regex stripping parenthetical/bracket symbols as feature form naming no tokens (level 4)"
+      },
+      {
+       "line": "work/src/features.py:38",
+       "why": "empty-value guard in artist_sim (level 4)"
+      },
+      {
+       "line": "work/src/features.py:44-46",
+       "why": "length checks defining artist_abbr feature form (level 4)"
+      },
+      {
+       "line": "work/src/features.py:55-56",
+       "why": "source names in pair_type mapping (R7: source names are not typed terms)"
+      },
+      {
+       "line": "work/src/features.py:73",
+       "why": "empty-value guard for tracks features (level 4)"
+      },
+      {
+       "line": "work/src/features.py:77-83",
+       "why": "slice caps (:2000, :60) and fuzzy threshold (85) as feature form parameters (level 4)"
+      },
+      {
+       "line": "work/src/features.py:89",
+       "why": "empty-value guard for track-count features (level 4)"
+      },
+      {
+       "line": "work/src/features.py:95",
+       "why": "empty-value guard for duration features (level 4)"
+      },
+      {
+       "line": "work/src/features.py:102",
+       "why": "empty-value guard for date features (level 4)"
+      },
+      {
+       "line": "work/src/features.py:105-107",
+       "why": "precision checks (== 3, >= 2) and string slices as feature form (level 4)"
+      },
+      {
+       "line": "work/src/features.py:110",
+       "why": "empty-value guard for country_eq (level 4)"
+      },
+      {
+       "line": "work/src/match.py:12",
+       "why": "THRESH = 0.5 matcher score threshold parameter (R7, level 4)"
+      },
+      {
+       "line": "work/src/match.py:70",
+       "why": "threshold comparison c.score >= THRESH parameter (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:70",
+       "n": 1,
+       "what": "typed term 'various' searched in artist"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "artist",
+        "name",
+        "tracks"
+       ],
+       "line": "work/src/match.py:69",
+       "names_values": false,
+       "what": "conditional score boost 0.5 + 0.5*p when content_rule (match.py:23-30: artist, name, and tracks or mb-lfm missing-tracks name rule) holds"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match.py",
+      "from": 12,
+      "to": 12
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 23,
+      "to": 30
+     },
+     {
+      "file": "work/src/match.py",
+      "from": 62,
+      "to": 75
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 13,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "29 similarity/metadata features (1 naming 'various' in artist) and 1 conditional score-boost rule (content_rule -> 0.5 + 0.5*p)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     },
+     {
+      "file": "work/src/cluster.py",
+      "from": 52,
+      "to": 53
+     }
+    ],
+    "attributes": [],
+    "does": "Greedily merges edges with score >= 0.5 in two phases (MusicBrainz edges first, then Last.fm-Discogs) if clusters keep at most one record per source.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "SRC_OF",
+     "find",
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Writes correspondences.csv (accepted and intra-cluster consistent edges) and membership.csv (including singletons). Uses union-find with one-record-per-source test.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster.py:8",
+       "why": "CLUSTER_T = 0.5 score threshold parameter (R7, level 4)"
+      },
+      {
+       "line": "work/src/cluster.py:9",
+       "why": "SRC_OF mapping record id prefixes to source names (R7: source names are not typed terms)"
+      },
+      {
+       "line": "work/src/cluster.py:13",
+       "why": "score threshold cut s.score >= T parameter (level 4)"
+      },
+      {
+       "line": "work/src/cluster.py:16",
+       "why": "score descending and id1/id2 tie-break sort order (R7, level 4)"
+      },
+      {
+       "line": "work/src/cluster.py:25",
+       "why": "union-find same-cluster check ra == rb (structural check, not a test)"
+      },
+      {
+       "line": "work/src/cluster.py:45",
+       "why": "deterministic cluster_id formatting using minimum member record_id (output formatting, R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/src/cluster.py:15",
+       "names_values": false,
+       "what": "two-phase merge priority putting edges involving MusicBrainz before Last.fm-Discogs edges"
+      },
+      {
+       "attributes": [],
+       "line": "work/src/cluster.py:29",
+       "names_values": false,
+       "what": "one-record-per-source merge constraint checking source intersection of clusters"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster.py",
+      "from": 8,
+      "to": 50
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two-phase MusicBrainz-first edge ordering and one-record-per-source merge constraint"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GOPUSmub1/4_entity_matching"
+ },
+ "cache_key": "578982f947376f178885a1203294375b21581c5e1b8bf7b7ad9abaa41d4acfe3",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "2de7474934b2626c1a0779d3fcdbb6da4914a16b8029e73a5a80f418327efebf",
+  "files_block": "9660b6bceadc036d212b65eea0741d116312da388a32087b8c3067b4e0345fe5",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "21f759604ad51d3387a84dc0a41fae423a16e36e1e81bed981ad1ad73f462971",
+  "request": "8c33b4e3579be335395c47440c4dd5c1b9f5a6245d22478a3dd3c57a6040a8ae",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2412580db4695e4c02728b9327eba7e26d6ede03f6b88ac30fa41f4e6e65944d",
+  "view": "2a631365b3f5022cf4385f4853e4dd3cf16cf08904284776c7304d1f8e9e6a27"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,504 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "candidates.npy was produced by work/retrieval.py; rebuild.sh runs resolve.py, which only reads and exports it.",
+    "problem": "final_methods says the code rebuild runs, but blocking decisions are in retrieval.py, which rebuild.sh does not run; R2 says stored decisions keep their code's family/source.",
+    "where": "final_methods instruction; R2 (master lines 823-848)"
+   },
+   {
+    "case": "treated it as a library search returning top k for the TF-IDF passes.",
+    "problem": "sparse_dot_topn.sp_matmul_topn is not explicitly listed among library top-k calls.",
+    "where": "B1; level 4 section 3 rule 4"
+   },
+   {
+    "case": "treated the embedding pass as the author's own top-k search over cached vectors.",
+    "problem": "torch.topk over an embedding matrix is not explicitly listed.",
+    "where": "B1; level 4 section 3 rule 4"
+   },
+   {
+    "case": "not counted it in the venue/volume/page key pass.",
+    "problem": "ambiguous whether first_page '1' in a key gate is a typed term or a number parameter.",
+    "where": "R7 typed terms and numbers"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 117,
+      "to": 120
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Equal normalized full-title keys; blocks over 150 records skipped.",
+    "family": "1.2",
+    "function": [
+     "keypass"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cached candidate builder; resolve.py reads candidates.npy and exports candidates.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:39",
+       "why": "empty-key guard is no test (R7)"
+      },
+      {
+       "line": "work/retrieval.py:43",
+       "why": "written block cap stays in step (B4)"
+      },
+      {
+       "line": "work/retrieval.py:47",
+       "why": "minimum title length is key form/parameter (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold operations name no typed terms (R7)"
+      },
+      {
+       "line": "work/retrieval.py:33-35",
+       "why": "cross-source mask gets no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:81-84",
+       "why": "union/dedup/export gets no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 47
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 117,
+      "to": 120
+     }
+    ],
+    "attributes": [
+     "authors",
+     "publication_year"
+    ],
+    "does": "Equal author-name/year keys for each author and adjacent year; blocks over 80 skipped.",
+    "family": "1.2",
+    "function": [
+     "keypass"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Cached candidate builder; resolve.py reads candidates.npy and exports candidates.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:39",
+       "why": "empty-key guard is no test (R7)"
+      },
+      {
+       "line": "work/retrieval.py:43",
+       "why": "written block cap stays in step (B4)"
+      },
+      {
+       "line": "work/retrieval.py:48",
+       "why": "author length and adjacent-year key form/parameters (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold operations name no typed terms (R7)"
+      },
+      {
+       "line": "work/retrieval.py:33-35",
+       "why": "cross-source mask gets no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:81-84",
+       "why": "union/dedup/export gets no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 48
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 117,
+      "to": 120
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "journal",
+     "volume"
+    ],
+    "does": "Equal venue/volume/first-page keys; skips empty keys and page 1; blocks over 150 skipped.",
+    "family": "1.2",
+    "function": [
+     "keypass"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cached candidate builder; resolve.py reads candidates.npy and exports candidates.csv.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:39",
+       "why": "empty-key guard is no test (R7)"
+      },
+      {
+       "line": "work/retrieval.py:43",
+       "why": "written block cap stays in step (B4)"
+      },
+      {
+       "line": "work/retrieval.py:49",
+       "why": "page '1' is a number compared, not a typed term (R7)"
+      },
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold operations name no typed terms (R7)"
+      },
+      {
+       "line": "work/retrieval.py:33-35",
+       "why": "cross-source mask gets no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:81-84",
+       "why": "union/dedup/export gets no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 49
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 117,
+      "to": 120
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Bidirectional TF-IDF word-bigram top-8 title retrieval with threshold 0.18 per source pair.",
+    "family": "1.7",
+    "function": [
+     "build"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "TF-IDF matrix from scikit-learn; sp_matmul_topn returns top k.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:52",
+       "why": "vectorizer n-gram, min_df, max_df, max_features are parameters (R7)"
+      },
+      {
+       "line": "work/retrieval.py:60",
+       "why": "top_n and similarity threshold are parameters (R7)"
+      },
+      {
+       "line": "work/retrieval.py:54-59",
+       "why": "source pairs and both directions stay in the pass (B5)"
+      },
+      {
+       "line": "work/retrieval.py:33-35",
+       "why": "cross-source mask gets no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:81-84",
+       "why": "union/dedup/export gets no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "sparse-dot-topn"
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 50,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 117,
+      "to": 120
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Bidirectional TF-IDF char 3-4-gram top-8 title retrieval with threshold 0.27 per source pair.",
+    "family": "1.7",
+    "function": [
+     "build"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "TF-IDF matrix from scikit-learn; sp_matmul_topn returns top k.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:52",
+       "why": "char n-gram, min_df, max_df, max_features are parameters (R7)"
+      },
+      {
+       "line": "work/retrieval.py:60",
+       "why": "top_n and similarity threshold are parameters (R7)"
+      },
+      {
+       "line": "work/retrieval.py:54-59",
+       "why": "source pairs and both directions stay in the pass (B5)"
+      },
+      {
+       "line": "work/retrieval.py:33-35",
+       "why": "cross-source mask gets no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:81-84",
+       "why": "union/dedup/export gets no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "sparse-dot-topn"
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 50,
+      "to": 64
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/resolve.py",
+      "from": 117,
+      "to": 120
+     }
+    ],
+    "attributes": [
+     "authors",
+     "journal",
+     "publication_year",
+     "title"
+    ],
+    "does": "Bidirectional top-12 nearest neighbours over cached record embeddings with cosine threshold 0.45.",
+    "family": "2.3",
+    "function": [
+     "build"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Embeddings from OpenAI endpoint via task script; retrieval.py compares cached vectors.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:66",
+       "why": "device selection is no decision step (level 4 rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:67-68",
+       "why": "cached embeddings are inputs, not stored answers (R3)"
+      },
+      {
+       "line": "work/retrieval.py:76",
+       "why": "top k and cosine threshold are parameters (R7)"
+      },
+      {
+       "line": "work/retrieval.py:72-74",
+       "why": "source pairs and both directions stay in the pass (B5)"
+      },
+      {
+       "line": "work/retrieval.py:33-35",
+       "why": "cross-source mask gets no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:81-84",
+       "why": "union/dedup/export gets no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 66,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GSOLpab1/3_blocking"
+ },
+ "cache_key": "bed66a12fc7e6decc5b424416dd1b1b1da6143a7e1214bde83924d04fd095604",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "d4ce4678017dde5654a05e87bde507abb38ec42492aad7baff2cf997c156a61e",
+  "request": "29b29b5a1ad4c05a6b8be27b08ea87ff1baa8e2f3fad7771c83275849e6a7926",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "4cd091517eb966f3a4d5d428223f58e040e3b316b7bf9aaf960a357c3ea851cf",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

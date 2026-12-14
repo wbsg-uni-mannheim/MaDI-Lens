@@ -1,0 +1,476 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "Removed 'de' and 'la' from counted acronym stop words on work/pipeline.py:159 (7 -> 5) because 'DE' and 'LA' are exact Territory Code cells in CLDR_Country_Taxonomy.csv (R7: task taxonomy cells are parameters regardless of what attribute they are listed for or what the code uses them for).",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Bidirectional top-12 nearest-neighbor blocking per source pair over char 2-4-gram TF-IDF vectors of aliases with cosine distance < 0.94.",
+    "family": "1.7",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Aliases built in load_normalized (lines 143-151) feed only blocking and matching (B3), so nkey/alias terms count here (and in matching).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:28-30",
+       "why": "R7: character folding (generic, level 4) and symbol/written replacement ('&' -> ' and ')"
+      },
+      {
+       "line": "work/pipeline.py:34-41",
+       "why": "level 4: name_clean is held by normalization's name step (line 127), so counts there only"
+      },
+      {
+       "line": "work/pipeline.py:144-150",
+       "why": "R7 and level 4: key-building conditions (uri_name, forbes, ' - ', endswith), source names, and separators are form/parameters"
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "level 4 section 3 rule 5: cross-source pair filter is not a test"
+      },
+      {
+       "line": "work/pipeline.py:166,172,177",
+       "why": "R7 and level 4: TfidfVectorizer settings, n_neighbors=12, metric='cosine', and distance cut d<0.94 are parameters"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:44-45",
+       "n": 2,
+       "what": "nkey removes leading 'the' and folds possessive \"'s\" in alias building"
+      },
+      {
+       "lines": "work/pipeline.py:150",
+       "n": 1,
+       "what": "strips trailing ' com' when building aliases"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scikit-learn"
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 165,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3 typed terms in alias construction and nkey ('the', \"'s\", ' com')"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Token-based blocking on shared alias words longer than 2 characters excluding 22 stopwords, skipping blocks over 100 records.",
+    "family": "1.4",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Distinct pass from full/acros (B5). Three of the 22 stop words ('china', 'energy', 'insurance') are exact cells of the task taxonomies, so parameters under R7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:28-30",
+       "why": "R7: character folding (generic, level 4) and symbol/written replacement ('&' -> ' and ')"
+      },
+      {
+       "line": "work/pipeline.py:34-41",
+       "why": "level 4: name_clean is held by normalization's name step (line 127), so counts there only"
+      },
+      {
+       "line": "work/pipeline.py:144-150",
+       "why": "R7 and level 4: key-building conditions, source names, and separators are form/parameters"
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "level 4 section 3 rule 5: cross-source pair filter is not a test"
+      },
+      {
+       "line": "work/pipeline.py:180",
+       "why": "R7: 'china', 'energy', and 'insurance' in stop are exact cells of CLDR_Country_Taxonomy.csv and GICS_Industry_Taxonomy.csv (parameters)"
+      },
+      {
+       "line": "work/pipeline.py:185",
+       "why": "level 4: len(w)>2 and w not in stop is tokenizer/key form (parameter)"
+      },
+      {
+       "line": "work/pipeline.py:189",
+       "why": "B4 and level 4: len(ids)>100 is a written block-size cap (parameter)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:44-45",
+       "n": 2,
+       "what": "nkey removes leading 'the' and folds possessive \"'s\" in alias building"
+      },
+      {
+       "lines": "work/pipeline.py:150",
+       "n": 1,
+       "what": "strips trailing ' com' when building aliases"
+      },
+      {
+       "lines": "work/pipeline.py:180",
+       "n": 19,
+       "what": "19 stop words excluded from token index (excluding 3 task taxonomy terms)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 179,
+      "to": 182
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 184,
+      "to": 185
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 188,
+      "to": 192
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 22,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "19 non-taxonomy stop words plus 3 typed terms in alias construction/nkey ('the', \"'s\", ' com')"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Key-based blocking on compact space-stripped normalized company name and URI aliases, skipping blocks over 100 records.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "build_candidates"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Compact full-alias equality pass (1.2), iterated alongside index in line 188 with cap 100.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:28-30",
+       "why": "R7: character folding (generic, level 4) and symbol/written replacement ('&' -> ' and ')"
+      },
+      {
+       "line": "work/pipeline.py:34-41",
+       "why": "level 4: name_clean is held by normalization's name step (line 127), so counts there only"
+      },
+      {
+       "line": "work/pipeline.py:144-150",
+       "why": "R7 and level 4: key-building conditions, source names, and separators are form/parameters"
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "level 4 section 3 rule 5: cross-source pair filter is not a test"
+      },
+      {
+       "line": "work/pipeline.py:189",
+       "why": "B4 and level 4: len(ids)>100 is a written block-size cap (parameter)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:44-45",
+       "n": 2,
+       "what": "nkey removes leading 'the' and folds possessive \"'s\" in alias building"
+      },
+      {
+       "lines": "work/pipeline.py:150",
+       "n": 1,
+       "what": "strips trailing ' com' when building aliases"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 179,
+      "to": 179
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 181,
+      "to": 183
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 188,
+      "to": 192
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3 typed terms in alias construction and nkey ('the', \"'s\", ' com')"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 326,
+      "to": 326
+     }
+    ],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Key-based blocking matching 3-8 character compact aliases on one side against multi-word alias acronyms on the other.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "acronym",
+     "build_candidates"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Asymmetric key pass (compact alias vs. acronym, 1.2) using full from line 183; acronym() is shared with matching (B3). 'de' and 'la' match CLDR Territory Codes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:28-30",
+       "why": "R7: character folding (generic, level 4) and symbol/written replacement ('&' -> ' and ')"
+      },
+      {
+       "line": "work/pipeline.py:34-41",
+       "why": "level 4: name_clean is held by normalization's name step (line 127), so counts there only"
+      },
+      {
+       "line": "work/pipeline.py:144-150",
+       "why": "R7 and level 4: key-building conditions, source names, and separators are form/parameters"
+      },
+      {
+       "line": "work/pipeline.py:159",
+       "why": "R7: 'de' and 'la' match exact Territory Code cells ('DE', 'LA') of CLDR_Country_Taxonomy.csv (parameters)"
+      },
+      {
+       "line": "work/pipeline.py:163",
+       "why": "level 4 section 3 rule 5: cross-source pair filter is not a test"
+      },
+      {
+       "line": "work/pipeline.py:187,194",
+       "why": "level 4: length bounds len(ac)>=3 and 3<=len(k)<=8 are key form (parameters)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:44-45",
+       "n": 2,
+       "what": "nkey removes leading 'the' and folds possessive \"'s\" in alias building"
+      },
+      {
+       "lines": "work/pipeline.py:150",
+       "n": 1,
+       "what": "strips trailing ' com' when building aliases"
+      },
+      {
+       "lines": "work/pipeline.py:159",
+       "n": 5,
+       "what": "5 stop words skipped when forming acronyms ('the', 'and', 'of', 'for', 'a')"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 158,
+      "to": 159
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 187
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 193,
+      "to": 196
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 non-taxonomy acronym stop words plus 3 typed terms in alias construction/nkey ('the', \"'s\", ' com')"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DSOLcob1/3_blocking"
+ },
+ "cache_key": "6f04ea4d11b270198003a8b6f014ca06d30101233d3e455a1ca27e721fcf47d7",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "4fdf7d1c224debda93c13aaab88bfa83f33904455a05ae466a2160c17248cdad",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "d0233fdcb74eb8d73dd7a01fefd4985e297be135a3ee364227e856761357f698",
+  "request": "aa99e3b1b0277eceb6694f7c4f7621049ae9f5e4649bdacbe807ca30bf7dacd3",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "61ca9b009eb356456228081e02284d1867cd75b9908e555ab32fb18662b900e7",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:44-45' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:150' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:44-45' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:150' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:44-45' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:150' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/pipeline.py:44-45' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/pipeline.py:150' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

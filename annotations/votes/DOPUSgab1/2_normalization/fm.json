@@ -1,0 +1,2164 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 3,
+  "decided_by": {
+   "A+B": 8,
+   "A+C": 1,
+   "B+C": 3,
+   "median": 1
+  },
+  "dropped": 1,
+  "final": 13,
+  "items": 13,
+  "kept_for_check": 3,
+  "outcomes": {
+   "decided": 12,
+   "median": 1
+  },
+  "presence": 1,
+  "unresolved": 0
+ },
+ "dispute": "6 differing items",
+ "document_problems": [
+  {
+   "case": "I kept the comma-list split for Metacritic genres (pipeline.py:70) as its own 1.2 record rather than merging it into genre mapping.",
+   "from": "B",
+   "problem": "The boundary between a list-parsing step and a mapping step that uses the parsed list is not fully determined.",
+   "where": "Level 4, section 2, rule 1; R1 [master 825]"
+  },
+  {
+   "case": "I retained the pass-1 count of 180 keyword-rule terms for _GRULES (normalize.py:160-204).",
+   "from": "B",
+   "problem": "Counting typed terms in complex regular-expression alternatives can be ambiguous.",
+   "where": "R7 [master 837], level 4 pattern counting"
+  },
+  {
+   "case": "I counted them as typed terms in M5 and M14.",
+   "from": "B",
+   "problem": "It is unclear whether words equal to attribute names in cleanup patterns, such as developer, publisher, and series, are excluded as column names or counted as typed value terms.",
+   "where": "R7 [master 837]"
+  },
+  {
+   "case": "For M6/M8 (_P, e.g. MS-DOS, Arcade Cabinet, Valve Index, HTC Vive) and M7 (_GRULES, e.g. Puzzle, Racing, Simulation, Sports, Strategy, Role-Playing), later taxonomy rows could not be checked and only the visible taxonomy rows were excluded.",
+   "from": "C",
+   "problem": "R7 requires excluding terms and mappings given by task taxonomies, but the trace cut/call 2 truncated Gaming_Platforms_Taxonomy.csv (head -80) and Video_Game_Genres_Taxonomy.csv (head -30), and the full taxonomy files are not included in the final files.",
+   "where": "R7 (master lines 837-838)"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "FM-L2",
+   "how": "cut",
+   "id": "M9",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 76,
+      "to": 77
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "userscore"
+    ],
+    "does": "Writes critic and user scores as integer and one-decimal strings",
+    "family": "1.2",
+    "from": [
+     "M8"
+    ],
+    "function": [
+     "float_str",
+     "int_str"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Writer for several numeric attributes is one 1.2 record per level 4 rule 1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:249-266",
+       "why": "try/except and NaN guard are parse guards, emptying unparseable belongs to parsing step; rounding format is writer parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 249,
+      "to": 266
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (the cut of B and C)"
+  }
+ ],
+ "items": {
+  "final_methods": [
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM1",
+    "fields": {
+     "attributes": [
+      "platform"
+     ],
+     "family": "1.6",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 177,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 75,
+       "to": 75
+      }
+     ],
+     "attributes": [
+      "platform"
+     ],
+     "does": "Maps platform aliases to canonical taxonomy platform names",
+     "family": "1.6",
+     "from": [
+      "M1"
+     ],
+     "function": [
+      "_P",
+      "_add",
+      "norm_platform"
+     ],
+     "id": "M1",
+     "member_sources": [],
+     "notes": "Same table tried again after parenthesis strip stays in record; default return belongs to mapping.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:14-75",
+        "why": "canonical platform values written by rows are what code only writes, not typed terms looked for; duplicate keys in same row counted once"
+       },
+       {
+        "line": "work/normalize.py:87-90",
+        "why": "parenthesis stripping and fallback return are form/default of mapping, no test; symbols are no terms"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/normalize.py:14-75",
+        "n": 177,
+        "what": "platform alias keys for each canonical platform in _P table"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 6,
+       "to": 90
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 177,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "177 platform alias keys mapping to canonical platforms"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M1",
+     "B": "M9",
+     "C": "M8"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM2",
+    "fields": {
+     "attributes": [
+      "name"
+     ],
+     "family": "1.1",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 4,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 59,
+       "to": 59
+      }
+     ],
+     "attributes": [
+      "name"
+     ],
+     "does": "Removes Wikipedia disambiguator bracket suffix from titles",
+     "family": "1.1",
+     "from": [
+      "M2"
+     ],
+     "function": [
+      "_DISAMB",
+      "clean_title"
+     ],
+     "id": "M2",
+     "member_sources": [],
+     "notes": "key_title built from this is blocking/matching key only, no normalization record per B3.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:94-94",
+        "why": "four-digit year alternative is a number, parameter; punctuation and brackets are symbols; pattern is form of text cleanup, no test"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/normalize.py:94-94",
+        "n": 4,
+        "what": "disambiguator terms video game, game, series, franchise"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 94,
+       "to": 103
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 4,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "4 disambiguator words in bracket pattern"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M2",
+     "B": "M1",
+     "C": "M1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM3",
+    "fields": {
+     "attributes": [
+      "developer",
+      "publisher"
+     ],
+     "family": "1.1",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 7,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 64,
+       "to": 74
+      }
+     ],
+     "attributes": [
+      "developer",
+      "publisher"
+     ],
+     "does": "Strips company suffix parentheses from developer and publisher",
+     "family": "1.1",
+     "from": [
+      "M3"
+     ],
+     "function": [
+      "clean_company"
+     ],
+     "id": "M3",
+     "member_sources": [],
+     "notes": "",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:127-128",
+        "why": "pattern is form of text cleanup, no test; punctuation symbols are no terms"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/normalize.py:127-128",
+        "n": 7,
+        "what": "suffix terms company, developer, video game company, studio, publisher, corporation, video game developer"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 123,
+       "to": 129
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 7,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "7 company suffix terms in parenthesis pattern"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M3",
+     "B": "M5",
+     "C": "M5"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM4",
+    "fields": {
+     "attributes": [
+      "developer"
+     ],
+     "family": "1.1",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 7,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [
+      "developer"
+     ],
+     "tests": 1,
+     "tests_naming_values": 1
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 61,
+       "to": 62
+      }
+     ],
+     "attributes": [
+      "developer"
+     ],
+     "does": "Rejoins comma-split Metacritic developers keeping company suffixes attached",
+     "family": "1.1",
+     "from": [
+      "M4"
+     ],
+     "function": [
+      "mc_dev"
+     ],
+     "id": "M4",
+     "member_sources": [],
+     "notes": "Separate function and purpose from clean_company, applied only to metacritic.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:135-144",
+        "why": "comma split is separator, no term; punctuation in suffix pattern is symbol"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/normalize.py:140-140",
+        "n": 7,
+        "what": "company suffix terms inc, ltd, llc, co, corp, s.a., gmbh"
+       }
+      ],
+      "tests": [
+       {
+        "attributes": [
+         "developer"
+        ],
+        "line": "work/normalize.py:140",
+        "names_values": true,
+        "what": "part matching company suffix is attached to previous developer"
+       }
+      ]
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 132,
+       "to": 144
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 7,
+      "tests": 1,
+      "tests_naming_values": 1,
+      "what": "7 company suffix terms; suffix-attach test"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M4",
+     "B": "M4",
+     "C": "M4"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "rows",
+      "B": "rows_and_tests",
+      "C": "rows",
+      "decided_by": "A+C"
+     },
+     "test_attributes": {
+      "A": [],
+      "B": [
+       "series"
+      ],
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "tests_naming_values": {
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": "A+C",
+    "fid": "FM5",
+    "fields": {
+     "attributes": [
+      "series"
+     ],
+     "family": "1.1",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 7,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 79,
+       "to": 79
+      }
+     ],
+     "attributes": [
+      "series"
+     ],
+     "does": "Strips List-of prefix and series suffix parentheses from series",
+     "family": "1.1",
+     "from": [
+      "M5"
+     ],
+     "function": [
+      "clean_series"
+     ],
+     "id": "M5",
+     "member_sources": [],
+     "notes": "",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:151-155",
+        "why": "patterns are form of text cleanup, no test; captured series name is written value, not counted"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/normalize.py:151-151",
+        "n": 2,
+        "what": "prefix sequence listofgames and optional video"
+       },
+       {
+        "lines": "work/normalize.py:154-154",
+        "n": 5,
+        "what": "suffix terms video game series, video game franchise, series, franchise, video game"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 147,
+       "to": 155
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 7,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "7 prefix and suffix terms in series patterns"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M5",
+     "B": "M14",
+     "C": "M13"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM6",
+    "fields": {
+     "attributes": [
+      "genres"
+     ],
+     "family": "1.6",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 180,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut A+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "genres"
+     ],
+     "does": "Maps raw genre labels by keyword rules to taxonomy genre and subgenre terms, keeping raw labels",
+     "family": "1.6",
+     "from": [
+      "M6"
+     ],
+     "function": [
+      "_GRULES",
+      "map_genre",
+      "norm_genres"
+     ],
+     "id": "M6",
+     "member_sources": [],
+     "notes": "Raw labels kept beside mapped terms in norm_genres, same mapping step.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:161-204",
+        "why": "genre terms written by rules are what code only writes; patterns are form of mapping, no test; digits in 4x spell code counted in pattern terms"
+       },
+       {
+        "line": "work/normalize.py:236-236",
+        "why": "SALES_GENRE defined but never applied, code belonging to no record has no count"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/normalize.py:161-204",
+        "n": 180,
+        "what": "keyword terms in genre rule patterns, one per pattern alternative"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 160,
+       "to": 233
+      },
+      {
+       "file": "work/pipeline.py",
+       "from": 68,
+       "to": 73
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 180,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "180 genre keyword terms in 43 taxonomy mapping rules"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M6",
+     "B": "M8",
+     "C": "M7"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM7",
+    "fields": {
+     "attributes": [
+      "esrb"
+     ],
+     "family": "1.6",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 78,
+       "to": 78
+      }
+     ],
+     "attributes": [
+      "esrb"
+     ],
+     "does": "Maps K-A ESRB alias to E",
+     "family": "1.6",
+     "from": [
+      "M7"
+     ],
+     "function": [
+      "esrb"
+     ],
+     "id": "M7",
+     "member_sources": [],
+     "notes": "Split from validation M8: alias mapping is second purpose in esrb.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:244-245",
+        "why": "K-A to E alias copied from target schema given by task, parameter"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 240,
+       "to": 246
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M7",
+     "B": "M12",
+     "C": "M11"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM8",
+    "fields": {
+     "attributes": [
+      "esrb"
+     ],
+     "family": "1.9",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 78,
+       "to": 78
+      }
+     ],
+     "attributes": [
+      "esrb"
+     ],
+     "does": "Keeps ESRB values in allowed taxonomy set, empties others",
+     "family": "1.9",
+     "from": [
+      "M7"
+     ],
+     "function": [
+      "esrb"
+     ],
+     "id": "M8",
+     "member_sources": [],
+     "notes": "Validation split from K-A mapping M7 per N3.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:246-246",
+        "why": "allowed ESRB set copied from target schema/taxonomy given by task, parameter; test only applying task list is no test"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 240,
+       "to": 246
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M8",
+     "B": "M13",
+     "C": "M12"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "criticscore",
+       "userscore"
+      ],
+      "B": [
+       "criticscore"
+      ],
+      "C": [
+       "criticscore"
+      ],
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "FM9",
+    "fields": {
+     "attributes": [
+      "criticscore"
+     ],
+     "family": "1.2",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 76,
+       "to": 76
+      }
+     ],
+     "attributes": [
+      "criticscore"
+     ],
+     "does": "Writes critic scores as integer strings without decimal noise.",
+     "family": "1.2",
+     "from": [
+      "M10"
+     ],
+     "function": [
+      "int_str"
+     ],
+     "id": "M10",
+     "member_sources": [],
+     "notes": "Plain float cast feeds the writer and stays in this 1.2 record.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:254",
+        "why": "NaN guard is parse failure handling, not a test"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 249,
+       "to": 256
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": "M9",
+     "B": "M10",
+     "C": "M9"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "userscore"
+      ],
+      "C": [
+       "userscore"
+      ],
+      "decided_by": "B+C"
+     },
+     "family": {
+      "A": null,
+      "B": "1.2",
+      "C": "1.2",
+      "decided_by": "B+C"
+     },
+     "feature_attributes": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "generic",
+      "C": "generic",
+      "decided_by": "B+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "test_attributes": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "B+C",
+     "feature_attributes": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": "B+C",
+     "residual_nearest": "B+C",
+     "rows": "B+C",
+     "source": "B+C",
+     "test_attributes": "B+C",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C",
+    "fid": "FM10",
+    "fields": {
+     "attributes": [
+      "userscore"
+     ],
+     "family": "1.2",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 77,
+       "to": 77
+      }
+     ],
+     "attributes": [
+      "userscore"
+     ],
+     "does": "Writes user scores as one-decimal float strings.",
+     "family": "1.2",
+     "from": [
+      "M11"
+     ],
+     "function": [
+      "float_str"
+     ],
+     "id": "M11",
+     "member_sources": [],
+     "notes": "Kept separate from criticScore because it is a different writer function and target notation.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:264",
+        "why": "NaN guard is parse failure handling, not a test"
+       },
+       {
+        "line": "work/normalize.py:266",
+        "why": "one-decimal output format is a parameter"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 259,
+       "to": 266
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": null,
+     "B": "M11",
+     "C": "M10"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM11",
+    "fields": {
+     "attributes": [
+      "releaseyear"
+     ],
+     "family": "1.2",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 60,
+       "to": 60
+      }
+     ],
+     "attributes": [
+      "releaseyear"
+     ],
+     "does": "Parses release date string and completes missing month/day with 01-01",
+     "family": "1.2",
+     "from": [
+      "M9"
+     ],
+     "function": [
+      "date_str"
+     ],
+     "id": "M10",
+     "member_sources": [],
+     "notes": "Parsing part of date_str; range emptying split as M11 validation.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:273-279",
+        "why": "date pattern is form of parse, digit pattern names no term; filler 01-01 is written default, not a counted term"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 269,
+       "to": 279
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M10",
+     "B": "M2",
+     "C": "M2"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "tests",
+      "B": "generic",
+      "C": "generic",
+      "decided_by": "B+C"
+     },
+     "test_attributes": {
+      "A": [
+       "releaseyear"
+      ],
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "B+C",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "B+C",
+     "tests": "B+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "FM12",
+    "fields": {
+     "attributes": [
+      "releaseyear"
+     ],
+     "family": "1.9",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/pipeline.py",
+       "from": 60,
+       "to": 60
+      }
+     ],
+     "attributes": [
+      "releaseyear"
+     ],
+     "does": "Empties release years outside 1960-2024",
+     "family": "1.9",
+     "from": [
+      "M10"
+     ],
+     "function": [
+      "date_str"
+     ],
+     "id": "M11",
+     "member_sources": [],
+     "notes": "Validation gives own record per N3/level 4 rule 1.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/normalize.py:277",
+        "why": "1960 and 2024 are numbers a quantity is compared with, parameter"
+       }
+      ],
+      "rows": [],
+      "tests": [
+       {
+        "attributes": [
+         "releaseyear"
+        ],
+        "line": "work/normalize.py:277",
+        "names_values": false,
+        "what": "year below 1960 or above 2024 emptied"
+       }
+      ]
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/normalize.py",
+       "from": 269,
+       "to": 279
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "1 range test, numbers are parameters"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M11",
+     "B": "M3",
+     "C": "M3"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "rows": {
+      "A": 177,
+      "B": 171,
+      "C": 117,
+      "decided_by": "median"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "median",
+    "fid": "FM13",
+    "fields": {
+     "attributes": [
+      "developer"
+     ],
+     "family": "1.9",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 171,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [
+      "developer"
+     ],
+     "tests": 1,
+     "tests_naming_values": 1
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "developer"
+     ],
+     "does": "Empties dbpedia developer values that are platform names",
+     "family": "1.9",
+     "from": [
+      "M11"
+     ],
+     "function": [
+      "stage_norm"
+     ],
+     "id": "M12",
+     "member_sources": [],
+     "notes": "Consistency emptying in stage_norm, separate from clean_company.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/pipeline.py:65",
+        "why": "typed table counts where code reads it, also in M1; source name dbpedia is source name, no term"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/normalize.py:14-75",
+        "n": 177,
+        "what": "platform alias keys in _P table read to test developer value"
+       }
+      ],
+      "tests": [
+       {
+        "attributes": [
+         "developer"
+        ],
+        "line": "work/pipeline.py:65",
+        "names_values": true,
+        "what": "dbpedia developer value present in platform alias table emptied"
+       }
+      ]
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/pipeline.py",
+       "from": 64,
+       "to": 67
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 171,
+      "tests": 1,
+      "tests_naming_values": 1,
+      "what": "177 platform keys; 1 test naming platform values"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M12",
+     "B": "M6",
+     "C": "M6"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "kept_for_check": [
+  {
+   "group": "FM-L1",
+   "how": "cut",
+   "id": "M7",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Splits Metacritic comma-separated genre strings into unique labels.",
+    "family": "1.2",
+    "from": [
+     "M8"
+    ],
+    "function": [],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Kept separate from genre mapping because it parses a comma-separated list value.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:70",
+       "why": "comma is a separator, not a typed term"
+      },
+      {
+       "line": "work/pipeline.py:70",
+       "why": "empty-label guard is not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 70,
+      "to": 70
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "B",
+   "status": "kept_for_check",
+   "why": "A+C (the cut of A and C)"
+  },
+  {
+   "group": "FM-L1",
+   "how": "cut",
+   "id": "M8",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 71,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 73,
+      "to": 73
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Keeps raw genre labels and adds taxonomy terms from keyword rules.",
+    "family": "1.6",
+    "from": [
+     "M9"
+    ],
+    "function": [
+     "_GRULES",
+     "map_genre",
+     "norm_genres"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "SALES_GENRE is unused by the final pipeline and gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:160-204",
+       "why": "output genre names are written values and task taxonomy terms, not counted"
+      },
+      {
+       "line": "work/normalize.py:211",
+       "why": "rule application loop is table lookup, not a separate test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:160-204",
+       "n": 180,
+       "what": "keyword-rule alternatives mapped to genre taxonomy terms"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 158,
+      "to": 233
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 180,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "keyword genre rules"
+    }
+   },
+   "slot": "B",
+   "status": "kept_for_check",
+   "why": "A+C (the cut of A and C)"
+  },
+  {
+   "group": "FM-L3",
+   "how": "presence",
+   "id": "M15",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Serializes normalized genres lists as JSON strings for CSV output.",
+    "family": "1.2",
+    "from": [],
+    "function": [
+     "json.dumps"
+    ],
+    "id": "M15",
+    "member_sources": [],
+    "notes": "Added writer for target-array serialization before writing normalization CSVs.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:84",
+       "why": "ensure_ascii=False is a parameter"
+      },
+      {
+       "line": "work/pipeline.py:84",
+       "why": "empty-list guard is not a test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 84,
+      "to": 84
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "B",
+   "status": "kept_for_check",
+   "why": "A+C (only B has it)"
+  }
+ ],
+ "list_id": "fm",
+ "matching": [
+  {
+   "A": "M1",
+   "B": "M9",
+   "C": "M8",
+   "fid": "FM1",
+   "list": "final_methods",
+   "overlap": 0.9884,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M2",
+   "B": "M1",
+   "C": "M1",
+   "fid": "FM2",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M3",
+   "B": "M5",
+   "C": "M5",
+   "fid": "FM3",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M4",
+   "B": "M4",
+   "C": "M4",
+   "fid": "FM4",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M5",
+   "B": "M14",
+   "C": "M13",
+   "fid": "FM5",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M7",
+   "B": "M12",
+   "C": "M11",
+   "fid": "FM7",
+   "list": "final_methods",
+   "overlap": 0.2857,
+   "overlap_C": 0.8571
+  },
+  {
+   "A": "M8",
+   "B": "M13",
+   "C": "M12",
+   "fid": "FM8",
+   "list": "final_methods",
+   "overlap": 0.2857,
+   "overlap_C": 0.5
+  },
+  {
+   "A": "M10",
+   "B": "M2",
+   "C": "M2",
+   "fid": "FM11",
+   "list": "final_methods",
+   "overlap": 0.8182,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M11",
+   "B": "M3",
+   "C": "M3",
+   "fid": "FM12",
+   "list": "final_methods",
+   "overlap": 0.1818,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M12",
+   "B": "M6",
+   "C": "M6",
+   "fid": "FM13",
+   "list": "final_methods",
+   "overlap": 0.5,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "2_normalization",
+ "run": "DOPUSgab1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 4,
+  "B": 19,
+  "neither": 1
+ },
+ "unit": "DOPUSgab1/2_normalization",
+ "unresolved": []
+}

@@ -1,0 +1,718 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 684,
+      "to": 684
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "id",
+     "name",
+     "platform",
+     "userscore"
+    ],
+    "does": "Groups identical records within dbpedia and sales into one unit per game/platform before cross-source matching.",
+    "family": "1.2",
+    "function": [
+     "make_groups"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Excludes DBpedia aggregate 'List of ' articles and rows missing platform; metacritic stays singletons. clean/key helpers have no typed terms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:393",
+       "why": "source name 'dbpedia' is not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:395",
+       "why": "source name 'sales' is not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:397-398",
+       "why": "default return falling back to singleton id key is no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:32-41",
+       "why": "clean/key helpers do generic character folding; '&', quotes, and replacement ' and ' are symbols/written spelling (R7, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:393",
+       "n": 1,
+       "what": "DBpedia list-article prefix ('List of ')"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name",
+        "platform"
+       ],
+       "line": "work/pipeline.py:393",
+       "names_values": true,
+       "what": "DBpedia grouping branch requiring non-empty platform and excluding 'List of ' titles, keyed by (key(name), platform)"
+      },
+      {
+       "attributes": [
+        "criticscore",
+        "developer",
+        "esrb",
+        "name",
+        "platform",
+        "userscore"
+       ],
+       "line": "work/pipeline.py:395",
+       "names_values": false,
+       "what": "Sales grouping branch keyed by (key(name), platform, developer, criticScore, userScore, ESRB)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 386,
+      "to": 402
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "DBpedia grouping branch with 'List of ' veto and sales grouping branch"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 630,
+      "to": 630
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 693,
+      "to": 693
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs using vetoes, exact-title and year-qualifier branches, weighted title/developer/year similarities, and containment rules.",
+    "family": "1.3",
+    "function": [
+     "Group",
+     "dev_similarity",
+     "developer_keys",
+     "pair_features",
+     "score_pair",
+     "title_key"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Group.__post_init__, title_key, and developer_keys are shared with blocking (B3). PLATFORMS/platform() called at line 357 are held by normalization. 'vietnam' (line 530) is excluded as a country name.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:28-29,319",
+       "why": "ROMAN and NUMBER_WORDS are general facts (Roman numerals and number words) (R7)"
+      },
+      {
+       "line": "work/pipeline.py:32-41",
+       "why": "clean/key helpers use generic operations and symbols/separators only (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:314,362,494-495,541-543",
+       "why": "number patterns ((19|20)\\d{2}, \\d+) and optional '(?: video game)?' name no typed terms (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:357",
+       "why": "PLATFORMS and platform() are held by normalization and only called here (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:359",
+       "why": "self.platform == 'Nintendo 3DS' is key-function form naming a taxonomy cell from Gaming_Platforms_Taxonomy.csv (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:479",
+       "why": "empty-value guard returning 0.0 when developer sets are empty (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:515,566",
+       "why": "source name 'dbpedia' is not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:525,586",
+       "why": "thresholds 0.90 and 0.87 are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:530",
+       "why": "'vietnam' is a country name (general fact, R7)"
+      },
+      {
+       "line": "work/pipeline.py:534",
+       "why": "second 'episode' in pair comparison counts once (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:577",
+       "why": "second {'a', 'an', 'the'} for record b counts once (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:584-585",
+       "why": "unreachable dead branch after early return at line 504 (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:313",
+       "n": 5,
+       "what": "title disambiguation suffix alternatives ('video game', 'computer game', 'arcade game', 'game', 'video games')"
+      },
+      {
+       "lines": "work/pipeline.py:315",
+       "n": 5,
+       "what": "digital storefront/service suffix alternatives ('Live Arcade', 'Xbox Live Arcade', 'PSN', 'WiiWare', 'DSiWare')"
+      },
+      {
+       "lines": "work/pipeline.py:316",
+       "n": 1,
+       "what": "trailing title phrase 'the video game'"
+      },
+      {
+       "lines": "work/pipeline.py:320",
+       "n": 1,
+       "what": "sequel token 'i' mapped to '1' when not first token"
+      },
+      {
+       "lines": "work/pipeline.py:322",
+       "n": 9,
+       "what": "publisher/brand prefix alternatives ('tom clancys', 'disneys', 'disney pixars', 'disney pixar', 'walt disney pictures', 'disney', 'nickelodeon', 'dreamworks', 'marvels')"
+      },
+      {
+       "lines": "work/pipeline.py:323",
+       "n": 1,
+       "what": "stripped subtitle phrase 'crime scene investigation'"
+      },
+      {
+       "lines": "work/pipeline.py:324",
+       "n": 1,
+       "what": "word 'versus' normalized to 'vs'"
+      },
+      {
+       "lines": "work/pipeline.py:325",
+       "n": 1,
+       "what": "title variant 'philosophers stone' normalized to 'sorcerers stone'"
+      },
+      {
+       "lines": "work/pipeline.py:326",
+       "n": 1,
+       "what": "abbreviation 'goty' normalized to 'game of the year'"
+      },
+      {
+       "lines": "work/pipeline.py:327",
+       "n": 1,
+       "what": "edition pattern 'hd remaster' normalized to 'hd'"
+      },
+      {
+       "lines": "work/pipeline.py:328",
+       "n": 1,
+       "what": "leading article 'the' stripped from title key"
+      },
+      {
+       "lines": "work/pipeline.py:337",
+       "n": 8,
+       "what": "corporate legal suffix alternatives ('incorporated', 'inc', 'ltd', 'limited', 'llc', 'co', 'corporation', 'corp')"
+      },
+      {
+       "lines": "work/pipeline.py:339",
+       "n": 6,
+       "what": "developer alias mapping dict (6 entries)"
+      },
+      {
+       "lines": "work/pipeline.py:360",
+       "n": 1,
+       "what": "token '3d' stripped for Nintendo 3DS titles"
+      },
+      {
+       "lines": "work/pipeline.py:530",
+       "n": 4,
+       "what": "expansion-pack mismatch veto words ('empires', 'ascension', 'dawnguard', 'dragonborn')"
+      },
+      {
+       "lines": "work/pipeline.py:532",
+       "n": 2,
+       "what": "spin-off mismatch veto words ('red', 'alert')"
+      },
+      {
+       "lines": "work/pipeline.py:534",
+       "n": 1,
+       "what": "episodic mismatch veto word ('episode')"
+      },
+      {
+       "lines": "work/pipeline.py:536",
+       "n": 3,
+       "what": "spin-off veto words ('lost', 'empire', 'immortals')"
+      },
+      {
+       "lines": "work/pipeline.py:538",
+       "n": 5,
+       "what": "Sims Stories veto words ('sims', 'castaway', 'life', 'pet', 'stories')"
+      },
+      {
+       "lines": "work/pipeline.py:558",
+       "n": 28,
+       "what": "containment edition/stopword set 'stop' (28 terms)"
+      },
+      {
+       "lines": "work/pipeline.py:576-577",
+       "n": 3,
+       "what": "article set {'a', 'an', 'the'} stripped in title comparison"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:502",
+       "names_values": false,
+       "what": "veto on conflicting non-empty platforms"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:504",
+       "names_values": false,
+       "what": "veto on missing platform in either record"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:506",
+       "names_values": false,
+       "what": "score conditional on exact title key for missing-platform vetoed pairs"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:510",
+       "names_values": false,
+       "what": "exact or space-collapsed title key branch"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:511",
+       "names_values": false,
+       "what": "developer similarity bonus (dev >= 0.92) in exact-title branch"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:511",
+       "names_values": false,
+       "what": "release year proximity bonus (yd <= 1) in exact-title branch"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:512",
+       "names_values": false,
+       "what": "developer contradiction penalty (dev < 0.70) in exact-title branch"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:515",
+       "names_values": false,
+       "what": "non-DBpedia year gap penalty gate (yd > 2) in exact-title branch"
+      },
+      {
+       "attributes": [
+        "criticscore",
+        "developer",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:519",
+       "names_values": false,
+       "what": "developer and year/criticScore tolerance check for non-DBpedia year gap penalty"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:523",
+       "names_values": false,
+       "what": "veto on conflicting title year hints in exact-title branch"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:530",
+       "names_values": true,
+       "what": "veto when extra title words match expansion-pack terms"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:532",
+       "names_values": true,
+       "what": "veto on 'red alert' extra words in short titles"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:534",
+       "names_values": true,
+       "what": "veto when 'episode' appears in only one title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:536",
+       "names_values": true,
+       "what": "veto on 'lost empire' vs 'immortals' title mismatch"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:538",
+       "names_values": true,
+       "what": "veto on 'sims stories' vs 'castaway'/'life'/'pet' title mismatch"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:544",
+       "names_values": false,
+       "what": "accept branch when only standalone year qualifier differs and developer/year match"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:548",
+       "names_values": false,
+       "what": "weighted title character/token-sort similarity term (0.67 * sim)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:548",
+       "names_values": false,
+       "what": "weighted title token Jaccard similarity term (0.12 * jac)"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:548",
+       "names_values": false,
+       "what": "weighted developer similarity term (0.10 * dev)"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:548",
+       "names_values": false,
+       "what": "weighted release-year proximity points (yd == 0, 1, or 2)"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:549",
+       "names_values": false,
+       "what": "penalty when title numerals disagree"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:551",
+       "names_values": false,
+       "what": "bonus when title similarity >= 0.94 and numerals agree"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:553",
+       "names_values": false,
+       "what": "bonus when token sort ratio >= 0.97 and numerals agree"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:560",
+       "names_values": false,
+       "what": "token containment gate (subset, matching numerals, >= 2 tokens)"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:561",
+       "names_values": true,
+       "what": "edition/stopword containment accept route with developer and year check"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:564",
+       "names_values": false,
+       "what": "high-developer and year-proximity containment accept route"
+      },
+      {
+       "attributes": [
+        "developer",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:566",
+       "names_values": false,
+       "what": "non-DBpedia high-developer and year-proximity containment branch"
+      },
+      {
+       "attributes": [
+        "criticscore",
+        "name"
+       ],
+       "line": "work/pipeline.py:569",
+       "names_values": false,
+       "what": "critic-score agreement containment accept condition"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:572",
+       "names_values": false,
+       "what": "cap score at 0.60 when title numerals disagree"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:578",
+       "names_values": true,
+       "what": "article-insensitive exact title accept route"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:580",
+       "names_values": false,
+       "what": "cap score at 0.60 when title similarity < 0.66 and not qualified edition"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:582",
+       "names_values": false,
+       "what": "cap score at 0.20 on conflicting title year hints"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 28,
+      "to": 29
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 311,
+      "to": 366
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 478,
+      "to": 586
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 88,
+     "tests": 32,
+     "tests_naming_values": 7,
+     "what": "title/developer normalization rules, expansion/spin-off vetoes, stopword/article lists, weighted similarity/year terms, and containment/year-qualifier branches"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 699,
+      "to": 699
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Merges accepted pairs in descending score order with platform consistency, one-group-per-source, and cross-cluster score_pair >= 0.74 tests.",
+    "family": "4.5",
+    "function": [
+     "UnionFind",
+     "cluster"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "UnionFind merges clusters; cross-cluster check at line 630 calls score_pair (M2) on all cross-cluster pairs.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:613",
+       "why": "descending score sort key is a parameter of 4.5 (R7, level 4)"
+      },
+      {
+       "line": "work/pipeline.py:614,617",
+       "why": "skipping non-matches and already-connected pairs is part of the clustering loop (no test)"
+      },
+      {
+       "line": "work/pipeline.py:630",
+       "why": "score_pair's own rules count in M2 only (level 4); 0.74 is a threshold parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:623",
+       "names_values": false,
+       "what": "refuses merge if combined cluster holds more than one non-empty platform"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:627",
+       "names_values": false,
+       "what": "refuses merge if combined cluster holds more than one group from any source"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:630",
+       "names_values": false,
+       "what": "refuses merge if any cross-cluster pair scores below 0.74 under score_pair"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 589,
+      "to": 634
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "platform consistency test, one-group-per-source test, and cross-cluster score_pair >= 0.74 test"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DSOLgab1/4_entity_matching"
+ },
+ "cache_key": "bd0445971129af7e834370a8686a4c561f45af4640af5e123985e3f29a8a12d6",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "c327f5465cf647c146c8434fc77489c19238c078b691710a4e4e8d6a32198387",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "1eec5997a81362ff2bf0c5da99206344a3beedde2d30cae37ee109fa41da7bdc",
+  "request": "354651ec02993760d53c9f96343391b170c812c099750b26c2e1eca81789c212",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "3ff62dca9a778cf99f4b41db514d62382f65f1d169834e1d5b92ebc5054e6cbd",
+  "view": "fb931341148d4dbe37f386470cd5e695132b5d6c226f955167f9222a9eb514b2"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

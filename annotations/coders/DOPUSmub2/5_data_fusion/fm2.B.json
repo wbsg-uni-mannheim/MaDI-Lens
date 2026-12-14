@@ -1,0 +1,547 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "one_value",
+      "lines": "work/fusion.py:37",
+      "other_phase": "2_normalization",
+      "split": "out"
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Parts that only prepare or carry out the decision stay in its record: the key function, dropping empty values, the choice of the winner's spelling or of a representative of the winning group, also by a source order.",
+      "kind": "first_maximum",
+      "lines": "work/fusion.py:54-55",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "fuse_duration line 37 int(v); recorded as normalization note, no fusion record.",
+    "problem": "Cleanup/parse inside a fusion resolver: R1 says cleanup so a value parses belongs to the step, D6 says a step reading or changing one value by itself is normalization.",
+    "where": "R1 [master 825] vs D6 [master 907], level 4 5 rule 5"
+   },
+   {
+    "case": "Counted each source rank in PREF (M2/M4/M5), following ranks-per-source table rows.",
+    "problem": "Unclear whether a per-attribute source-order list counts each source rank as a row or each attribute list as one row.",
+    "where": "R7 [master 837] table rows for source order"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 93,
+      "to": 93
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer non-placeholder dates over YYYY-01-01 placeholders.",
+    "family": "1.5",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse_date",
+     "is_placeholder_date"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Cluster formation (fusion.py:69-82) belongs to entity matching, not data fusion.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:27",
+       "why": "empty-value guard, no test (R7)"
+      },
+      {
+       "line": "work/fusion.py:31",
+       "why": "source-order level belongs to M2 (D5)"
+      },
+      {
+       "line": "work/fusion.py:33",
+       "why": "provenance support, carries out decision (R1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:22",
+       "n": 1,
+       "what": "date placeholder suffix '-01-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/fusion.py:22",
+       "names_values": true,
+       "what": "endswith('-01-01')"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 21,
+      "to": 22
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 31,
+      "to": 31
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "placeholder date term '-01-01' and one value test."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 93,
+      "to": 93
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Tie-break equally specific dates by MusicBrainz over Discogs.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "PREF",
+     "fuse_date"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:31",
+       "why": "placeholder level belongs to M1 (D5)"
+      },
+      {
+       "line": "work/fusion.py:30",
+       "why": "order built from counted PREF row, not new values"
+      },
+      {
+       "line": "work/fusion.py:33",
+       "why": "provenance support, carries out decision (R1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:12",
+       "n": 2,
+       "what": "release-date source order: musicbrainz, discogs"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 12,
+      "to": 12
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 30,
+      "to": 31
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "two source ranks for release-date."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 95,
+      "to": 95
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Pick duration value with most other values within 5 seconds.",
+    "family": "1.13",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse_duration"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "int(v) parse (line 37) is normalization (D6), no fusion record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:37",
+       "why": "int parse of one value is normalization (D6)"
+      },
+      {
+       "line": "work/fusion.py:39",
+       "why": "empty-value guard, no test (R7)"
+      },
+      {
+       "line": "work/fusion.py:42",
+       "why": "5 s tolerance is similarity threshold parameter (R7)"
+      },
+      {
+       "line": "work/fusion.py:42",
+       "why": "source-order tie-break belongs to M4 (D5)"
+      },
+      {
+       "line": "work/fusion.py:43",
+       "why": "provenance support, carries out decision (R1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 42,
+      "to": 42
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; ±5 s tolerance is a similarity parameter."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 95,
+      "to": 95
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Break duration support ties by MusicBrainz, Discogs, Last.fm.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "PREF",
+     "fuse_duration"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:42",
+       "why": "support-count level belongs to M3 (D5)"
+      },
+      {
+       "line": "work/fusion.py:41",
+       "why": "order built from counted PREF row, not new values"
+      },
+      {
+       "line": "work/fusion.py:43",
+       "why": "provenance support, carries out decision (R1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:17",
+       "n": 3,
+       "what": "duration source order: musicbrainz, discogs, lastfm"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 17,
+      "to": 17
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 41,
+      "to": 42
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "three source ranks for duration."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/fusion.py",
+      "from": 97,
+      "to": 97
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Pick first non-empty value using written per-attribute source order.",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "PREF",
+     "fuse_pref"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Tracks are one source's whole list, not a set union; source order decides. Support branch only provenance.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/fusion.py:47",
+       "why": "empty-value guard, no test (R7)"
+      },
+      {
+       "line": "work/fusion.py:51",
+       "why": "source filter applies PREF; source names are not typed terms (R7)"
+      },
+      {
+       "line": "work/fusion.py:54",
+       "why": "sort applies counted source-order table"
+      },
+      {
+       "line": "work/fusion.py:56",
+       "why": "branch on attribute names, no test (R7)"
+      },
+      {
+       "line": "work/fusion.py:57",
+       "why": "support/provenance only; key() is normalization helper"
+      },
+      {
+       "line": "work/fusion.py:59",
+       "why": "support/provenance only, carries out decision (R1)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion.py:10",
+       "n": 3,
+       "what": "name source order"
+      },
+      {
+       "lines": "work/fusion.py:11",
+       "n": 3,
+       "what": "artist source order"
+      },
+      {
+       "lines": "work/fusion.py:13",
+       "n": 2,
+       "what": "release-country source order"
+      },
+      {
+       "lines": "work/fusion.py:14",
+       "n": 1,
+       "what": "label source order"
+      },
+      {
+       "lines": "work/fusion.py:15",
+       "n": 1,
+       "what": "genre source order"
+      },
+      {
+       "lines": "work/fusion.py:16",
+       "n": 3,
+       "what": "tracks source order"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion.py",
+      "from": 10,
+      "to": 11
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 13,
+      "to": 16
+     },
+     {
+      "file": "work/fusion.py",
+      "from": 49,
+      "to": 55
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "six per-attribute source orders (13 source-rank rows)."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DOPUSmub2/5_data_fusion"
+ },
+ "cache_key": "e6d0855bae2f85fe14b446f131b1abe818a3cf6da7ef3e1afcebe45147b988b8",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "4aac92e8f915a5a808cd8382ac1bb6156a2e73f683b7588f4c4e9bb8bdf05be5",
+  "files_block": "4741fe5f5d1ea111ef1b194e8f246f30e19c22d0897482fb490c387897116dc7",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "a98eba77fa097fbbf2dabd3f9d30f237f9e129c5b7834ebec272ffbe65534847",
+  "request": "180d116e706a73d919c6e85d3c0c21c8048121a5709a50ca744eab438d2dcfc2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2631b8200f6bfe6fa1ef78d4e9d7e2ddabe0162efe98486c8401f19a93e3c99b",
+  "view": "4a4f31d9b036f28e3d8bf5c60dd34627dd8ef97f790b812c984b6aaad4aa3c9f"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

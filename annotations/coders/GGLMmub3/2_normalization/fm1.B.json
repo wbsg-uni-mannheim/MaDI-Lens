@@ -1,0 +1,610 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "COUNTRY_MAP in work/normalize.py:46-64; chose not to count rows because country names/codes are general facts.",
+    "problem": "No single answer whether a typed country alias table is counted hard-coded rows or general-fact parameters.",
+    "where": "R7, master lines 837"
+   },
+   {
+    "case": "norm_date pattern and duration <=0; chose to treat both as schema applications with no counted tests.",
+    "problem": "Ambiguity whether schema-derived pattern or consistency-rule tests count as hard-coded tests.",
+    "where": "R7, master lines 837"
+   },
+   {
+    "case": "clean_mb_title regex terms album, single, EP; chose to count them because they are words in sentences, not allowed-value entries.",
+    "problem": "Ambiguity whether words appearing in task descriptions are parameters or typed terms.",
+    "where": "R7, master lines 837"
+   },
+   {
+    "case": "GENRE_MAP; chose to count only non-identity mappings.",
+    "problem": "No single answer how to count alias-table rows that only case-normalize a task term.",
+    "where": "R7, master lines 837"
+   },
+   {
+    "case": "norm_duration; chose two records, M7 parsing/writing and M8 validation.",
+    "problem": "A single function both parses numbers and applies a zero-as-missing range rule; split is not explicitly exemplified.",
+    "where": "Level 4, normalization rule 1"
+   },
+   {
+    "case": "work/years_*.csv are created in normalize.py but used only by block_match.py; chose no normalization record.",
+    "problem": "Boundary between normalization intermediate columns and blocking-only keys is not fully explicit for year columns.",
+    "where": "B3 and normalization level 4 rule 1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 149,
+      "to": 149
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 162,
+      "to": 162
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips a leading artist-prefix from release titles.",
+    "family": "1.1",
+    "function": [
+     "clean_title"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Used for discogs and lastfm names; discogs call has no artist argument and only strips whitespace.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:128",
+       "why": "The '-' separator is a symbol/separator, not a typed term (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/normalize.py:124",
+       "names_values": false,
+       "what": "If the title starts with the artist and a ' - ' pattern, remove that prefix."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 119,
+      "to": 130
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Dynamic artist-prefix strip; one test naming no typed values."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 181,
+      "to": 181
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Removes parenthesized MusicBrainz release-type suffixes from titles.",
+    "family": "1.1",
+    "function": [
+     "clean_mb_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Task-description words are treated as typed terms because they are words in sentences, not allowed-value entries.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:176",
+       "why": "Parentheses are symbols, not typed terms (R7)."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:176",
+       "n": 6,
+       "what": "Regex alternatives album, single, EP, compilation, live, remix."
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/normalize.py:176",
+       "names_values": true,
+       "what": "Regex matches a trailing parenthesized listed suffix and removes it."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 173,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Suffix removal rule naming six typed terms; one test naming values."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 151,
+      "to": 151
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 183,
+      "to": 183
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Keeps full YYYY-MM-DD dates and empties other date strings.",
+    "family": "1.9",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Bare years are written to work/years_*.csv only for blocking features; no normalization record for that column (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:102",
+       "why": "The pattern is the target schema date format; a test only applying schema content is no test (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 97,
+      "to": 104
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Schema-format validation; no counted hard-coded terms or tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 152,
+      "to": 152
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 184,
+      "to": 184
+     }
+    ],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps country aliases to canonical names and keeps unmapped values.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY_MAP",
+     "norm_country"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Includes market labels such as Europe and North America variants.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:46-64",
+       "why": "Country names/codes are general facts and their table rows are parameters (R7)."
+      },
+      {
+       "line": "work/normalize.py:71",
+       "why": "The mapping default returns the input; no separate test."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 46,
+      "to": 71
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Country alias lookup; table treated as general-fact parameters."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 154,
+      "to": 154
+     }
+    ],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Maps Discogs category tokens to taxonomy top-level genres.",
+    "family": "1.6",
+    "function": [
+     "GENRE_MAP",
+     "norm_genre"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Only discogs has a source genre/category column.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:20-43",
+       "why": "Rows that only case-normalize a taxonomy term write the same task term and are not counted (R7)."
+      },
+      {
+       "line": "work/normalize.py:78",
+       "why": "The '|' separator is not a typed term."
+      },
+      {
+       "line": "work/normalize.py:80",
+       "why": "The guard for a mapped value is a fallback/default, not a counted test."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:20-43",
+       "n": 7,
+       "what": "Non-identity mappings: electronic, hip hop, funk / soul, reggae, folk/world/country, latin, stage & screen."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 20,
+      "to": 43
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 74,
+      "to": 82
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Taxonomy alias table with seven non-identity rows."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 155,
+      "to": 155
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 168,
+      "to": 168
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 187,
+      "to": 187
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses stringified track lists and writes JSON lists.",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Applied to all three sources.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:88-94",
+       "why": "Parse failure and empty-element filtering are part of the list parsing step; no typed terms."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 85,
+      "to": 94
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Generic list parsing/writing."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 156,
+      "to": 156
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 169,
+      "to": 169
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 188,
+      "to": 188
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Casts durations to numbers and writes integer seconds.",
+    "family": "1.2",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "The <=0 emptying is split into M8 as validation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:111",
+       "why": "Float cast and parse-failure emptying belong to the parsing step (N3)."
+      },
+      {
+       "line": "work/normalize.py:116",
+       "why": "round/int is the numeric writer; no typed terms."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 107,
+      "to": 113
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 116,
+      "to": 116
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Generic numeric parsing and integer writing."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 156,
+      "to": 156
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 169,
+      "to": 169
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 188,
+      "to": 188
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empties parsed durations that are zero or negative.",
+    "family": "1.9",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Implemented inside norm_duration but recorded separately because it empties parsed values by a range rule (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:114",
+       "why": "The zero_as_missing rule is a target-schema consistency rule; a test only applying schema content is no test (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 114,
+      "to": 114
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Schema consistency validation; no counted hard-coded tests."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMmub3/2_normalization"
+ },
+ "cache_key": "a7ff5cf9c379c34da6617caf8eed8f0339de546fd02689d184b1bad5bd31c95f",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "16226c06b01379456f6390bb01534966d575e7cbe6536cd65942a5997261a2a0",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "d4687b8f69e8421810718acd125b1354d3d36c5ee8ae4d023133c9200b288ca6",
+  "request": "e3c44c07ec8bbf8cf1ede87e99a058f1f0bdfeff6cc7b539dbc7514df70d5cb1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ff7fd64f8667c6b95a790f4812d87a61ce4426eb3ffc310a014dfdc6d57c8c2b",
+  "view": "b94a234e059f2dbd5b61be538d5caf98ca4062d2a82c28d0c5dbbd47a7e21431"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": []
+}

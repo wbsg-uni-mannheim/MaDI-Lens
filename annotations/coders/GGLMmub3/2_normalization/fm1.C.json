@@ -1,0 +1,611 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "In GENRE_MAP (work/normalize.py:29,31), 'reggae' -> 'Reggae / Dub' and 'latin' -> 'World Music' are counted as rows here because they map Discogs category labels; we cannot verify from the cut whether 'Reggae' or 'Latin' also appears as a Subgenre/Sub-Subgenre cell under those Genre Names in unseen rows of Music_Genres_Taxonomy.csv.",
+    "problem": "R7 excludes a typed row when a task taxonomy row gives that mapping itself, but the full 360-row Music_Genres_Taxonomy.csv is not shown in the cut beyond the 15 Genre Names and first 40 Subgenre Names.",
+    "where": "R7 [master 837]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 154,
+      "to": 154
+     }
+    ],
+    "attributes": [
+     "genre"
+    ],
+    "does": "Splits Discogs category on '|' and maps the first matching token via lookup table to a taxonomy Genre Name.",
+    "family": "1.6",
+    "function": [
+     "GENRE_MAP",
+     "norm_genre"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applied only to discogs.category; default return '' when no token maps belongs to the mapping (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:21-22,26-28,33-42",
+       "why": "15 GENRE_MAP rows only write the taxonomy's own Genre Name in the task's spelling (R7)"
+      },
+      {
+       "line": "work/normalize.py:76-77",
+       "why": "empty/type guard (level 4)"
+      },
+      {
+       "line": "work/normalize.py:78",
+       "why": "split separator '|' (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:20-43",
+       "n": 7,
+       "what": "GENRE_MAP rows mapping non-identical Discogs category terms (electronic, hip hop, funk / soul, reggae, folk, world, & country, latin, stage & screen) to taxonomy Genre Names"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 20,
+      "to": 43
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 74,
+      "to": 82
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "7 genre alias rows in GENRE_MAP (15 taxonomy-spelling rows excluded)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 152,
+      "to": 152
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 184,
+      "to": 184
+     }
+    ],
+    "attributes": [
+     "release-country"
+    ],
+    "does": "Maps country and release-market names or codes to canonical country names via lookup table, leaving unmapped values unchanged.",
+    "family": "1.5",
+    "function": [
+     "COUNTRY_MAP",
+     "norm_country"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Applied to discogs.origin_loc and musicbrainz.Attribute_5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:47-60,63",
+       "why": "15 rows of country names and codes are general facts (R7)"
+      },
+      {
+       "line": "work/normalize.py:68-69",
+       "why": "empty/type guard (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:46-64",
+       "n": 2,
+       "what": "non-country continent/release-market rows in COUNTRY_MAP ('europe', 'north america (inc mexico)')"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 46,
+      "to": 71
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "2 non-country continent/market rows in COUNTRY_MAP (15 country rows are general facts)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 155,
+      "to": 155
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 168,
+      "to": 168
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 187,
+      "to": 187
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Parses stringified Python track lists with ast.literal_eval, drops empty items, and serializes as JSON arrays.",
+    "family": "1.2",
+    "function": [
+     "parse_tracks"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Applied to all three sources; json.dumps at lines 155, 168, 187 serializes the parsed list to target JSON list format.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:86-87",
+       "why": "empty/type guard (level 4)"
+      },
+      {
+       "line": "work/normalize.py:90",
+       "why": "isinstance(v, list) check is parse form (level 4)"
+      },
+      {
+       "line": "work/normalize.py:91",
+       "why": "empty list-element guard (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 85,
+      "to": 94
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 151,
+      "to": 151
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 183,
+      "to": 183
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Strips whitespace, checks values against the YYYY-MM-DD pattern, and empties non-matching strings such as bare years.",
+    "family": "1.9",
+    "function": [
+     "norm_date"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Writes back the tested string v or empties it, so 1.9 not 1.2. Raw year/date copy to work/years_*.csv (lines 157, 189, 198-200) serves only blocking/matching (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:99-100",
+       "why": "type guard (level 4)"
+      },
+      {
+       "line": "work/normalize.py:102",
+       "why": "applies target schema date pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 97,
+      "to": 104
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 156,
+      "to": 156
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 169,
+      "to": 169
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 188,
+      "to": 188
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Parses duration values as floats and formats them as rounded integer strings in seconds, emptying unparseable values.",
+    "family": "1.2",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Dead helper fmt_int (lines 133-134) is never called and gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:108-109",
+       "why": "empty/NA guard (level 4)"
+      },
+      {
+       "line": "work/normalize.py:111-113",
+       "why": "emptying unparseable values belongs to parsing (N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 107,
+      "to": 113
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 116,
+      "to": 116
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 156,
+      "to": 156
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 169,
+      "to": 169
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 188,
+      "to": 188
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Empties parsed duration values <= 0 per the target schema's minimum=1 and zero_as_missing consistency rule.",
+    "family": "1.9",
+    "function": [
+     "norm_duration"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Empties values that already parsed as float (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:114",
+       "why": "applies target schema minimum=1 and zero_as_missing consistency rule (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 114,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 149,
+      "to": 149
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 162,
+      "to": 162
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips whitespace from titles and removes a leading 'Artist - ' prefix when it matches the record's artist.",
+    "family": "1.1",
+    "function": [
+     "clean_title"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Called on discogs.title_str (artist='', strips whitespace) and lastfm.album_title with lastfm.band.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:121-122",
+       "why": "type guard (level 4)"
+      },
+      {
+       "line": "work/normalize.py:124",
+       "why": "empty/type guard on artist (level 4)"
+      },
+      {
+       "line": "work/normalize.py:128-129",
+       "why": "hyphen '-' is a symbol/separator, not a typed term (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "artist",
+        "name"
+       ],
+       "line": "work/normalize.py:128",
+       "names_values": false,
+       "what": "checks if title starts with artist name followed by '-'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 119,
+      "to": 130
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test checking for leading 'Artist - ' prefix in name"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/normalize.py",
+      "from": 181,
+      "to": 181
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips trailing MusicBrainz disambiguation suffixes (album, single, EP, compilation, live, remix) from release titles.",
+    "family": "1.1",
+    "function": [
+     "clean_mb_title"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Applied to musicbrainz.Attribute_2. Separate from clean_title (M7) as a distinct cleaning purpose.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:175",
+       "why": "type guard (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:176-176",
+       "n": 6,
+       "what": "trailing suffix alternatives in regex (album, single, EP, compilation, live, remix)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/normalize.py:176",
+       "names_values": true,
+       "what": "strips listed trailing parenthetical disambiguation tokens from title"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 173,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 test stripping 6 listed disambiguation suffix terms"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GGLMmub3/2_normalization"
+ },
+ "cache_key": "74dda48c05cb35c7aaf80f41a72c5529537450669c6d64f0aabf8d90192cd229",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "16226c06b01379456f6390bb01534966d575e7cbe6536cd65942a5997261a2a0",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "d4687b8f69e8421810718acd125b1354d3d36c5ee8ae4d023133c9200b288ca6",
+  "request": "e3c44c07ec8bbf8cf1ede87e99a058f1f0bdfeff6cc7b539dbc7514df70d5cb1",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ff7fd64f8667c6b95a790f4812d87a61ce4426eb3ffc310a014dfdc6d57c8c2b",
+  "view": "b94a234e059f2dbd5b61be538d5caf98ca4062d2a82c28d0c5dbbd47a7e21431"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

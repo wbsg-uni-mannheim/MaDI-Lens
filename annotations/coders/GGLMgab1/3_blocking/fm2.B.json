@@ -1,0 +1,476 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "B5: each pass is one step, and the union of passes is no step.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:459-463",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "B4: a cap the author wrote stays part of its step.",
+      "kind": "block_processing",
+      "lines": "work/pipeline.py:477-480",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "B5: each pass is one step, and the union of passes is no step.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:460-461,464-466",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "B4: a cap the author wrote stays part of its step.",
+      "kind": "block_processing",
+      "lines": "work/pipeline.py:477-480",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "B5: each pass is one step, and the union of passes is no step.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:468-470",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "B4: a cap the author wrote stays part of its step.",
+      "kind": "block_processing",
+      "lines": "work/pipeline.py:477-480",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "B5: each pass is one step, and the union of passes is no step.",
+      "kind": "pass",
+      "lines": "work/pipeline.py:472-474",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "B4: a cap the author wrote stays part of its step.",
+      "kind": "block_processing",
+      "lines": "work/pipeline.py:477-480",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:477-484 is attached to each pass record instead of creating a separate block-processing record.",
+    "problem": "The fixed block-size cap and pair expansion are applied after the union of all passes, so the text does not name a single pass that owns them.",
+    "where": "B4 [master 869]; level 4 section 3 rule 1"
+   },
+   {
+    "case": "STOP is counted in M1-M3 because those passes read toks built with it, but not in M4.",
+    "problem": "STOP is applied in title_tokens outside gen_candidates but affects blocking keys through toks; counting it in blocking passes is an inference from B3.",
+    "where": "R7 [master 837]; B3 [master 866]; level 4 section 3 rule 1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Token blocking: pairs records sharing normalized platform and any non-stopword title token; skips blocks over 400.",
+    "family": "1.4",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "gen_candidates"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Shared cap and pair expansion attached to this pass; title_tokens STOP also affects toks.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "Roman numerals folded by title_tokens are general facts, parameters (R7)."
+      },
+      {
+       "line": "work/pipeline.py:18-21",
+       "why": "norm_str symbols, separators and regex form are parameters (R7/level 4)."
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "400 is a written block-size cap (B4), not a counted test."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP words removed before title-token keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 459,
+      "to": 463
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 484
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "STOP words for token keys; cap not counted; no tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Pairs records sharing platform and a key made of the first two sorted non-stopword title tokens; skips blocks over 400.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "gen_candidates"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Two-token key picked by position, so key-based; shared cap attached to each pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "Roman numerals folded by title_tokens are general facts, parameters (R7)."
+      },
+      {
+       "line": "work/pipeline.py:18-21",
+       "why": "norm_str symbols, separators and regex form are parameters (R7/level 4)."
+      },
+      {
+       "line": "work/pipeline.py:464",
+       "why": "sorted(toks)[:2] is key form, a parameter (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:465",
+       "why": "guard for empty token list is not a test (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "400 is a written block-size cap (B4), not a counted test."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP words removed before selecting the two-token key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 460,
+      "to": 461
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 464,
+      "to": 466
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 484
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "STOP words for the two-token key; cap not counted; no tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Pairs records sharing platform and the full sorted title-token string; skips blocks over 400.",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "gen_candidates"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Full sorted token string is one composite key; STOP counted via toks built by title_tokens.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "Roman numerals folded by title_tokens are general facts, parameters (R7)."
+      },
+      {
+       "line": "work/pipeline.py:18-21",
+       "why": "norm_str symbols, separators and regex form are parameters (R7/level 4)."
+      },
+      {
+       "line": "work/pipeline.py:468",
+       "why": "full sorted token string is key form, a parameter (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:469",
+       "why": "guard for empty full title is not a test (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "400 is a written block-size cap (B4), not a counted test."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP words removed by title_tokens before the full-title key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 468,
+      "to": 470
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 484
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "STOP words affect the full-title token key; cap not counted; no tests or features."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 616,
+      "to": 616
+     }
+    ],
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Pairs records sharing platform and the first four normalized title characters, if at least three; skips blocks over 400.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "gen_candidates"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Prefix key uses raw title normalization, not STOP; shared cap attached to each pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:472",
+       "why": "prefix length 4 is key form/position parameter (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:473",
+       "why": "minimum prefix length is key form/parameter (level 4)."
+      },
+      {
+       "line": "work/pipeline.py:18-21",
+       "why": "norm_str symbols, separators and regex form are parameters (R7/level 4)."
+      },
+      {
+       "line": "work/pipeline.py:478",
+       "why": "400 is a written block-size cap (B4), not a counted test."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 472,
+      "to": 474
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 477,
+      "to": 484
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GGLMgab1/3_blocking"
+ },
+ "cache_key": "a3b9a14c1d483f5c28916f6572fc1e4521111f9302f02a8052134333fe519f94",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "714cb34c6f9fefdf467eb1bf99e46e5c22faa0ffbdd21588d980684e27af27db",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "51ad31287e4aa77b5f0769d370a98ad7017a06a188159fbb0cd6bd07515d6bea",
+  "request": "e44fc7a68e8b55cea457c85359b3e580ce5096c5ed2c689add8d2499d44a2f7c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/pipeline.py:28-29' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/pipeline.py:28-29' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:28-29' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

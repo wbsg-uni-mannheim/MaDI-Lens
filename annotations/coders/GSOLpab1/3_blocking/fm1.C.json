@@ -1,0 +1,442 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Exact normalized title key-based blocking across sources, requiring folded length >= 8 and skipping blocks over 150 records.",
+    "family": "1.2",
+    "function": [
+     "keypass"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "work/rebuild.sh does not rerun work/retrieval.py; work/resolve.py loads cached work/candidates.npy and writes submission/blocking/candidates.csv (R2). fold() is shared with features.py and resolve.py.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold() performs generic Unicode, case, accent and word-character splitting with no typed terms (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:35",
+       "why": "cross-source pair check (level 4, section 3, rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:41",
+       "why": "empty-key guard (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:43",
+       "why": "written block-size cap maxblock=150 is a parameter (B4, level 4)"
+      },
+      {
+       "line": "work/retrieval.py:47",
+       "why": "minimum folded title length >= 8 in keyfunc is key form, a parameter (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 46
+     },
+     {
+      "file": "work/retrieval.py",
+      "from": 47,
+      "to": 47
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year"
+    ],
+    "does": "Token-based blocking on each author list element (folded length >= 7) paired with publication year and year+1, skipping blocks over 80.",
+    "family": "1.4",
+    "function": [
+     "keypass"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Emits one key per author element in the authors array paired with adjacent years (1.4 list elements joined with year).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold() performs generic Unicode, case, accent and word-character splitting with no typed terms (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:35",
+       "why": "cross-source pair check (level 4, section 3, rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:41",
+       "why": "empty-key guard (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:43",
+       "why": "written block-size cap 80 is a parameter (B4, level 4)"
+      },
+      {
+       "line": "work/retrieval.py:48",
+       "why": "minimum author length >= 7 and adjacent-year tuple (year, year+1) are key form, parameters (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 46
+     },
+     {
+      "file": "work/retrieval.py",
+      "from": 48,
+      "to": 48
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "first_page",
+     "journal",
+     "volume"
+    ],
+    "does": "Composite key blocking on folded journal, volume, and first_page, excluding empty fields and first_page '1', skipping blocks over 150.",
+    "family": "1.2",
+    "function": [
+     "keypass"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "r['first_page'] not in ('','1') is key form (not a test), with '1' counted as one excluded literal value on string page_locator.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold() performs generic Unicode, case, accent and word-character splitting with no typed terms (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:35",
+       "why": "cross-source pair check (level 4, section 3, rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:41",
+       "why": "empty-key guard (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:43",
+       "why": "written block-size cap maxblock=150 is a parameter (B4, level 4)"
+      },
+      {
+       "line": "work/retrieval.py:49",
+       "why": "empty-value guards and keyfunc condition on first_page not in ('','1') are key form, not a test (level 4); '' is empty guard"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/retrieval.py:49",
+       "n": 1,
+       "what": "excluded first_page literal '1'"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 36,
+      "to": 46
+     },
+     {
+      "file": "work/retrieval.py",
+      "from": 49,
+      "to": 49
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "1 excluded first_page literal ('1') in composite key function"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Bidirectional cross-source top-8 word 1-2-gram TF-IDF retrieval over folded titles with cosine threshold 0.18 via sparse_dot_topn.",
+    "family": "1.7",
+    "function": [
+     "build"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "TfidfVectorizer (scikit-learn) builds the sparse matrix; sparse_dot_topn.sp_matmul_topn executes the top-k and threshold search.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold() performs generic Unicode, case, accent and word-character splitting with no typed terms (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:35",
+       "why": "cross-source pair check (level 4, section 3, rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:52",
+       "why": "TfidfVectorizer parameters (word analyzer, ngram_range, min_df, max_df, max_features) (R7)"
+      },
+      {
+       "line": "work/retrieval.py:60",
+       "why": "top_n=8 and threshold=0.18 are search parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "sparse_dot_topn"
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 30,
+      "to": 30
+     },
+     {
+      "file": "work/retrieval.py",
+      "from": 50,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "title"
+    ],
+    "does": "Bidirectional cross-source top-8 character 3-4-gram TF-IDF retrieval over folded titles with cosine threshold 0.27 via sparse_dot_topn.",
+    "family": "1.7",
+    "function": [
+     "build"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Second mode of the loop at lines 50-65 with distinct analyzer and threshold 0.27; sparse_dot_topn.sp_matmul_topn performs the top-k search.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:12-15",
+       "why": "fold() performs generic Unicode, case, accent and word-character splitting with no typed terms (level 4)"
+      },
+      {
+       "line": "work/retrieval.py:35",
+       "why": "cross-source pair check (level 4, section 3, rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:52",
+       "why": "TfidfVectorizer parameters (char_wb analyzer, ngram_range, min_df, max_df, max_features) (R7)"
+      },
+      {
+       "line": "work/retrieval.py:60",
+       "why": "top_n=8 and threshold=0.27 are search parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "sparse_dot_topn"
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 30,
+      "to": 30
+     },
+     {
+      "file": "work/retrieval.py",
+      "from": 50,
+      "to": 65
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "journal",
+     "publication_year",
+     "title"
+    ],
+    "does": "Bidirectional cross-source top-12 dense retrieval over cached 256-dim embeddings (cosine >= 0.45) via matrix multiplication and torch.topk.",
+    "family": "2.3",
+    "function": [
+     "build"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Reads cached work/emb/{s}.npy (title, authors, journal, publication_year per submission/report.md:13); author's code computes the similarity matrix and takes top-k/threshold directly.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/retrieval.py:35,74",
+       "why": "cross-source pair checks (level 4, section 3, rule 5)"
+      },
+      {
+       "line": "work/retrieval.py:76,78",
+       "why": "k=12 and cosine threshold 0.45 are search parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/retrieval.py",
+      "from": 66,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GSOLpab1/3_blocking"
+ },
+ "cache_key": "64fe7a4712684fe331d5a1a54e83897139553f32001d6515c6bdcde943d4b5e0",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "e52ca62c24255a2c488ec570ad47508f04a7e238c6c82f36b6b15eba0db9a3cd",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "d4ce4678017dde5654a05e87bde507abb38ec42492aad7baff2cf997c156a61e",
+  "request": "29b29b5a1ad4c05a6b8be27b08ea87ff1baa8e2f3fad7771c83275849e6a7926",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "4cd091517eb966f3a4d5d428223f58e040e3b316b7bf9aaf960a357c3ea851cf",
+  "view": "913432c2fa1a6e842416decd676ec6e1b77413f844c0967dd5a0309c9f8857e7"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

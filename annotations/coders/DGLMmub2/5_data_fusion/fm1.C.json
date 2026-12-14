@@ -1,0 +1,223 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Selects the candidate from the highest-priority non-empty source per attribute using the written PREF table.",
+    "family": "1.2",
+    "function": [
+     "PREF"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Constrained clustering (lines 56-106) is EM 4.5, allowing multiple lastfm records per cluster so PREF can tie. Mojibake repair and int formatting (140-146) are normalization.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:11-12",
+       "why": "ATTRS attribute names copied from target schema (R7 parameter)"
+      },
+      {
+       "line": "work/scripts/fuse.py:132",
+       "why": "m['src'] == src applies the PREF table; m[attr] drops empty values (level 4 section 5 rule 1)"
+      },
+      {
+       "line": "work/scripts/fuse.py:136",
+       "why": "if cands: empty guard (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:14-23",
+       "n": 8,
+       "what": "PREF per-attribute source priority table (8 attribute rows)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 14,
+      "to": 23
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 131,
+      "to": 139
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "8-row per-attribute source priority table PREF"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Breaks ties within the preferred source for tracks by selecting the member with the longest tracklist.",
+    "family": "1.5",
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Runs after M1 when the winning source has multiple members in the cluster (possible for lastfm). Equal-length ties fall to record_id order, counted with M2 (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:133",
+       "why": "if attr == 'tracks': branch on attribute name is method choice, not a test (level 4)"
+      },
+      {
+       "line": "work/scripts/fuse.py:135",
+       "why": "-len(m['trlist']) is the length property of family 1.5 (level 4 parameter)"
+      },
+      {
+       "line": "work/scripts/fuse.py:137",
+       "why": "cands[0] keeps record_id order after another tie-break, so counts with M2 (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 133,
+      "to": 137
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Breaks ties within the preferred source by taking the first non-empty candidate in sorted record_id order.",
+    "family": "1.1",
+    "function": [],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Applies when M1 ties across multiple lastfm records. Label/genre allow only discogs (capped at 1) and lastfm lacks date/country in normalize.py, so ties only arise on name, artist, duration.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:122",
+       "why": "sorted(clusters[root]) sets record_id order, parameter of family 1.1 (D5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 122,
+      "to": 125
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 136,
+      "to": 138
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DGLMmub2/5_data_fusion"
+ },
+ "cache_key": "ca8a5fd934770ff20cdec6b18ad0421fffb1ca4da8dbe4c60b745caca58105c6",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "089f3c28e47b7dcb1f5efeb037b68146939df057e0c1edfe051749b19a7c6b85",
+  "request": "824b5df1d8a8700eadede907ffdc1532be6433b6097002ab36198dec7895484d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "1b2f35d90471ab0353389709c3ed9ab7c5ca6a7e1f5ffc1ae1512ea89672b8b7",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

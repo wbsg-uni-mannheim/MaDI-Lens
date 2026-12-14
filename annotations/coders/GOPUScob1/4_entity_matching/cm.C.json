@@ -1,0 +1,264 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Trains and runs a HistGradientBoosting classifier over 32 similarity and rank features to score candidate pairs and threshold matches.",
+    "family": "3.2",
+    "fate": {
+     "by": "C2",
+     "call": 60,
+     "kind": "replaced",
+     "what": "Added 3 features (paren_geo, paren_any, geo_extra) in work/src/features.py, increasing the GBM feature set from 32 to 35.",
+     "why": "features"
+    },
+    "file": "work/src/match_cluster.py",
+    "function": [
+     "clean",
+     "main",
+     "ppl",
+     "src_of",
+     "toks"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Features built in work/src/features.py (call 24); model trained/evaluated on val in work/src/train_matcher.py (calls 33, 49) and applied in work/src/match_cluster.py (calls 36, 50, 55, 57, 58). Threshold changed from 0.5 to 0.4 at call 58 after sweep at call 57 (parameter change). 15 stop words in STOP feed 4 features.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     33,
+     36,
+     49,
+     50,
+     55,
+     57,
+     58
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/features.py:7-72 (v1, calls 23-24); work/src/train_matcher.py:1-28 (call 33); work/src/match_cluster.py:3,8-15 (call 36)",
+    "written_call": 36,
+    "written_content": {
+     "features": 32,
+     "features_naming_values": 4,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "15 stop words in STOP; 32 similarity/attribute/rank features (4 using STOP: exact, wjac, first_tok, len_diff)"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Trains and evaluates a HistGradientBoosting classifier over 35 features (adding 3 parenthetical/geographic qualifier features) on validation pairs.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 66,
+     "kind": "replaced",
+     "what": "Combined standalone 35-feature GBM (3.2) 50/50 with RoBERTa cross-encoder (3.3) into ensemble (3.4) in work/src/match_cluster.py.",
+     "why": "family"
+    },
+    "file": "work/src/train_matcher.py",
+    "function": [
+     "clean",
+     "geo_tok",
+     "main",
+     "paren",
+     "ppl",
+     "src_of",
+     "toks"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "work/src/features.py added paren_geo, paren_any, geo_extra (reading CMAP and REGIONS imported from work/src/normalize.py); work/src/train_matcher.py retrained and evaluated on val at call 60. Call 63 swept blend weights with C3 on val_pred.csv.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     60
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/features.py:7-87 (v2, call 60); work/src/train_matcher.py:1-28 (call 33)",
+    "written_call": 60,
+    "written_content": {
+     "features": 35,
+     "features_naming_values": 4,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "15 stop words in STOP; 35 similarity/attribute/rank/qualifier features (4 using STOP; CMAP and REGIONS imported from normalize.py)"
+    }
+   },
+   {
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "name"
+    ],
+    "does": "Fine-tunes a RoBERTa-base cross-encoder on serialized company records to score candidate pairs and evaluates on validation splits.",
+    "family": "3.3",
+    "fate": {
+     "by": "M1",
+     "call": 78,
+     "kind": "replaced",
+     "what": "Superseded by stacked 5-fold cross-fitted RoBERTa cross-encoder plus GBM (3.4) in work/src/train_stack.py (call 72) and work/src/match_cluster.py (call 78).",
+     "why": "family"
+    },
+    "file": "work/src/train_ce.py",
+    "function": [
+     "enc",
+     "load",
+     "predict",
+     "recs"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Trained on train splits in work/src/train_ce.py. Call 64 deberta-v3-base attempt crashed (ImportError, no output); call 65 restored roberta-base scores. Call 68 added 4,000 easy negatives (GBM < 0.01) to training data for calibration without changing architecture or text serialization.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     62,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/train_ce.py:1-69 (call 62, updated call 68)",
+    "written_call": 62,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Blends 35-feature GBM probabilities and cached RoBERTa cross-encoder scores 50/50 to score and threshold candidate pairs.",
+    "family": "3.4",
+    "fate": {
+     "by": "M1",
+     "call": 78,
+     "kind": "replaced",
+     "what": "Replaced fixed 50/50 blend (0.5*gbm + 0.5*ce) with stacked GBM taking 'ce' as a 36th model feature (trained in train_stack.py at call 72).",
+     "why": "features"
+    },
+    "file": "work/src/match_cluster.py",
+    "function": [
+     "clean",
+     "geo_tok",
+     "main",
+     "paren",
+     "ppl",
+     "src_of",
+     "toks"
+    ],
+    "id": "C4",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "Combined C2 (work/matcher.pkl) and C3 (work/ce_scores.csv) as 0.5*gbm + 0.5*ce in work/src/match_cluster.py. Swept thresholds 0.4-0.6 at call 66 and 0.3-0.6 at call 69 (after C3 recalibration at call 68); set threshold 0.4 at call 70.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     66,
+     69,
+     70
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/features.py:7-87 (call 60); work/src/match_cluster.py:3,8-17 (call 66)",
+    "written_call": 66,
+    "written_content": {
+     "features": 35,
+     "features_naming_values": 4,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "15 stop words in STOP; 35 GBM features (4 using STOP; CMAP/REGIONS imported from normalize.py) plus cached RoBERTa CE score"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUScob1/4_entity_matching"
+ },
+ "cache_key": "824cf84ddea424e30676b4fdc20803eac68a650b3b369fa85c1afe5599eff2b6",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "b34fb4d4151dbb28be4d9a4105bb6a27d27f5ffd7197e71cf18167b5faf5cc7c",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8f1140d9fe7c3c60bd6a998bf3309f8b294770f1343c9bba999a406c926f06f7",
+  "request": "5ce92732065344017687a73c3acf85117aae49b31aa942b575a47d46f8576394",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "c7306193f17e8ceb09deaebf1e5db7b378c1a11f3fb217394056ca17b293b629",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

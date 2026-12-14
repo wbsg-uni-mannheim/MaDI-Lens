@@ -1,0 +1,398 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Group-by: a group-by or loop on a category around one or more passes gives one record of its own (1.2), once for all the passes inside it.",
+      "kind": "group_by",
+      "lines": "work/pipeline.py:186-195",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "Parts that only prepare or carry out the decision belong to the same step (a written test that refines one key or token pass).",
+      "kind": "filter",
+      "lines": "work/pipeline.py:188-188",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one text view or scorer with its own cut (a k, a threshold or both; another cut is another pass).",
+      "kind": "pass",
+      "lines": "work/pipeline.py:198-200",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A similarity cut on the pairs of a key or token pass is 1.6; here it is the pass itself.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:199-199",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one text view or scorer with its own cut (a k, a threshold or both; another cut is another pass).",
+      "kind": "pass",
+      "lines": "work/pipeline.py:201-202",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "A similarity cut on the pairs of a key or token pass is 1.6; here it is the pass itself.",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:201-201",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:188 was kept in M1 as part of the platform key/group-by.",
+    "problem": "The empty-platform guard can be read either as a 1.5 record filter before passes or as part of the 1.2 platform key/group-by.",
+    "where": "3. Blocking family 1.5; level 4 section 3 rule 1 (keep parts); master lines 859-876"
+   },
+   {
+    "case": "work/pipeline.py:206-207 was treated as entity matching, not a blocking record.",
+    "problem": "The token_set score adjustment changes the similarity value used by matching but not candidate inclusion, so the blocking/entity-matching boundary is not explicit.",
+    "where": "B2; level 4 section 3 rule 1; master lines 859-876"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 360,
+      "to": 361
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Group blocking units by normalized platform and source pair, then carry group candidates to record pairs.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "block",
+     "score_records"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "build_units groups dbpedia rows by title key and platform before pairs; level 4 rule 5 gives no blocking record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:188",
+       "why": "Empty-platform guard is a test whether a value is empty, not a counted test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:196-197",
+       "why": "Empty block guard is a test whether values are empty, not a counted test (R7)."
+      },
+      {
+       "line": "work/pipeline.py:191-194",
+       "why": "Loop over source pairs is selection of source pairs to block, no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/pipeline.py:202",
+       "why": "Union of passes is no step (level 4 rule 1)."
+      },
+      {
+       "line": "work/pipeline.py:206-207",
+       "why": "Score adjustment changes matcher score, not candidate inclusion (entity matching)."
+      },
+      {
+       "line": "work/normalize.py:6-75",
+       "why": "Platform alias table is normalization because platform reaches output (B3)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 185,
+      "to": 195
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 202,
+      "to": 205
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 208,
+      "to": 208
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 215,
+      "to": 217
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 360,
+      "to": 361
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Candidate pairs whose normalized title key has token_sort_ratio at least 75 within each platform group.",
+    "family": "1.6",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "block"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "key_title also feeds entity matching; B3 gives its terms to both phases.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:199",
+       "why": "score_cutoff=75 is a similarity threshold parameter (R7)."
+      },
+      {
+       "line": "work/normalize.py:106-106",
+       "why": "Roman numeral mappings are general facts/parameters (R7)."
+      },
+      {
+       "line": "work/normalize.py:113-116",
+       "why": "Symbols, separators, and character operations are not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:206-207",
+       "why": "Score adjustment affects matcher score, not blocking candidate inclusion."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:94-94",
+       "n": 4,
+       "what": "Title-key disambiguator pattern alternatives: video game, game, series, franchise."
+      },
+      {
+       "lines": "work/normalize.py:117-117",
+       "n": 1,
+       "what": "Leading title token 'the' removed in key_title."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 198,
+      "to": 200
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title-key terms from key_title; token_sort_ratio threshold is a parameter."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 360,
+      "to": 361
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Candidate pairs whose normalized title key has token_set_ratio at least 90 within each platform group.",
+    "family": "1.6",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "block"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "This pass adds token_set-only pairs through the OR at line 202; the later score change is entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:201",
+       "why": "score_cutoff=90 is a similarity threshold parameter (R7)."
+      },
+      {
+       "line": "work/pipeline.py:202",
+       "why": "Union of passes is no step (level 4 rule 1)."
+      },
+      {
+       "line": "work/normalize.py:106-106",
+       "why": "Roman numeral mappings are general facts/parameters (R7)."
+      },
+      {
+       "line": "work/normalize.py:113-116",
+       "why": "Symbols, separators, and character operations are not typed terms (R7)."
+      },
+      {
+       "line": "work/pipeline.py:206-207",
+       "why": "Score adjustment affects matcher score, not candidate inclusion."
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:94-94",
+       "n": 4,
+       "what": "Title-key disambiguator pattern alternatives: video game, game, series, franchise."
+      },
+      {
+       "lines": "work/normalize.py:117-117",
+       "n": 1,
+       "what": "Leading title token 'the' removed in key_title."
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 201,
+      "to": 202
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Title-key terms from key_title; token_set_ratio threshold is a parameter."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DOPUSgab1/3_blocking"
+ },
+ "cache_key": "d48f450e563d89e6c7812e2d0bf618975c1c9e26477a2bd190ba4f153d0a9e3e",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "0f9cccf25cbbd6e75dad5f5d6e5113b915dc3579d610e88a778f15405ccbe8d8",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "43a080e227b585511cd5ea71cdbc14ad1b12624995dd39d650280ac1797fda15",
+  "request": "11d15e558d61b4a13260acea9669e27bf022af06a714b92f3625924c1fa26bc6",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[1] (M2): r7_items lines 'work/normalize.py:94-94' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[1] (M2): r7_items lines 'work/normalize.py:117-117' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/normalize.py:94-94' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[2] (M3): r7_items lines 'work/normalize.py:117-117' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

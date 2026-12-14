@@ -1,0 +1,526 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/pipeline.py:369; chose 1.6.",
+    "problem": "No single answer whether a Jan-1 default flag is value-property date precision or quality-based damage flag.",
+    "where": "5.1 1.5/1.6, master lines 627-808"
+   },
+   {
+    "case": "work/pipeline.py:369; counted one typed term.",
+    "problem": "Unclear whether '-01-01' is a typed term or a date pattern/symbol separator.",
+    "where": "R7, master lines 823-848"
+   },
+   {
+    "case": "work/pipeline.py:346 used in label/genre, tracks, duration, release-date, else; split per branch/cascade.",
+    "problem": "Unclear whether repeated written source order across several cascades should be one step or separate tie-break records.",
+    "where": "D5, master lines 895-913"
+   },
+   {
+    "case": "pref table counted in each source-preference record.",
+    "problem": "Unclear whether rows of one table read by several records count once per table or in each record.",
+    "where": "R7, master lines 823-848"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "genre",
+     "label"
+    ],
+    "does": "Choose label/genre from Discogs if present, else highest source rank.",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Discogs-first boolean plus pref ranks label/genre. id branch line 357 and provenance writes are no fusion records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:358",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:359",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "genre",
+        "label"
+       ],
+       "line": "work/pipeline.py:359",
+       "names_values": false,
+       "what": "prioritize source==discogs before rank"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 359,
+      "to": 359
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows); Discogs-first condition."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Choose tracks from highest source rank; length is inactive tie-break.",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "pref ranks distinct; cluster merge enforces one record per source (lines 319,326-328), so length tie-break decides nothing (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:360",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:361",
+       "why": "length tie-break follows a source order that cannot tie (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 361,
+      "to": 361
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Choose duration with most support within five seconds among candidate durations.",
+    "family": "1.13",
+    "function": [
+     "duration_quality",
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Support counts durations within 5s; tolerance is parameter. Source rank tie-break is separate record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:362",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:365",
+       "why": "numeric tolerance 5 is a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:366",
+       "why": "source rank level is counted in M4"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 363,
+      "to": 365
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 367,
+      "to": 367
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; tolerance 5 parameter."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Break duration support ties by source rank.",
+    "family": "1.2",
+    "function": [
+     "duration_quality",
+     "fuse"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second key level after support ties; pref distinct.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:363",
+       "why": "support level is counted in M3"
+      },
+      {
+       "line": "work/pipeline.py:366",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 366,
+      "to": 366
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 367,
+      "to": 367
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer release-date values not ending in the Jan-1 default.",
+    "family": "1.6",
+    "function": [
+     "fuse"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Jan-1 default treated as damage flag; if family 1.5 date precision was intended, see document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:368",
+       "why": "branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:369",
+       "why": "source rank level is counted in M6"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:369",
+       "n": 1,
+       "what": "default Jan-1 suffix '-01-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/pipeline.py:369",
+       "names_values": true,
+       "what": "prefer dates not ending '-01-01'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 369,
+      "to": 369
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "Jan-1 default suffix; one test."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Break release-date quality ties by source rank.",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Source rank tie-break after precision flag.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:369",
+       "why": "Jan-1 quality flag is counted in M5"
+      },
+      {
+       "line": "work/pipeline.py:369",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 369,
+      "to": 369
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "artist",
+     "name",
+     "release-country"
+    ],
+    "does": "Choose remaining descriptive fields from highest source rank.",
+    "family": "1.2",
+    "function": [
+     "fuse"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Default branch for remaining non-id attributes: name, artist, release-country.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:370",
+       "why": "else branch on attribute names is choice of method, no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:371",
+       "why": "source names are not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:346",
+       "n": 3,
+       "what": "source ranks musicbrainz=3, discogs=2, lastfm=1"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 346,
+      "to": 346
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 371,
+      "to": 371
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pref table (3 rows)."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DSOLmub1/5_data_fusion"
+ },
+ "cache_key": "404718a88ba9a577f78b1d4699b791ca26550c1db1b4db68e2a0f6284aa55fea",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dca423e40e081a6b31da39e33200bcce10023df5efd111fd8dca38b9a01ff17",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "cf213550c047e2fd3576b6a4a2371afeb82c80a3fc6e4540c1dca2cffb90afe8",
+  "request": "16f4e19933fc65e4eaf9f807fb3ab4ec40d2ac0339de99d7ba4967fb40da068e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "120cb996c16243c32ca0656b524b47a6cd6a2cc3b8d518831b742011ed3e2265",
+  "view": "699a77a8ff050003b66c2acf3aacd88a9036d8f7615eb10bf8653fd57f559844"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

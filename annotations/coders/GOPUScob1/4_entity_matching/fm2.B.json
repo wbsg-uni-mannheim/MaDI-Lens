@@ -1,0 +1,730 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "REGIONS n 107 to 103; excluded U.S., UK, USA, US as country names/codes (general facts, R7).",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": "Removed key-equality test; key equality is the method's form/parameter (level 4), not an added test."
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Parts that only prepare or carry out the decision belong to the same step",
+      "kind": "group4_step",
+      "lines": "work/src/match_cluster.py:42-44",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M1 stacks a fine-tuned cross-encoder and a GBM, both coding_agent sources.",
+    "problem": "For an ensemble record whose members are both agent-trained models, member_sources cannot distinguish them because name is '' unless library.",
+    "where": "R1 [master 825], 3.4"
+   },
+   {
+    "case": "REGIONS contains U.S., UK, USA, US and constituent-country names; excluded only the clear country abbreviations.",
+    "problem": "Ambiguity whether some entries in a region list are country names/codes (parameters) or region/place terms (typed terms).",
+    "where": "R7 [master 837], general facts"
+   },
+   {
+    "case": "M2 merges same-source records by normalized key plus conflict tests before greedy clustering.",
+    "problem": "Within-source duplicate grouping/merging before cross-source matching could be read as pair decision 1.1/1.2 or group 4; the text is not fully determinate.",
+    "where": "E1 [master 879], level 4 forms"
+   },
+   {
+    "case": "M1 uses cached cross-encoder scores as a GBM feature; coded as 3.4.",
+    "problem": "The boundary between a supervised classifier using a supervised matcher score as a feature and a supervised ensemble is not fully explicit.",
+    "where": "3.2 vs 3.4"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 11,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "record_id",
+     "revenue",
+     "source"
+    ],
+    "does": "Build pair features and score candidates with saved stacked GBM, including cached cross-encoder score; decide matches by threshold.",
+    "family": "3.4",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "HistGradientBoostingClassifier.predict_proba",
+     "main"
+    ],
+    "id": "M1",
+    "member_sources": [
+     {
+      "kind": "coding_agent",
+      "name": ""
+     }
+    ],
+    "notes": "features.py is pair-function helper; CE score is cached supervised matcher output used as stacked feature.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:52",
+       "names_values": false,
+       "what": "embedding cosine"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:41-43",
+       "names_values": false,
+       "what": "char TF-IDF cosine on names"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:53",
+       "names_values": false,
+       "what": "Jaro-Winkler similarity"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:53",
+       "names_values": false,
+       "what": "token set ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:53",
+       "names_values": false,
+       "what": "token sort ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:54",
+       "names_values": false,
+       "what": "rapidfuzz ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:54",
+       "names_values": false,
+       "what": "rapidfuzz partial ratio"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:55",
+       "names_values": false,
+       "what": "exact sorted token-set equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:50",
+       "names_values": false,
+       "what": "IDF-weighted Jaccard"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:56",
+       "names_values": false,
+       "what": "first token equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:57",
+       "names_values": false,
+       "what": "token count difference"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:57",
+       "names_values": false,
+       "what": "acronym match"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/src/features.py:59-61",
+       "names_values": false,
+       "what": "country equality"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/features.py:59-61",
+       "names_values": false,
+       "what": "city equality"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/features.py:62-63",
+       "names_values": false,
+       "what": "founding-year difference"
+      },
+      {
+       "attributes": [
+        "industry"
+       ],
+       "line": "work/src/features.py:64-65",
+       "names_values": false,
+       "what": "industry equality"
+      },
+      {
+       "attributes": [
+        "assets"
+       ],
+       "line": "work/src/features.py:66-68",
+       "names_values": false,
+       "what": "assets log-ratio"
+      },
+      {
+       "attributes": [
+        "revenue"
+       ],
+       "line": "work/src/features.py:66-68",
+       "names_values": false,
+       "what": "revenue log-ratio"
+      },
+      {
+       "attributes": [
+        "keypeople"
+       ],
+       "line": "work/src/features.py:69-70",
+       "names_values": false,
+       "what": "key-people set overlap"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/features.py:71",
+       "names_values": false,
+       "what": "source-pair id"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:72-73",
+       "names_values": true,
+       "what": "parenthetical geo flag"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:72-73",
+       "names_values": false,
+       "what": "parenthetical any flag"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:74-75",
+       "names_values": true,
+       "what": "raw-name geo-token mismatch"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:81",
+       "names_values": false,
+       "what": "tfcos rank by id1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:82",
+       "names_values": false,
+       "what": "tfcos rank by id2"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:83",
+       "names_values": false,
+       "what": "tfcos gap by id1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "tfcos gap by id2"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:81",
+       "names_values": false,
+       "what": "embedding rank by id1"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:82",
+       "names_values": false,
+       "what": "embedding rank by id2"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:83",
+       "names_values": false,
+       "what": "embedding gap by id1"
+      },
+      {
+       "attributes": [
+        "country",
+        "name"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "embedding gap by id2"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:81",
+       "names_values": false,
+       "what": "wjac rank by id1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:82",
+       "names_values": false,
+       "what": "wjac rank by id2"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:83",
+       "names_values": false,
+       "what": "wjac gap by id1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/features.py:84",
+       "names_values": false,
+       "what": "wjac gap by id2"
+      },
+      {
+       "attributes": [
+        "city",
+        "country",
+        "founded",
+        "industry",
+        "name"
+       ],
+       "line": "work/src/match_cluster.py:10-12",
+       "names_values": false,
+       "what": "cached cross-encoder score"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match_cluster.py:3,13",
+       "why": "score threshold is a parameter, not a test (R7)"
+      },
+      {
+       "line": "work/matcher.pkl",
+       "why": "trained model parameters are not hard-coded rules (R2)"
+      },
+      {
+       "line": "work/src/normalize.py:10-36",
+       "why": "CMAP country aliases are country names/general facts, not counted typed terms (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:103-109",
+       "why": "U.S., UK, USA, US are country names/codes, general facts (R7)"
+      },
+      {
+       "line": "work/src/features.py:71",
+       "why": "source names in pair dict are not typed terms (R7)"
+      },
+      {
+       "line": "work/src/match_cluster.py:11",
+       "why": "assert is no test (level 4)"
+      },
+      {
+       "line": "work/src/features.py:59-61,66-68",
+       "why": "empty-value guards and numeric caps are feature form/parameters (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:12",
+       "n": 15,
+       "what": "STOP list of generic/legal company words removed in name tokenization"
+      },
+      {
+       "lines": "work/src/normalize.py:103-109",
+       "n": 103,
+       "what": "REGIONS list of state/region/place terms used in parenthetical and geo-token features (excluding U.S., UK, USA, US)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/features.py",
+      "from": 17,
+      "to": 85
+     },
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 8,
+      "to": 15
+     }
+    ],
+    "written_content": {
+     "features": 36,
+     "features_naming_values": 2,
+     "models_tested": [],
+     "rows": 118,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Stacked GBM features; STOP and REGIONS word lists; no hard-coded pair tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "city",
+     "country",
+     "founded",
+     "name",
+     "record_id",
+     "source"
+    ],
+    "does": "Pre-merge same-source records with equal normalized name key when profile values do not conflict.",
+    "family": "4.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "main within-source duplicate merge"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Within-source duplicate merge coded as constrained clustering (E1).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match_cluster.py:24,30",
+       "why": "source names are not typed terms (R7)"
+      },
+      {
+       "line": "work/src/match_cluster.py:26",
+       "why": "regex \\W names no typed term (level 4)"
+      },
+      {
+       "line": "work/src/match_cluster.py:28",
+       "why": "len(g)<2 guard is no test (level 4)"
+      },
+      {
+       "line": "work/src/match_cluster.py:26-27",
+       "why": "key equality is the method's form/parameter (level 4), not an added test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/src/match_cluster.py:29",
+       "names_values": false,
+       "what": "no conflicting non-empty country"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/match_cluster.py:29",
+       "names_values": false,
+       "what": "no conflicting non-empty city"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/match_cluster.py:29",
+       "names_values": false,
+       "what": "no conflicting non-empty founded"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/match_cluster.py:30",
+       "names_values": false,
+       "what": "stricter branch for dbpedia/forbes"
+      },
+      {
+       "attributes": [
+        "country"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "country unique"
+      },
+      {
+       "attributes": [
+        "city"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "city unique"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "founded unique"
+      },
+      {
+       "attributes": [
+        "founded"
+       ],
+       "line": "work/src/match_cluster.py:31",
+       "names_values": false,
+       "what": "founded non-empty"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 22,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 8,
+     "tests_naming_values": 0,
+     "what": "Within-source duplicate merge by profile-conflict tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "record_id",
+     "score",
+     "source"
+    ],
+    "does": "Merge accepted cross-source pairs greedily by score, refusing clusters that share a source; emit inside-cluster accepted edges.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "main greedy source-consistent clustering"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Correspondence output filter is part of the clustering step, not a separate method record.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/match_cluster.py:37",
+       "why": "score order is a parameter, not a test (R7)"
+      },
+      {
+       "line": "work/src/match_cluster.py:47",
+       "why": "source names in cluster-id priority are not typed terms (R7)"
+      },
+      {
+       "line": "work/src/match_cluster.py:13,37",
+       "why": "pair threshold decision belongs to M1 (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/match_cluster.py:39",
+       "names_values": false,
+       "what": "merge refused if clusters are same or share a source"
+      },
+      {
+       "attributes": [
+        "record_id"
+       ],
+       "line": "work/src/match_cluster.py:43",
+       "names_values": false,
+       "what": "accepted edge emitted only if endpoints are in same final cluster"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/match_cluster.py",
+      "from": 36,
+      "to": 44
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Source-disjoint greedy merge and inside-cluster correspondence filter."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "GOPUScob1/4_entity_matching"
+ },
+ "cache_key": "18781eb2d577cd95fdb0c7d104ec9d83c173f549db6ec37f223e3db1bfb4187d",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "4803c679a733c551c3c041c2f2571951c3776c9679fc6ab20989abe3a733cd1c",
+  "files_block": "947d7821b7439447f8ebd8c7c9ab2c390cbe0f661a8fc742fa6defe3ae7a2cb8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "aff9b8edfcdc6385493169e15ccefbd22be65b6e0370c162e5c6da7bfea30c07",
+  "request": "805855802def149348f295479ea49e63742e451e11000cb4a1ece9817a184c99",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "afbf62837eb5f1c66fad5b357b7b3f876509a3a9d1657d916b405e6b7782b32c",
+  "view": "f646504f1a848707a058e1af65d11fea9cf057b4b00686063632ad7a66fe1ecd"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUScob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[0] (M1): r7_items lines 'work/src/features.py:12' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[0] (M1): r7_items lines 'work/src/normalize.py:103-109' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

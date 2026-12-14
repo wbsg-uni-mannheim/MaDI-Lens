@@ -1,0 +1,771 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "common.py:228-235 norm_key and normalize.py:84 write title keys; features.py:24-27 dev_key is used only for matching. Excluded from final_methods.",
+    "problem": "Keys/columns built in normalization code but used only by blocking/matching get no normalization record; the code location is ambiguous because normalize.py writes them.",
+    "where": "level 4 section 2 rule 1; B3 [master 849-858]"
+   },
+   {
+    "case": "title_clean (M2) tests PLATFORM_MAP; norm_platform (M7) applies it. Counted 131 alias terms in both.",
+    "problem": "Whether a global alias table read by a different normalization function should count in both records is not fully explicit.",
+    "where": "R7 [master 837], typed table counts"
+   },
+   {
+    "case": "_PLAT aliases such as 'wii' or 'game boy', GENRE_TOKEN keys such as 'action' or 'shooter', and title_clean tuple terms were counted as typed table terms.",
+    "problem": "Many alias/table terms equal target-schema or taxonomy entries in lower-case form; excluding them as task terms would require entry-by-entry judgment.",
+    "where": "R7 [master 837], content copied from task descriptions"
+   },
+   {
+    "case": "Chose 1.6 for M10 because the alias mapping is central; a second coder could choose 1.9 for the allowed-value filtering.",
+    "problem": "norm_esrb both applies a schema alias and filters allowed taxonomy codes; the phase file does not force one family.",
+    "where": "N3 [master 855], family 1.6 vs 1.9"
+   },
+   {
+    "case": "M5 has family 1.9 but written_content generic with no counted tests.",
+    "problem": "fmt_date is a validation step, but its pattern and range come from the target schema; R7 says such tests are not counted.",
+    "where": "R7 [master 837], tests that apply schema constraints"
+   },
+   {
+    "case": "M9 counted 96 substring keywords as rows, not 96 tests.",
+    "problem": "GENRE_SUBSTR keyword matches could be counted as many tests naming values, but the list is also a mapping table.",
+    "where": "R7 [master 837], keyword rules as tests"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 54,
+      "to": 68
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Trim values and turn null markers to empty.",
+    "family": "1.1",
+    "function": [
+     "clean"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Helper called by other normalization records; its terms are not counted again there.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:181",
+       "why": "missing-value words are general-fact parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "all"
+       ],
+       "line": "work/src/common.py:181",
+       "names_values": false,
+       "what": "null-marker check"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 180,
+      "to": 183
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "null markers to empty"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 54,
+      "to": 54
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strip dbpedia title parenthetical if game/video/platform marker.",
+    "family": "1.1",
+    "function": [
+     "title_clean"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "PLATFORM_MAP terms are also counted in M7 because this step reads them.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:22",
+       "why": "trailing-parentheses regex form is a parameter"
+      },
+      {
+       "line": "work/src/normalize.py:24",
+       "why": "if m is a match-empty guard"
+      },
+      {
+       "line": "work/src/common.py:23-80",
+       "why": "canonical platform names are written, not looked for"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/normalize.py:25",
+       "n": 4,
+       "what": "pattern alternatives game, series, video, mod"
+      },
+      {
+       "lines": "work/src/normalize.py:25-26",
+       "n": 3,
+       "what": "tuple neo geo, game boy, wii"
+      },
+      {
+       "lines": "work/src/common.py:23-80",
+       "n": 131,
+       "what": "platform alias terms read by PLATFORM_MAP membership test"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/src/normalize.py:25",
+       "names_values": true,
+       "what": "parenthetical is a disambiguator"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 20,
+      "to": 28
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 138,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "conditional title-parenthetical stripping"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 57,
+      "to": 57
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 32,
+      "to": 32
+     }
+    ],
+    "attributes": [
+     "developer",
+     "series"
+    ],
+    "does": "Remove any trailing parenthetical from developer/series.",
+    "family": "1.1",
+    "function": [
+     "strip_wiki_paren"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Unconditional trailing-paren removal.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:166",
+       "why": "parentheses regex form is a parameter"
+      },
+      {
+       "line": "work/src/common.py:174",
+       "why": "if m is a match-empty guard"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 166,
+      "to": 177
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 68,
+      "to": 68
+     }
+    ],
+    "attributes": [
+     "series"
+    ],
+    "does": "Convert 'List of X video games' to X for series.",
+    "family": "1.1",
+    "function": [
+     "series_clean"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Calls clean and strip_wiki_paren counted in M1/M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:33",
+       "why": "optional 'video' under ? is read as absent"
+      },
+      {
+       "line": "work/src/normalize.py:34",
+       "why": "if m is a match-empty guard"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/normalize.py:33",
+       "n": 2,
+       "what": "pattern terms List of and games"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 31,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "series prefix/suffix cleanup"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 55,
+      "to": 55
+     }
+    ],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Keep only ISO dates with year 1960-2024.",
+    "family": "1.9",
+    "function": [
+     "fmt_date"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Validation writes back the tested string, so 1.9 not 1.2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:210",
+       "why": "ISO pattern is copied from target schema"
+      },
+      {
+       "line": "work/src/common.py:213",
+       "why": "1960/2024 range is target-schema consistency rule"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 208,
+      "to": 215
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 65,
+      "to": 66
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "userscore"
+    ],
+    "does": "Write criticScore as integer and userScore as one-decimal float.",
+    "family": "1.2",
+    "function": [
+     "fmt_float",
+     "fmt_int"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Combined numeric writers for two attributes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:190",
+       "why": "parse failure belongs to parsing step"
+      },
+      {
+       "line": "work/src/common.py:205",
+       "why": "%.1f is an output format parameter"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 186,
+      "to": 194
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 197,
+      "to": 205
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 64,
+      "to": 64
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Map platform aliases to taxonomy platform names.",
+    "family": "1.6",
+    "function": [
+     "_PLAT/PLATFORM_MAP",
+     "norm_platform"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Unmapped values keep source spelling.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:81",
+       "why": "canonical platform names are written/taxonomy terms"
+      },
+      {
+       "line": "work/src/common.py:85",
+       "why": "empty/float guard is no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/common.py:23-80",
+       "n": 131,
+       "what": "platform alias strings looked up"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 23,
+      "to": 81
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 84,
+      "to": 88
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 131,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "platform alias table"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 59,
+      "to": 59
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 61,
+      "to": 61
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Map exact genre tokens to top-level taxonomy genres.",
+    "family": "1.6",
+    "function": [
+     "GENRE_TOKEN",
+     "genres_from_tokens"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Comma splitting for metacritic is preparation for this mapping.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:92-94",
+       "why": "canonical genre names are written/taxonomy terms"
+      },
+      {
+       "line": "work/src/common.py:157",
+       "why": "fallback trigger is no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/common.py:97-116",
+       "n": 61,
+       "what": "exact genre token keys"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 97,
+      "to": 116
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 156,
+      "to": 156
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 61,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "exact genre token table"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 59,
+      "to": 59
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 61,
+      "to": 61
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Map unmatched genre tokens by substring rules to genres.",
+    "family": "1.6",
+    "function": [
+     "GENRE_SUBSTR",
+     "genres_from_tokens"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "Fallback after M8; all substring hits are kept.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:92-94",
+       "why": "canonical genre names are written/taxonomy terms"
+      },
+      {
+       "line": "work/src/common.py:157",
+       "why": "fallback trigger is no test"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/common.py:119-148",
+       "n": 96,
+       "what": "substring genre keywords"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 119,
+      "to": 148
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 158,
+      "to": 158
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 96,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "substring genre rules"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 67,
+      "to": 67
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Uppercase ESRB, apply K-A alias, keep allowed codes.",
+    "family": "1.6",
+    "function": [
+     "ESRB_OK",
+     "norm_esrb"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Chosen as taxonomy/alias mapping rather than pure validation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:218",
+       "why": "allowed ESRB codes are copied from task taxonomy"
+      },
+      {
+       "line": "work/src/common.py:223",
+       "why": "K-A to E alias is copied from target schema"
+      },
+      {
+       "line": "work/src/common.py:225",
+       "why": "allowed-list test only applies task terms"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/common.py",
+      "from": 218,
+      "to": 225
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "GOPUSgab1/2_normalization"
+ },
+ "cache_key": "9087deed2f921dfee1dc266675547589101448e2e8754b04357465fd55835d50",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "8d9acb6c87b6c41dc2d6e943b6929a5fbcfb9c3fd6aeef23523a30105c7c1ce0",
+  "request": "08053553ec8ab46091667ec73e4086177614d50af26a2ac237aded2b9f3bb91a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6ed0119e359eae7c3e76b4b1936f4e32cc641582d5e8505559332d5b5c00d160",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[1] (M2): r7_items lines 'work/src/common.py:23-80' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

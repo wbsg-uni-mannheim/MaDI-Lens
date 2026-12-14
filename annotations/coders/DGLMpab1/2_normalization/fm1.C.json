@@ -1,0 +1,937 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 23,
+      "to": 23
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 55,
+      "to": 55
+     }
+    ],
+    "attributes": [
+     "type"
+    ],
+    "does": "Maps Crossref and OpenAlex publication types via a typed lookup dictionary after stripping and lowercasing.",
+    "family": "1.6",
+    "function": [
+     "CR_TYPE",
+     "norm_type"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "CR_TYPE passes unmapped values through via .get(v, v) to the TYPE_ENUM check (M2); dblp bypasses CR_TYPE.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:20-25",
+       "why": "R7: 10 CR_TYPE identity rows map target_schema.json enum terms to themselves in the task's spelling"
+      },
+      {
+       "line": "work/scripts/common.py:30",
+       "why": "level 4: empty guard (if not v) is no test"
+      },
+      {
+       "line": "work/scripts/common.py:32",
+       "why": "level 4: strip and lower operations on characters name no token"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/common.py:20-26",
+       "n": 6,
+       "what": "CR_TYPE non-identity mapping rows (journal-article, proceedings-article, review-article, report-component, journal-issue, component)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 19,
+      "to": 27
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 29,
+      "to": 32
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 35,
+      "to": 35
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "6 non-identity type mapping rows in CR_TYPE"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 23,
+      "to": 23
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 39,
+      "to": 39
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 55,
+      "to": 55
+     }
+    ],
+    "attributes": [
+     "type"
+    ],
+    "does": "Validates type values against the target schema enum after cleanup or mapping, emptying values outside TYPE_ENUM.",
+    "family": "1.9",
+    "function": [
+     "TYPE_ENUM",
+     "norm_type"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Per N3 and 2.1.6, checking allowed schema enum values after cleanup or mapping and emptying failures is 1.9.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:14-16",
+       "why": "R7: TYPE_ENUM entries copied verbatim from target_schema.json enum (parameters)"
+      },
+      {
+       "line": "work/scripts/common.py:33-34",
+       "why": "R7: source dispatch (dblp) and test applying target_schema.json enum are no term or test"
+      },
+      {
+       "line": "work/scripts/common.py:36",
+       "why": "R7: test applying target_schema.json enum (TYPE_ENUM) is no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 14,
+      "to": 16
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 33,
+      "to": 34
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 36,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 40,
+      "to": 40
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Strips trailing punctuation ([.,:;!?]+$) and surrounding whitespace from DBLP titles.",
+    "family": "1.1",
+    "function": [
+     "STOPPUNCT",
+     "strip_trailing_dot"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Imported in step2_match.py:6 but never called there; only applied to dblp publication_title before clean_title.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:112",
+       "why": "R7/level 4: STOPPUNCT pattern names only punctuation symbols, no typed term"
+      },
+      {
+       "line": "work/scripts/common.py:115",
+       "why": "level 4: regex punctuation and whitespace strip naming no token"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 112,
+      "to": 115
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 24,
+      "to": 24
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 40,
+      "to": 40
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Unescapes HTML entities, removes markup tags, and collapses whitespace in titles across all three sources.",
+    "family": "1.1",
+    "function": [
+     "TAGS",
+     "clean_title"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "TAGS is also called by fold() in common.py:90 for blocking/matching keys only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:61",
+       "why": "level 4: empty guard (if not s) is no test"
+      },
+      {
+       "line": "work/scripts/common.py:63-64",
+       "why": "level 4: html.unescape and whitespace collapse name no token"
+      },
+      {
+       "line": "work/scripts/common.py:85",
+       "why": "R7/level 4: TAGS pattern (<[^>]+>) names only symbols, no letter or digit token"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 60,
+      "to": 64
+     },
+     {
+      "file": "work/scripts/common.py",
+      "from": 85,
+      "to": 85
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 25,
+      "to": 25
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 41,
+      "to": 41
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 57,
+      "to": 57
+     }
+    ],
+    "attributes": [
+     "authors"
+    ],
+    "does": "Strips trailing 4-digit disambiguation suffixes, parenthetical text, and extra whitespace from each author name, dropping empty names.",
+    "family": "1.1",
+    "function": [
+     "DISAMBIG",
+     "PAREN",
+     "clean_name",
+     "norm_authors"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "json.dumps(r['authors'], ensure_ascii=False) at step1_normalize.py:86 only serializes the Python list to CSV per SUBMISSION_SPEC.md.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:38",
+       "why": "level 4: DISAMBIG pattern (\\s+\\d{4}$) contains only whitespace and \\d{4}, no typed term"
+      },
+      {
+       "line": "work/scripts/common.py:39",
+       "why": "level 4: PAREN pattern (\\s*\\([^)]*\\)) contains only symbols and whitespace, no typed term"
+      },
+      {
+       "line": "work/scripts/common.py:42-45",
+       "why": "level 4: regex substitutions and whitespace collapse name no token"
+      },
+      {
+       "line": "work/scripts/step1_normalize.py:13-15",
+       "why": "level 4: empty list/element guards are no tests"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 38,
+      "to": 45
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 12,
+      "to": 15
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 26,
+      "to": 26
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 42,
+      "to": 42
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 58,
+      "to": 58
+     }
+    ],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Parses publication_year to int and returns None if conversion raises TypeError or ValueError.",
+    "family": "1.2",
+    "function": [
+     "clean_year"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "None is formatted as '' when writing CSV at step1_normalize.py:87.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:48-52",
+       "why": "N3/level 4: int(v) cast and returning None on parse failure belong to 1.2 without hard-coded values or tests"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 47,
+      "to": 52
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 26,
+      "to": 26
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 42,
+      "to": 42
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 58,
+      "to": 58
+     }
+    ],
+    "attributes": [
+     "publication_year"
+    ],
+    "does": "Empties parsed publication_year values outside the range 1990 to 2030.",
+    "family": "1.9",
+    "function": [
+     "clean_year"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Written range 1990..2030 differs from target_schema.json minimum/maximum (2018..2020), so it counts as a test.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:50",
+       "why": "R7: 1990 and 2030 are numbers a quantity is compared with (parameters, not typed terms)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/scripts/common.py:50",
+       "names_values": false,
+       "what": "year range check 1990 <= y <= 2030"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 50,
+      "to": 50
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 range test on publication_year (1990 <= y <= 2030)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "issue",
+     "journal",
+     "volume"
+    ],
+    "does": "Trims leading and trailing whitespace on journal, volume, and issue, mapping None to empty string.",
+    "family": "1.1",
+    "function": [
+     "normalize"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "title_tokens (_ttoks) and fold (_fold) at step1_normalize.py:71-72 are built only for blocking/matching and get no normalization record (B3, E1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step1_normalize.py:27-31,43-47,59-63",
+       "why": "level 4: .strip() and None/empty guards name no token and are no tests"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 27,
+      "to": 31
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 43,
+      "to": 47
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 59,
+      "to": 63
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 33,
+      "to": 33
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 48,
+      "to": 48
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 49,
+      "to": 49
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 64,
+      "to": 64
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 65,
+      "to": 65
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "last_page"
+    ],
+    "does": "Converts None, whitespace-only, '-', 'none', and 'null' page values to empty string.",
+    "family": "1.1",
+    "function": [
+     "clean_page"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "One function applied to two attributes counts its test once (level 4 section 2 rule 1, R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:67",
+       "why": "level 4: None guard (if v is None) is no test"
+      },
+      {
+       "line": "work/scripts/common.py:69",
+       "why": "level 4: str(v).strip() whitespace operation names no token"
+      },
+      {
+       "line": "work/scripts/common.py:70",
+       "why": "R7: 'none' and 'null' are general facts (words for a missing value); '' and '-' are empty/symbol"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "first_page",
+        "last_page"
+       ],
+       "line": "work/scripts/common.py:70",
+       "names_values": false,
+       "what": "empties value if lowercased string is in ('none', 'null', '', '-')"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 66,
+      "to": 71
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 null-marker test on first_page and last_page"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 33,
+      "to": 33
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 48,
+      "to": 48
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 49,
+      "to": 49
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 64,
+      "to": 64
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 65,
+      "to": 65
+     }
+    ],
+    "attributes": [
+     "first_page",
+     "last_page"
+    ],
+    "does": "Empties first_page and last_page values failing the target schema regex ^[A-Za-z0-9][A-Za-z0-9._-]*$.",
+    "family": "1.9",
+    "function": [
+     "clean_page"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Separated from M9 per N3 and level 4 section 2 rule 1 because null-marker removal (1.1) and schema pattern validation (1.9) serve distinct purposes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:72",
+       "why": "R7: regex pattern copied verbatim from target_schema.json (lines 108, 122) is a parameter, and the test applying it is no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 72,
+      "to": 74
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 34,
+      "to": 34
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 35,
+      "to": 35
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 66,
+      "to": 66
+     },
+     {
+      "file": "work/scripts/step1_normalize.py",
+      "from": 67,
+      "to": 67
+     }
+    ],
+    "attributes": [
+     "cited_by_count",
+     "referenced_works_count"
+    ],
+    "does": "Parses referenced_works_count and cited_by_count to int and returns None if conversion fails.",
+    "family": "1.2",
+    "function": [
+     "clean_count"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "None is formatted as '' when writing CSV at step1_normalize.py:90-91.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/common.py:55-58",
+       "why": "N3/level 4: int(v) cast and returning None on parse failure belong to 1.2 without hard-coded values or tests"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/common.py",
+      "from": 54,
+      "to": 58
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "referenced_works_count"
+    ],
+    "does": "Rejects Crossref referenced_works_count values equal to 0 as invalid/unknown during fusion candidate selection, leaving empty if no OpenAlex value exists.",
+    "family": "1.9",
+    "function": [
+     "main"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Normalization step in fusion code (D6, section 5 rule 5): reads one candidate value by itself and empties it even in singleton Crossref clusters.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/step2_match.py:273",
+       "why": "R7: 'referenced_works_count' (column name), 'crossref' (source name), and 0 (number compared with a quantity) are parameters, not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "referenced_works_count"
+       ],
+       "line": "work/scripts/step2_match.py:273",
+       "names_values": false,
+       "what": "rejects candidate when attr == referenced_works_count, source == crossref, and value == 0"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/step2_match.py",
+      "from": 273,
+      "to": 274
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test filtering out referenced_works_count == 0 for crossref"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DGLMpab1/2_normalization"
+ },
+ "cache_key": "bcbacbff0feacd2443cf7af7c8525c63b516cc42c6768b881d70c6b6534b0b7a",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "99945429bae6c3a84e4bfad50ccceddb964f2f1a85320386ad2d272f661bff93",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "00dab4ea10d556ea7a0d0adcaa00819a9b15984dcff01891bee6fbd1274e3b0a",
+  "request": "2bf9ddb1d973ae74911644b60ff12e877723a7c679a3410b8622c52984155261",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d580cb654bfe69d83e3fc1c81b59302446a000146c6c044df512f7620d5b7fc5",
+  "view": "4c3855fcd504d5a338d0913ec707fec5cddd856ea1032b4951c00625a55da199"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

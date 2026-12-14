@@ -1,0 +1,301 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function (two key rules joined by OR are two passes).",
+      "kind": "pass",
+      "lines": "work/pipeline.py:270-283",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function (two key rules joined by OR are two passes).",
+      "kind": "pass",
+      "lines": "work/pipeline.py:273-288",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "a similarity cut on the pairs of a key or token pass (1.6, with embeddings 2.3)",
+      "kind": "similarity_cut",
+      "lines": "work/pipeline.py:291-298",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": "No test items changed; similarity thresholds are parameters, not tests."
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M3 has two similarity thresholds in one OR condition on key-pass pairs; chose 1.6 because both conditions are similarity cuts before one cut.",
+    "problem": "B5 can be read as making a written test with several conditions on pass pairs 1.5, while 1.5 says several similarities before one cut keep family 1.6.",
+    "where": "B5 [master lines 859-876]; 1.5 [master lines 297-446]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 476,
+      "to": 476
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Create candidate pairs from blocks with equal sorted normalized title-token sets, skipping blocks over 60.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "blocking"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Title key pass. Written cap stays in pass; union with artist pass gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:270",
+       "why": "Key form: sorted normalized title tokens; parameter."
+      },
+      {
+       "line": "work/pipeline.py:271",
+       "why": "Empty-key guard; no test."
+      },
+      {
+       "line": "work/pipeline.py:279",
+       "why": "Written block-size cap 60; parameter (B4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 270,
+      "to": 272
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 278,
+      "to": 283
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 476,
+      "to": 476
+     }
+    ],
+    "attributes": [
+     "artist"
+    ],
+    "does": "Create candidate pairs within normalized artist blocks of size 2 through 40.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "blocking"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Artist key pass. Fixed block-size limits stay in the pass.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:273",
+       "why": "Key form: normalized artist name; parameter."
+      },
+      {
+       "line": "work/pipeline.py:274",
+       "why": "Empty-key guard; no test."
+      },
+      {
+       "line": "work/pipeline.py:285",
+       "why": "Written block-size limits 2 through 40; parameter (B4)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 275
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 284,
+      "to": 288
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 476,
+      "to": 476
+     }
+    ],
+    "attributes": [
+     "name",
+     "tracks"
+    ],
+    "does": "Keep candidate pairs whose title-token or track-token Jaccard reaches 0.34 or 0.3.",
+    "family": "1.6",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "blocking"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Similarity cut on union of key passes; two similarities before one cut are one 1.6 step. Changed from pass-1 1.5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:294",
+       "why": "Title Jaccard measure and threshold; similarity-cut parameter."
+      },
+      {
+       "line": "work/pipeline.py:295-296",
+       "why": "Track Jaccard measure and threshold; similarity-cut parameter."
+      },
+      {
+       "line": "work/pipeline.py:297",
+       "why": "Similarity thresholds 0.34 and 0.3 are parameters, not tests (R7)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 291,
+      "to": 298
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DGLMmub1/3_blocking"
+ },
+ "cache_key": "2aa169de073ddd837de5f7bd5dcc5d6cc3ba0a7400906e70a02675a8d6308bfc",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "063a9dd731c5723b9fa5a36d68ebf276629a633d3096766e1d5ea7a105a68582",
+  "files_block": "d4e088ff6d594b30955590e89cecb836118472088b6ce694bc4f2d0ba0785024",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "3b208c76ad258e0e32e1966e462952ea22cef2c13b080137476c4b071fb4095a",
+  "request": "29ec8dbb3f5621f2e74d48bef6080d5d629e7a0b05388bf485278252ef2a6510",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9b19c30abe15cf1a24b2b1ccc85fd0cccae21ab2e78924ac8a335ca24611c379",
+  "view": "a644f94b4eb6b3c72a0a8d5d9458d4e504505c8126b45050d76119be33a2f2c5"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

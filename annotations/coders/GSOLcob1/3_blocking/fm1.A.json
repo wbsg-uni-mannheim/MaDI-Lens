@@ -1,0 +1,542 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "Counted 40 alternatives as 40 terms; another coder may merge duplicates or read a/s differently, changing rows n for M1,M3-M6 but not family or tests.",
+    "problem": "Dotted abbreviations in LEGAL pattern (e.g. l.?l.?p, s.?a.?b?.? de c.?v.?) each spell one term under level 4 sequence rules, but duplicate spellings (plc, sa, as) and slash form make exact n ambiguous",
+    "where": "R7 pattern counting, work/pipeline.py:37"
+   },
+   {
+    "case": "Coded as three separate 1.2 records M3-M5 following that example; if read as one pass, M3-M5 would collapse.",
+    "problem": "Loop over [nk,ck,aliases] could be read as one exact-key pass with three views or three passes; phase file says one loop over three text views gives three records",
+    "where": "Level 4 rule 1, work/pipeline.py:297-302"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Bidirectional char TF-IDF top-12 neighbours with 0.08 cut",
+    "family": "1.7",
+    "function": [
+     "block",
+     "namekey",
+     "prepare",
+     "strip_legal"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Both directions and all source pairs stay in this pass (B5); numpy argpartition is author's search (level 4 rule 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:260",
+       "why": "ngram_range, min_df, sublinear_tf are method parameters, not tests or typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:286",
+       "why": "k=12 and similarity threshold 0.08 are the cut of family 1.7, not a test (R7, B4)"
+      },
+      {
+       "line": "work/pipeline.py:65-69",
+       "why": "case/unicode/symbol operations and written 'and'/'plus' name no looked-for token; what code only writes is no term (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37-37",
+       "n": 40,
+       "what": "LEGAL legal-form alternatives removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:74-74",
+       "n": 12,
+       "what": "descriptive disambiguator alternatives removed by strip_legal"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 260,
+      "to": 261
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 287
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 52,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "52 removed legal/disambiguator terms in namekey form; no tests or features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Bidirectional cached-embedding top-15/20 neighbours",
+    "family": "2.3",
+    "function": [
+     "block",
+     "prepare"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Embeddings loaded from work/emb/*.npy; numpy top-k over them is author's search (level 4 rule 4).",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:287",
+       "why": "k=15/20 is the cut of family 2.3, not a test (R7)"
+      },
+      {
+       "line": "work/pipeline.py:262-263",
+       "why": "cached embeddings are inputs, not stored answers; vector normalisation names no typed term (R3, level 4 rule 3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 262,
+      "to": 263
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 273,
+      "to": 287
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 288,
+      "to": 296
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact equality on normalized namekey",
+    "family": "1.2",
+    "function": [
+     "block",
+     "namekey",
+     "strip_legal"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First of three exact-key passes in loop over [nk,ck,aliases] (B5, level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:300",
+       "why": "space removal is character operation naming no token (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37-37",
+       "n": 40,
+       "what": "LEGAL legal-form alternatives removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:74-74",
+       "n": 12,
+       "what": "descriptive disambiguator alternatives removed by strip_legal"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 52,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "52 removed legal/disambiguator terms in namekey form; no tests or features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact equality on core name without generic words",
+    "family": "1.2",
+    "function": [
+     "block",
+     "core",
+     "namekey",
+     "strip_legal"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second exact-key pass; GENERIC counted again here though also in M6 (R7, each step counts its own code).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:300",
+       "why": "space removal is character operation naming no token (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37-37",
+       "n": 40,
+       "what": "LEGAL legal-form alternatives removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:74-74",
+       "n": 12,
+       "what": "descriptive disambiguator alternatives removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:38-38",
+       "n": 19,
+       "what": "GENERIC words removed by core"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 87
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 71,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "71 removed legal/disambiguator/generic terms in core form; no tests or features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "id",
+     "name"
+    ],
+    "does": "Exact equality on URI-derived alias namekey",
+    "family": "1.2",
+    "function": [
+     "block",
+     "namekey",
+     "prepare",
+     "strip_legal"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Third exact-key pass; alias built from dbpedia id or name in prepare (B3, key belongs to this pass).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:258",
+       "why": "URI unquoting and parenthetical removal name no typed term beyond namekey terms counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37-37",
+       "n": 40,
+       "what": "LEGAL legal-form alternatives removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:74-74",
+       "n": 12,
+       "what": "descriptive disambiguator alternatives removed by strip_legal"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 256,
+      "to": 259
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 297,
+      "to": 302
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 52,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "52 removed legal/disambiguator terms in alias namekey form; no tests or features"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Shared core tokens len>2, block product capped at 1500",
+    "family": "1.4",
+    "function": [
+     "block",
+     "core",
+     "namekey",
+     "strip_legal"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Token pass over ck tokens; cap stays in pass (B4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:306",
+       "why": "token length >2 is form of the key, a parameter (level 4 form rule)"
+      },
+      {
+       "line": "work/pipeline.py:311",
+       "why": "product <=1500 is a written cap staying in its step, not a test (B4, R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:37-37",
+       "n": 40,
+       "what": "LEGAL legal-form alternatives removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:74-74",
+       "n": 12,
+       "what": "descriptive disambiguator alternatives removed by strip_legal"
+      },
+      {
+       "lines": "work/pipeline.py:38-38",
+       "n": 19,
+       "what": "GENERIC words removed by core"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 303,
+      "to": 312
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 86,
+      "to": 87
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 83
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 37,
+      "to": 38
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 72,
+      "to": 79
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 71,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "71 removed legal/disambiguator/generic terms in core token form; no tests or features"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GSOLcob1/3_blocking"
+ },
+ "cache_key": "d30eb07c10f4fc74237c708f2337b80274e522f83611107053c8047cc6e546d5",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "a604182ddd2e74692add0546d79fc4893b896d43a01f26088acd4cf5ba378811",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "1eafd0ee97982ec086697f9945feda5083fbc6482891dfe7c3a1be1b65d4ea93",
+  "request": "55ae8a1a658f062119c81d58a289d2ba7b37b2197fc59580e800bba02f8b5517",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9d511ae51efb05e4608ffdff14f7739620c449673f7670d6a1ab3b59108a101f",
+  "view": "00147cdd3e1d79ee4c2f994e83f614558155dfe7c8bbd6dec0a2463dd74ace26"
+ },
+ "list": "fm1",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "GSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

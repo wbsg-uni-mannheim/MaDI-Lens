@@ -1,0 +1,191 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs by title/artist/track/duration similarities and decides matches with threshold branches.",
+    "family": "1.2",
+    "fate": {
+     "by": "C2",
+     "call": 19,
+     "kind": "replaced",
+     "what": "Rewrote duration/track accept branches; stemming/mojibake form changes preceded it.",
+     "why": "tests"
+    },
+    "file": "work/scripts/block_match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 11 ran the script but failed before scoring. difflib is used inside the author's rule, so source remains coding_agent.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     13
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['call 10 score() in work/scripts/block_match.py']",
+    "written_call": 10,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 10,
+     "tests_naming_values": 0,
+     "what": "Stopword list; weighted title/artist/track/duration terms, subset-track rule, date penalty, threshold decision branches."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Same Boolean matcher; token similarities stemmed/mojibake-repaired and duration/track branches rewritten.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 21,
+     "kind": "replaced",
+     "what": "Added edition-word conflict list/test; applied as score penalty and decision veto in calls 24/25.",
+     "why": "tests"
+    },
+    "file": "work/scripts/block_match.py",
+    "function": [
+     "score"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Calls 17-18 changed token/track cleaning form, not tests; no separate record. Call 21 added the edition test first.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     20
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['calls 17-19 score()/load_norm()/toks() in work/scripts/block_match.py']",
+    "written_call": 19,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 10,
+     "tests_naming_values": 0,
+     "what": "Stopword list; weighted title/artist/track/duration terms, subset-track rule, date penalty, revised decision branches."
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Merges accepted pairs by union-find connected components, without per-source constraints.",
+    "family": "4.4",
+    "fate": {
+     "by": "M2",
+     "call": 30,
+     "kind": "replaced",
+     "what": "Replaced transitive closure by score-sorted constrained clustering with per-source caps.",
+     "why": "family"
+    },
+    "file": "work/scripts/fuse.py",
+    "function": [
+     "main (connected components)"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 31 only optimized member counting; no family/test change, so no separate record.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     28
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "['call 27 union-find connected-components section in work/scripts/fuse.py']",
+    "written_call": 27,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Creation records cite call versions instead of final file:lines.",
+    "problem": "Earlier versions are not in the final files, so line numbers cannot be exact.",
+    "where": "Level 4, creation process"
+   },
+   {
+    "case": "Counted only the explicit STOP list as rows; did not count mojibake characters or stem suffixes.",
+    "problem": "Ambiguous whether encoding markers and suffixes in fix_mojibake/stem are counted typed terms.",
+    "where": "R7 typed terms"
+   },
+   {
+    "case": "For C2, chose call 21 as the first edit adding the edition test, noting calls 24/25 applied it.",
+    "problem": "When several edits change a step before the next run, the call ending the version is not uniquely specified.",
+    "where": "Level 4 creation records, fate call"
+   },
+   {
+    "case": "Coded as 1.2 to match the final step cut M1.",
+    "problem": "The pair function computes a weighted score but the decision uses Boolean branches; family could be read either way.",
+    "where": "Entity matching families 1.2 vs 1.3"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMmub2/4_entity_matching"
+ },
+ "cache_key": "a1d7d6f3562306f490147c696661d0b3f9f6cc2c6c19f8c1b6913311e8756bd4",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a955b896ca140662e093071113ee5107167a804e5ab57791f376ae1f3a6bfc7b",
+  "files_block": "a979cc188607fca896bad2d7ad2d939745890800e5d53517691a913faca3518f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "db7b0e4f6f0fe0c71618c3a52fd7a98b7b980a10e12d4977402fa4f5ad6d2b0d",
+  "request": "37ff3f2f65dad898510f1509a247685f670ea4c813df2814491ac626a817934d",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "b5880977697aa29169f86c3739f9f49c15ab658b1f21a4ba8f5af1ad149306fd",
+  "view": "ec2d254e5942420fab541dd0048df317f97cadca162d1a5056a70b01f55d3f35"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

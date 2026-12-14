@@ -1,0 +1,216 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "work/src/blocking.py:54-61 loops over fa and la; coded as one 1.2 pass.",
+    "problem": "Ambiguous whether multiple author-key alternatives in one loop are one pass or two ORed passes.",
+    "where": "level 4 section 3 rule 1 and B5; master lines 80-85, 869"
+   },
+   {
+    "case": "work/src/blocking.py:51 ntok <=3 counted as a test; block-size cap 600 counted as B4 cap.",
+    "problem": "Ambiguous whether a record-level title-token threshold is a test or a cap.",
+    "where": "R7 and B4; master lines 837, 872"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "source",
+     "title"
+    ],
+    "does": "TF-IDF char 3-gram cosine top-8 neighbours per source pair, both directions, min similarity 0.25.",
+    "family": "1.7",
+    "function": [
+     "topk"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Both directions and all source pairs stay in the pass (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:7",
+       "why": "k is a parameter (R7)."
+      },
+      {
+       "line": "work/src/blocking.py:8",
+       "why": "minimum similarity is a parameter (R7)."
+      },
+      {
+       "line": "work/src/blocking.py:19",
+       "why": "tokenization regex is key form, no typed terms."
+      },
+      {
+       "line": "work/src/blocking.py:20",
+       "why": "char_wb/ngram_range/min_df/sublinear_tf are vectorizer form/parameters."
+      },
+      {
+       "line": "work/src/blocking.py:39",
+       "why": "choice of source pairs gets no record (level 4 rule 5)."
+      },
+      {
+       "line": "work/src/blocking.py:32-33",
+       "why": "topk is author's own search over the score matrix (B1)."
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 7,
+      "to": 8
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 19,
+      "to": 45
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic TF-IDF top-k; only k, similarity threshold and vectorizer form."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "authors",
+     "publication_year",
+     "source",
+     "title"
+    ],
+    "does": "Author-key blocking for short titles: first/last author surname+initial, cross-source, year within 1, blocks capped at 600.",
+    "family": "1.2",
+    "function": [
+     "author_key"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First/last author keys are coded as one key pass with alternatives; see document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/blocking.py:10-14",
+       "why": "author key form; '_' is a separator, not a typed term."
+      },
+      {
+       "line": "work/src/blocking.py:48-49",
+       "why": "fa/la are column names, not typed terms."
+      },
+      {
+       "line": "work/src/blocking.py:55",
+       "why": "dropna is an empty-key guard, not a test."
+      },
+      {
+       "line": "work/src/blocking.py:56-57",
+       "why": "written block-size cap 600 (B4)."
+      },
+      {
+       "line": "work/src/blocking.py:58",
+       "why": "merge on equal author key is the key-based method, not a test."
+      },
+      {
+       "line": "work/src/blocking.py:60-61",
+       "why": "carry-out pair ordering/union, no record."
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/blocking.py:51",
+       "names_values": false,
+       "what": "Keep records with <=3 title tokens for this pass."
+      },
+      {
+       "attributes": [
+        "publication_year",
+        "source"
+       ],
+       "line": "work/src/blocking.py:59",
+       "names_values": false,
+       "what": "Require different sources and absolute year difference <=1."
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/blocking.py",
+      "from": 10,
+      "to": 14
+     },
+     {
+      "file": "work/src/blocking.py",
+      "from": 47,
+      "to": 61
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "two tests: short-title token limit and source/year condition; caps and key form not counted."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DOPUSpab1/3_blocking"
+ },
+ "cache_key": "18db823aa74eff71ad4e4014f9c3b21f357e6dd39cd95deff56d785af555a143",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "f19ab09c6ed1ce01290c5fed6e0c854035b8be6c88d3f227cc879e4a7c824811",
+  "request": "fead596a94bfc721f663d612aa7162e2ee7aae059da7387dbdfad76f8ca61a93",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

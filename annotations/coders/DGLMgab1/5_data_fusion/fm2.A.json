@@ -1,0 +1,415 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/pipeline.py:733-740",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A sort by id, row order or value after another tie-break is no step, whatever it decides",
+      "kind": "sort_level",
+      "lines": "work/pipeline.py:763-763",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "series",
+     "userscore"
+    ],
+    "does": "First non-empty value in written source order metacritic>sales>dbpedia",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "SRC_ALL",
+     "pick"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Same pick function applied per attribute; one record per level 4 rule 1. Within-source first-encountered tie-break split to M2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:736",
+       "why": "empty-value guard is no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:736",
+       "why": "source names are not typed terms (R7); order counted as rows"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:743-743",
+       "n": 3,
+       "what": "written source order metacritic, sales, dbpedia as ranks"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 733,
+      "to": 740
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 743,
+      "to": 743
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 748,
+      "to": 748
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 767,
+      "to": 773
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source order metacritic>sales>dbpedia"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "platform",
+     "publisher",
+     "series",
+     "userscore"
+    ],
+    "does": "First member in cluster order wins within preferred source",
+    "family": "1.1",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "pick"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First-maximum tie-break for source order, which can tie as clusters allow up to two records per source (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:735-739",
+       "why": "first-encountered loop order is the tie-break mechanism, no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 733,
+      "to": 740
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Majority vote over members by year key",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "Counter vote in fusion loop"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Vote key is year of date; tie-break is M4 per D5.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:756",
+       "why": "empty/missing year guard is no test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:757",
+       "why": "year key format is key form, a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:762",
+       "why": "max-count selection is vote mechanism, not author-added test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 749,
+      "to": 764
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Source-priority tie-break for releaseYear vote",
+    "family": "1.2",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "prio",
+     "yrprio in fusion loop"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Order can tie as clusters allow up to 2 per source, so tie-break is own step per D5. Smallest-date level after it is no step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:762",
+       "why": "c==mx tie selection is vote mechanism, not author-added test"
+      },
+      {
+       "line": "work/pipeline.py:763",
+       "why": "first-encountered after source-order tie-break is no step (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:754-754",
+       "n": 3,
+       "what": "source ranks metacritic 0, sales 1, dbpedia 2"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 753,
+      "to": 754
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 759,
+      "to": 763
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "source ranks metacritic 0, sales 1, dbpedia 2"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Union of mapped genres over all cluster members",
+    "family": "1.9",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "genres union in fusion loop"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Dedup preserves first-seen order; no cap or source filter.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:778",
+       "why": "deduplication membership is union mechanism, not author-added test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 774,
+      "to": 780
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 783,
+      "to": 783
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DGLMgab1/5_data_fusion"
+ },
+ "cache_key": "b9f6b214ed08db376e68df85794402c207f052cd033f0ffd6e550cdcc6f0214d",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "877a664c90d900436e86911205959839d8be335bfbf61560aa19a6d675dc226a",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "352e79c18d18aaad62220050cafb51565714ed8519a8483ae75b0631d7a1eea9",
+  "request": "06286db3f86e074238d85b2d4d088d8c9a9435fac06ea72e4257e99012178752",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a5af84a4cc4c00b1ca1634e93a1c4ebeba72d818d59ebf3f27707785a235ccbe",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

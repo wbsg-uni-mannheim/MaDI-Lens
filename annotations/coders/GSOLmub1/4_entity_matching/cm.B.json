@@ -1,0 +1,112 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "embedding",
+     "name",
+     "release-country",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Bootstrap matcher: weighted name/artist total over stored features, track-based second route, .95 accept floor, four penalty multipliers, written per-pair thresholds.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 96,
+     "kind": "replaced",
+     "what": "CatBoost trained on returned teacher labels overwrote work/scores.npy and model_config.json; finalize.py at call 100 used the trained scores.",
+     "why": "family"
+    },
+    "file": "work/provisional.py",
+    "function": [],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Ran while label requests were pending (calls 60, 78). rebuild.sh:8-12 keeps it only as fallback when work/matcher.cbm is absent, so it is dead in the final rebuild; no final record. Feature matrix it reads is match.py's (M1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     60,
+     78
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/provisional.py:6-18",
+    "written_call": 55,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "5 weighted terms (.52/.48 name-artist base, .6/.2/.2 track route) plus 6 branches: route switch, .95 accept floor, and penalties .35 (missing tracklist), .6 (duration gap), .35 (year gap), .65 (country mismatch); thresholds 0.73/0.7/0.73 per source pair"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "work/provisional.py ran at calls 60 and 78 yet rebuild.sh skips it because work/matcher.cbm exists; recorded as a creation step replaced by M1 rather than as dead code.",
+    "problem": "says nothing about a step that ran during creation but is unreachable in the final rebuild",
+    "where": "level 4, section 4, rule 5 ('No record: dead code')"
+   },
+   {
+    "case": "provisional.py's name=max(name_tokens,name_ratio) and artist=max(...,artist_initial) counted as one weighted term each (5 weighted terms total).",
+    "problem": "no text says whether a max() over two stored feature columns adds a comparison besides the weighted term",
+    "where": "R7 (master lines 837) and level 4 counting of weighted terms"
+   },
+   {
+    "case": "C1 counts only its own written weights and branches; the 35 features stay in M1's counts.",
+    "problem": "does not say whether features computed by another record's code (features.npy from match.py) are re-counted by a later rule that reads them",
+    "where": "level 4, section 4, rule 1 (pair function with its helpers is one record)"
+   },
+   {
+    "case": "call 103 deleted t=max(.35,min(.95,t)) in train.py:40; treated as a parameter change, so the trained-model step got no creation record.",
+    "problem": "the file does not say whether removing a guard on a selected threshold counts as a test change",
+    "where": "E5 selection / level 4 'a change of parameters is a note'"
+   },
+   {
+    "case": "adl_label.py requests (calls 37, 39, 40, 80-82) treated as label making, no creation record.",
+    "problem": "not stated whether the committee model that picks pairs for the LLM teacher is a step",
+    "where": "E4 / R4 (labelled data)"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLmub1/4_entity_matching"
+ },
+ "cache_key": "ce98f66b47ff186b41e2968bbb76110cad156eab128041f51e9141b37d0bcd54",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "33feb63e7688b31031416d1a25c08a6b9c8511f384a7e3cee9c2c727ab8dad33",
+  "files_block": "0932c5b4cedc918e86c4631c81e0d18013c1734709d9bdf08600f4064c923da3",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "344bb3354dba585f26de30e0ceb6aacd36f844d2755a4b9c85854a1a6a32e945",
+  "request": "4c6b6394d84e2b330ddedcd81efad1963c4c3d6a19ef971f8a014aba1bd0d2a0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "ffcc272fbc9b7adb72b9ca0bdbb622f02881f6aa5e211945b67eb9e1c98321d0",
+  "view": "44a50d411db584aee40274260b57ea17f4b745542fe8fb47d77a3b8b6eae3829"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GSOLmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,427 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "PROC/JOUR counted by inner alternatives; 'medical imaging 20' counted as one term.",
+    "problem": "The rule does not fully decide whether surrounding literals in nested regex alternatives count, or whether a phrase with a number splits into terms.",
+    "where": "R7 [master 837]; level 4 section 4 pattern counting"
+   },
+   {
+    "case": "Omitted t_tsr, t_partial, a_jac, cite_rel, ref_diff and similar unused features from counts.",
+    "problem": "It is not explicit whether pair_features columns computed but never used by score_pairs should be counted as touched features.",
+    "where": "Level 4 section 4 rule 5 (no record: dead code)"
+   },
+   {
+    "case": "Treated as carry-out and not counted as a test.",
+    "problem": "Unclear whether cluster.py's decision==1 filter is a written test of the clustering step or only carries out the matcher's accepted pairs.",
+    "where": "E1 [master 879]; R7 tests"
+   },
+   {
+    "case": "blocking.py got no entity-matching record; features.py build_records was counted with the pair function.",
+    "problem": "Boundary between blocking and entity matching for shared token helpers and candidate generation is inferred from code use.",
+    "where": "B3 [master 865]; E1 [master 879]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/featurize.py",
+      "from": 5,
+      "to": 10
+     },
+     {
+      "file": "work/rebuild.sh",
+      "from": 10,
+      "to": 11
+     }
+    ],
+    "attributes": [
+     "authors",
+     "first_page",
+     "issue",
+     "journal",
+     "last_page",
+     "publication_year",
+     "source",
+     "title",
+     "type",
+     "volume"
+    ],
+    "does": "Additive log-odds rule scores candidate pairs and accepts at threshold.",
+    "family": "1.3",
+    "function": [
+     "build_records",
+     "pair_features",
+     "score_pairs"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "features.py helpers and matching.py one pair function; blocking.py is blocking (B2); LightGBM not final.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/matching.py:35-37",
+       "why": "threshold/sigmoid are parameters (R7)"
+      },
+      {
+       "line": "work/src/features.py:102",
+       "why": "source names in pair map are not typed terms (R7)"
+      },
+      {
+       "line": "work/src/features.py:105-106",
+       "why": "unused similarity features (level 4 dead code)"
+      },
+      {
+       "line": "work/src/features.py:109",
+       "why": "t_prefix unused in score_pairs (level 4 dead code)"
+      },
+      {
+       "line": "work/src/features.py:115-116",
+       "why": "t_lenratio unused (level 4 dead code)"
+      },
+      {
+       "line": "work/src/features.py:117-119",
+       "why": "author Jaccard features unused (level 4 dead code)"
+      },
+      {
+       "line": "work/src/features.py:124-126",
+       "why": "author count features unused (level 4 dead code)"
+      },
+      {
+       "line": "work/src/features.py:129-131",
+       "why": "unused eq/pres features; used comparisons counted in score_pairs"
+      },
+      {
+       "line": "work/src/features.py:132-133",
+       "why": "unused type maps; target enum values are parameters (R7)"
+      },
+      {
+       "line": "work/src/features.py:134-135",
+       "why": "journal features unused (level 4 dead code)"
+      },
+      {
+       "line": "work/src/features.py:136-139",
+       "why": "citation/reference features unused (level 4 dead code)"
+      },
+      {
+       "line": "work/src/features.py:41-49",
+       "why": "type enum values from target schema are parameters (R7)"
+      },
+      {
+       "line": "work/src/features.py:69",
+       "why": "separator symbols are not typed terms (R7)"
+      },
+      {
+       "line": "work/src/features.py:71",
+       "why": "source name dblp is not a typed term (R7)"
+      },
+      {
+       "line": "work/src/common.py:18-29",
+       "why": "generic folding/tokenization names no typed term (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/features.py:32-34",
+       "n": 20,
+       "what": "PROC regex venue terms"
+      },
+      {
+       "lines": "work/src/features.py:36-37",
+       "n": 13,
+       "what": "JOUR regex journal-exception terms"
+      },
+      {
+       "lines": "work/src/features.py:39",
+       "n": 5,
+       "what": "RETR retracted-title markers"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:10",
+       "names_values": false,
+       "what": "title similarity blend weighted term"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:13",
+       "names_values": false,
+       "what": "prefix kind 1 branch sets minimum score"
+      },
+      {
+       "attributes": [
+        "source",
+        "title"
+       ],
+       "line": "work/src/matching.py:14",
+       "names_values": false,
+       "what": "dblp truncated title branch sets score"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:15",
+       "names_values": false,
+       "what": "prefix kind 2 branch sets score by length"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:16",
+       "names_values": false,
+       "what": "exact title key branch sets score by length"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/matching.py:17",
+       "names_values": false,
+       "what": "empty title penalty"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/src/matching.py:18",
+       "names_values": false,
+       "what": "author token containment weighted term"
+      },
+      {
+       "attributes": [
+        "authors"
+       ],
+       "line": "work/src/matching.py:19",
+       "names_values": false,
+       "what": "first author agreement bonus"
+      },
+      {
+       "attributes": [
+        "volume"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "volume number equality weighted term"
+      },
+      {
+       "attributes": [
+        "first_page"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "first page equality weighted term"
+      },
+      {
+       "attributes": [
+        "last_page"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "last page equality weighted term"
+      },
+      {
+       "attributes": [
+        "issue"
+       ],
+       "line": "work/src/matching.py:23",
+       "names_values": false,
+       "what": "issue number equality weighted term"
+      },
+      {
+       "attributes": [
+        "publication_year"
+       ],
+       "line": "work/src/matching.py:25",
+       "names_values": false,
+       "what": "year difference weighted term"
+      },
+      {
+       "attributes": [
+        "source",
+        "type"
+       ],
+       "line": "work/src/matching.py:27",
+       "names_values": false,
+       "what": "crossref-dblp type mismatch penalty"
+      },
+      {
+       "attributes": [
+        "journal",
+        "source",
+        "type"
+       ],
+       "line": "work/src/matching.py:29",
+       "names_values": false,
+       "what": "venue kind conflict penalty"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/features.py",
+      "from": 8,
+      "to": 90
+     },
+     {
+      "file": "work/src/features.py",
+      "from": 97,
+      "to": 140
+     },
+     {
+      "file": "work/src/matching.py",
+      "from": 8,
+      "to": 30
+     },
+     {
+      "file": "work/src/matching.py",
+      "from": 33,
+      "to": 38
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 38,
+     "tests": 15,
+     "tests_naming_values": 0,
+     "what": "log-odds score over title, authors, year, pages, volume/issue, type, venue kind; retracted/proceedings term lists"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/rebuild.sh",
+      "from": 12,
+      "to": 12
+     }
+    ],
+    "attributes": [
+     "decision",
+     "record_id",
+     "score",
+     "source"
+    ],
+    "does": "Greedy union-find clusters accepted pairs with one-record-per-source merge test.",
+    "family": "4.5",
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "4.5 not 4.1: clusters kept and source-consistency test before each merge.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/cluster.py:8",
+       "why": "decision==1 selects matcher output; carry-out, not pair rule (R1)"
+      },
+      {
+       "line": "work/src/cluster.py:8",
+       "why": "sort by score is a parameter (R7)"
+      },
+      {
+       "line": "work/src/cluster.py:11",
+       "why": "source names parsed from ids are not typed terms (R7)"
+      },
+      {
+       "line": "work/src/cluster.py:39",
+       "why": "'c_' prefix is code-written value (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "record_id",
+        "source"
+       ],
+       "line": "work/src/cluster.py:24",
+       "names_values": false,
+       "what": "keep same-cluster edge only if source members match"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/cluster.py:27",
+       "names_values": false,
+       "what": "refuse merge if clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/cluster.py",
+      "from": 6,
+      "to": 41
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "source-consistent union-find; no typed values"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSpab1/4_entity_matching"
+ },
+ "cache_key": "2f9eaa0e9c644562436bebcb93cdaf0dabb4b41fff8ad47415c9796ba1d59c97",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "dec75847bb1715ab49835324afc01f10edc141879dbcda74302fcc69f70e22c5",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "a4271bde1b2e27025cce56132307dc11ec5fb91a59fb04271fdaf87a262b08b7",
+  "request": "558e9fe62d83ffef2edec8670d00af2450f15eb142b3200d27987b6e17ec94d2",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "44b3308f1ab828db542f05d77e3e1730fff1226471bbebaa8024648a1ec3f128",
+  "view": "4c231e8fc3af0b16e3e6d1099dc7c32e505158dc99b44ae51da1f11be59a85e5"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

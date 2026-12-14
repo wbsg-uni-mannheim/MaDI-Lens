@@ -1,0 +1,429 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 71,
+      "to": 71
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Group records by normalized platform and skip empty or unmatched platform groups before running blocking passes within each platform.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "pair_block"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Platform normalization reaches submission/normalization/<source>.csv, so normalization keeps that step and blocking performs exact equality via groupby (B3, level 4 section 3 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/block.py:29",
+       "why": "guard testing whether platform value is empty (level 4, written content)"
+      },
+      {
+       "line": "work/src/block.py:32",
+       "why": "guard testing whether right-hand platform group is empty (level 4, written content)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 28,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 71,
+      "to": 71
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Match records within each platform group on exact normalized title key built by norm_key.",
+    "family": "1.2",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "clean",
+     "norm_key",
+     "pair_block"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "norm_key builds comparison-only st['key'] (not in normalization output), which also feeds entity matching (features.py:59), so by B3 it belongs to both phases.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/common.py:181",
+       "why": "empty-value guard and general-fact missing-value words ('nan', 'tbd', 'TBD') (R7, level 4)"
+      },
+      {
+       "line": "work/src/common.py:230-235",
+       "why": "key form regexes (year disambiguator '(19|20)\\d\\d' names no term, character class, symbol '&' replaced by written ' and ', quotes) and generic case/spacing (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 34,
+      "to": 42
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 84
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 228,
+      "to": 235
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 180,
+      "to": 183
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 71,
+      "to": 71
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Select bidirectional top-20 char_wb 3-gram TF-IDF cosine neighbours with similarity at least 0.35 over normalized title keys within each platform.",
+    "family": "1.7",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "clean",
+     "norm_key",
+     "pair_block"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First pass of the analyzer loop ('char_wb', (3,3)); numpy argsort top-k over TF-IDF matrix gives coding_agent source (level 4 section 3 rule 4).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/block.py:8-9",
+       "why": "top-k (TOPK=20) and similarity threshold (MINSIM=0.35) parameters (R7, level 4)"
+      },
+      {
+       "line": "work/src/block.py:43",
+       "why": "char_wb 3-gram analyzer parameter for TfidfVectorizer (R7)"
+      },
+      {
+       "line": "work/src/block.py:47-48",
+       "why": "empty-vocabulary guard (level 4)"
+      },
+      {
+       "line": "work/src/block.py:54",
+       "why": "empty-row guard (level 4)"
+      },
+      {
+       "line": "work/src/block.py:58",
+       "why": "similarity threshold cut MINSIM (R7, level 4)"
+      },
+      {
+       "line": "work/src/common.py:181",
+       "why": "empty-value guard and general-fact missing-value words ('nan', 'tbd', 'TBD') (R7, level 4)"
+      },
+      {
+       "line": "work/src/common.py:230-235",
+       "why": "key form regexes and generic case/spacing in norm_key (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 8,
+      "to": 9
+     },
+     {
+      "file": "work/src/block.py",
+      "from": 34,
+      "to": 35
+     },
+     {
+      "file": "work/src/block.py",
+      "from": 43,
+      "to": 60
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 84
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 228,
+      "to": 235
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 180,
+      "to": 183
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/block.py",
+      "from": 71,
+      "to": 71
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Select bidirectional top-20 word 1-gram TF-IDF cosine neighbours with similarity at least 0.35 over normalized title keys within each platform.",
+    "family": "1.7",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "clean",
+     "norm_key",
+     "pair_block"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Second pass of the analyzer loop ('word', (1,1)); source-pair selection (line 64), pass union, expansion (lines 79-80) and deduplication get no record (level 4 rule 5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/block.py:8-9",
+       "why": "top-k (TOPK=20) and similarity threshold (MINSIM=0.35) parameters (R7, level 4)"
+      },
+      {
+       "line": "work/src/block.py:43",
+       "why": "word 1-gram analyzer parameter for TfidfVectorizer (R7)"
+      },
+      {
+       "line": "work/src/block.py:47-48",
+       "why": "empty-vocabulary guard (level 4)"
+      },
+      {
+       "line": "work/src/block.py:54",
+       "why": "empty-row guard (level 4)"
+      },
+      {
+       "line": "work/src/block.py:58",
+       "why": "similarity threshold cut MINSIM (R7, level 4)"
+      },
+      {
+       "line": "work/src/common.py:181",
+       "why": "empty-value guard and general-fact missing-value words ('nan', 'tbd', 'TBD') (R7, level 4)"
+      },
+      {
+       "line": "work/src/common.py:230-235",
+       "why": "key form regexes and generic case/spacing in norm_key (R7, level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/block.py",
+      "from": 8,
+      "to": 9
+     },
+     {
+      "file": "work/src/block.py",
+      "from": 34,
+      "to": 35
+     },
+     {
+      "file": "work/src/block.py",
+      "from": 43,
+      "to": 60
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 84,
+      "to": 84
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 228,
+      "to": 235
+     },
+     {
+      "file": "work/src/common.py",
+      "from": 180,
+      "to": 183
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GOPUSgab1/3_blocking"
+ },
+ "cache_key": "4942fa3934defe297e015ff71ab94ab4efc08c21daba836db0249b500082f81b",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "ad6a0713c5cd4147bffb5dcf8d4144cadef635d8272a89e7acda90af8d48d3f2",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "056d2d74b638ffc4e7ffa6a446c1ebbbdbe067f2ba732258d7332f68f3ac81f7",
+  "request": "e910c2ebb2906dab6c2bcfff1718ecb01ce22a94673c025817f41e81d81986e4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6ed0119e359eae7c3e76b4b1936f4e32cc641582d5e8505559332d5b5c00d160",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

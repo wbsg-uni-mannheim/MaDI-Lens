@@ -1,0 +1,200 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "record_embeddings",
+     "release-country",
+     "release-date",
+     "source_pair",
+     "tracks"
+    ],
+    "does": "Weakly supervised pair scorer trained on rule-made pseudo-labels.",
+    "family": "2.1",
+    "fate": {
+     "by": "M1",
+     "call": 43,
+     "kind": "replaced",
+     "what": "Retrained on LLM teacher labels; features added at call 39.",
+     "why": "family"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "main"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Pseudo-labels were rule-made, so paradigm 2; final M1 is supervised 3.2.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     33
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 20 features.py feats_for; call 33 train_matcher.py FEATS and HistGradientBoosting fit",
+    "written_call": 33,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "30 pair similarity/context features for HGB; no written tests."
+    }
+   },
+   {
+    "attributes": [
+     "candidate_rank",
+     "labels",
+     "model_score",
+     "pair"
+    ],
+    "does": "Second-stage supervised model over stage1 score and rival/rank context features.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 57,
+     "kind": "dropped",
+     "what": "No F1 gain over stage1; not used.",
+     "why": ""
+    },
+    "file": "work/exp_stage2.py",
+    "function": [
+     "ctx"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "FEATS from train_matcher counted in M1/C1, not here.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     57
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/exp_stage2.py:1-37",
+    "written_call": 57,
+    "written_content": {
+     "features": 5,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Five added context features: stage1 score, rank and best rival per side."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "candidate_rank",
+     "duration",
+     "model_score",
+     "name",
+     "tracks"
+    ],
+    "does": "Boolean fallback accepting mutual-best high-content pairs below model threshold.",
+    "family": "1.2",
+    "fate": {
+     "by": "",
+     "call": 61,
+     "kind": "dropped",
+     "what": "Teacher labels rejected most rescued pairs; rule not applied.",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Inline ad-hoc accept branch tried beside trained model.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     61
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 61 inline python -c rescue rule",
+    "written_call": 61,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "HistGradientBoostingClassifier"
+     ],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "Mutual-best, title, artist, tracks, duration tolerance, model-score cut."
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Retraining at calls 43, 56 and 68 used different teacher-label sets but the same features; only pseudo-to-teacher family change was recorded as C1.",
+    "problem": "Does not state whether changing only the labelled training set, without feature/test/family/source change, creates a creation record.",
+    "where": "level 4 [level 4 9] creation process"
+   },
+   {
+    "case": "Recorded C2 as 3.2 because one trained classifier decides the pairs.",
+    "problem": "Unclear whether a second-stage classifier over one matcher's score plus context features is an ensemble or a supervised classifier.",
+    "where": "families 3.2 and 3.4"
+   },
+   {
+    "case": "LightGBM train_matcher at call 32 failed import and was omitted.",
+    "problem": "Unclear whether a version that fails before producing decisions gets a record.",
+    "where": "level 4 [level 4 9] 'ran'"
+   },
+   {
+    "case": "Chose family change at call 43 as the end of the pseudo-label version.",
+    "problem": "C1 changed by feature addition at call 39 and by family change at call 43; only one fate can be given.",
+    "where": "fate call/why for C1"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSmub2/4_entity_matching"
+ },
+ "cache_key": "30080111a28092865293680020a08121442cd8a96dd1b8c0ff47b9196f31e229",
+ "coder": "B",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "10c66367c92d9040fec6bfbf9318fbdae4807aec2f150c17090322bb48725c1d",
+  "files_block": "3ebf0636876b5f60e4f6cc442606366e34b9e3b6b37d6ccf7459b8627e8d8bb8",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8560b86d5d86e990864ab7614447566d318b977fd98c56caf5dd8269ae4f04cf",
+  "request": "a2153b39035f6114b4bfc3aeb8a506ca0c7aa9e5ebc1c12b8909afaa5c09ff75",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "433de8303e0892acec8c8b2c9056f054a1029087c4ddbf0147b9158fea89fa10",
+  "view": "82ce734625fd617feb2b1a455f5e69189119832e0846d3d5fecb5993878f481d"
+ },
+ "list": "cm",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub2",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,65 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": false,
+ "c_state": "not_asked",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {},
+  "dropped": 0,
+  "final": 0,
+  "items": 0,
+  "outcomes": {},
+  "presence": 0,
+  "unresolved": 0
+ },
+ "dispute": "A and B agree",
+ "document_problems": [
+  {
+   "case": "Call 17 ran block.py with dbpedia rows merged into (raw title, platform) units; call 30 replaced that with gkey=record_id and re-ran. Since the merge is entity matching per rule 5, the blocking passes (platform group-by M1, exact-key M2, char-3gram top-k M3, word top-k M4) keep only their final record; the change is a note, no C-record.",
+   "from": "B",
+   "problem": "The text does not say directly whether dropping an input-granularity branch that is assigned to another phase counts as a dropped branch of the blocking passes.",
+   "where": "level 4, section 3, rule 5 ('rows merged into units by an exact key before pairs exist ... this is entity matching') and the creation paragraph ('a change of parameters ... is a note')"
+  },
+  {
+   "case": "TOPK 8 -> 20 in block.py at call 30; MINSIM 0.35 and both TF-IDF views unchanged throughout (calls 17, 30, 48, 59).",
+   "from": "B",
+   "problem": "A change of the pass's k replaces the version but is a parameter note, so no creation record.",
+   "where": "R7 parameter list ('the measure, k, a threshold, a window, a tolerance, a cap'); level 4 creation paragraph"
+  },
+  {
+   "case": "Call 47 added the trailing '(19|20)\\d\\d' strip to common.py norm_key (used by normalize.py:84 and blocking M2-M4); pattern names no typed term, so no test change and no C-record.",
+   "from": "B",
+   "problem": "The key function norm_key is shared with the matcher, and its later edit is a form change, so no record; the phase file does not say whether a key-form edit inside a shared helper rewrites the blocking record.",
+   "where": "level 4 creation paragraph ('a change of ... a key's or feature's form ... is a note'); B3"
+  },
+  {
+   "case": "work/adl/runs/*/faiss_candidates.csv from calls 14, 36, 50 (faiss_k 20/10) produced label pools, not the run's candidates.csv; no blocking record.",
+   "from": "B",
+   "problem": "The harness's own faiss nearest-neighbour candidate generation for the labelling service is not the run's code; the file gives no entry for treating it as a blocking step.",
+   "where": "level 4, section 3, rule 5 ('random pairs and the drawing of a labelling pool from the candidates (a property of the labelled set)')"
+  },
+  {
+   "case": "Call 18 (key+platform overlap counts), call 25 and call 44 (labelled positives inside candidates.csv) only measured the existing blocking; they are inspected data / evaluation, not creation steps.",
+   "from": "B",
+   "problem": "None; recorded here to note that no ad-hoc command decided candidate items.",
+   "where": "level 4, section 3, rule 5 ('inspection of the data', 'evaluation against ... a validation set')"
+  }
+ ],
+ "dropped": [],
+ "items": {},
+ "list_id": "cm",
+ "matching": [],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "not_asked",
+ "phase": "3_blocking",
+ "run": "GOPUSgab1",
+ "schema": "madilens-method-vote",
+ "sided": {},
+ "unit": "GOPUSgab1/3_blocking",
+ "unresolved": []
+}

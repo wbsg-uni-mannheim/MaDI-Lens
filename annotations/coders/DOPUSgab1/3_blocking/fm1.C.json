@@ -1,0 +1,337 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Groups non-empty platform units by normalized platform so candidate generation runs only within matching platforms.",
+    "family": "1.2",
+    "function": [
+     "block"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "build_units (work/pipeline.py:91-105) groups dbpedia rows by (_key, platform) before blocking; score_records (215-218) expands group pairs back to record pairs. Source-pair loops (193-197) get no record (level 4 rule 5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:188",
+       "why": "empty-value guard on u['platform'] is no test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:191",
+       "why": "source names are not terms (R7); choice of source pairs gets no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 186,
+      "to": 189
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 192,
+      "to": 192
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 80,
+      "to": 80
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 215,
+      "to": 218
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Similarity-join pass keeping same-platform unit pairs with RapidFuzz token_sort_ratio >= 75 on title keys.",
+    "family": "1.6",
+    "function": [
+     "block",
+     "key_title"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "By B3, key_title (work/normalize.py:106-119) belongs to both blocking and entity matching, and counts in both 1.6 passes (level 4 R7). Line 202 unions M and M2 (no record). Lines 204-208 compute tsim for entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:94-103",
+       "why": "clean_title (_DISAMB) is held by normalization's name step (work/pipeline.py:59) and only called by key_title; counts there only (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:106",
+       "why": "_ROMAN (9 rows) maps Roman numerals, which are general facts and therefore parameters (R7)"
+      },
+      {
+       "line": "work/normalize.py:112",
+       "why": "NFKD ASCII-folding is a generic character operation (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:113",
+       "why": "lowercasing and symbol replacements ('&', '\\u2019', \"'\") are generic; ' and ' is only written (R7, level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:114",
+       "why": "re.sub(r\"'s\\b\", ...) is key-function form (parameter; its typed term counts in rows) and .replace(\"'\", \"\") removes a symbol (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:115",
+       "why": "re.sub(r'[^a-z0-9 ]+', ...) uses a character class with no spelled-out term, generic punctuation removal (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:117",
+       "why": "leading-token check is key-function form (parameter; 'the' counts in rows) (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:200",
+       "why": "score_cutoff=75 is the similarity threshold parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:204-208",
+       "why": "computes similarity score tsim for entity matching without filtering candidates (R1, B2)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:114",
+       "n": 1,
+       "what": "possessive suffix \"'s\" stripped from title key"
+      },
+      {
+       "lines": "work/normalize.py:117",
+       "n": 1,
+       "what": "leading article \"the\" stripped from title key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 106,
+      "to": 119
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 198,
+      "to": 200
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 202,
+      "to": 202
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "2 typed terms in key_title ('s, the)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 80,
+      "to": 80
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 215,
+      "to": 218
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 357
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Similarity-join pass keeping same-platform unit pairs with RapidFuzz token_set_ratio >= 90 on title keys.",
+    "family": "1.6",
+    "function": [
+     "block",
+     "key_title"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "By B3, key_title (work/normalize.py:106-119) belongs to both blocking and entity matching, and counts in both 1.6 passes (level 4 R7). Line 202 unions M and M2 (no record). Lines 204-208 compute tsim for entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:94-103",
+       "why": "clean_title (_DISAMB) is held by normalization's name step (work/pipeline.py:59) and only called by key_title; counts there only (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:106",
+       "why": "_ROMAN (9 rows) maps Roman numerals, which are general facts and therefore parameters (R7)"
+      },
+      {
+       "line": "work/normalize.py:112",
+       "why": "NFKD ASCII-folding is a generic character operation (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:113",
+       "why": "lowercasing and symbol replacements ('&', '\\u2019', \"'\") are generic; ' and ' is only written (R7, level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:114",
+       "why": "re.sub(r\"'s\\b\", ...) is key-function form (parameter; its typed term counts in rows) and .replace(\"'\", \"\") removes a symbol (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:115",
+       "why": "re.sub(r'[^a-z0-9 ]+', ...) uses a character class with no spelled-out term, generic punctuation removal (level 4 R7)"
+      },
+      {
+       "line": "work/normalize.py:117",
+       "why": "leading-token check is key-function form (parameter; 'the' counts in rows) (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:201",
+       "why": "score_cutoff=90 is the similarity threshold parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:204-208",
+       "why": "computes similarity score tsim for entity matching without filtering candidates (R1, B2)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:114",
+       "n": 1,
+       "what": "possessive suffix \"'s\" stripped from title key"
+      },
+      {
+       "lines": "work/normalize.py:117",
+       "n": 1,
+       "what": "leading article \"the\" stripped from title key"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 106,
+      "to": 119
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 198,
+      "to": 199
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 201,
+      "to": 202
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "2 typed terms in key_title ('s, the)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "DOPUSgab1/3_blocking"
+ },
+ "cache_key": "34bb34e556ac45d09459dc4cb34481a9f2e135d1f18776e706f5225da739f860",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "43a080e227b585511cd5ea71cdbc14ad1b12624995dd39d650280ac1797fda15",
+  "request": "347306515fef1d22eb0d1f5bfff5392475542fad792aa449d9655fbde2df19c9",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

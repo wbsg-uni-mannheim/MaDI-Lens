@@ -1,0 +1,282 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Original weighted sigmoid score over title, artist, track, duration, date, country; threshold 0.80",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 44,
+     "kind": "replaced",
+     "what": "artist similarity the-handling and later new title/version/country features and rewritten score branches",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_similarity",
+     "base_score",
+     "feature_matrix",
+     "pair_features"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Threshold 0.80 to 0.82 at call 56 is parameter only and belongs to later version.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19,
+     24
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "pair_features/base_score/artist_similarity as written at call 16",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 12,
+     "tests_naming_values": 1,
+     "what": "generic-artist terms; weighted title/artist/track/duration/date/country terms and branches"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Rewritten score with title containment, version conflict, country-market compatibility; threshold 0.82",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 77,
+     "kind": "replaced",
+     "what": "credit similarity, initial handling, lastfm_pair feature and rewritten score branches",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_similarity",
+     "base_score",
+     "country_similarity",
+     "feature_matrix",
+     "market_members",
+     "pair_features"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Calls 48-55 add features/tests; call 53-54 cache signature is parameter only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     59,
+     66
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "version after calls 44-58 edits, before calls 77-85",
+    "written_call": 44,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 20,
+     "tests_naming_values": 2,
+     "what": "generic and version terms; added title_containment, title_token_ratio, version_conflict, country_compat weighted terms and caps"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Score with credit similarity, lastfm containment gating, artist floor from track intersection, non-lastfm penalties",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 98,
+     "kind": "replaced",
+     "what": "added non-lastfm duration-ratio rejection branch",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "artist_similarity",
+     "base_score",
+     "credit_similarity",
+     "feature_matrix",
+     "pair_features"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 70 sorted order and call 72 cache version are parameter only.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     86,
+     96
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "version after calls 77-85 edits, before call 98",
+    "written_call": 77,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 24,
+     "tests_naming_values": 2,
+     "what": "generic and version terms; lastfm_pair weighted term and additional score branches/caps"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Score-ordered union-find merging, at most one record per source per cluster",
+    "family": "4.5",
+    "fate": {
+     "by": "C5",
+     "call": 57,
+     "kind": "replaced",
+     "what": "added anchor tracking, issue-first order and discogs-musicbrainz anchor compatibility test",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "match"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     19,
+     24
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "match() as written at call 16",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source merge test only"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Issue-bearing edges first, then lastfm attached if anchors compatible at 0.65",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 85,
+     "kind": "replaced",
+     "what": "rewrote merge into accept() with two-phase issue then lastfm consensus grouping",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "match"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Final M2 is the call 85 version; no later test/feature change to match().",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     59,
+     66
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "match() after calls 57-58, before call 85",
+    "written_call": 57,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 3,
+     "tests_naming_values": 0,
+     "what": "source test with lastfm exception and anchor compatibility branch"
+    }
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "Edits at calls 44-58 and 77-85 grouped as one version each before next pipeline run; counts are coder's R7 count for that version.",
+    "problem": "Grouping of successive edits into versions and exact test counts for a written weighted rule are not uniquely determined by phase file; features of pair_features are weighted terms, not model features.",
+    "where": "level 4 section 4 rule 1 / R7"
+   }
+  ],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DSOLmub3/4_entity_matching"
+ },
+ "cache_key": "1336a46606b8019da3b2d3c37f7dde38f82ab636aeaad042e6b11f31daf6ccc5",
+ "coder": "A",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "66a44efeeef95f9339a89bf1c5f0a891d265ac3eebc9985597806b7d5b58f970",
+  "files_block": "95d3e76d2af91335e2b6a51bdc83ba6e1e56070f40944d90386494dd962ae358",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "5643aedeb34230c625e2784bd3929ece15fa94518f1ea52233d6ab348a88c698",
+  "request": "2592e305940e7d03c841118bd9fbd4f0e1c8eec15a4211159be1c3e47badcde4",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "abae0f45a4eb5256f1e36649603fa3573e2162a2c192f71c4d740678ecd208aa",
+  "view": "14870fa6e7b7da76816980519d50ee08ef190176fed0676f95b85f611a0e8f97"
+ },
+ "list": "cm",
+ "model": "meta/muse-ember",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

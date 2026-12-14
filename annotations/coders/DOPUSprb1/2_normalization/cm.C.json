@@ -1,0 +1,264 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "bus_type"
+    ],
+    "does": "Map bus_type strings to canonical Thunderbolt, PCIe, SAS, SATA, or USB forms.",
+    "family": "1.6",
+    "fate": {
+     "by": "M14",
+     "call": 15,
+     "kind": "replaced",
+     "what": "Added USB 3.0 branch for 'gen 1)' without sata and added 'pc ex' to PCIe branch.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "norm_bus"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Tested on all 3,012 records at call 14; call 15 also adjusted the lane regex form and dropped an unused regex variable.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     14
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "def norm_bus (Call 13 version)",
+    "written_call": 13,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 45,
+     "tests": 18,
+     "tests_naming_values": 16,
+     "what": "18 keyword/regex branches and 45 typed bus/version/lane terms (pci, gen, uses x8, serial attached, serial ata, s-ata, ata, 600, sata 1/2/3, 3.0, 2.0, 2x2, gen 1/2, type c, usb-c, lane/speed numbers)."
+    }
+   },
+   {
+    "attributes": [
+     "chipset_name"
+    ],
+    "does": "Extract GPU chipset from title as fallback when chipset_name is empty or generic.",
+    "family": "1.7",
+    "fate": {
+     "by": "C4",
+     "call": 87,
+     "kind": "replaced",
+     "what": "Added branch comparing title chipset with field chipset and returning title when more specific.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "extract_chipset",
+     "norm_chipset"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "The canonicalization part of norm_chipset (M13) did not change across versions.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     14,
+     16,
+     19,
+     20,
+     21,
+     27,
+     28,
+     29,
+     32,
+     34,
+     35,
+     36,
+     41,
+     43,
+     46,
+     48,
+     49,
+     52,
+     54,
+     55,
+     56,
+     59,
+     60,
+     62,
+     63,
+     64,
+     66,
+     69,
+     70,
+     71,
+     73,
+     74,
+     76,
+     77,
+     78,
+     80,
+     84
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "norm_chipset (fallback branch) and extract_chipset (Call 13 version)",
+    "written_call": 13,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 generic-chipset fallback test ('radeon', 'radeon rx', 'geforce gt', 'geforce gtx') plus 11 chipset family/suffix terms in extract_chipset regexes."
+    }
+   },
+   {
+    "attributes": [
+     "storage_gb"
+    ],
+    "does": "Convert TB values (<30) and binary-TB values (multiples of 1024) to decimal GB.",
+    "family": "1.3",
+    "fate": {
+     "by": "M6",
+     "call": 17,
+     "kind": "replaced",
+     "what": "Added elif branch replacing spurious v < 30 with large capacity extracted from title.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "CAP_RE",
+     "norm_storage",
+     "text_caps"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 17 also added To/Go units to CAP_RE; calls 36 and 37 later updated CAP_RE and text_caps form (minimum 16 for 'G') as parameter changes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     16
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "CAP_RE, text_caps, and norm_storage (TB/binary-TB conversion branches, Call 13 version)",
+    "written_call": 13,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "4 numeric/context tests (v < 30, TB-in-caps/HDD/SSD<=8 check, binary-TB multiple of 1024, decimal-in-caps check)."
+    }
+   },
+   {
+    "attributes": [
+     "chipset_name"
+    ],
+    "does": "Extract GPU chipset from title and override field only when title is more specific.",
+    "family": "1.7",
+    "fate": {
+     "by": "M12",
+     "call": 117,
+     "kind": "replaced",
+     "what": "Rewrote override branch so title chipset is primary and field wins only when more specific.",
+     "why": "tests"
+    },
+    "file": "work/src/normalize.py",
+    "function": [
+     "extract_chipset",
+     "norm_chipset"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Tested on 3 examples at call 87 and then run in full pipeline/inspection calls 88-116 before replacement at call 117.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     87,
+     88,
+     91,
+     92,
+     94,
+     95,
+     96,
+     98,
+     100,
+     102,
+     104,
+     106,
+     109,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "norm_chipset (override/fallback branches) and extract_chipset (Call 87 version)",
+    "written_call": 87,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 2,
+     "tests_naming_values": 1,
+     "what": "1 prefix-specificity override test, 1 generic-chipset fallback test (4 terms), and 11 terms in extract_chipset regexes."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "2. Normalization",
+  "unit": "DOPUSprb1/2_normalization"
+ },
+ "cache_key": "3c0733bc1865b5b950d07843b0bd0f50ea51ac0f989860d9489844a44250d37b",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "a3240e0034882ae57fcdd883910eaeb9cc593f34842858174ff4372b4a787e94",
+  "files_block": "be16ae780128de4d6e9c709c29b433db9e70343eaf44b4fc40d8779a128ca7b8",
+  "phase_file": "fc177a1364747702e5f70d3c136ed596026c9b7964df95334eb5a7a103dbdabf",
+  "prefix": "cbac5f4052a4eda7a256bd66b8386f39e4a733aa86b7b65af69f9e79b9009edc",
+  "request": "46e9b999a5c4e48c7ba26d1071351bd791dcddc8de75c3e6105065960be51abb",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6d83bdff1f20f8d73a5ca41b2497afa328edbb82820c6d87979700a0c5a28d0e",
+  "view": "2efb68e534618892afcf8af45f436d29b493a528192bfaf34a82385591df8df8"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

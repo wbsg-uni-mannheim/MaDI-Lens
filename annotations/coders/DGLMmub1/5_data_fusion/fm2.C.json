@@ -1,0 +1,487 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "Parts that only prepare or carry out the decision stay in its record: the key function, dropping empty values, the choice of the winner's spelling or of a representative of the winning group, also by a source order.",
+      "kind": "source_order",
+      "lines": "work/pipeline.py:389-389",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A cascade gives one record per stage, and stages of the same family one record (D5)",
+      "kind": "cascade_stage",
+      "lines": "work/pipeline.py:408-409",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Selects the first non-empty value after sorting cluster members by written source priority (musicbrainz > discogs > lastfm).",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "label (lines 370-375, taking labels[:1]) and genre (lines 378-385) decide identically to lines 358-368 (first non-empty in ms order). Blocking/matching/clustering lack a one-record-per-source test, so pri can tie; M2 breaks ties.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:358",
+       "why": "list of target attribute names copied from target schema is a parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:363",
+       "why": "empty-value guard if v is no test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:373",
+       "why": "empty-value guard and deduplication before slicing labels[:1] are no tests (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:375",
+       "why": "empty-list guard and default empty string return are no tests (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:379",
+       "why": "empty-value guard if recs[i]['genre'] is no test (level 4 R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:354-354",
+       "n": 3,
+       "what": "pri source priority table (musicbrainz: 0, discogs: 1, lastfm: 2)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 354,
+      "to": 368
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 370,
+      "to": 375
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 378,
+      "to": 385
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority table pri"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date"
+    ],
+    "does": "Breaks source-priority ties by ascending record id order, returning the first non-empty value.",
+    "family": "1.1",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "D5 makes record-id tie-break its own 1.1 step when the preceding source order can tie (clusters may contain same-source records).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:355",
+       "why": "sort tie-break by record id i is a generic key order (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 355,
+      "to": 355
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 358,
+      "to": 368
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 370,
+      "to": 375
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 378,
+      "to": 385
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "tracks"
+    ],
+    "does": "Unions member track lists, deduplicating by norm_text key and keeping the first spelling in source-priority order.",
+    "family": "1.9",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "fuse_cluster",
+     "norm_text"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "norm_text is the key function and ms source-order selection chooses the representative spelling; both stay in 1.9 (level 4 section 5 rule 1). pri counts here via ms (level 4 R7).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:21",
+       "why": "empty-value guard in norm_text is no test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "generic character operations (NFKD, lower, non-alphanumeric strip, whitespace collapse) naming no tokens (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:391",
+       "why": "empty-key guard and deduplication check k not in seen are no tests (level 4 R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:354-354",
+       "n": 3,
+       "what": "pri source priority table read via ms to pick winning track spelling"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 387,
+      "to": 394
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 20,
+      "to": 26
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority table pri read via ms for spelling selection"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Prefers duration values from musicbrainz records when any are present in the cluster.",
+    "family": "1.2",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Filter by source gets its own 1.2 record before the median aggregation among remaining values (level 4 section 5 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:399",
+       "why": "empty-value guard if recs[i]['duration'] is no test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:401",
+       "why": "empty-list guard if durs is no test (level 4 R7)"
+      },
+      {
+       "line": "work/pipeline.py:402",
+       "why": "'musicbrainz' is a source name, not a counted typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:403",
+       "why": "empty-list guard if mb triggers fallback and is no test (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:402",
+       "names_values": false,
+       "what": "filter duration candidates to source == 'musicbrainz'"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 397,
+      "to": 403
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "source filter checking s == 'musicbrainz'"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 443,
+      "to": 443
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Computes the median of musicbrainz durations if present, else as fallback the median of all cluster durations.",
+    "family": "1.8",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "fuse_cluster"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Both the musicbrainz branch and the fallback branch use the same upper-median formula sorted(...)[len(...) // 2], staying one 1.8 record (D5, level 4 section 5 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:407",
+       "why": "else branch fallback when musicbrainz durations are empty is no test (level 4 R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 404,
+      "to": 404
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 408,
+      "to": 409
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "DGLMmub1/5_data_fusion"
+ },
+ "cache_key": "1ec9c5e8587acb9a83c3f0f94b2a89b56f46eaadbcb0f6f902af71611709d775",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e97369ff92fc7f92c0e4091311a6192c84b85d947d2662c8865a2a9a41338c22",
+  "files_block": "d4e088ff6d594b30955590e89cecb836118472088b6ce694bc4f2d0ba0785024",
+  "phase_file": "0ff188e47ca3252fc1597cbb011ff97f2baeae219b35b2c9dec625222b7ff446",
+  "prefix": "458be72922f09b3955e447f85c4dc5c2859d81681ebddd0ce4c16bf453d47521",
+  "request": "263963e7d04e7b1caf58ae5d7d73ef2c15d2255747187edf31314f4a9657dcde",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "9b19c30abe15cf1a24b2b1ccc85fd0cccae21ab2e78924ac8a335ca24611c379",
+  "view": "a644f94b4eb6b3c72a0a8d5d9458d4e504505c8126b45050d76119be33a2f2c5"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[2] (M3): r7_items lines 'work/pipeline.py:354-354' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Select highest-priority source in PRIO holding a non-empty value",
+    "family": "1.2",
+    "fate": {
+     "by": "M4",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Removed elif branch; releaseYear moved to M2/M3 and other five attributes to per-attribute ATTR_PRIO in M4",
+     "why": "tests"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "main"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "At call 30/31 clustering switched to at most one record per source, making the inner vote single-valued until call 41 rewrote fusion.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:7, 85-93",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority map PRIO (metacritic, sales, dbpedia)"
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Majority vote via Counter among records of the selected highest-priority source",
+    "family": "1.3",
+    "fate": {
+     "by": "M4",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Replaced within-source vote with per-attribute source priority M4 (five attributes) and cross-source year vote M2 (releaseYear)",
+     "why": "family"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "main",
+     "pick"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "In calls 22-27 dbpedia groups held multiple records so pick voted over them; from call 30 clusters held at most one record per source.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:45-52, 88-91",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "name",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Row-order tie-break via min(Counter) when values within one source tie",
+    "family": "1.1",
+    "fate": {
+     "by": "M3",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Replaced by ATTR_PRIO tie-break M3 for releaseYear; within-source vote ended for other five attributes (M4)",
+     "why": "family"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "pick"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "PRIO[s] in pick is constant within a single source, so min(c, ...) keeps the first-seen value in row order on ties.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:50-51",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "platform",
+     "publisher",
+     "series"
+    ],
+    "does": "Majority vote over non-empty member values across all sources",
+    "family": "1.3",
+    "fate": {
+     "by": "M4",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Replaced majority vote with per-attribute source priority order ATTR_PRIO in M4",
+     "why": "family"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "main",
+     "pick"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:45-52, 94-97",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "platform",
+     "publisher",
+     "series"
+    ],
+    "does": "Source-priority tie-break using PRIO for majority vote",
+    "family": "1.2",
+    "fate": {
+     "by": "M4",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Moved platform, publisher, series into M4 direct per-attribute source priority without prior vote",
+     "why": "tests"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "pick"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Row-order tie-break in min(c) among duplicate dbpedia rows in calls 22-27 sits after PRIO, so it is no step (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30,
+     31,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster_fuse.py:7, 51",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3-row source priority map PRIO (metacritic, sales, dbpedia)"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "5. Data fusion",
+  "unit": "GOPUSgab1/5_data_fusion"
+ },
+ "cache_key": "c50e375ae43098546d5da730300b27e7eaab97ba93e196511b50c430fb809058",
+ "coder": "C",
+ "context": {
+  "kind": "pair",
+  "pass": null
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "7767b1205292f264addab62a35ca7c173273d6c99ba2c08d7b0cdda861aa78b2",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "c00a1390b1582630b5728ce90e54af6f1949d0c132818a96886c5c2d247cc12e",
+  "request": "479befe534612fe45448b95303bdf8b6e28d63ed5dea3103f5f3c1fb1c15ba62",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8b0a9ead2c642441041ac3c5d8cc25a05ea7fc5e8c6a7adef5082450e8fa1e44",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

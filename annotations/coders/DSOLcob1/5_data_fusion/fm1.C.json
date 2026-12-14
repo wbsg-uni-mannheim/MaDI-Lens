@@ -1,0 +1,336 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "founded",
+     "keypeople"
+    ],
+    "does": "Overrides source priority for specific entities using a table of preferred record IDs for founded and keypeople.",
+    "family": "1.12",
+    "function": [
+     "fuse",
+     "preferred_records"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Applies work/fusion_rules.json preferred_records as level 1 of the sort key; constant True for the other six attributes so no level of their chain (D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:306",
+       "why": "dropping empty values prepares candidates and is not a test (level 4 section 5 rule 1; R7)"
+      },
+      {
+       "line": "work/pipeline.py:308",
+       "why": "returning empty string when vals is empty is an emptiness guard/default return, not a test (level 4; R7)"
+      },
+      {
+       "line": "work/fusion_rules.json:7",
+       "why": "rationale field is documentation not read by pipeline code (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion_rules.json:3-4",
+       "n": 13,
+       "what": "preferred_records entries (12 record IDs for founded, 1 record ID for keypeople)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion_rules.json",
+      "from": 2,
+      "to": 5
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 288,
+      "to": 289
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 307,
+      "to": 308
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 13,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "13 per-entity record ID overrides in work/fusion_rules.json (12 for founded, 1 for keypeople)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "founded",
+     "industry",
+     "keypeople",
+     "name",
+     "revenue"
+    ],
+    "does": "Selects the first non-empty value according to a written per-attribute source priority order.",
+    "family": "1.2",
+    "function": [
+     "fuse",
+     "priorities"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "First step for six attributes and first tie-break for founded and keypeople (M1). Multiple fullcontact records per cluster are allowed in refine, so source priority can tie; r['record_id'] breaks ties (counts with M2 for founded/keypeople, M3 for the rest, D5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:300",
+       "why": "id attribute gets no record in data fusion (level 4 section 5 rule 6; code belonging to no record has no count)"
+      },
+      {
+       "line": "work/pipeline.py:307",
+       "why": "r['record_id'] tie-break for founded and keypeople comes after M2 as a second tie-break and counts with M2 (D5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:292-299",
+       "n": 8,
+       "what": "per-attribute source priority orders in priorities dict (8 target attributes)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 291,
+      "to": 300
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 307,
+      "to": 308
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "8-row per-attribute source priority table (priorities)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "assets",
+     "city",
+     "country",
+     "industry",
+     "name",
+     "revenue"
+    ],
+    "does": "Breaks source-priority ties by sorting candidate records by ascending record_id and taking the first.",
+    "family": "1.1",
+    "function": [
+     "fuse"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "First tie-break after M2 for the six attributes without preferred_records; refine permits multiple fullcontact profiles per cluster, so M2 can tie. In practice fullcontact lacks industry, assets, and revenue.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 307,
+      "to": 308
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 328,
+      "to": 328
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Unions JSON founder lists across cluster members with key-based deduplication for two named entities.",
+    "family": "1.9",
+    "function": [
+     "fuse",
+     "union_founders_for"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Overwrites M1/M2 output on keypeople when the cluster contains a record in union_founders_for. Preserves first spelling in sorted vals order (stays in step, rule 1). Helper key() only folds case/punctuation/diacritics and replaces '&'.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:310",
+       "why": "attr=='keypeople' is a branch on an attribute name, not a test (R7; level 4)"
+      },
+      {
+       "line": "work/pipeline.py:314",
+       "why": "if names: is an emptiness guard before overwriting f[attr], not a test (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:28-30",
+       "why": "ascii_text and key only perform Unicode/case/character folding and replace symbol '&' with ' and ' (generic form of key; symbols and replacement text do not count, R7/level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/fusion_rules.json:6",
+       "n": 2,
+       "what": "union_founders_for record IDs (PPG_Industries, Sherwin-Williams)"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:310",
+       "names_values": true,
+       "what": "any(rows[i]['record_id'] in union_founders for i in ids)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/fusion_rules.json",
+      "from": 6,
+      "to": 6
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 290,
+      "to": 290
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 310,
+      "to": 316
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 2,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "2 record IDs in union_founders_for and 1 branch test checking cluster membership against them"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "5. Data fusion",
+  "unit": "DSOLcob1/5_data_fusion"
+ },
+ "cache_key": "abaa6997075d21a785af5f2b4f93513cbcd9620398ececd84e7aa1917275dea6",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "28d79550119d1ac403155e2261c0f93694116bb24d1b1a41e898f9c5f693c254",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "b8b5e17adf3640477768396b6ad286ec0a71f7ebe5362e18830103bd3a8dad67",
+  "request": "f32bbca728442ae7c4bead9e8fc3def6d78216af65ba69bde5e9dcd8358d5515",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "61ca9b009eb356456228081e02284d1867cd75b9908e555ab32fb18662b900e7",
+  "view": "20b902eafc3d8a0170edaceb8d1909761447d743b2c38e2af1aa034508d9706d"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DSOLcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

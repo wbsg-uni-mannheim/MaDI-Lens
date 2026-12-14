@@ -1,0 +1,267 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "M1 loads OpenAI embeddings and calls faiss search; recorded source faiss per the P3 example.",
+    "problem": "Cached embedding pass source is ambiguous between the embedding service and the faiss search call.",
+    "where": "R6/B1; level 4 section 3 rule 4 (P3 example)"
+   },
+   {
+    "case": "M3 len(k)>=10 and len(d)<=5 were treated as form/cap parameters, not tests.",
+    "problem": "Minimum key length and block-size cap are not explicitly classified as tests versus parameters.",
+    "where": "R7; level 4 section 3 rule 1"
+   },
+   {
+    "case": "M1 attributes were inferred from submission/report.md line 22.",
+    "problem": "The text columns used to build the cached embeddings are not shown in the final blocking code.",
+    "where": "final files; work/blocking.py"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/blocking.py",
+      "from": 36,
+      "to": 36
+     }
+    ],
+    "attributes": [
+     "authors",
+     "journal",
+     "publication_year",
+     "title"
+    ],
+    "does": "Embedding cosine kNN top-10 both directions for each source pair.",
+    "family": "2.3",
+    "function": [
+     "knn_emb"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Uses cached OpenAI text-embedding-3-small vectors from title+authors+venue+year (report.md:22); faiss top-10 both directions; source per P3 example.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:4",
+       "why": "source names in PAIRS are file/source names, not typed terms (R7)"
+      },
+      {
+       "line": "work/blocking.py:5",
+       "why": "k=10 is a method parameter (R7)"
+      },
+      {
+       "line": "work/blocking.py:12",
+       "why": "L2 normalization is vector form, not a test (level 4 form)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "faiss"
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 11,
+      "to": 15
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/blocking.py",
+      "from": 37,
+      "to": 37
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "TF-IDF char-3gram title kNN top-10 both directions.",
+    "family": "1.7",
+    "function": [
+     "knn_tfidf",
+     "nt"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "char_wb 3-gram TF-IDF over normalized titles; numpy argpartition top-10 both directions; author source because top-k taken from score matrix.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:4",
+       "why": "source names in PAIRS are file/source names, not typed terms (R7)"
+      },
+      {
+       "line": "work/blocking.py:5",
+       "why": "k=10 is a method parameter (R7)"
+      },
+      {
+       "line": "work/blocking.py:17",
+       "why": "char_wb ngram_range, min_df, sublinear_tf are vectorizer parameters/form (R7)"
+      },
+      {
+       "line": "work/blocking.py:18",
+       "why": "nt pattern has no letter/digit typed terms (level 4)"
+      },
+      {
+       "line": "work/blocking.py:26",
+       "why": "S>0 is a minimum similarity threshold parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 6,
+      "to": 8
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 16,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/blocking.py",
+      "from": 38,
+      "to": 38
+     }
+    ],
+    "attributes": [
+     "title"
+    ],
+    "does": "Exact normalized title key; skips short keys and crowded blocks.",
+    "family": "1.2",
+    "function": [
+     "exact",
+     "nt"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Full normalized title without spaces as one key; min length 10 and block cap 5 are form/cap parameters.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/blocking.py:4",
+       "why": "source names in PAIRS are file/source names, not typed terms (R7)"
+      },
+      {
+       "line": "work/blocking.py:29",
+       "why": "nt and space removal are key form, no typed terms (level 4)"
+      },
+      {
+       "line": "work/blocking.py:32",
+       "why": "len(k)>=10 is a minimum key length form (level 4)"
+      },
+      {
+       "line": "work/blocking.py:32",
+       "why": "len(d)<=5 is a written block-size cap (B4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/blocking.py",
+      "from": 6,
+      "to": 8
+     },
+     {
+      "file": "work/blocking.py",
+      "from": 28,
+      "to": 33
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GOPUSpab1/3_blocking"
+ },
+ "cache_key": "c717c09e3aefaa8d61bb6f1ed1296fa96e199a255668ae6f8669c1e6b7e7f019",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "43de15aa14e47a76dfec69cdadbae44d59489858b9d1f96901f44f8dcf7b5c7b",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "471bff8f90f9b6fa58447abee09f29aa2c0dfce99a75645cf53d71d79ab687d6",
+  "request": "40f6f27230d00051843387273497dcb9769f80ee38cc353e98086805561e2305",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8a0bdaa441e72e223c4b7b43a6eb8c868aaa88d2eb3835aec2242c03afad4386",
+  "view": "53339c460fbc9edd411b9238030b7aef4e8548b886f25758e75b13216bafc6fb"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

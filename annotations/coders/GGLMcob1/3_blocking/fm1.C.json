@@ -1,0 +1,220 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "In work/common.py:9-13, LEGAL removes legal-form suffixes and prepositions: 'companies' matches metadata keywords and 'de' matches CLDR Territory Code 'DE' (call 17), while 'ag', 'bv', 'co', 'kg', 'sa', 'se', 'ug' are also standard ISO 3166-1 alpha-2 codes whose presence in CLDR_Country_Taxonomy.csv cannot be verified from the cut.",
+    "problem": "R7's rule for terms from task descriptions ('a cell of a taxonomy below its header row, or an entry of a dataset description's keyword list, whatever attribute it is listed for and whatever the code uses it for') lacks the 'word that has another meaning as well' exception that R7 gives for general facts, and CLDR_Country_Taxonomy.csv (256 rows) is not shown in full in the prompt.",
+    "where": "R7 (master line 837)"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 44,
+      "to": 44
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Generates normalized-name sorted-token and first-4-token keys across source pairs, emitting pairs from shared blocks up to size 30.",
+    "family": "1.2",
+    "function": [
+     "LEGAL",
+     "keys_for",
+     "norm_name",
+     "strip_accents"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "keys_for emits E| and S| full sorted-token keys plus T| first-4 sorted tokens into one blocks index; norm_name and LEGAL in common.py also feed entity matching (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:10",
+       "why": "R7: 'companies' matches an entry of dbpedia_metadata.json and forbes_metadata.json keywords lists (call 3 lines 11, 106)"
+      },
+      {
+       "line": "work/common.py:13",
+       "why": "R7: 'de' matches Territory Code 'DE' in CLDR_Country_Taxonomy.csv (call 17 line 5)"
+      },
+      {
+       "line": "work/common.py:15-16,22",
+       "why": "level 4: strip_accents and lower() are character operations naming no token (generic)"
+      },
+      {
+       "line": "work/common.py:20",
+       "why": "level 4: 'if not s' is a guard for an empty value (no test)"
+      },
+      {
+       "line": "work/common.py:23-24",
+       "why": "level 4: regexes r'\\([^)]*\\)' and r'[^\\w\\s]' are key form using only punctuation symbols, naming no term"
+      },
+      {
+       "line": "work/common.py:25",
+       "why": "level 4: LEGAL.sub(' ', s) is part of the key function's form (its removed terms count in rows)"
+      },
+      {
+       "line": "work/common.py:26",
+       "why": "level 4: 'if t and not t.isdigit()' is part of the key function's form filtering empty and numeric tokens"
+      },
+      {
+       "line": "work/stage2_block.py:24",
+       "why": "level 4: 'if not nkey' is a guard for an empty value (no test)"
+      },
+      {
+       "line": "work/stage2_block.py:27,29,31",
+       "why": "R7: 'E|', 'S|', and 'T|' are key prefix tags only written by the code, not compared with record values"
+      },
+      {
+       "line": "work/stage2_block.py:28,30",
+       "why": "level 4: 'len(toks) > 1' and 'toks[:4]' are key form parameters (numbers 1 and 4)"
+      },
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "level 4 section 3 rule 5 and B4: 'len(b) == 2' keeps cross-source pairs (no record/test), and '<= 30' is a written block-size cap"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:9-13",
+       "n": 53,
+       "what": "legal-form and stopword alternatives in LEGAL regex removed by norm_name (55 alternatives minus 'companies' and 'de')"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 22,
+      "to": 32
+     },
+     {
+      "file": "work/stage2_block.py",
+      "from": 37,
+      "to": 53
+     },
+     {
+      "file": "work/common.py",
+      "from": 9,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 53,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "53 legal-form and stopword terms in LEGAL regex removed by norm_name"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "id"
+    ],
+    "does": "Finds cross-source top-12 nearest neighbors over cached 256-d record embeddings with cosine similarity at least 0.55.",
+    "family": "2.3",
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Reads precomputed work/emb/*.npy vectors and native record IDs from source CSVs; embedding text columns were chosen when running scripts/embed_records.py.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage2_block.py:59",
+       "why": "R7: source names and column names are not typed terms outside schema matching"
+      },
+      {
+       "line": "work/stage2_block.py:62",
+       "why": "R7 and level 4 section 3 rule 5: source names and choice of cross-source pairs"
+      },
+      {
+       "line": "work/stage2_block.py:68",
+       "why": "R7 and level 4: top-k parameter 12 in np.argpartition"
+      },
+      {
+       "line": "work/stage2_block.py:70",
+       "why": "R7 and level 4: similarity threshold 0.55 is a parameter, not a test"
+      },
+      {
+       "line": "work/stage2_block.py:71",
+       "why": "level 4: canonical pair ordering for deduplication (no test)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 54,
+      "to": 73
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "3. Blocking",
+  "unit": "GGLMcob1/3_blocking"
+ },
+ "cache_key": "132e83b8f32b1cfca0208c29d22f4cb03332246cc9302abde887a323957a330c",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "1dc762b279e07ac9f7b06a0a876c1c9519e18b6d6c1b597987a6eb2114dc6105",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "3b11e5389296fff2c5af9577a94d62cee84185953d2abbd300503fd8d63129d5",
+  "request": "b51e1d3120b5aee95172299f9fbab819819c00f2a2a9ed3002d3869c9f37a610",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f95e894b206a6551603b7e330f7f1119b28b576a76af31d991567370bd60592b",
+  "view": "4210edc9806d5c13c822a2f2b1a50d73f2da1f8a471ea81a117c2e2377ca70ad"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,344 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function (two key rules joined by OR are two passes), or one text view or scorer with its own cut",
+      "kind": "pass",
+      "lines": "work/pipeline.py:351,353-355",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function (two key rules joined by OR are two passes), or one text view or scorer with its own cut",
+      "kind": "pass",
+      "lines": "work/pipeline.py:219-222,252-266,352-355",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function (two key rules joined by OR are two passes), or one text view or scorer with its own cut",
+      "kind": "pass",
+      "lines": "work/pipeline.py:345-347,357-360",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "product_type"
+    ],
+    "does": "Blocks records by equal product_type and brand; emits cross-source pairs within each block.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "integrate"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Plain equality on normalized output attributes; alias tables remain normalization under B3. Cross-source mask is no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:355",
+       "why": "cross-source mask is no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "attribute names are parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 351,
+      "to": 351
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 353,
+      "to": 355
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 341,
+      "to": 341
+     }
+    ],
+    "attributes": [
+     "brand",
+     "description",
+     "model_number",
+     "title",
+     "url"
+    ],
+    "does": "Blocks records sharing normalized part-number/catalog codes extracted from model_number, title, description and URL.",
+    "family": "1.4",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "identities",
+     "integrate",
+     "pnkey"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "B3 assigns the part-number key to this blocking pass; _pns also feeds the matcher, so key terms are counted here and may be counted again in entity matching. Length and prefix-supersede checks are key form.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:221",
+       "why": "len>=7 and digit check are key-form minimums (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:253",
+       "why": "len>=6 is key-form minimum (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:256",
+       "why": "known codes are computed from records, not typed rows (R7)"
+      },
+      {
+       "line": "work/pipeline.py:259",
+       "why": "prefix-supersede condition and number 8 are key-form conditions/parameters (level 4)"
+      },
+      {
+       "line": "work/pipeline.py:260",
+       "why": "'|' is a separator, not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:265",
+       "why": "digits in catalog patterns are not terms unless part of a code like B21 (level 4)"
+      },
+      {
+       "line": "work/identity.py:3",
+       "why": "compact removes symbols/separators, generic (R7)"
+      },
+      {
+       "line": "work/identity.py:7",
+       "why": "replacement 'b' is written value, not counted (R7)"
+      },
+      {
+       "line": "work/identity.py:9",
+       "why": "replacement 'ph-gtx1660s-o6g' is written value, not counted (R7)"
+      },
+      {
+       "line": "work/pipeline.py:355",
+       "why": "cross-source mask is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/identity.py:4-11",
+       "n": 9,
+       "what": "pnkey rewrites: ww, am, eu, mz-, bw, wesn, eesn, ph-gtx1660s-06g, 1.0"
+      },
+      {
+       "lines": "work/pipeline.py:265",
+       "n": 6,
+       "what": "catalog-code regex prefixes: ST, WD, WDS, B21, HDW, MG"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/identity.py",
+      "from": 4,
+      "to": 11
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 222
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 252,
+      "to": 266
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 352,
+      "to": 355
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "15 typed part-number/code terms in pnkey and catalog regexes"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model",
+     "title"
+    ],
+    "does": "Keeps top 40 cross-source neighbours by character n-gram TF-IDF cosine over title and model.",
+    "family": "1.7",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "integrate"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "TF-IDF fit and numpy top-k are one pass; cross-source and self masks are no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:346",
+       "why": "analyzer, ngram_range, min_df, sublinear_tf are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:358",
+       "why": "k=40 is a top-k parameter (R7)"
+      },
+      {
+       "line": "work/pipeline.py:360",
+       "why": "cross-source and self masks are no record (level 4 rule 5)"
+      },
+      {
+       "line": "work/pipeline.py:345",
+       "why": "title/model attribute names are parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 347
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 357,
+      "to": 360
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DSOLprb1/3_blocking"
+ },
+ "cache_key": "2e038bf9928cf2a3a09eea398c7821ee13ba5b8d9afe783bba5473e7a32893e0",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "22f1480654bf4f4469e1a6400789a20137f56398331445445fc53ce9792797df",
+  "files_block": "9c0e70933965991e461614ceb306c4b95455b23894072c15edb3f412c4ae1f8a",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "097c71b6e657330ee96e9000eb52a0d500a92da46732a20a7c45a60dcc7e7871",
+  "request": "23d4a1120947ec872046b3fe162eebe976e20dca12e39add342980be77f3bb01",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "fc2042c4924226f33c0daca55da5a8a3f95f0a4b7e192ca69e870fcfd1ac6b14",
+  "view": "0f2de191db5e942295f868f7b6d69a65bfc4222e73598fd5a1e0adefbb88d96e"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DSOLprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

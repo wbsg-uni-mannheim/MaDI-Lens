@@ -1,0 +1,895 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I grouped hard, code relation and generic veto as one 1.2 record M2.",
+    "problem": "Unclear whether several override branches in combine should be separate records or one Boolean rule step.",
+    "where": "Level 4 section 4 rule 1; E3 [master 883]"
+   },
+   {
+    "case": "M1 counts the 18 model features but does not expand the shared feature word lists as rows.",
+    "problem": "Shared feature columns and word lists in prep.py, codes.py and modeltok.py serve both blocking and entity matching; how to count their typed terms across phases is not fully specified.",
+    "where": "R7 [master 837]; B3 [master 863]"
+   },
+   {
+    "case": "run.py cluster() lines 104-132 is not called by main and was not recorded.",
+    "problem": "Dead code gets no record.",
+    "where": "Level 4 rule 5"
+   },
+   {
+    "case": "M1 is 2.1 because train.py uses rule-labelled code pairs, not judged labels.",
+    "problem": "The cached model was trained outside rebuild.sh; family and source must be read from training code.",
+    "where": "R2; E4 [master 885]"
+   },
+   {
+    "case": "I recorded cannot_link as a high-level test in M3-M6 and did not expand all its internal conditions.",
+    "problem": "cannot_link is used by several clustering steps; whether to duplicate its internal conditions in each step is unclear.",
+    "where": "E1 [master 879]; R7 [master 837]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 404,
+      "to": 405
+     },
+     {
+      "file": "work/src/run.py",
+      "from": 410,
+      "to": 412
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "description",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "XGBoost pair model scores candidates from 18 written features; non-overriding penalties adjust p.",
+    "family": "2.1",
+    "function": [
+     "Scorer.score_many",
+     "combine",
+     "features"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Model trained by train.py on rule-labelled code pairs; final rebuild only loads cache.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "brand",
+        "title"
+       ],
+       "line": "work/src/pairs.py:108",
+       "names_values": false,
+       "what": "embedding cosine"
+      },
+      {
+       "attributes": [
+        "brand"
+       ],
+       "line": "work/src/pairs.py:110",
+       "names_values": true,
+       "what": "brand relation"
+      },
+      {
+       "attributes": [
+        "description",
+        "title"
+       ],
+       "line": "work/src/pairs.py:124",
+       "names_values": true,
+       "what": "spec-flag conflict count"
+      },
+      {
+       "attributes": [
+        "product_type",
+        "title"
+       ],
+       "line": "work/src/pairs.py:137",
+       "names_values": false,
+       "what": "GPU OC mismatch"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/pairs.py:138",
+       "names_values": true,
+       "what": "product-line difference count"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/pairs.py:144",
+       "names_values": true,
+       "what": "product-line shared count"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/pairs.py:145",
+       "names_values": true,
+       "what": "IDF-weighted Jaccard on masked title tokens"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/pairs.py:145",
+       "names_values": true,
+       "what": "IDF-weighted token difference mass"
+      },
+      {
+       "attributes": [],
+       "line": "work/src/pairs.py:146",
+       "names_values": false,
+       "what": "same source flag"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/pairs.py:158",
+       "names_values": true,
+       "what": "minimum one-sided distinctive-word mass"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/pairs.py:159",
+       "names_values": true,
+       "what": "maximum one-sided distinctive-word mass"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/pairs.py:162",
+       "names_values": false,
+       "what": "minimum one-sided numeric-token count"
+      },
+      {
+       "attributes": [
+        "model"
+       ],
+       "line": "work/src/pairs.py:173",
+       "names_values": false,
+       "what": "model-name equality or containment"
+      },
+      {
+       "attributes": [
+        "color",
+        "title"
+       ],
+       "line": "work/src/pairs.py:112",
+       "names_values": true,
+       "what": "color conflict flag"
+      },
+      {
+       "attributes": [
+        "brand",
+        "title"
+       ],
+       "line": "work/src/pairs.py:164",
+       "names_values": true,
+       "what": "brand-specific vocabulary conflict"
+      },
+      {
+       "attributes": [
+        "brand",
+        "title"
+       ],
+       "line": "work/src/pairs.py:165",
+       "names_values": true,
+       "what": "brand-specific vocabulary shared count"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/src/pairs.py:167",
+       "names_values": true,
+       "what": "model-token conflict flag"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/src/pairs.py:168",
+       "names_values": true,
+       "what": "model-token shared count"
+      }
+     ],
+     "models_tested": [
+      "XGBoost pair classifier"
+     ],
+     "not_counted": [
+      {
+       "line": "work/src/run.py:16",
+       "why": "threshold parameter"
+      },
+      {
+       "line": "work/src/pairs.py:186-187",
+       "why": "feature list is parameters, not hard-coded values"
+      },
+      {
+       "line": "work/src/prep.py:12-21",
+       "why": "shared feature construction also used by blocking; counted as model features, not expanded as rows"
+      },
+      {
+       "line": "work/src/modeltok.py:4-10",
+       "why": "feature form; terms are largely unit/schema/code patterns and not expanded here"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "color",
+        "title"
+       ],
+       "line": "work/src/run.py:80-81",
+       "names_values": false,
+       "what": "color conflict penalty"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/src/run.py:82-83",
+       "names_values": false,
+       "what": "modifier conflict penalty unless shared strong code"
+      },
+      {
+       "attributes": [
+        "model",
+        "title"
+       ],
+       "line": "work/src/run.py:84-85",
+       "names_values": false,
+       "what": "modifier mismatch penalty unless shared strong code"
+      },
+      {
+       "attributes": [
+        "title"
+       ],
+       "line": "work/src/run.py:88-89",
+       "names_values": false,
+       "what": "product-line conflict penalty unless shared strong code"
+      },
+      {
+       "attributes": [
+        "model",
+        "model_number",
+        "title"
+       ],
+       "line": "work/src/run.py:90-91",
+       "names_values": false,
+       "what": "model-token or series conflict penalty unless shared strong code"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/run.py",
+      "from": 51,
+      "to": 65
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 105,
+      "to": 174
+     },
+     {
+      "file": "work/src/run.py",
+      "from": 80,
+      "to": 85
+     },
+     {
+      "file": "work/src/run.py",
+      "from": 88,
+      "to": 91
+     }
+    ],
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 13,
+     "models_tested": [
+      "XGBoost pair classifier"
+     ],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "18 pairwise features; five non-overriding penalty branches; model output adjusted."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 64,
+      "to": 64
+     },
+     {
+      "file": "work/src/run.py",
+      "from": 404,
+      "to": 405
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "memory_type",
+     "model_number",
+     "product_type",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Written hard conflicts, code relation and generic-pair vetoes override the model score.",
+    "family": "1.2",
+    "function": [
+     "code_rel",
+     "combine",
+     "hard"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Grouped hard, code and generic overrides as one Boolean rule step; see document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [
+      "XGBoost pair classifier"
+     ],
+     "not_counted": [
+      {
+       "line": "work/src/run.py:75",
+       "why": "score floor is a threshold parameter"
+      },
+      {
+       "line": "work/src/run.py:77",
+       "why": "score floor is a threshold parameter"
+      },
+      {
+       "line": "work/src/run.py:79",
+       "why": "score cap is a threshold parameter"
+      },
+      {
+       "line": "work/src/pairs.py:190-192",
+       "why": "conditions joined in one veto"
+      },
+      {
+       "line": "work/src/pairs.py:136-141",
+       "why": "product_type value GPU is from target schema, a parameter"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "memory_type",
+        "model_number",
+        "product_type",
+        "storage_gb",
+        "vram_gb"
+       ],
+       "line": "work/src/run.py:72-73",
+       "names_values": false,
+       "what": "hard conflict veto returns zero"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/src/run.py:74-75",
+       "names_values": false,
+       "what": "shared strong code raises score to accept"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/src/run.py:76-77",
+       "names_values": false,
+       "what": "prefix code relation raises score to accept"
+      },
+      {
+       "attributes": [
+        "model_number",
+        "title"
+       ],
+       "line": "work/src/run.py:78-79",
+       "names_values": false,
+       "what": "conflicting similar code caps score to reject"
+      },
+      {
+       "attributes": [
+        "brand",
+        "product_type",
+        "storage_gb",
+        "vram_gb"
+       ],
+       "line": "work/src/run.py:86-87",
+       "names_values": false,
+       "what": "generic or half-generic pair veto unless shared strong code"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/run.py",
+      "from": 71,
+      "to": 79
+     },
+     {
+      "file": "work/src/run.py",
+      "from": 86,
+      "to": 87
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 190,
+      "to": 192
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 75,
+      "to": 91
+     },
+     {
+      "file": "work/src/pairs.py",
+      "from": 136,
+      "to": 141
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "XGBoost pair classifier"
+     ],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "Five override branches: hard veto, three code branches, generic veto."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "score",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Hungarian one-to-one assignment between dataset_1 and dataset_2 over scored pairs with cannot-link.",
+    "family": "4.2",
+    "function": [
+     "structured_cluster"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "scipy linear_sum_assignment decides the pairing; agent code builds the weight matrix.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/run.py:192",
+       "why": "T_ASSIGN is a threshold parameter"
+      },
+      {
+       "line": "work/src/run.py:202",
+       "why": "T_ASSIGN is a threshold parameter"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "color",
+        "memory_type",
+        "model",
+        "model_number",
+        "product_type",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/src/run.py:192,202",
+       "names_values": false,
+       "what": "cannot-link veto before and after assignment"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": [
+     {
+      "file": "work/src/run.py",
+      "from": 186,
+      "to": 203
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Assignment step with cannot-link test; thresholds are parameters."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "score",
+     "source",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Hungarian assignment of dataset_3 then dataset_4 records to existing clusters using top-3 mean link score.",
+    "family": "4.2",
+    "function": [
+     "structured_cluster"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Assigning all of a source's records to existing clusters at once is 4.2.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/run.py:173",
+       "why": "LINK_TOP is a k parameter"
+      },
+      {
+       "line": "work/src/run.py:222",
+       "why": "T_ASSIGN is a threshold parameter"
+      },
+      {
+       "line": "work/src/run.py:217",
+       "why": "source names are not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "color",
+        "memory_type",
+        "model",
+        "model_number",
+        "product_type",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/src/run.py:214",
+       "names_values": false,
+       "what": "cannot-link veto through link"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/run.py:217-218",
+       "names_values": false,
+       "what": "dataset_4 bonus when cluster already has dataset_3"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "library",
+     "name": "scipy"
+    },
+    "where": [
+     {
+      "file": "work/src/run.py",
+      "from": 204,
+      "to": 223
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Assignment onto clusters with cannot-link and round-robin bonus; cuts are parameters."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "score",
+     "source",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Leftover singletons attach to the best compatible cluster, with weaker threshold for source holes.",
+    "family": "1.2",
+    "function": [
+     "structured_cluster"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "E1 treats a written attach rule for left-over records as pair decision 1.2.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/run.py:235",
+       "why": "T_HOLE and T_MATCH are threshold parameters"
+      },
+      {
+       "line": "work/src/run.py:236",
+       "why": "0.2 bonus is a parameter"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "color",
+        "memory_type",
+        "model",
+        "model_number",
+        "product_type",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/src/run.py:231-232",
+       "names_values": false,
+       "what": "cannot-link veto through link"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/src/run.py:234-236",
+       "names_values": false,
+       "what": "hole condition chooses lower threshold and adds bonus"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/run.py",
+      "from": 224,
+      "to": 239
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Attach fallback with cannot-link and source-hole condition."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/src/run.py",
+      "from": 406,
+      "to": 406
+     }
+    ],
+    "attributes": [
+     "brand",
+     "chipset_name",
+     "color",
+     "memory_type",
+     "model",
+     "model_number",
+     "product_type",
+     "score",
+     "storage_gb",
+     "title",
+     "vram_gb"
+    ],
+    "does": "Merges assigned clusters by average linkage over all member pairs with cannot-link.",
+    "family": "4.5",
+    "function": [
+     "structured_cluster"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Test before each merge makes it constrained clustering 4.5, not 4.8.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/run.py:246",
+       "why": "T_MERGE is a threshold parameter"
+      },
+      {
+       "line": "work/src/run.py:253",
+       "why": "average score threshold is a parameter"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "brand",
+        "chipset_name",
+        "color",
+        "memory_type",
+        "model",
+        "model_number",
+        "product_type",
+        "storage_gb",
+        "title",
+        "vram_gb"
+       ],
+       "line": "work/src/run.py:251",
+       "names_values": false,
+       "what": "cannot-link veto before merge"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/run.py",
+      "from": 240,
+      "to": 260
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "Cluster merge with cannot-link test; linkage cuts are parameters."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSprb1/4_entity_matching"
+ },
+ "cache_key": "9e96f162ed2c0b0fd7a1cd44632aa93eabc37a422fa37389648f2c2d33084c88",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "be16ae780128de4d6e9c709c29b433db9e70343eaf44b4fc40d8779a128ca7b8",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "3588730488e222d6659610160521a7cfc862bd293d9c577162c12f59e8453b27",
+  "request": "fb398f144f22b15650c3d1d97cc178bfa721274d1a16a0e4144971f3899c3697",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "6b400d2c5306207c63c0ffda055039c5ea2a6a52307aa2c88d64845dda61c9b2",
+  "view": "2efb68e534618892afcf8af45f436d29b493a528192bfaf34a82385591df8df8"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[2] (M3): r7_items line 'work/src/run.py:192,202' is not file:lines"
+ ]
+}

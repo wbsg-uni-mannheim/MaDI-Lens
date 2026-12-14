@@ -1,0 +1,677 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A filter by source gives its own record (1.2) before what decides among the rest.",
+      "kind": "source_order",
+      "lines": "work/scripts/fuse.py:7-12,24",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "source_order",
+      "lines": "work/scripts/fuse.py:39",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "Count PRIO rows used to pick representative (4 text attributes) in final text-vote record; exclude label/genre where source filter is all.",
+    "tests_fix": "No tests changed; attribute-name branch is method choice."
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "sort_level",
+      "lines": "work/scripts/fuse.py:36",
+      "other_phase": "",
+      "split": true
+     },
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/scripts/fuse.py:36",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "Count PRIO release-date row used to pick representative in final date-vote record; precision record keeps only '-01-01'.",
+    "tests_fix": "No tests changed; precision test remains in split precision record."
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "",
+      "kind": "tie_break",
+      "lines": "work/scripts/fuse.py:32",
+      "other_phase": "",
+      "split": true
+     }
+    ],
+    "rows_fix": "Count PRIO duration row used to pick representative in final duration-vote record.",
+    "tests_fix": "No tests changed; tolerance 5 is parameter."
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "No rows changed.",
+    "tests_fix": "No tests changed."
+   },
+   {
+    "id": "M6",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A written source order that decides between candidates is a step in every position (1.2).",
+      "kind": "source_order",
+      "lines": "work/scripts/fuse.py:32,36,39",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "Reduce rows to 6; exclude label/genre because M1 filter is all.",
+    "tests_fix": "No tests changed."
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "I omitted label and genre from the vote and source-order tie-break records because clusters have one record per source.",
+    "problem": "The rule says a source filter that leaves one value is all, but does not explicitly say whether later records should omit those attributes.",
+    "where": "D5 [master 905], level 4 section 5 rule 1"
+   },
+   {
+    "case": "I counted PRIO rows in M1 for all 8 attributes, in M6 for 6 deciding attributes, and in branch records for representative selection.",
+    "problem": "It is not fully explicit whether the same PRIO table rows count in both the filter record and the tie-break record, and in representative-selection parts.",
+    "where": "R7 [master 837]"
+   },
+   {
+    "case": "I counted '-01-01' as a hard-coded term in the release-date precision record.",
+    "problem": "The text says date fillers like '01-01' are not general facts, but it is not explicit whether they count as typed terms in a fusion precision test.",
+    "where": "R7 [master 837] placeholder clause"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Filter candidate values to sources allowed/prioritized for the attribute.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "PRIO",
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "For label and genre only discogs is allowed; with one record per source this filter decides those attributes alone.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:7-12",
+       "why": "source names are not typed terms; rows counted"
+      },
+      {
+       "line": "work/scripts/fuse.py:25",
+       "why": "empty guard/fallback trigger is no test"
+      },
+      {
+       "line": "work/scripts/fuse.py:55",
+       "why": "null/NaN filter prepares candidates"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:7-12",
+       "n": 8,
+       "what": "PRIO attribute source-order/allowed-source lists"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 7,
+      "to": 12
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 24,
+      "to": 24
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO table rows (8 attribute source lists); source names not counted as terms."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Group durations within 5 seconds by mutual support; largest support wins, then representative.",
+    "family": "1.13",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Duration is not averaged; source-order tie-break between support groups is M6.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:28",
+       "why": "attribute-name branch is method choice, no test"
+      },
+      {
+       "line": "work/scripts/fuse.py:30",
+       "why": "tolerance 5 is a numeric similarity threshold parameter"
+      },
+      {
+       "line": "work/scripts/fuse.py:30",
+       "why": "int conversion cleanup so value parses"
+      },
+      {
+       "line": "work/scripts/fuse.py:32",
+       "why": "len support is family property; source order counted separately"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "record id is not a typed term; PRIO row counted"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:7-12",
+       "n": 1,
+       "what": "PRIO duration row used to pick representative"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 28,
+      "to": 32
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 40,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "duration tolerance vote; PRIO row for representative; 5-second tolerance parameter."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefer exact dates over placeholder year dates before vote.",
+    "family": "1.5",
+    "from": [
+     "M3",
+     "M5"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Placeholder created by normalization; this level precedes date vote.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:36",
+       "why": "len and source order counted as separate records"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:36",
+       "n": 1,
+       "what": "typed date placeholder term '-01-01'"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/fuse.py:36",
+       "names_values": true,
+       "what": "prefer groups whose date does not end with placeholder"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 36,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "term '-01-01' and one test naming it"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Vote over exact date values; largest group wins after precision, then representative.",
+    "family": "1.3",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Precision and source-order tie-break are separate records.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:33",
+       "why": "attribute-name branch is method choice, no test"
+      },
+      {
+       "line": "work/scripts/fuse.py:35",
+       "why": "exact grouping key is form/parameter"
+      },
+      {
+       "line": "work/scripts/fuse.py:36",
+       "why": "precision and source order counted separately; len vote property"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "record id is not a typed term; PRIO row counted"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:7-12",
+       "n": 1,
+       "what": "PRIO release-date row used to pick representative"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 35,
+      "to": 36
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 40,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "exact-date vote; PRIO row for representative; no typed tests."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "artist",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Vote over normalized text/list keys; largest group wins, then representative.",
+    "family": "1.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "key",
+     "resolve",
+     "tok"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Label and genre are decided by M1 alone; tracks vote over whole list, not union.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:13-15",
+       "why": "tok patterns/operations name no typed terms"
+      },
+      {
+       "line": "work/scripts/fuse.py:17-20",
+       "why": "attribute names and key forms are parameters"
+      },
+      {
+       "line": "work/scripts/fuse.py:37",
+       "why": "attribute-name else branch is method choice, no test"
+      },
+      {
+       "line": "work/scripts/fuse.py:39",
+       "why": "len vote count is property; source order counted separately"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "record id is not a typed term; PRIO rows counted"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:7-12",
+       "n": 4,
+       "what": "PRIO rows for name/artist/release-country/tracks used to pick representative"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 13,
+      "to": 20
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 37,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "normalized-key vote; PRIO rows for representative; key patterns generic."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Break ties among winning groups by highest-priority source rank.",
+    "family": "1.2",
+    "from": [
+     "M2",
+     "M3",
+     "M4",
+     "M6"
+    ],
+    "function": [
+     "pr",
+     "resolve"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "For label/genre M1 filter is all; source order here breaks ties in vote/precision/duration groups.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:7-12",
+       "why": "source names are not typed terms; rows counted"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "representative order only picks value for winning group; counted with branch records"
+      },
+      {
+       "line": "work/scripts/fuse.py:32",
+       "why": "len support counted as duration vote"
+      },
+      {
+       "line": "work/scripts/fuse.py:36",
+       "why": "precision and len counted separately"
+      },
+      {
+       "line": "work/scripts/fuse.py:39",
+       "why": "len vote count is property"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:7-12",
+       "n": 6,
+       "what": "PRIO source ranks for attributes where this tie-break decides"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 7,
+      "to": 12
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 26,
+      "to": 26
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 36,
+      "to": 36
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 39,
+      "to": 39
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO rows (6 source-order lists) used as tie-breaks."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSmub3/5_data_fusion"
+ },
+ "cache_key": "76524d4ea36549c29fee47b5f7a33474f3c4fb6aa138e4bee647f90ca4f8396c",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "65e59efc54a6a99aef68859fa260e3a457ce148013f1962afe2b578cd7b3c03e",
+  "files_block": "46635114fadd32bc2091b5ed29f57d9c7eb0ba7ca6cb7557a313d1e6778b85cc",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "7b0168e868034322a0a6b74881753127593f8afeb7638f8c9a1de95ad693eca5",
+  "request": "24f153dbaf78b00ad645a0f51bd04313344297d3d5bfafbf30a11c390c72d7f0",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "719182a74cd41845b78d767f71502402f22227c5e8544ebf763467569943db40",
+  "view": "d01c7be5a2edf59f33554866bcc8d188b118cf6da9db3d781afbd3be09d37df2"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "corrective",
+ "valid": true,
+ "warnings": [
+  "final_methods[1] (M2): r7_items lines 'work/scripts/fuse.py:7-12' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[3] (M4): r7_items lines 'work/scripts/fuse.py:7-12' lies outside the record's where/applied_at (a helper it calls?)",
+  "final_methods[4] (M5): r7_items lines 'work/scripts/fuse.py:7-12' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

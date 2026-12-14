@@ -1,0 +1,465 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M4",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M5",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "duration"
+    ],
+    "does": "Groups duration candidates within +/-5 seconds and selects the group with the largest member support.",
+    "family": "1.13",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Ties in group support size are broken by M5 (1.2). Final integer string formatting at fuse.py:61 is output formatting (no record, rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:25",
+       "why": "empty-value guard (if not vals: return None, []); Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:28",
+       "why": "branch on attribute name (if attr == 'duration':), choice of method; R1, Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:30",
+       "why": "numeric tolerance <= 5 is a parameter of 1.13, not a test or hard-coded value; R7, Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "representative selection from winning group and record-id tie-break after source order that cannot tie; Level 4 section 5 rule 1, D5"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 28,
+      "to": 32
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Prefers specific release dates over year-only -01-01 placeholder dates.",
+    "family": "1.5",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Coded as 1.5 (date precision: full date over year-only placeholder per Level 4 section 5 rule 5). Ties pass to M3 (1.3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:33",
+       "why": "branch on attribute name (elif attr == 'release-date':), choice of method; R1, Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "representative selection from winning group; Level 4 section 5 rule 1"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:36",
+       "n": 1,
+       "what": "'-01-01' date placeholder"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scripts/fuse.py:36",
+       "names_values": true,
+       "what": "not g[0][2].endswith('-01-01') (specific date over year-only placeholder)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 33,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 typed term ('-01-01' date placeholder); 1 test naming it (not endswith('-01-01'))"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "release-date"
+    ],
+    "does": "Votes on exact release-date strings among candidates tied on date specificity.",
+    "family": "1.3",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "resolve"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Second level of the release-date sort key; votes on exact date strings (distinct from M4's keyed voting). Ties pass to M5 (1.2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:33",
+       "why": "branch on attribute name (elif attr == 'release-date':), choice of method; R1, Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "representative selection from winning group; Level 4 section 5 rule 1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 35,
+      "to": 36
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "artist",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "tracks"
+    ],
+    "does": "Groups candidates by attribute-specific canonical keys (sorted tokens, track set, label list, or exact value) and votes by group size.",
+    "family": "1.3",
+    "from": [
+     "M4"
+    ],
+    "function": [
+     "key",
+     "resolve",
+     "tok"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Includes label and genre even though only discogs carries them (D5). Ties pass to M5 (1.2). Output _id and membership in match.py/fuse.py get no record (rule 6).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:14-15",
+       "why": "character/case normalization (NFKD, ASCII, lowercase, non-alphanumeric strip) naming no token and key form; R7, Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:17-19",
+       "why": "branches on attribute names in key(attr, v) and separator '|'; R7, Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:37",
+       "why": "else branch on attribute names, choice of method; R1, Level 4"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "representative selection from winning group; Level 4 section 5 rule 1"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 13,
+      "to": 20
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 37,
+      "to": 39
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 56,
+      "to": 56
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "genre",
+     "label",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Breaks voting ties using a written per-attribute source priority table PRIO and picks the highest-priority source's value.",
+    "family": "1.2",
+    "from": [
+     "M5"
+    ],
+    "function": [
+     "PRIO",
+     "resolve"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "PRIO cannot tie because match.py:33-38 enforces at most one record per source per cluster and PRIO ranks sources distinctly (D5); max/x[1] ties get no 1.1 record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/fuse.py:24",
+       "why": "applies PRIO source list; every source carrying each attribute is in PRIO[attr]"
+      },
+      {
+       "line": "work/scripts/fuse.py:40",
+       "why": "representative selection from winning group and record-id tie-break x[1] after source order that cannot tie; Level 4 section 5 rule 1, D5"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/fuse.py:7-12",
+       "n": 8,
+       "what": "PRIO per-attribute source priority lists (8 attribute rows, 18 source-rank entries)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 7,
+      "to": 12
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 24,
+      "to": 26
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 36,
+      "to": 36
+     },
+     {
+      "file": "work/scripts/fuse.py",
+      "from": 39,
+      "to": 40
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "PRIO table (8 per-attribute source priority lists)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "5. Data fusion",
+  "unit": "GOPUSmub3/5_data_fusion"
+ },
+ "cache_key": "edbd79e45fbe0d77a2706b156c7f4ed898b658f788d785c0f8fc8dc54707481d",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "0f0f77c81b602e19e4b91ad90844ea17c9396c1a7af4d56bffd942f8aff20ecf",
+  "files_block": "46635114fadd32bc2091b5ed29f57d9c7eb0ba7ca6cb7557a313d1e6778b85cc",
+  "phase_file": "a1be714b9b15e9aa0cbdac1a5118a07b7cbba8b1bce78967379038259e8d7e33",
+  "prefix": "7b0168e868034322a0a6b74881753127593f8afeb7638f8c9a1de95ad693eca5",
+  "request": "eb14fc36c8ce78208fc08aa54d563069126be36a7fe52d940273cebd0fe1a29e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "719182a74cd41845b78d767f71502402f22227c5e8544ebf763467569943db40",
+  "view": "d01c7be5a2edf59f33554866bcc8d188b118cf6da9db3d781afbd3be09d37df2"
+ },
+ "list": "fm2",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "5_data_fusion",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,639 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Group dbpedia records with identical raw title and normalized platform into single entity-candidate groups before matching.",
+    "family": "1.1",
+    "fate": {
+     "by": "",
+     "call": 30,
+     "kind": "dropped",
+     "what": "Removed dbpedia title+platform grouping so every record stayed its own singleton group.",
+     "why": ""
+    },
+    "file": "work/src/block.py",
+    "function": [
+     "load_groups"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Created groups.pkl at call 17, which cluster_fuse.py expanded into clusters and correspondences at calls 22 and 27; dropped at call 30 after self_check.py flagged oversized clusters.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     17
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "15-20",
+    "written_call": 17,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Score and classify candidate pairs across all three source pairs using a four-term weighted linear combination.",
+    "family": "1.3",
+    "fate": {
+     "by": "C5",
+     "call": 27,
+     "kind": "replaced",
+     "what": "Replaced heuristic on sales-metacritic with trained HGB (C5); moved heuristic fallback for sd and md into match.py (C6).",
+     "why": "family"
+    },
+    "file": "work/src/match_heur.py",
+    "function": [],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Read tsort, jac, num_conflict, and ydiff from features.py (call 20); ROMAN numerals in features.py are general facts and not counted.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "3-6",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "4 weighted terms on tsort, jac, num_conflict, and clipped ydiff with 0.8 threshold"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily filter accepted pairs one-to-one per source pair across all three source pairs before union-find clustering.",
+    "family": "4.1",
+    "fate": {
+     "by": "",
+     "call": 31,
+     "kind": "dropped",
+     "what": "Stopped running pairwise one_to_one on sd and md (replaced by cluster-level attach C7); sm kept one_to_one as M3.",
+     "why": ""
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "one_to_one"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Applied one_to_one independently to sales-metacritic, sales-dbpedia, and metacritic-dbpedia before union-find clustering in calls 22, 27, and 30.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "18-25, 65-66",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Merge one-to-one edges across all three source pairs via union-find while blocking same-source group merges.",
+    "family": "4.5",
+    "fate": {
+     "by": "",
+     "call": 31,
+     "kind": "dropped",
+     "what": "Stopped calling cluster() when switching to 2-step sm 1:1 (M3) plus dbpedia-to-cluster 1:1 attachment (C7).",
+     "why": ""
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "cluster"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Remained as unused dead code in cluster_fuse.py lines 28-50 after call 31.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     22,
+     27,
+     30
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "28-50, 67",
+    "written_call": 22,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test: same-source conflict check (comp_src[a] & comp_src[b]) before each union"
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Train, score, and classify sales-metacritic pairs using HistGradientBoostingClassifier on 18 similarity features.",
+    "family": "3.2",
+    "fate": {
+     "by": "C9",
+     "call": 47,
+     "kind": "replaced",
+     "what": "Added 4 features (emb, prefix, extra_a, extra_b) to FEATS in features.py and train.py (18 to 22 features).",
+     "why": "features"
+    },
+    "file": "work/src/train.py",
+    "function": [
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Trained in train.py at calls 26, 37, and 44; applied to candidates in match.py (written at call 27) at calls 27 and 37.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     26,
+     27,
+     37,
+     44
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/train.py:9-11,33-57; work/src/match.py:7-17; work/src/features.py:7-101",
+    "written_call": 26,
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "18 features (exact, jac, contain, ratio, tsort, partial, lendiff, num_mismatch, num_conflict, ydiff, dev, genre, csdiff, usdiff, rank_g1, gap_g1, rank_g2, gap_g2); dev_key removes 12 company stop words"
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "releaseyear"
+    ],
+    "does": "Score and classify sales-dbpedia and metacritic-dbpedia pairs using the four-term heuristic fallback until labels arrived.",
+    "family": "1.3",
+    "fate": {
+     "by": "C8",
+     "call": 44,
+     "kind": "replaced",
+     "what": "Replaced sd and md heuristic fallback once sd and md labels arrived and HGB models were trained in train.py.",
+     "why": "family"
+    },
+    "file": "work/src/match.py",
+    "function": [],
+    "id": "C6",
+    "member_sources": [],
+    "notes": "Same linear rule as C2, kept as fallback in match.py for sd and md until work/models/sd.pkl and md.pkl were created at call 44.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     27,
+     37
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "18-21",
+    "written_call": 27,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 4,
+     "tests_naming_values": 0,
+     "what": "4 weighted terms on tsort, jac, num_conflict, and clipped ydiff with 0.8 threshold"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily attach each dbpedia record one-to-one to at most one sales/metacritic cluster by max pair score.",
+    "family": "4.1",
+    "fate": {
+     "by": "M4",
+     "call": 51,
+     "kind": "replaced",
+     "what": "Added 2 written tie-break bonus terms (ydiff_rec == 0 and dev_rec) to dp['adj'] before greedy 1:1 attachment.",
+     "why": "tests"
+    },
+    "file": "work/src/cluster_fuse.py",
+    "function": [
+     "main"
+    ],
+    "id": "C7",
+    "member_sources": [],
+    "notes": "Ranked cluster-dbpedia links purely by max matcher score without year or developer tie-break bonuses.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     31,
+     37,
+     41
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "74-89",
+    "written_call": 31,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Train and evaluate per-pair HistGradientBoostingClassifier models for sales-dbpedia and metacritic-dbpedia on 18 similarity features.",
+    "family": "3.2",
+    "fate": {
+     "by": "C10",
+     "call": 47,
+     "kind": "replaced",
+     "what": "Added 4 features (emb, prefix, extra_a, extra_b) to FEATS in features.py and train.py (18 to 22 features).",
+     "why": "features"
+    },
+    "file": "work/src/train.py",
+    "function": [
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "First ran at call 44 once sd and md labels arrived; evaluated on validation in train.py and inspected in call 45.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     44
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/train.py:9-11,33-57; work/src/features.py:7-101",
+    "written_call": 26,
+    "written_content": {
+     "features": 18,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Same 18 FEATS as C5 (csdiff/usdiff always -1 for dbpedia); dev_key removes 12 company stop words"
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Train, score, and classify sales-metacritic pairs using HistGradientBoostingClassifier on 22 similarity features.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 55,
+     "kind": "replaced",
+     "what": "Added variant_extra (with 46-word VARIANT list) and num_extra to features.py and train.py (22 to 24 features).",
+     "why": "features"
+    },
+    "file": "work/src/match.py",
+    "function": [
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "C9",
+    "member_sources": [],
+    "notes": "Updated in features.py and train.py at call 47 (emb uses embeddings of name, platform, releaseYear, developer; common.py norm_key also strips trailing year).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     48,
+     51,
+     53,
+     54
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/train.py:9-11,47-68; work/src/match.py:7-17; work/src/features.py:7-128",
+    "written_call": 47,
+    "written_content": {
+     "features": 22,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "22 features (C5's 18 + emb, prefix, extra_a, extra_b); dev_key removes 12 company stop words"
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Train and evaluate per-pair HistGradientBoostingClassifier models for sales-dbpedia and metacritic-dbpedia on 22 similarity features.",
+    "family": "3.2",
+    "fate": {
+     "by": "C13",
+     "call": 51,
+     "kind": "replaced",
+     "what": "Dropped csdiff and usdiff (22 to 20 features) and pooled sd and md into one RandomForestClassifier.",
+     "why": "features"
+    },
+    "file": "work/src/train.py",
+    "function": [
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "C10",
+    "member_sources": [],
+    "notes": "Updated at call 47 and trained/evaluated on validation in train.py at call 48.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     48
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/train.py:9-11,38-68; work/src/features.py:7-128",
+    "written_call": 47,
+    "written_content": {
+     "features": 22,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "22 features (C8's 18 + emb, prefix, extra_a, extra_b); dev_key removes 12 company stop words"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear"
+    ],
+    "does": "Train and evaluate HistGradientBoostingClassifier across four sd/md/sm training subsets on 20 dbpedia features.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 49,
+     "kind": "dropped",
+     "what": "Outperformed by RandomForestClassifier on pooled sd+md in the call 49 model comparison.",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C11",
+    "member_sources": [],
+    "notes": "Tested max_iter=200, max_leaf_nodes=8 on sd_val and md_val in call 49.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 49 inline script",
+    "written_call": 49,
+    "written_content": {
+     "features": 20,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "20 features (FEATS minus csdiff, usdiff); dev_key removes 12 company stop words"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear"
+    ],
+    "does": "Train and evaluate LogisticRegression across four sd/md/sm training subsets on 20 dbpedia features.",
+    "family": "3.2",
+    "fate": {
+     "by": "",
+     "call": 49,
+     "kind": "dropped",
+     "what": "Outperformed by RandomForestClassifier on pooled sd+md in the call 49 model comparison.",
+     "why": ""
+    },
+    "file": "",
+    "function": [],
+    "id": "C12",
+    "member_sources": [],
+    "notes": "Tested LogisticRegression(C=1.0, max_iter=2000) on sd_val and md_val in call 49.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     49
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "call 49 inline script",
+    "written_call": 49,
+    "written_content": {
+     "features": 20,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "20 features (FEATS minus csdiff, usdiff); dev_key removes 12 company stop words"
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear"
+    ],
+    "does": "Train, score, and classify pooled sales-dbpedia and metacritic-dbpedia pairs using RandomForestClassifier on 20 similarity features.",
+    "family": "3.2",
+    "fate": {
+     "by": "M2",
+     "call": 55,
+     "kind": "replaced",
+     "what": "Added variant_extra (with 46-word VARIANT list) and num_extra to features.py and train.py (20 to 22 features).",
+     "why": "features"
+    },
+    "file": "work/src/match.py",
+    "function": [
+     "feats",
+     "group_attrs",
+     "main"
+    ],
+    "id": "C13",
+    "member_sources": [],
+    "notes": "RF with the same 20 features was first tested in call 49's comparison script; call 53 swept DB_THR across {0.3, 0.4, 0.5, 0.6}.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     51,
+     53,
+     54
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/train.py:28-29,51-68; work/src/match.py:7-17; work/src/features.py:7-128",
+    "written_call": 51,
+    "written_content": {
+     "features": 20,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 12,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "20 features (FEATS minus csdiff, usdiff); dev_key removes 12 company stop words"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSgab1/4_entity_matching"
+ },
+ "cache_key": "229a97d419daa59f12bc2c7dd7941c881daefa2e922eb1922f535415e85532e5",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "7fbbdacfb7d12ed12e61d32f7fcf33e5291c90d66d298155957fd72366ebdf71",
+  "files_block": "91b0453911eca86368d73c719437173ffee22e8e7177f8631ddbb30d0af1580a",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "57cf3d863763ec724124e1ef58862b3ac0e89e04783c6929d2856f332c17c96a",
+  "request": "28c0eb354ba2b496356d2c7aadce61ddc8a19a5ee4ec678828c678a92355ce4c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "8b0a9ead2c642441041ac3c5d8cc25a05ea7fc5e8c6a7adef5082450e8fa1e44",
+  "view": "7f73545eef69fc26b74d67c126eed6b949892d5887d1380fda9c176d424c8121"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

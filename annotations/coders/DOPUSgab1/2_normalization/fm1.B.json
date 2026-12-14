@@ -1,0 +1,969 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "The platform alias table _P is used by norm_platform (M7) and by the developer validation branch (M6); I counted its terms in both.",
+    "problem": "Unclear whether a typed table read by two normalization steps should be counted in both steps or only in the primary mapping step.",
+    "where": "R7, master lines 837-848; level 4 section 2 rule 1"
+   },
+   {
+    "case": "I approximated _GRULES as 180 keyword terms in M9.",
+    "problem": "The genre keyword table contains many regex alternatives with optional punctuation and alternations, and the document does not give a single mechanical count for all of them.",
+    "where": "R7 pattern counting, master line 837; level 4 section 2 rule 1"
+   },
+   {
+    "case": "I split date range emptying (M3) and ESRB allowed-value emptying (M13) from their parsing/mapping steps.",
+    "problem": "A mapping step can also empty values that break allowed values; it is unclear when to split mapping and validation into two records versus treating emptying as the mapping default.",
+    "where": "N3, master lines 855-856; level 4 section 2 rule 1"
+   },
+   {
+    "case": "I kept criticScore and userScore writers as separate records M10 and M11.",
+    "problem": "The text says a writer for several attributes is one record, but the run has two separate numeric writer functions with different target notations.",
+    "where": "level 4 section 2 rule 1, writer clause"
+   },
+   {
+    "case": "I recorded clean_title for output name normalization but gave key_title no normalization record.",
+    "problem": "clean_title affects both normalized output and a blocking/matching key; the phase boundary for its terms is not explicit.",
+    "where": "B3, master lines 860-862; level 4 section 2 rule 1"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 59,
+      "to": 59
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Removes Wikipedia disambiguator parentheses from game titles.",
+    "family": "1.1",
+    "function": [
+     "clean_title"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Also used by key_title, but that key is for blocking/matching and gets no normalization record (B3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:94",
+       "why": "digits in \\d{4} name no term (level 4 pattern rule)"
+      },
+      {
+       "line": "work/normalize.py:103",
+       "why": "empty-result fallback is a guard, not a test (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:94",
+       "n": 4,
+       "what": "disambiguator markers video game, game, series, franchise"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 94,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 4,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "disambiguator markers"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 60,
+      "to": 60
+     }
+    ],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Parses a date string, keeps the year, and fills a missing month/day.",
+    "family": "1.2",
+    "function": [
+     "date_str"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Range emptying is separated as M3 under N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:273",
+       "why": "pattern digits name no term (level 4)"
+      },
+      {
+       "line": "work/normalize.py:279",
+       "why": "-01-01 is a date filler/general fact, a parameter (R7)"
+      },
+      {
+       "line": "work/normalize.py:274",
+       "why": "parse-failure guard is part of parsing, not a test (N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 269,
+      "to": 276
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 279,
+      "to": 279
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 60,
+      "to": 60
+     }
+    ],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Empties parsed dates outside the allowed year range.",
+    "family": "1.9",
+    "function": [
+     "date_str"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Split from M2 because N3 makes range emptying data-quality validation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:277",
+       "why": "1960 and 2024 are target-schema consistency numbers/parameters (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/normalize.py:277",
+       "names_values": false,
+       "what": "empties dates with year below 1960 or above 2024"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 277,
+      "to": 278
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "target-schema date-range validation"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 62,
+      "to": 62
+     }
+    ],
+    "attributes": [
+     "developer"
+    ],
+    "does": "Rejoins Metacritic developer strings while keeping company suffixes attached.",
+    "family": "1.1",
+    "function": [
+     "mc_dev"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Applied only to metacritic developer values.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:135",
+       "why": "comma is a separator, not a typed term (R7)"
+      },
+      {
+       "line": "work/normalize.py:144",
+       "why": "written join string is what the rule writes, not counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:140",
+       "n": 7,
+       "what": "company suffix tokens inc, ltd, llc, co/ltd, corp, s.a., gmbh"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/normalize.py:140",
+       "names_values": true,
+       "what": "if a comma-separated token is a company suffix, append it to the previous developer"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 132,
+      "to": 144
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "company suffix tokens and suffix-joining branch"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 64,
+      "to": 64
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 74,
+      "to": 74
+     }
+    ],
+    "attributes": [
+     "developer",
+     "publisher"
+    ],
+    "does": "Removes trailing company or developer disambiguation suffixes.",
+    "family": "1.1",
+    "function": [
+     "clean_company"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Same function applies to non-metacritic developer and publisher values.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:127",
+       "why": "parentheses are symbols, not typed terms (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:127",
+       "n": 7,
+       "what": "suffix terms company, developer, video game company, studio, publisher, corporation, video game developer"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 123,
+      "to": 129
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "company suffix removal terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer"
+    ],
+    "does": "Blanks dbpedia developer values that are actually platform aliases.",
+    "family": "1.9",
+    "function": [],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "The _P table is also counted in M7 because this step reads it as a validation list.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:65",
+       "why": "source name dbpedia is not a typed term (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:14-75",
+       "n": 170,
+       "what": "platform alias table read as forbidden developer values"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:65",
+       "names_values": true,
+       "what": "if dbpedia developer is in platform alias table, empty it"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 66
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 170,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "platform alias table used as a developer validation list"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 75,
+      "to": 75
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Maps platform aliases to taxonomy names and strips unmapped disambiguating suffixes.",
+    "family": "1.6",
+    "function": [
+     "_P",
+     "norm_platform"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "The second table lookup after parenthesis stripping stays in the same mapping step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:87",
+       "why": "trailing-parentheses pattern has no letter or digit term (level 4)"
+      },
+      {
+       "line": "work/normalize.py:14-75",
+       "why": "canonical target values are what the table writes, not counted (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:14-75",
+       "n": 170,
+       "what": "platform alias table keys"
+      },
+      {
+       "lines": "work/normalize.py:90",
+       "n": 6,
+       "what": "unmapped suffix terms device, system, console, computer, service, company"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 5,
+      "to": 90
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 176,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "platform alias table plus unmapped suffix cleanup"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Splits Metacritic comma-separated genre strings into unique labels.",
+    "family": "1.2",
+    "function": [],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Kept separate from genre mapping because it parses a list value (1.2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:70",
+       "why": "comma is a separator, not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:70",
+       "why": "empty-label guard is not a test (level 4)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 70,
+      "to": 70
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 71,
+      "to": 71
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 73,
+      "to": 73
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Keeps raw genre labels and adds taxonomy terms from keyword rules.",
+    "family": "1.6",
+    "function": [
+     "_GRULES",
+     "map_genre",
+     "norm_genres"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "SALES_GENRE is unused by the final pipeline and gets no record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:160-204",
+       "why": "output genre names are written values and task taxonomy terms, not counted (R7)"
+      },
+      {
+       "line": "work/normalize.py:211",
+       "why": "rule application loop is table lookup, not a separate test (R7)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:160-204",
+       "n": 180,
+       "what": "keyword-rule alternatives mapped to genre taxonomy terms"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 158,
+      "to": 233
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 180,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "keyword genre rules"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 76,
+      "to": 76
+     }
+    ],
+    "attributes": [
+     "criticscore"
+    ],
+    "does": "Writes critic scores as integer strings without decimal noise.",
+    "family": "1.2",
+    "function": [
+     "int_str"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "Plain float cast feeds the writer and stays in this 1.2 record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:254",
+       "why": "NaN guard is parse failure handling, not a test (N3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 249,
+      "to": 256
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 77,
+      "to": 77
+     }
+    ],
+    "attributes": [
+     "userscore"
+    ],
+    "does": "Writes user scores as one-decimal float strings.",
+    "family": "1.2",
+    "function": [
+     "float_str"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Kept separate from criticScore because it is a different writer function and target notation.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:264",
+       "why": "NaN guard is parse failure handling, not a test (N3)"
+      },
+      {
+       "line": "work/normalize.py:266",
+       "why": ".1f output format is a parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 259,
+      "to": 266
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 78
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Maps the K-A rating code to E.",
+    "family": "1.6",
+    "function": [
+     "esrb"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Split from allowed-value validation under N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:244",
+       "why": "K-A and E are target-schema alias terms, parameters (R7)"
+      },
+      {
+       "line": "work/normalize.py:244",
+       "why": "test only applies the task's alias mapping, so no counted test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 244,
+      "to": 245
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "task alias mapping"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 78
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Keeps only allowed ESRB rating codes and empties others.",
+    "family": "1.9",
+    "function": [
+     "esrb"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "Case folding is preparation carried out in this validation step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:246",
+       "why": "allowed codes are ESRB taxonomy terms from the task, parameters (R7)"
+      },
+      {
+       "line": "work/normalize.py:246",
+       "why": "membership check only applies the task's allowed values, no counted test (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 243,
+      "to": 243
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 246,
+      "to": 246
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "allowed-value validation"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 79,
+      "to": 79
+     }
+    ],
+    "attributes": [
+     "series"
+    ],
+    "does": "Extracts series names from list titles and removes franchise suffixes.",
+    "family": "1.1",
+    "function": [
+     "clean_series"
+    ],
+    "id": "M14",
+    "member_sources": [],
+    "notes": "The extraction keeps the rest of the same attribute, so it is 1.1 rather than 1.7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:151",
+       "why": "optional (video ) is absent under ? and names no term (level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:151",
+       "n": 2,
+       "what": "list-title markers List of and games"
+      },
+      {
+       "lines": "work/normalize.py:154",
+       "n": 5,
+       "what": "suffix terms video game series, video game franchise, series, franchise, video game"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "series"
+       ],
+       "line": "work/normalize.py:151",
+       "names_values": true,
+       "what": "if value matches List of ... games, replace it with the captured series name"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 147,
+      "to": 155
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "list-title and suffix cleanup terms"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DOPUSgab1/2_normalization"
+ },
+ "cache_key": "851be480eda42b759fe7cea171d83b5476d9cc605901947863e64eb4d559d08f",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "3bfadddfbadd17c49194826e1134c0ee778caa21d606ae0150609f16687ba7d7",
+  "request": "21f640477a5e14670fdf0cd6e4124859f08966de35793bd3eb3069903e587b1e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[5] (M6): r7_items lines 'work/normalize.py:14-75' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

@@ -1,0 +1,2306 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 3,
+  "decided_by": {
+   "A+B": 6,
+   "A+C": 3,
+   "B+C": 2,
+   "B+C,median": 2
+  },
+  "dropped": 3,
+  "final": 13,
+  "items": 13,
+  "kept_for_check": 1,
+  "outcomes": {
+   "decided": 11,
+   "median": 2
+  },
+  "presence": 0,
+  "unresolved": 0
+ },
+ "dispute": "6 differing items",
+ "document_problems": [
+  {
+   "case": "M7 keeps founded's 1700-2016 range as a 1.9 step but does not count its test.",
+   "from": "B",
+   "problem": "Whether a validation that only applies schema-declared bounds counts as a test is unclear.",
+   "where": "R7 [master 837], N3 [master 855]"
+  },
+  {
+   "case": "M1 and M9 counted the 83 typed alias rows as rows.",
+   "from": "B",
+   "problem": "Country alias rows could be parameters since country names are general facts.",
+   "where": "R7 [master 837] general facts vs table rows"
+  },
+  {
+   "case": "M9 kept 1.1.",
+   "from": "B",
+   "problem": "City normalization sits between 1.1 (cutting listed parts) and 1.14 (column frequency picks the kept segment).",
+   "where": "N2 [master 854], level 4 section 2 rule 1"
+  },
+  {
+   "case": "M2 recorded as 2.3 with source coding_agent.",
+   "from": "B",
+   "problem": "Final code reads an embedding-derived table with no embedding call; family and source are ambiguous.",
+   "where": "level 4 section 2 rule 3, R2"
+  },
+  {
+   "case": "M4 kept pass-1's folded count of 43.",
+   "from": "B",
+   "problem": "Whether duplicated dotted legal-suffix spellings count apart from their plain forms is unclear.",
+   "where": "level 4 pattern rules [level 4 7]"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "FM-L1",
+   "how": "cut",
+   "id": "M2",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [],
+    "attributes": [
+     "industry"
+    ],
+    "does": "Map source sector values to GICS industry via cached auto map plus typed overrides, else empty",
+    "family": "1.6",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "IMAP",
+     "OVR",
+     "norm_industry"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Embedding NN that built auto map is in industry_map_build.py, not run by rebuild.sh, so no final 2.3 record.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:49-50",
+       "why": "industry_map_auto.csv rows were computed by code, not typed (R7); final code only reads stored map (level 4 rule 3)"
+      },
+      {
+       "line": "work/src/normalize.py:51-53",
+       "why": "Unmapped-to-empty is mapping default (N3); GICS values are what rows write"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/src/industry_overrides.py:3-26",
+       "n": 67,
+       "what": "typed source-sector to GICS override rows"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 49,
+      "to": 53
+     },
+     {
+      "file": "work/src/industry_overrides.py",
+      "from": 1,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 67,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "67 typed override rows mapping source sectors to GICS industries"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (the cut of B and C)"
+  },
+  {
+   "group": "FM-L3",
+   "how": "cut",
+   "id": "M7",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 157,
+      "to": 157
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 161,
+      "to": 162
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 163,
+      "to": 163
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 178,
+      "to": 178
+     }
+    ],
+    "attributes": [
+     "assets",
+     "founded",
+     "revenue"
+    ],
+    "does": "Empties founded dates outside the schema's range and money values that are non-finite or negative.",
+    "family": "1.9",
+    "from": [
+     "M7",
+     "M8"
+    ],
+    "function": [
+     "norm_date",
+     "norm_money"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Validation split off from both parse/writer records (N3); holds M8's emptied-value guard.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:92",
+       "why": "bounds copied from the target schema's x-pydi-consistency rule; a test that only applies it is no test (R7)"
+      },
+      {
+       "line": "work/src/normalize.py:98",
+       "why": "0 is a number a quantity is compared with — parameter (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "assets",
+        "revenue"
+       ],
+       "line": "work/src/normalize.py:98",
+       "names_values": false,
+       "what": "non-finite or negative money emptied"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 92,
+      "to": 92
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 98,
+      "to": 99
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "range guards on founded and money; only the money guard counts as a test"
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (the cut of A and C)"
+  },
+  {
+   "group": "FM-L3",
+   "how": "cut",
+   "id": "M8",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 161,
+      "to": 162
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 178,
+      "to": 178
+     }
+    ],
+    "attributes": [
+     "assets",
+     "revenue"
+    ],
+    "does": "Writes parsed money numbers as rounded integer USD strings (the writer for all money attributes).",
+    "family": "1.2",
+    "from": [
+     "M8"
+    ],
+    "function": [
+     "norm_money"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Writer record; its validation part split to M7.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:96",
+       "why": "float cast only feeds the writer (level 4 rule 1)"
+      },
+      {
+       "line": "work/src/normalize.py:98",
+       "why": "the emptying guard is a validation step recorded in M7 (N3)"
+      },
+      {
+       "line": "work/src/normalize.py:100",
+       "why": "rounding/int cast is the writer's form (level 4 rule 1)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 95,
+      "to": 97
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 99,
+      "to": 100
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic numeric writer"
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (the cut of A and C)"
+  }
+ ],
+ "items": {
+  "final_methods": [
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "generic",
+      "B": "rows",
+      "C": "rows",
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 0,
+      "B": 83,
+      "C": 8,
+      "decided_by": "median"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "B+C",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C,median",
+    "fid": "FM1",
+    "fields": {
+     "attributes": [
+      "country"
+     ],
+     "family": "1.5",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 8,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "country"
+     ],
+     "does": "Map country names via CLDR taxonomy plus manual aliases to CLDR canonical name, else empty",
+     "family": "1.5",
+     "from": [
+      "M1"
+     ],
+     "function": [
+      "CMAP",
+      "norm_country"
+     ],
+     "id": "M1",
+     "member_sources": [],
+     "notes": "CMAP built from CLDR file and typed alias dict; pandas read is author's tool (N1).",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:10-14",
+        "why": "CLDR taxonomy rows are given by the task, a parameter (R7)"
+       },
+       {
+        "line": "work/src/normalize.py:15-36",
+        "why": "83 manual alias rows are general facts, country names (R7 parameters)"
+       },
+       {
+        "line": "work/src/normalize.py:38-46",
+        "why": "Unmapped-to-empty is the mapping default (N3); lookup is the mapping, not a test"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 10,
+       "to": 46
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 8,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M1",
+     "B": "M1",
+     "C": "M1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "industry"
+      ],
+      "C": [
+       "industry"
+      ],
+      "decided_by": "B+C"
+     },
+     "family": {
+      "A": null,
+      "B": "2.3",
+      "C": "2.3",
+      "decided_by": "B+C"
+     },
+     "feature_attributes": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P2",
+      "C": "P2",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "generic",
+      "C": "generic",
+      "decided_by": "B+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "test_attributes": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "B+C",
+     "feature_attributes": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": "B+C",
+     "residual_nearest": "B+C",
+     "rows": "B+C",
+     "source": "B+C",
+     "test_attributes": "B+C",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C",
+    "fid": "FM2",
+    "fields": {
+     "attributes": [
+      "industry"
+     ],
+     "family": "2.3",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P2",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 158,
+       "to": 158
+      },
+      {
+       "file": "work/src/normalize.py",
+       "from": 162,
+       "to": 162
+      }
+     ],
+     "attributes": [
+      "industry"
+     ],
+     "does": "Replaces each source industry value with its nearest GICS industry/sub-industry by cached embedding cosine argmax.",
+     "family": "2.3",
+     "from": [
+      "M2"
+     ],
+     "function": [
+      "IMAP",
+      "auto",
+      "norm_industry"
+     ],
+     "id": "M2",
+     "member_sources": [],
+     "notes": "Table built by work/src/industry_map_build.py (OpenAI embeddings as a tool, author's argmax); source per R2/R6.",
+     "paradigm": 2,
+     "paradigm_class": "P2",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:49",
+        "why": "industry_map_auto.csv rows were computed by code, not typed — rows that code computed do not count (R7)"
+       },
+       {
+        "line": "work/src/industry_map_build.py:11-16",
+        "why": "GICS anchors read from the task's taxonomy — parameter (R7)"
+       },
+       {
+        "line": "work/src/industry_map_build.py:20",
+        "why": "'Company industry: ' is text the code writes, not a term it looks for (R7)"
+       },
+       {
+        "line": "work/src/normalize.py:53",
+        "why": "empty result is the mapping's default (N3)"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 49,
+       "to": 53
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic: cached embedding nearest-neighbour table applied as is"
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": null,
+     "B": "M2",
+     "C": "M2"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM3",
+    "fields": {
+     "attributes": [
+      "industry"
+     ],
+     "family": "1.6",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 67,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 158,
+       "to": 158
+      },
+      {
+       "file": "work/src/normalize.py",
+       "from": 162,
+       "to": 162
+      }
+     ],
+     "attributes": [
+      "industry"
+     ],
+     "does": "Typed alias table overriding embedding-map results for frequent or obviously wrong source industry values.",
+     "family": "1.6",
+     "from": [
+      "M3"
+     ],
+     "function": [
+      "OVR"
+     ],
+     "id": "M3",
+     "member_sources": [],
+     "notes": "Own step: a fallback deciding what M2 got wrong (R1); report.md:25-26.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/industry_overrides.py:3-26",
+        "why": "the GICS names the rows write are what the code writes, not terms it looks for (R7)"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/src/industry_overrides.py:1-27",
+        "n": 67,
+        "what": "source-value keys mapped to GICS industry names (Automotive industry, Fast food, E-commerce, …)"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/industry_overrides.py",
+       "from": 1,
+       "to": 27
+      },
+      {
+       "file": "work/src/normalize.py",
+       "from": 50,
+       "to": 50
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 67,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "67 typed override rows"
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": "M2",
+     "B": "M3",
+     "C": "M3"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "rows": {
+      "A": 53,
+      "B": 43,
+      "C": 53,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+C",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+C",
+    "fid": "FM4",
+    "fields": {
+     "attributes": [
+      "name"
+     ],
+     "family": "1.1",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 53,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "name"
+     ],
+     "does": "Strip parenthetical qualifiers and legal-form suffixes iteratively from company names",
+     "family": "1.1",
+     "from": [
+      "M3"
+     ],
+     "function": [
+      "LEG_RE",
+      "norm_name"
+     ],
+     "id": "M3",
+     "member_sources": [],
+     "notes": "Removed words are typed terms (R7); holdings? counted once, lookahead xx excluded.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:60-66",
+        "why": "Parenthetical pattern, punctuation and whitespace operations name no token (R7); while-loop is a guard"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/src/normalize.py:56-57",
+        "n": 53,
+        "what": "legal-form suffix alternatives removed"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 56,
+       "to": 67
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 53,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "53 legal-form suffix terms stripped iteratively"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M3",
+     "B": "M4",
+     "C": "M4"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM5",
+    "fields": {
+     "attributes": [
+      "keypeople"
+     ],
+     "family": "1.2",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "keypeople"
+     ],
+     "does": "Parse list or single person string to JSON list, strip parentheticals, dedupe, cap 20",
+     "family": "1.2",
+     "from": [
+      "M4"
+     ],
+     "function": [
+      "norm_people"
+     ],
+     "id": "M4",
+     "member_sources": [],
+     "notes": "Bracket stripping is cleanup within list parsing; kept as one 1.2 record.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:74-82",
+        "why": "List-parse form and bracket pattern name no typed term; 20 is a cap/number parameter (R7)"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 70,
+       "to": 82
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M4",
+     "B": "M5",
+     "C": "M5"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM6",
+    "fields": {
+     "attributes": [
+      "founded"
+     ],
+     "family": "1.2",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "founded"
+     ],
+     "does": "Parse YYYY-MM-DD or YYYY dates, complete year with 01-01, else empty",
+     "family": "1.2",
+     "from": [
+      "M5"
+     ],
+     "function": [
+      "norm_date"
+     ],
+     "id": "M5",
+     "member_sources": [],
+     "notes": "Author's regex/float-style parsing (level 4 rule 4).",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:86-90",
+        "why": "Date patterns are parse form, an input format parameter; digits name no term (level 4); 01-01 filler is no number (R7)"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 84,
+       "to": 91
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M5",
+     "B": "M6",
+     "C": "M7"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "founded"
+      ],
+      "B": null,
+      "C": [
+       "founded"
+      ],
+      "decided_by": "A+C"
+     },
+     "family": {
+      "A": "1.9",
+      "B": null,
+      "C": "1.9",
+      "decided_by": "A+C"
+     },
+     "feature_attributes": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "features": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "features_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "member_sources": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "models_tested": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "paradigm_class": {
+      "A": "P1",
+      "B": null,
+      "C": "P1",
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "generic",
+      "B": null,
+      "C": "generic",
+      "decided_by": "A+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "A+C"
+     },
+     "rows": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "source": {
+      "A": [
+       "coding_agent",
+       ""
+      ],
+      "B": null,
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "A+C"
+     },
+     "test_attributes": {
+      "A": [],
+      "B": null,
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     },
+     "tests_naming_values": {
+      "A": 0,
+      "B": null,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+C",
+     "feature_attributes": "A+C",
+     "features": "A+C",
+     "features_naming_values": "A+C",
+     "member_sources": "A+C",
+     "models_tested": "A+C",
+     "paradigm_class": "A+C",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+C",
+     "rows": "A+C",
+     "source": "A+C",
+     "test_attributes": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+C"
+    },
+    "decided_by_item": "A+C",
+    "fid": "FM7",
+    "fields": {
+     "attributes": [
+      "founded"
+     ],
+     "family": "1.9",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut A+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "founded"
+     ],
+     "does": "Empty parsed dates outside 1700-01-01 to 2016-12-31 range",
+     "family": "1.9",
+     "from": [
+      "M6"
+     ],
+     "function": [
+      "norm_date"
+     ],
+     "id": "M6",
+     "member_sources": [],
+     "notes": "Validation split from parsing per N3/checklist.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:92",
+        "why": "Range is copied from target schema, a parameter; a test only applying it is no test (R7)"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 92,
+       "to": 93
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M6",
+     "B": null,
+     "C": "M8"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM8",
+    "fields": {
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "family": "1.2",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut A+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "does": "Parse money strings as float and write rounded integer string",
+     "family": "1.2",
+     "from": [
+      "M7"
+     ],
+     "function": [
+      "norm_money"
+     ],
+     "id": "M7",
+     "member_sources": [],
+     "notes": "Writer rounding is part of this 1.2 record.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:95-100",
+        "why": "float/int conversion is author's parsing (level 4 rule 4); scale default 1.0 is a parameter"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 95,
+       "to": 100
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M7",
+     "B": "M8",
+     "C": "M9"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "assets",
+       "revenue"
+      ],
+      "B": [
+       "assets",
+       "founded",
+       "revenue"
+      ],
+      "C": [
+       "assets",
+       "revenue"
+      ],
+      "decided_by": "A+C"
+     },
+     "r7_kind": {
+      "A": "generic",
+      "B": "tests",
+      "C": "generic",
+      "decided_by": "A+C"
+     },
+     "test_attributes": {
+      "A": [],
+      "B": [
+       "assets",
+       "revenue"
+      ],
+      "C": [],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+C",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+C",
+     "tests": "A+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+C",
+    "fid": "FM9",
+    "fields": {
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "family": "1.9",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut A+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "does": "Empty non-finite or negative money values",
+     "family": "1.9",
+     "from": [
+      "M8"
+     ],
+     "function": [
+      "norm_money"
+     ],
+     "id": "M8",
+     "member_sources": [],
+     "notes": "Validation split from parsing per N3.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:98",
+        "why": "Zero minimum is target schema minimum, a parameter; test only applying it is no test (R7)"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 98,
+       "to": 98
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M8",
+     "B": "M7",
+     "C": "M10"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM10",
+    "fields": {
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "family": "1.4",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [
+      "assets",
+      "revenue"
+     ],
+     "tests": 2,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "assets",
+      "revenue"
+     ],
+     "does": "Scale dbpedia money by value size: under 1000 billions, under 1e6 millions, else as-is",
+     "family": "1.4",
+     "from": [
+      "M9"
+     ],
+     "function": [
+      "dbp_money"
+     ],
+     "id": "M9",
+     "member_sources": [],
+     "notes": "Scale implied by value size stays 1.4 (N2).",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:178",
+        "why": "Scale factors and thresholds are numbers a quantity is compared with, parameters (R7); norm_money counts in M7 only"
+       }
+      ],
+      "rows": [],
+      "tests": [
+       {
+        "attributes": [
+         "assets",
+         "revenue"
+        ],
+        "line": "work/src/normalize.py:178",
+        "names_values": false,
+        "what": "value under 1000 scaled by 1e9"
+       },
+       {
+        "attributes": [
+         "assets",
+         "revenue"
+        ],
+        "line": "work/src/normalize.py:178",
+        "names_values": false,
+        "what": "value in [1000,1e6) scaled by 1e6"
+       }
+      ]
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 173,
+       "to": 178
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 2,
+      "tests_naming_values": 0,
+      "what": "two scale-branch conditions with numeric parameters"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M9",
+     "B": "M12",
+     "C": "M14"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "family": {
+      "A": "1.7",
+      "B": "1.1",
+      "C": "1.1",
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 116,
+      "B": 202,
+      "C": 117,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 1,
+      "B": 4,
+      "C": 8,
+      "decided_by": "median"
+     },
+     "tests_naming_values": {
+      "A": 1,
+      "B": 3,
+      "C": 6,
+      "decided_by": "median"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "B+C",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "median",
+     "tests_naming_values": "median"
+    },
+    "decided_by_item": "B+C,median",
+    "fid": "FM11",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": "1.1",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 117,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [
+      "city"
+     ],
+     "tests": 4,
+     "tests_naming_values": 3
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "city"
+     ],
+     "does": "Split concatenated dbpedia headquarters, drop region/country/digit segments, pick most frequent remaining segment",
+     "family": "1.1",
+     "from": [
+      "M10"
+     ],
+     "function": [
+      "REGIONS",
+      "US_STATES",
+      "build_city_norm",
+      "split_concat"
+     ],
+     "id": "M10",
+     "member_sources": [],
+     "notes": "City segment extraction is 1.7 per D6 list; frequency choice is part of same step.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:133",
+        "why": "CMAP country names are general facts/taxonomy, parameters (R7)"
+       },
+       {
+        "line": "work/src/normalize.py:112",
+        "why": "Washington, D.C. replacement is parse cleanup form; its terms are part of the segment handling, not counted separately"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/src/normalize.py:103-109",
+        "n": 107,
+        "what": "US state and region names dropped from headquarters segments"
+       },
+       {
+        "lines": "work/src/normalize.py:116",
+        "n": 9,
+        "what": "name prefixes kept joined in split_concat (Mc, Mac, De, La, Le, Di, Du, Van, O)"
+       }
+      ],
+      "tests": [
+       {
+        "attributes": [
+         "city"
+        ],
+        "line": "work/src/normalize.py:133",
+        "names_values": true,
+        "what": "segment kept only if not region, not country, no digit"
+       }
+      ]
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 102,
+       "to": 138
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 117,
+      "tests": 4,
+      "tests_naming_values": 3,
+      "what": "107 region terms and 9 name prefixes; one segment-filter test naming values"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M10",
+     "B": "M9",
+     "C": "M11"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "generic",
+      "B": "tests",
+      "C": "tests",
+      "decided_by": "B+C"
+     },
+     "test_attributes": {
+      "A": [],
+      "B": [
+       "city"
+      ],
+      "C": [
+       "city"
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "B+C",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "B+C",
+     "tests": "B+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "FM12",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": "1.1",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [
+      "city"
+     ],
+     "tests": 1,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "city"
+     ],
+     "does": "Take fullcontact city before first comma, title-case all-caps values",
+     "family": "1.1",
+     "from": [
+      "M11"
+     ],
+     "function": [
+      "fc_city_norm"
+     ],
+     "id": "M11",
+     "member_sources": [],
+     "notes": "Cutting part off own value keeping rest is 1.1.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:142-143",
+        "why": "Comma split and case operation name no token; length 3 is a number parameter"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 140,
+       "to": 144
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 1,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M11",
+     "B": "M10",
+     "C": "M12"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {},
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+B",
+    "fid": "FM13",
+    "fields": {
+     "attributes": [
+      "name"
+     ],
+     "family": "1.7",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "name"
+     ],
+     "does": "Rebuild broken dbpedia names from entity_uri when name contains replacement character",
+     "family": "1.7",
+     "from": [
+      "M12"
+     ],
+     "function": [
+      "dname"
+     ],
+     "id": "M12",
+     "member_sources": [],
+     "notes": "Value taken from another attribute (entity_uri) is 1.7; then norm_name applies.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/src/normalize.py:153",
+        "why": "Replacement character is a symbol, no typed term (R7); guard is fallback trigger, no test"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/src/normalize.py",
+       "from": 151,
+       "to": 155
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M12",
+     "B": "M11",
+     "C": "M13"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "kept_for_check": [
+  {
+   "group": "FM-L2",
+   "how": "c_extra",
+   "id": "M6",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 159,
+      "to": 159
+     },
+     {
+      "file": "work/src/normalize.py",
+      "from": 165,
+      "to": 165
+     }
+    ],
+    "attributes": [
+     "keypeople"
+    ],
+    "does": "Strips parenthetical disambiguators from each key-person name.",
+    "family": "1.1",
+    "from": [
+     "M6"
+    ],
+    "function": [
+     "norm_people"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Second purpose inside norm_people beyond list parsing (level 4 section 2 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/src/normalize.py:80",
+       "why": "parenthetical symbol regex \\s*\\([^)]*\\) has no typed terms (R7)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/src/normalize.py",
+      "from": 80,
+      "to": 80
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   "slot": "C",
+   "status": "kept_for_check",
+   "why": "A+B (cut alike; C's record backs no pair)"
+  }
+ ],
+ "list_id": "fm",
+ "matching": [
+  {
+   "A": "M1",
+   "B": "M1",
+   "C": "M1",
+   "fid": "FM1",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M3",
+   "B": "M4",
+   "C": "M4",
+   "fid": "FM4",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M4",
+   "B": "M5",
+   "C": "M5",
+   "fid": "FM5",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.9231
+  },
+  {
+   "A": "M5",
+   "B": "M6",
+   "C": "M7",
+   "fid": "FM6",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.8889
+  },
+  {
+   "A": "M9",
+   "B": "M12",
+   "C": "M14",
+   "fid": "FM10",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M10",
+   "B": "M9",
+   "C": "M11",
+   "fid": "FM11",
+   "list": "final_methods",
+   "overlap": 0.973,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M11",
+   "B": "M10",
+   "C": "M12",
+   "fid": "FM12",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "M12",
+   "B": "M11",
+   "C": "M13",
+   "fid": "FM13",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "2_normalization",
+ "run": "GOPUScob1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 20,
+  "B": 20,
+  "neither": 4
+ },
+ "unit": "GOPUScob1/2_normalization",
+ "unresolved": []
+}

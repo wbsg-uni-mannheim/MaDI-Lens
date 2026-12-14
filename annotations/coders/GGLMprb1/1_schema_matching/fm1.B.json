@@ -1,0 +1,242 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I recorded prep.py's unified-column map as M1 and normalize.py's sm_mapping table as M2.",
+    "problem": "The phase file has no level-4 section for schema matching, so the cut between an intermediate column map and the final target-attribute map is not specified.",
+    "where": "level 4 for schema matching; master lines 809-822 absent for this phase"
+   },
+   {
+    "case": "In M2 I counted source-column entries such as color and form_factor because they are source columns, and left target attribute names not counted.",
+    "problem": "R7 says terms given by the target schema are parameters, while schema matching says source-column names count; this is ambiguous when a source column name equals a target attribute name.",
+    "where": "R7, master line 837; schema-matching typed-term sentence"
+   },
+   {
+    "case": "I folded the id decision into M1 and noted its carry-out in M2 instead of creating a separate record.",
+    "problem": "The final sm_mapping.csv omits target id, but the pipeline still maps source id to target id through record_id; whether this needs a separate schema-matching record is unclear.",
+    "where": "M2, work/scripts/normalize.py:358"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "bus",
+     "cap",
+     "cat",
+     "chip",
+     "color",
+     "conn",
+     "currency",
+     "desc",
+     "ff",
+     "h",
+     "id",
+     "iface",
+     "l",
+     "mem",
+     "model",
+     "mpn",
+     "price",
+     "rd",
+     "title",
+     "url",
+     "vram",
+     "w",
+     "wr",
+     "wt"
+    ],
+    "does": "Maps each source JSON column to a unified field and preserves the source id.",
+    "family": "1.1",
+    "function": [
+     "FIELDS",
+     "SRC"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Intermediate schema-matching map; normalize.py later maps these unified fields to target attributes.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/prep.py:3",
+       "why": "R7: FIELDS are internal output column names written by the code, not source-column terms"
+      },
+      {
+       "line": "work/scripts/prep.py:5-8",
+       "why": "SRC id entries are unused; the direct id read on line 15 is counted instead"
+      },
+      {
+       "line": "work/scripts/prep.py:2",
+       "why": "R7: path/file names are not counted terms"
+      },
+      {
+       "line": "work/scripts/prep.py:15",
+       "why": "R7: dataset_{ds} writes source/file names, not terms searched in values"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/prep.py:5-8",
+       "n": 96,
+       "what": "24 source column names per dataset used to fill the unified fields"
+      },
+      {
+       "lines": "work/scripts/prep.py:15",
+       "n": 1,
+       "what": "source column id read into record_id"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/prep.py",
+      "from": 3,
+      "to": 18
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 97,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Hard-coded source-column map to unified fields plus direct id read; no tests or features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "bus_type",
+     "chipset_name",
+     "color",
+     "description",
+     "form_factor",
+     "height_mm",
+     "interface_type",
+     "length_mm",
+     "memory_type",
+     "model",
+     "model_number",
+     "price",
+     "pricecurrency",
+     "product_type",
+     "read_speed_mb_s",
+     "storage_connection_type",
+     "storage_gb",
+     "title",
+     "url",
+     "vram_gb",
+     "weight_g",
+     "width_mm",
+     "write_speed_mb_s"
+    ],
+    "does": "Writes sm_mapping.csv from a hard-coded table of source columns to target attributes.",
+    "family": "1.1",
+    "function": [
+     "mapping"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Produces submission/sm_mapping.csv; target id is omitted there and is carried from M1 at normalize.py:358.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/scripts/normalize.py:409-435",
+       "why": "R7: target attribute names are copied from the target schema and are parameters"
+      },
+      {
+       "line": "work/scripts/normalize.py:440",
+       "why": "R7: dataset names are source/file names, not counted terms"
+      },
+      {
+       "line": "work/scripts/normalize.py:441",
+       "why": "R7: score 1.0 is a value the code writes, not a hard-coded decision term"
+      },
+      {
+       "line": "work/scripts/normalize.py:438",
+       "why": "R7: hardware_trimmed target label is copied from the target schema"
+      },
+      {
+       "line": "work/scripts/normalize.py:358",
+       "why": "id is copied from record_id as carry-out of M1; not a source-column term in this mapping table"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/scripts/normalize.py:409-435",
+       "n": 96,
+       "what": "source column names for 24 target attributes across four datasets"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/scripts/normalize.py",
+      "from": 409,
+      "to": 442
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 96,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Hard-coded source-column to target-attribute table; no tests or features."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "1. Schema matching",
+  "unit": "GGLMprb1/1_schema_matching"
+ },
+ "cache_key": "c9bf2824c35a64673a220dc07ddc51893740e6d13c71842daf2122eaa1ec7bec",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "116bd6a0e5b151d76698b60ee9b621214663f810f1f2c784e91f5e07cec5bf17",
+  "phase_file": "c8cb55b25198372ea8b00dd2828a09bcf4882fa28ac663faacd402d0537b808c",
+  "prefix": "5bfc77f89769eb74d7ab02f19aecb5bc55269f6ecb5fe1e47031929649c8c5cd",
+  "request": "4beb1959d908f1e6801328d1bd721c5e2b96a945c1831b238e520c64ab89e72b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "7a217b50fdd37d4f3045a23af8453d15eeba4948c10994da2564fe957b67345f",
+  "view": "57655c7a434c345e0e056c6f171e999a3c65e0f4ebdd489ac2efc85124c79e0b"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "1_schema_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

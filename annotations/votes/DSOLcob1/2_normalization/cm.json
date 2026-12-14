@@ -1,0 +1,1826 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 2,
+  "decided_by": {
+   "A+C,median,per_element": 1,
+   "B+C": 2,
+   "B+C,median": 1,
+   "median": 1
+  },
+  "dropped": 5,
+  "final": 5,
+  "items": 9,
+  "outcomes": {
+   "decided": 2,
+   "median": 3,
+   "partly": 3,
+   "split": 1
+  },
+  "presence": 3,
+  "unresolved": 4
+ },
+ "dispute": "10 differing items",
+ "document_problems": [
+  {
+   "case": "clean_city edits at calls 82,83,84,85,108,109 all before run 101; coded as one replacement of C4 by M7 with M8 noted.",
+   "from": "A",
+   "problem": "City edits at 82-85 and 108-109 mix M7 mapping rewrite and M8 validation emptying in same function; exact split of tests between M7 and M8 in intermediate versions is ambiguous from trace alone.",
+   "where": "Level 4 section 2 rule 1, M7/M8 split"
+  },
+  {
+   "case": "Counts for C1-C5 are best estimates from call 16 file content shown in trace; parameter-only changes (call 32 ascii replacements, call 33 parenthetical terms, call 35 country alias rows, call 65 legal suffix terms) treated as notes with no creation record per checklist.",
+   "from": "A",
+   "problem": "Exact typed-term counts for versions at call 16 cannot be fully recovered because later edits overwrote lists (LEGAL, parentheticals, REGIONS) without preserving counts in trace.",
+   "where": "R7 written_content for early versions"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "cut",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "city"
+    ],
+    "does": "Split concatenated DBpedia city, prefer city-vocab piece, apply city aliases",
+    "family": "1.6",
+    "fate": {
+     "by": "C4",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added REGIONS exclusion and facility-word filter to usable city pieces",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "clean_city"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Only first rebuild ran this version. REGIONS table added at 36, applied at 37.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:82-99 (version at call 16)",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "CITY_ALIASES 8 entries; camel split, vocab preference, comma cut"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (the cut of B and C)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "cut",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "city"
+    ],
+    "does": "Clean concatenated city with region/facility filter, Tokyo wards, New York handling",
+    "family": "1.6",
+    "fate": {
+     "by": "M7",
+     "call": 82,
+     "kind": "replaced",
+     "what": "Rewrote camel/digit split, added region-only and facility/country emptying (M8), city_context logic",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "clean_city"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Ran at 41,68. Edits 82-85 and 108-109 all before run 101, so intermediate versions never ran.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     41,
+     68
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:82-108 (version at calls 37-81)",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 4,
+     "tests_naming_values": 1,
+     "what": "REGIONS list, facility words, Tokyo ward list, city aliases"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (the cut of B and C)"
+  },
+  {
+   "group": "CM-L3",
+   "how": "presence",
+   "id": "C1",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "industry"
+    ],
+    "does": "Embed source industry labels and GICS taxonomy terms; map each label to nearest industry.",
+    "family": "2.3",
+    "fate": {
+     "by": "",
+     "call": 16,
+     "kind": "dropped",
+     "what": "Final pipeline reads cached industry_map.csv; script not run by rebuild.",
+     "why": "source"
+    },
+    "file": "work/prepare_industries.py",
+    "function": [
+     "prepare_industries"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "One-off artifact-producing script; its cached map is the source of M11.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "residual": null,
+    "run_calls": [
+     15
+    ],
+    "source": {
+     "kind": "library",
+     "name": "openai text-embedding-3-small"
+    },
+    "where": "work/prepare_industries.py:11-31",
+    "written_call": 14,
+    "written_content": {
+     "features": 1,
+     "features_naming_values": 0,
+     "models_tested": [
+      "OpenAI text-embedding-3-small"
+     ],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Embedding similarity to GICS taxonomy terms."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L4",
+   "how": "presence",
+   "id": "C8",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "industry"
+    ],
+    "does": "Write typed source-label to GICS industry overrides.",
+    "family": "1.6",
+    "fate": {
+     "by": "",
+     "call": 25,
+     "kind": "dropped",
+     "what": "One-off script not run by rebuild; its output is read by M12.",
+     "why": "source"
+    },
+    "file": "work/make_industry_overrides.py",
+    "function": [
+     "make_industry_overrides"
+    ],
+    "id": "C8",
+    "member_sources": [],
+    "notes": "Artifact-producing script; fate call is its last run.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     25
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/make_industry_overrides.py:5-73",
+    "written_call": 24,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 925,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "Typed manual GICS industry override table."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L5",
+   "how": "presence",
+   "id": "C9",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "name"
+    ],
+    "does": "Strip legal suffixes and expanded parenthetical descriptors.",
+    "family": "1.1",
+    "fate": {
+     "by": "M2",
+     "call": 65,
+     "kind": "replaced",
+     "what": "Legal suffix pattern expanded for dotted S.p.A/S.r.l.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "LEGAL",
+     "name_clean"
+    ],
+    "id": "C9",
+    "member_sources": [],
+    "notes": "Version that ran at call 41.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     41
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:34-41",
+    "written_call": 33,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 144,
+     "tests": 2,
+     "tests_naming_values": 2,
+     "what": "Expanded parenthetical descriptor list and trailing cleanup."
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "family": {
+      "A": "1.2",
+      "B": "1.1",
+      "C": null,
+      "decided_by": null
+     },
+     "tests": {
+      "A": 1,
+      "B": 2,
+      "C": null,
+      "decided_by": null
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": null,
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": null,
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": null,
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "keypeople"
+     ],
+     "family": null,
+     "fate": [
+      "replaced",
+      81
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 4,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": null,
+     "tests_naming_values": 1
+    },
+    "how": "aligned",
+    "outcome": "split",
+    "record": {
+     "attributes": [
+      "keypeople"
+     ],
+     "does": "Parse founder list/string to JSON array, strip titles, dedupe",
+     "family": null,
+     "fate": {
+      "by": "M3",
+      "call": 81,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "people"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Ran in rebuilds at 19,41,68. Later edits at 81 and 86 both before run 101, so intermediate version never ran and belongs to M3.",
+     "paradigm": null,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19,
+      41,
+      68
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:48-61 (version at calls 16-80)",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 4,
+      "tests": null,
+      "tests_naming_values": 1,
+      "what": "Title prefixes Dr/Mr/Mrs/Sir stripped; no parenthetical or self-founder handling"
+     }
+    },
+    "record_from": "A",
+    "status": "unresolved",
+    "support": {
+     "A": "C1",
+     "B": "C7",
+     "C": null
+    },
+    "unresolved_fields": [
+     "family",
+     "tests"
+    ]
+   },
+   {
+    "ballots": {
+     "tests": {
+      "A": 2,
+      "B": 1,
+      "C": 0,
+      "decided_by": "median"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "median",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "founded"
+     ],
+     "family": "1.2",
+     "fate": [
+      "replaced",
+      88
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 1,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "founded"
+     ],
+     "does": "Extract founding year, complete to YYYY-01-01, keep full ISO date without upper bound on full dates",
+     "family": "1.2",
+     "fate": {
+      "by": "M5",
+      "call": 88,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "load_normalized"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Ran at 19,41,68. Change at 88 first ran at 101.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19,
+      41,
+      68
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:138-140 (version at calls 16-87)",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 1,
+      "tests_naming_values": 0,
+      "what": "Year regex 1000-2099, year-only to Jan 1, full date kept unconditionally"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": "C5",
+     "C": "C5"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "assets",
+       "founded",
+       "revenue"
+      ],
+      "B": [
+       "founded"
+      ],
+      "C": [
+       "assets",
+       "revenue"
+      ],
+      "decided_by": "per_element"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       116
+      ],
+      "B": [
+       "replaced",
+       88
+      ],
+      "C": [
+       "replaced",
+       116
+      ],
+      "decided_by": "A+C"
+     },
+     "tests": {
+      "A": 3,
+      "B": 1,
+      "C": 0,
+      "decided_by": "median"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "fate": "A+C",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "median",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "A+C,median,per_element",
+    "fid": "CM3",
+    "fields": {
+     "attributes": [
+      "assets",
+      "founded",
+      "revenue"
+     ],
+     "family": "1.9",
+     "fate": [
+      "replaced",
+      116
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 1,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "assets",
+      "founded",
+      "revenue"
+     ],
+     "does": "Empty negative/non-finite numbers, post-2016 and placeholder dates; no schema-maximum check",
+     "family": "1.9",
+     "fate": {
+      "by": "M11",
+      "call": 116,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "load_normalized",
+      "number"
+     ],
+     "id": "C5",
+     "member_sources": [],
+     "notes": "Date part changed at 88 (see C2) but this validation version ran at 101,112 before 116.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19,
+      41,
+      68,
+      101,
+      112
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:63-69,131-141 (version before call 116)",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 1,
+      "tests_naming_values": 0,
+      "what": "Negative/non-finite emptying, year<=2016, FullContact 1000 blanking"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C5",
+     "B": "C6",
+     "C": "C4"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "city"
+      ],
+      "C": [
+       "city"
+      ],
+      "decided_by": "B+C"
+     },
+     "family": {
+      "A": null,
+      "B": "1.7",
+      "C": "1.1",
+      "decided_by": null
+     },
+     "fate": {
+      "A": null,
+      "B": [
+       "replaced",
+       37
+      ],
+      "C": [
+       "replaced",
+       37
+      ],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "tests",
+      "C": "generic",
+      "decided_by": null
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 3,
+      "C": 0,
+      "decided_by": null
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": null,
+     "fate": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": null,
+     "residual_nearest": "B+C",
+     "rows": "B+C",
+     "source": "B+C",
+     "tests": null,
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": null,
+    "fid": "CM4",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": null,
+     "fate": [
+      "replaced",
+      37
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": null,
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": null,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "city"
+     ],
+     "does": "Split concatenated DBpedia city strings and choose a vocabulary city.",
+     "family": null,
+     "fate": {
+      "by": "C10",
+      "call": 37,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "clean_city"
+     ],
+     "id": "C3",
+     "member_sources": [],
+     "notes": "Version that ran at call 19.",
+     "paradigm": null,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:84-101",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": null,
+      "tests_naming_values": 0,
+      "what": "Initial wiki-link split and vocabulary selection."
+     }
+    },
+    "record_from": "B",
+    "status": "unresolved",
+    "support": {
+     "A": null,
+     "B": "C3",
+     "C": "C2"
+    },
+    "unresolved_fields": [
+     "family",
+     "r7_kind",
+     "tests"
+    ]
+   },
+   {
+    "ballots": {
+     "r7_kind": {
+      "A": "rows_and_tests",
+      "B": "rows",
+      "C": "rows",
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "B+C",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM5",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": "1.6",
+     "fate": [
+      "replaced",
+      37
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 8,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "city"
+     ],
+     "does": "Map city aliases to canonical names.",
+     "family": "1.6",
+     "fate": {
+      "by": "C11",
+      "call": 37,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "CITY_ALIASES",
+      "clean_city"
+     ],
+     "id": "C4",
+     "member_sources": [],
+     "notes": "Version that ran at call 19.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:81,108",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 8,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "Initial city alias table."
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": "C3",
+     "B": "C4",
+     "C": "C3"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "city"
+      ],
+      "C": [
+       "city"
+      ],
+      "decided_by": "B+C"
+     },
+     "family": {
+      "A": null,
+      "B": "1.7",
+      "C": "1.1",
+      "decided_by": null
+     },
+     "fate": {
+      "A": null,
+      "B": [
+       "replaced",
+       82
+      ],
+      "C": [
+       "replaced",
+       82
+      ],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "rows_and_tests",
+      "C": "rows_and_tests",
+      "decided_by": "B+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 137,
+      "C": 136,
+      "decided_by": null
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 5,
+      "C": 3,
+      "decided_by": null
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 2,
+      "C": 3,
+      "decided_by": null
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": null,
+     "fate": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": "B+C",
+     "residual_nearest": "B+C",
+     "rows": null,
+     "source": "B+C",
+     "tests": null,
+     "tests_naming_values": null
+    },
+    "decided_by_item": null,
+    "fid": "CM6",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": null,
+     "fate": [
+      "replaced",
+      82
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": null,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": null,
+     "tests_naming_values": null
+    },
+    "how": "cut B+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "city"
+     ],
+     "does": "Choose city using vocabulary with region and facility exclusion.",
+     "family": null,
+     "fate": {
+      "by": "M8",
+      "call": 82,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "REGIONS",
+      "clean_city"
+     ],
+     "id": "C10",
+     "member_sources": [],
+     "notes": "Version that ran at calls 41 and 68.",
+     "paradigm": null,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      41,
+      68
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:84-101",
+     "written_call": 37,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": null,
+      "tests": null,
+      "tests_naming_values": null,
+      "what": "Region/facility exclusion, vocabulary selection, New York special case."
+     }
+    },
+    "record_from": "B",
+    "status": "unresolved",
+    "support": {
+     "A": null,
+     "B": "C10",
+     "C": "C6"
+    },
+    "unresolved_fields": [
+     "family",
+     "rows",
+     "tests",
+     "tests_naming_values"
+    ]
+   },
+   {
+    "ballots": {
+     "fate": {
+      "A": [
+       "replaced",
+       82
+      ],
+      "B": [
+       "replaced",
+       83
+      ],
+      "C": [
+       "replaced",
+       83
+      ],
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": 8,
+      "B": 17,
+      "C": 16,
+      "decided_by": "median"
+     },
+     "tests": {
+      "A": 4,
+      "B": 1,
+      "C": 1,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "B+C",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "median",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C,median",
+    "fid": "CM7",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": "1.6",
+     "fate": [
+      "replaced",
+      83
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 16,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 1,
+     "tests_naming_values": 1
+    },
+    "how": "cut B+C",
+    "outcome": "median",
+    "record": {
+     "attributes": [
+      "city"
+     ],
+     "does": "Map city aliases and Tokyo wards to canonical city names.",
+     "family": "1.6",
+     "fate": {
+      "by": "M10",
+      "call": 83,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "CITY_ALIASES",
+      "clean_city"
+     ],
+     "id": "C11",
+     "member_sources": [],
+     "notes": "Version that ran at calls 41 and 68.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      41,
+      68
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:81,107-108",
+     "written_call": 37,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 16,
+      "tests": 1,
+      "tests_naming_values": 1,
+      "what": "City alias table plus Tokyo ward mapping."
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": "C4",
+     "B": "C11",
+     "C": "C7"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "name"
+      ],
+      "C": [
+       "name"
+      ],
+      "decided_by": "B+C"
+     },
+     "family": {
+      "A": null,
+      "B": "1.1",
+      "C": "1.1",
+      "decided_by": "B+C"
+     },
+     "fate": {
+      "A": null,
+      "B": [
+       "replaced",
+       33
+      ],
+      "C": [
+       "replaced",
+       33
+      ],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "rows_and_tests",
+      "C": "rows_and_tests",
+      "decided_by": "B+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 41,
+      "C": 41,
+      "decided_by": "B+C"
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 2,
+      "C": 2,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 2,
+      "C": 2,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "B+C",
+     "fate": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": "B+C",
+     "residual_nearest": "B+C",
+     "rows": "B+C",
+     "source": "B+C",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM8",
+    "fields": {
+     "attributes": [
+      "name"
+     ],
+     "family": "1.1",
+     "fate": [
+      "replaced",
+      33
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": 41,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 2,
+     "tests_naming_values": 2
+    },
+    "how": "presence B+C",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "name"
+     ],
+     "does": "Strip legal suffixes and limited parenthetical descriptors from names.",
+     "family": "1.1",
+     "fate": {
+      "by": "C9",
+      "call": 33,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "LEGAL",
+      "name_clean"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Version that ran at call 19.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      19
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:34-41",
+     "written_call": 16,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 41,
+      "tests": 2,
+      "tests_naming_values": 2,
+      "what": "Initial legal-suffix and parenthetical descriptor patterns."
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": null,
+     "B": "C2",
+     "C": "C1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": null,
+      "B": [
+       "city"
+      ],
+      "C": [
+       "city"
+      ],
+      "decided_by": "B+C"
+     },
+     "family": {
+      "A": null,
+      "B": "1.9",
+      "C": "1.9",
+      "decided_by": "B+C"
+     },
+     "fate": {
+      "A": null,
+      "B": [
+       "replaced",
+       109
+      ],
+      "C": [
+       "replaced",
+       109
+      ],
+      "decided_by": "B+C"
+     },
+     "features": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "features_naming_values": {
+      "A": null,
+      "B": 0,
+      "C": 0,
+      "decided_by": "B+C"
+     },
+     "member_sources": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "models_tested": {
+      "A": null,
+      "B": [],
+      "C": [],
+      "decided_by": "B+C"
+     },
+     "paradigm_class": {
+      "A": null,
+      "B": "P1",
+      "C": "P1",
+      "decided_by": "B+C"
+     },
+     "r7_kind": {
+      "A": null,
+      "B": "rows_and_tests",
+      "C": "rows_and_tests",
+      "decided_by": "B+C"
+     },
+     "residual_nearest": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "decided_by": "B+C"
+     },
+     "rows": {
+      "A": null,
+      "B": 130,
+      "C": 125,
+      "decided_by": null
+     },
+     "source": {
+      "A": null,
+      "B": [
+       "coding_agent",
+       ""
+      ],
+      "C": [
+       "coding_agent",
+       ""
+      ],
+      "decided_by": "B+C"
+     },
+     "tests": {
+      "A": null,
+      "B": 3,
+      "C": 3,
+      "decided_by": "B+C"
+     },
+     "tests_naming_values": {
+      "A": null,
+      "B": 3,
+      "C": 3,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "B+C",
+     "family": "B+C",
+     "fate": "B+C",
+     "features": "B+C",
+     "features_naming_values": "B+C",
+     "member_sources": "B+C",
+     "models_tested": "B+C",
+     "paradigm_class": "B+C",
+     "r7_kind": "B+C",
+     "residual_nearest": "B+C",
+     "rows": null,
+     "source": "B+C",
+     "tests": "B+C",
+     "tests_naming_values": "B+C"
+    },
+    "decided_by_item": null,
+    "fid": "CM9",
+    "fields": {
+     "attributes": [
+      "city"
+     ],
+     "family": "1.9",
+     "fate": [
+      "replaced",
+      109
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows_and_tests",
+     "residual_nearest": null,
+     "rows": null,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 3,
+     "tests_naming_values": 3
+    },
+    "how": "presence B+C",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "city"
+     ],
+     "does": "Blank region-only, placeholder, and street-like city values.",
+     "family": "1.9",
+     "fate": {
+      "by": "M9",
+      "call": 109,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "REGIONS",
+      "clean_city"
+     ],
+     "id": "C12",
+     "member_sources": [],
+     "notes": "Version that ran at call 101.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      101
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "work/pipeline.py:82,102,105-106",
+     "written_call": 85,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": null,
+      "tests": 3,
+      "tests_naming_values": 3,
+      "what": "Region-only blanking, placeholder blanking, street pattern blanking."
+     }
+    },
+    "record_from": "B",
+    "status": "unresolved",
+    "support": {
+     "A": null,
+     "B": "C12",
+     "C": "C8"
+    },
+    "unresolved_fields": [
+     "rows"
+    ]
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C7",
+   "C": null,
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 0.0
+  },
+  {
+   "A": "C2",
+   "B": "C5",
+   "C": "C5",
+   "fid": "CM2",
+   "list": "creation_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  },
+  {
+   "A": "C5",
+   "B": "C6",
+   "C": "C4",
+   "fid": "CM3",
+   "list": "creation_methods",
+   "overlap": 0.6667,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "partly",
+ "phase": "2_normalization",
+ "run": "DSOLcob1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 1,
+  "B": 52,
+  "neither": 12
+ },
+ "unit": "DSOLcob1/2_normalization",
+ "unresolved": [
+  {
+   "fid": "CM1",
+   "fields": [
+    "family",
+    "tests"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": {
+     "family": "1.2",
+     "tests": 1
+    },
+    "B": {
+     "family": "1.1",
+     "tests": 2
+    },
+    "C": null
+   }
+  },
+  {
+   "fid": "CM4",
+   "fields": [
+    "family",
+    "r7_kind",
+    "tests"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": null,
+    "B": {
+     "family": "1.7",
+     "r7_kind": "tests",
+     "tests": 3
+    },
+    "C": {
+     "family": "1.1",
+     "r7_kind": "generic",
+     "tests": 0
+    }
+   }
+  },
+  {
+   "fid": "CM6",
+   "fields": [
+    "family",
+    "rows",
+    "tests",
+    "tests_naming_values"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": null,
+    "B": {
+     "family": "1.7",
+     "rows": 137,
+     "tests": 5,
+     "tests_naming_values": 2
+    },
+    "C": {
+     "family": "1.1",
+     "rows": 136,
+     "tests": 3,
+     "tests_naming_values": 3
+    }
+   }
+  },
+  {
+   "fid": "CM9",
+   "fields": [
+    "rows"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": null,
+    "B": {
+     "rows": 130
+    },
+    "C": {
+     "rows": 125
+    }
+   }
+  }
+ ]
+}

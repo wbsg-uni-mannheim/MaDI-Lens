@@ -1,0 +1,402 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pair function ... accept routes joined by OR ... is one record.",
+      "kind": "fallback_route",
+      "lines": "work/pipeline.py:659-664",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "M2 merges dbpedia same-source duplicate groups before cross-source matching; recorded as 4.4.",
+    "problem": "Group 4 says it reads accepted pairs, while level 4 says a merge over pairs within one source is group 4.",
+    "where": "phase file 4.1 group 4 [master 503]; level 4 section 4 rule 1 [level 4 198]"
+   },
+   {
+    "case": "M2 counted one key-equality test; no typed values.",
+    "problem": "Unclear whether a key-equality clustering step's key test counts as a test or as form/parameter.",
+    "where": "R7 [master 837]; level 4 key/feature form [level 4 7]"
+   },
+   {
+    "case": "M1's exact-title and fuzzy branches were kept in one record as accept routes joined by OR.",
+    "problem": "Accept branches inside a pair function can look like fallback routes.",
+    "where": "level 4 section 4 rule 1 [level 4 197-199]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Score cross-source candidates and decide matches by title, year, developer, platform and digit guards.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "digits_of",
+     "jaro_winkler",
+     "pair scoring/decision",
+     "year_score"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "The total score is output and orders clustering; the decision itself is boolean branches (E2).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:78-79",
+       "why": "digits_of pattern is feature form, no typed term"
+      },
+      {
+       "line": "work/pipeline.py:644",
+       "why": "choice of source pairs (cross-source only), level 4 no record"
+      },
+      {
+       "line": "work/pipeline.py:648",
+       "why": "digits_ok is joined with platform equality in the outer guard, counted once at line 659"
+      },
+      {
+       "line": "work/pipeline.py:629",
+       "why": "empty-year guard, R7 no test"
+      },
+      {
+       "line": "work/pipeline.py:632-636",
+       "why": "year comparator internal thresholds are form/parameters, not separate decision tests"
+      },
+      {
+       "line": "work/pipeline.py:82-120",
+       "why": "generic string similarity, no typed terms"
+      },
+      {
+       "line": "work/pipeline.py:63-71",
+       "why": "normalized title feature is built in normalization/blocking, not in the pair-decision code"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "name",
+        "platform"
+       ],
+       "line": "work/pipeline.py:659",
+       "names_values": false,
+       "what": "outer guard: same platform and compatible title digits"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:660",
+       "names_values": false,
+       "what": "accept if normalized titles are equal"
+      },
+      {
+       "attributes": [
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:662",
+       "names_values": false,
+       "what": "accept if token sets equal, title JW >= 0.90 and year score >= 0.4"
+      },
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:664",
+       "names_values": false,
+       "what": "accept if title JW >= 0.94, year score >= 0.7, developer JW >= 0.85 and token-length difference <= 1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:653",
+       "names_values": false,
+       "what": "weighted title Jaro-Winkler term (0.62)"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:653",
+       "names_values": false,
+       "what": "weighted year-agreement term (0.20)"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:653",
+       "names_values": false,
+       "what": "weighted developer Jaro-Winkler term (0.18)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 79
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 82,
+      "to": 120
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 628,
+      "to": 638
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 641,
+      "to": 666
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 7,
+     "tests_naming_values": 0,
+     "what": "Seven decision/weighted tests; no typed terms or model features."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Merge dbpedia records with identical normalized title, platform, year and developer before cross-source clustering.",
+    "family": "4.4",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "dup_key",
+     "find",
+     "pre_edges"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Same-source duplicate closure; recorded as group 4 because it merges records within one source before matching.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:676",
+       "why": "source and non-empty guards; source name is not a typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:680",
+       "why": "group-size > 1 guard, not a decision test"
+      },
+      {
+       "line": "work/pipeline.py:683-697",
+       "why": "union-find implementation is generic carrying out"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "developer",
+        "name",
+        "platform",
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:677",
+       "names_values": false,
+       "what": "group records by exact key: normalized title, platform, year, developer"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 674,
+      "to": 697
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "One key-equality test; no typed terms."
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Greedy union-find merge of accepted cross-source pairs by score, with cluster-size and source-count tests.",
+    "family": "4.5",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "greedy merge",
+     "member_records"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Allows up to two records per source and four per cluster, so constrained clustering rather than one-to-one.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:700-702",
+       "why": "member_records carries out the merge test, no separate decision"
+      },
+      {
+       "line": "work/pipeline.py:707",
+       "why": "filter to decision == 1 carries out the pair decision, no separate test"
+      },
+      {
+       "line": "work/pipeline.py:708",
+       "why": "score only orders the merge, level 4 no separate test"
+      },
+      {
+       "line": "work/pipeline.py:711",
+       "why": "same-root guard, no test"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:715",
+       "names_values": false,
+       "what": "refuse merge if combined cluster size would exceed 4"
+      },
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:718",
+       "names_values": false,
+       "what": "refuse merge if any source would have more than 2 records"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 700,
+      "to": 702
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 707,
+      "to": 723
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Two merge tests; no typed terms."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "4. Entity matching",
+  "unit": "DGLMgab1/4_entity_matching"
+ },
+ "cache_key": "aa8b7ac98614421c1685c007f206076124cc05863fddd6a52e10b0d5ba925b02",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "8e9a15a3a4225948f0916a18c108fd4ac4fb887e724005296613338d4a74ed66",
+  "files_block": "cd6b8ca65f06d4b812832d0016670ec04dd61789f031685b07878f4ffd296d31",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "7c6a222ad00668a745539929fe7b460f561f0dae4343ba4f26a9d19fbde3ae6f",
+  "request": "98d977eccf201774546d95c2fe94f5489ceac28651c0115c8d0da50363ae964b",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "a5af84a4cc4c00b1ca1634e93a1c4ebeba72d818d59ebf3f27707785a235ccbe",
+  "view": "91c0f02dead7eeb26dad3abf589bbc65180ea4d9bf60bce25df964d9cc6a357a"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,447 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "I assigned build_units and block to blocking and gave no entity-matching record for them.",
+    "problem": "The boundary for build_units and block is unclear: they group dbpedia rows and create candidates, but E1 also mentions grouping rows before pairs exist.",
+    "where": "level 4 section 4 rule 1; E1; B2"
+   },
+   {
+    "case": "I coded it as a separate M2 with family 4.3 because it reads other pairs.",
+    "problem": "The weak-pair promotion could be read as an accept route of the pair function or as a separate group-4 best-match filter.",
+    "where": "level 4 section 4 rule 1 fallback; E1"
+   },
+   {
+    "case": "I counted the disambiguator terms and 'the' in M1, but not Roman numerals or generic punctuation cleanup.",
+    "problem": "key_title is shared by blocking and matching, and the text does not fully decide which key terms should be counted in the entity-matching pair function.",
+    "where": "B3; R7 key/feature functions"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 359,
+      "to": 359
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 362,
+      "to": 362
+     }
+    ],
+    "attributes": [
+     "genres",
+     "name",
+     "releaseyear"
+    ],
+    "does": "Score candidate record pairs from title key and year gap, add genre tie-break, accept above threshold.",
+    "family": "1.3",
+    "function": [
+     "key_title",
+     "score_pair",
+     "score_records",
+     "title_score"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "build_units and block are treated as blocking, not entity matching. key_title is counted here because the shared title key feeds the matcher.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:161",
+       "why": "final fuzzy-ratio comparison is a similarity threshold"
+      },
+      {
+       "line": "work/pipeline.py:169",
+       "why": "missing-year guard tests an empty value"
+      },
+      {
+       "line": "work/pipeline.py:177",
+       "why": "else year penalty is a default branch"
+      },
+      {
+       "line": "work/pipeline.py:181",
+       "why": "THRESH is a threshold parameter"
+      },
+      {
+       "line": "work/pipeline.py:172-177",
+       "why": "dbpedia source names are source names, not typed terms"
+      },
+      {
+       "line": "work/normalize.py:106",
+       "why": "Roman numerals are general facts/parameters"
+      },
+      {
+       "line": "work/normalize.py:112-116",
+       "why": "case, punctuation and possessive cleanup are generic character operations or symbols"
+      },
+      {
+       "line": "work/normalize.py:94",
+       "why": "digits in the pattern name no term"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:126-133",
+       "n": 75,
+       "what": "_VARIANT list of title variant words"
+      },
+      {
+       "lines": "work/normalize.py:94",
+       "n": 4,
+       "what": "disambiguator terms in key_title pattern: videogame, game, series, franchise"
+      },
+      {
+       "lines": "work/normalize.py:117-118",
+       "n": 1,
+       "what": "leading 'the' removed from title key"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:137",
+       "names_values": false,
+       "what": "exact title-key equality"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:142",
+       "names_values": false,
+       "what": "numeric tokens differ"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:145",
+       "names_values": false,
+       "what": "title token sets equal"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:147",
+       "names_values": false,
+       "what": "one title token set is a subset of the other"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:149",
+       "names_values": true,
+       "what": "extra title token is in _VARIANT"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:152",
+       "names_values": false,
+       "what": "short title has fewer than two tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:155",
+       "names_values": false,
+       "what": "extra words are a prefix"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:157",
+       "names_values": false,
+       "what": "extra words are a suffix"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:170",
+       "names_values": false,
+       "what": "year gap is zero"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:172",
+       "names_values": false,
+       "what": "year gap is one"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:174",
+       "names_values": false,
+       "what": "year gap is at most three"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:221",
+       "names_values": false,
+       "what": "dbpedia pair with overlapping genres gets tie-break bonus"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 124,
+      "to": 133
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 136,
+      "to": 161
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 164,
+      "to": 178
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 181,
+      "to": 181
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 212,
+      "to": 224
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 94,
+      "to": 119
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 80,
+     "tests": 12,
+     "tests_naming_values": 1,
+     "what": "_VARIANT list plus title-key cleaning terms; title/year branches and genre bonus."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 359,
+      "to": 359
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 362,
+      "to": 362
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Promote weak pairs to matches when they are mutually best and no strong candidate exists.",
+    "family": "4.3",
+    "function": [
+     "score_records"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Coded as a separate best-match filtering step because it reads other pairs.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:182",
+       "why": "WEAK is a score threshold parameter"
+      },
+      {
+       "line": "work/pipeline.py:227-234",
+       "why": "best and strong maps are computed, not typed rows"
+      },
+      {
+       "line": "work/pipeline.py:230",
+       "why": "source names are not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:240",
+       "names_values": false,
+       "what": "neither record has a strong candidate from the other source"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:242",
+       "names_values": false,
+       "what": "the pair is mutually best for both records"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 225,
+      "to": 243
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Weak mutual-best fallback; no typed terms."
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 364,
+      "to": 365
+     }
+    ],
+    "attributes": [
+     "source"
+    ],
+    "does": "Merge accepted edges greedily, refusing merges that would put two records from one source in a cluster.",
+    "family": "4.5",
+    "function": [
+     "cluster"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Correspondences are the accepted edges after this merge.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:270-272",
+       "why": "decision guard and triangle-edge append do not change the cluster"
+      },
+      {
+       "line": "work/pipeline.py:269",
+       "why": "source names are not typed terms"
+      },
+      {
+       "line": "work/pipeline.py:269",
+       "why": "scores only order the merge"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:269",
+       "names_values": false,
+       "what": "sort key puts non-dbpedia edges before dbpedia edges"
+      },
+      {
+       "attributes": [
+        "source"
+       ],
+       "line": "work/pipeline.py:277",
+       "names_values": false,
+       "what": "refuse merge when clusters share a source"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 257,
+      "to": 285
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "Source-consistent greedy clustering; no typed terms."
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSgab1/4_entity_matching"
+ },
+ "cache_key": "a376a2effbbcd54af792133cdc54cbe855130d5b003c0585162d46d8c6bc6830",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "8b962f1ab991cc1c155b0c4d61d5f943ad913d879bb33d8ddac42116d6fe10d0",
+  "request": "115fce92a0913619c29f774daf4058fa933d0147b98067bafc9a1bf24e001025",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm1",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

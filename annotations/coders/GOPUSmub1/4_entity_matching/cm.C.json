@@ -1,0 +1,228 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains LightGBM on 26 similarity features using raw teacher labels and evaluates validation predictions at thresholds 0.3, 0.5, 0.7.",
+    "family": "3.2",
+    "fate": {
+     "by": "C2",
+     "call": 30,
+     "kind": "replaced",
+     "what": "Added core_ratio, tr_fuzzy_cov, and tr_fuzzy_cov_max features in work/src/features.py.",
+     "why": "features"
+    },
+    "file": "work/src/match.py",
+    "function": [
+     "artist_sim",
+     "featurize",
+     "key",
+     "load_records",
+     "train"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "features.py was written at call 12, fixed at call 13, and tested on 20k pairs in tmp_feat_test.py; match.py first ran train() at call 25.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     25
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match.py: train() with PARAMS/NROUND; work/src/features.py: load_records(), key(), artist_sim(), featurize() (26 features)",
+    "written_call": 25,
+    "written_content": {
+     "features": 26,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "26 similarity features (name, artist, tracks, duration, date, country, embedding cosine, pair_type); 1 typed term ('various' in artist_various)"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Trains LightGBM on 29 features using raw teacher labels, evaluates on validation, and scores all 1.5M candidates at threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 38,
+     "kind": "replaced",
+     "what": "Added written content_rule in match.py to boost matching scores before the 0.5 cut.",
+     "why": "tests"
+    },
+    "file": "work/src/match.py",
+    "function": [
+     "artist_sim",
+     "featurize",
+     "key",
+     "load_records",
+     "score",
+     "train"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 30 added three features to features.py and re-ran train(); call 32 ran score() on all 1,508,423 candidates. Replaced at call 38 when content_rule was added to score() (model.txt was later retrained at call 40 without changing M1's features or rules).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     30,
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/match.py: train() and score() (THRESH=0.5, no content_rule); work/src/features.py: featurize() (29 features)",
+    "written_call": 30,
+    "written_content": {
+     "features": 29,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "29 similarity features (added core_ratio, tr_fuzzy_cov, tr_fuzzy_cov_max); 1 typed term ('various' in artist_various)"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily merges edges with score >= 0.3 in descending score order if clusters keep at most one record per source.",
+    "family": "4.5",
+    "fate": {
+     "by": "C4",
+     "call": 33,
+     "kind": "replaced",
+     "what": "Rewrote the if ra == rb branch to keep consistent within-cluster edges in correspondences.csv.",
+     "why": "tests"
+    },
+    "file": "work/src/cluster.py",
+    "function": [
+     "SRC_OF",
+     "find",
+     "main"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Runs in a single score-ordered pass and drops within-cluster edges (if ra == rb: continue) from correspondences.csv; evaluated with eval_self.py at call 32.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster.py: main(), find(), SRC_OF() (single score-ordered pass, T=0.3, drops ra == rb from correspondences)",
+    "written_call": 32,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source merge constraint (set(ma) & set(mb))"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Greedily merges edges above threshold T in descending score order keeping one record per source and retaining consistent within-cluster edges.",
+    "family": "4.5",
+    "fate": {
+     "by": "M2",
+     "call": 40,
+     "kind": "replaced",
+     "what": "Added two-phase sort ordering putting MusicBrainz edges in phase 0 before Last.fm-Discogs edges in phase 1.",
+     "why": "tests"
+    },
+    "file": "work/src/cluster.py",
+    "function": [
+     "SRC_OF",
+     "find",
+     "main"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Tested at T in {0.1, 0.2, 0.3, 0.4} in call 33 (with eval_pairs.py), T=0.2 in call 35, and T in {0.3, 0.5} in call 38 after content_rule was added.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     33,
+     35,
+     38
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/src/cluster.py: main(), find(), SRC_OF() (single score-ordered pass, accepts ra == rb into correspondences)",
+    "written_call": 33,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 2,
+     "tests_naming_values": 0,
+     "what": "accepts consistent within-cluster edges (ra == rb) into correspondences.csv; one-record-per-source merge constraint (set(ma) & set(mb))"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GOPUSmub1/4_entity_matching"
+ },
+ "cache_key": "92c8181c26cd3b19006457d30a1487306def96bc73bf4cd157dc1777223905a5",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "2300a25922897093a4b77ac889934c23cd182e55669f802191c15062c3642ebc",
+  "files_block": "9660b6bceadc036d212b65eea0741d116312da388a32087b8c3067b4e0345fe5",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "86cb6524c057cfecaaa73e9b1233ea6b5b9eb950a79ad6eea6a45b48445f1efc",
+  "request": "f9896fabdb4b529514f8eb6a8288e8417e42b51967172b706688bf8daa1c9754",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "4fd1b53d51ec6ccbc9c814fe74ac549f8585fe01e9b70debdf3375a0cf93130b",
+  "view": "2a631365b3f5022cf4385f4853e4dd3cf16cf08904284776c7304d1f8e9e6a27"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

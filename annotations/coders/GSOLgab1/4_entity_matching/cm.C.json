@@ -1,0 +1,286 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs with a written weighted title/developer/year rule and applies platform vetoes and non-homonymous exact-title/platform acceptance.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 46,
+     "kind": "replaced",
+     "what": "Added aggregate-page veto to score().",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "features",
+     "load",
+     "score",
+     "title_text"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Fallback else branch in score() executed because work/matcher.joblib did not yet exist; features() computed 29 features, 10 of which this rule read.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:11-32,94-134",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 8,
+     "tests_naming_values": 0,
+     "what": "6 removed title/disambiguator terms; 4 weighted title/developer/year terms, 1 fuzzy accept branch, 1 platform veto, 1 exact accept branch, 1 homonym check."
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Groups records within each source having a non-empty platform by source, platform, normalized raw title, and Wikipedia year.",
+    "family": "1.2",
+    "fate": {
+     "by": "M3",
+     "call": 47,
+     "kind": "replaced",
+     "what": "Added not r['_aggregate'] veto to exclude list/series/collection pages.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster_and_fuse",
+     "title_text"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Subsequent key-form change at call 102 replacing title_text(_rawtitle) and wiki_year with _identity belongs to M3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     32
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:11-17,147-149",
+    "written_call": 29,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "6 title/disambiguator terms in title_text and wiki-year regex; 1 within-source platform/title grouping condition."
+    }
+   },
+   {
+    "attributes": [
+     "developer",
+     "name",
+     "platform",
+     "releaseyear"
+    ],
+    "does": "Scores candidate pairs with the written weighted rule plus constrain() platform vetoes, non-homonymous exact accept, and aggregate-page veto.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 99,
+     "kind": "replaced",
+     "what": "train_matcher.py wrote matcher.joblib at call 99, switching score() from 1.3 heuristic to 3.2 ExtraTreesClassifier (C4) and 1.2 constrain() (C5) at call 100.",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "constrain",
+     "features",
+     "load",
+     "score",
+     "title_text"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Calls 45-46 added _aggregate check; calls 55-56 moved vetoes/exact-accept into constrain(); call 59 (_nums regex) and call 83 (_wiki_year optional regex) adjusted key/feature forms.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     58,
+     72,
+     96
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:11-35,112-156",
+    "written_call": 56,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 9,
+     "tests_naming_values": 1,
+     "what": "6 title/wiki-year terms (5 after call 83) plus 3 aggregate regex terms; C1's 8 tests plus 1 aggregate veto."
+    }
+   },
+   {
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "releaseyear",
+     "userscore"
+    ],
+    "does": "Scores candidate pairs on 30 similarity and metadata features using an ExtraTreesClassifier trained on seed, manual, and later weak labels.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 129,
+     "kind": "replaced",
+     "what": "Added 5 title-stem, numeric-identity, episode/collection, and tail-similarity features (30 to 35) at calls 127-129.",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "features",
+     "load",
+     "score",
+     "title_text"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "work/train_matcher.py (written call 57, edited calls 79-80, 97-98, 105-107) trained ExtraTreesClassifier, RandomForestClassifier, and XGBClassifier and saved ExtraTreesClassifier to matcher.joblib; call 105-107 added 14,500 weak labels.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     99,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:11-35,112-138",
+    "written_call": 98,
+    "written_content": {
+     "features": 30,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 5,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "5 removed title terms in title_text; 30 similarity, difference, compatibility, and embedding cosine features; no hard-coded tests."
+    }
+   },
+   {
+    "attributes": [
+     "name",
+     "platform"
+    ],
+    "does": "Overrides the trained matcher with platform conflict/missing vetoes, non-homonymous compact-exact title/platform acceptance, and aggregate-page vetoes.",
+    "family": "1.2",
+    "fate": {
+     "by": "M2",
+     "call": 130,
+     "kind": "replaced",
+     "what": "Capped non-exact scores at .999, scored exact at 1.0, and added sequel-number and episode/collection vetoes with matching_aliases.csv exceptions.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "constrain",
+     "load",
+     "title_text"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "constrain() became a standalone 1.2 step beside C4 when matcher.joblib was created at call 99; call 110 edit was never run before call 130.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     99,
+     100,
+     108
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/pipeline.py:11-17,24,33,140-156",
+    "written_call": 56,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [
+      "ExtraTreesClassifier",
+      "RandomForestClassifier",
+      "XGBClassifier"
+     ],
+     "rows": 8,
+     "tests": 4,
+     "tests_naming_values": 1,
+     "what": "5 removed title terms plus 3 aggregate regex terms; 4 rules (platform veto, compact-exact accept, homonym veto, aggregate veto)."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLgab1/4_entity_matching"
+ },
+ "cache_key": "b19264147856668d2ffa8296d4fae2638007df4578b9ba9cfa22e0680e45428f",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "557f91245dd73143636e32a4469fa21e8ca996b0be17650e53a095d743f92303",
+  "files_block": "cad954001bb9199ec2dad9dd13eaae6ee31aa2b3e6c40d4e51b2e34f246b593d",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "6f2b03148f42e0c6c9892573711068e4a5ecbb8cf8e5a3fe9f9187b4ad0436a5",
+  "request": "59863b42cc456bb0f608d5b17090322cd538f8c236925aed166eeecd0774aa6a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "0160e40e56679e99af0d53c8df43a1dc3c4e8ab36ebd10bc1bd103e41fa852e6",
+  "view": "d6bd0c0d6272b769beca2c8bd2aeee293abbe57249a0e4ad09540a559bdd69bf"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

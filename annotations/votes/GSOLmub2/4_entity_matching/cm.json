@@ -1,0 +1,898 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 0,
+  "decided_by": {
+   "B+C": 1
+  },
+  "dropped": 9,
+  "final": 1,
+  "items": 2,
+  "outcomes": {
+   "decided": 1,
+   "partly": 1
+  },
+  "presence": 6,
+  "unresolved": 1
+ },
+ "dispute": "8 differing items",
+ "document_problems": [
+  {
+   "case": "initial_scores branches and merge vetoes counted as 3 each; alternative grouping could differ",
+   "from": "A",
+   "problem": "Exact test count for provisional rule and early clustering not uniquely determined by phase file text",
+   "where": "R7 counts for C1/C2"
+  },
+  {
+   "case": "CatBoost v4 fitted at call 215 and used by final pipeline.",
+   "from": "B",
+   "problem": "No fate value is defined for a final creation version; task asks earlier versions, so final trained matcher v4 is omitted and represented by M1.",
+   "where": "level 4 creation process, fate; task wording"
+  },
+  {
+   "case": "initial_scores ran later with added features but its written total and used terms did not change.",
+   "from": "B",
+   "problem": "Unclear whether shared feature-function changes create new records for a written-rule version that does not use the added features.",
+   "where": "level 4 creation records; R7 feature counts"
+  },
+  {
+   "case": "C3-C5 use train_matcher.py fitting code and note application in pipeline.py.",
+   "from": "B",
+   "problem": "Trained matcher creation spans train_matcher.py fitting and pipeline.py inference; no single file is specified for the creation record.",
+   "where": "level 4 section 4; E1"
+  },
+  {
+   "case": "country_compatible MARKETS, title_numbers roman map, pair_dl/pair_dm/pair_lm.",
+   "from": "B",
+   "problem": "Whether country names, Roman numerals, and source-pair letters in helper tables count as typed terms is ambiguous; treated as general facts or source names.",
+   "where": "R7 typed terms"
+  }
+ ],
+ "dropped": [
+  {
+   "group": "CM-L1",
+   "how": "presence",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "First trained matcher; low threshold admitted many false positives",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 147,
+     "kind": "replaced",
+     "what": "added base-track, non-title and informative-track features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "pipeline.features",
+     "train_matcher.main"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Validation F1 1.0 on small selected set; threshold 0.1 driven by one outlier.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     121
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "CatBoost over original 62 pair features, threshold 0.1 from 28-item validation",
+    "written_call": 42,
+    "written_content": {
+     "features": 62,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "62 title/artist/track/duration/date/country/embedding/frequency features"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L2",
+   "how": "presence",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Revised matcher with subtitle-tolerant track features and richer hard negatives",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 182,
+     "kind": "replaced",
+     "what": "added tribute/live/extended/remix and live-track conflict features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "pipeline.features",
+     "train_matcher.main"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Threshold rose to 0.5; tribute and deluxe errors remained.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     161
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "CatBoost over 68 features with same-artist/different-title weak negatives",
+    "written_call": 151,
+    "written_content": {
+     "features": 68,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "68 features including track_base and informative shared tracks"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L3",
+   "how": "presence",
+   "id": "C5",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Issue-aware matcher distinguishing tribute, live, deluxe and compilation issues",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 204,
+     "kind": "replaced",
+     "what": "added base-track minimum count and numeric title conflict features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "pipeline.features",
+     "train_matcher.main"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Final M1 adds two features; other final changes are parameter/form only.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     189
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "CatBoost over 73 features with performance/extended-issue weak negatives",
+    "written_call": 186,
+    "written_content": {
+     "features": 73,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "73 features including title variant flags and track live conflict"
+    }
+   },
+   "slot": "A",
+   "status": "dropped",
+   "why": "B+C (only A has it)"
+  },
+  {
+   "group": "CM-L4",
+   "how": "presence",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Fitted CatBoost pair classifier on 62 features; validation-selected threshold 0.1.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 161,
+     "kind": "replaced",
+     "what": "added base-track and informative-track features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "main"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Applied by pipeline.py:625-631; threshold 0.1 admitted many false positives.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     121
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train_matcher.py:135-143",
+    "written_call": 122,
+    "written_content": {
+     "features": 62,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "62 computed pair features"
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L5",
+   "how": "presence",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Fitted CatBoost pair classifier on 68 features; threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 189,
+     "kind": "replaced",
+     "what": "added edition/live conflict features",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "main"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Applied by pipeline.py:625-631 after rebuild.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     161
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train_matcher.py:135-143",
+    "written_call": 159,
+    "written_content": {
+     "features": 68,
+     "features_naming_values": 1,
+     "models_tested": [],
+     "rows": 8,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "68 features; informative-track term list"
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L6",
+   "how": "presence",
+   "id": "C5",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "source",
+     "tracks"
+    ],
+    "does": "Fitted CatBoost pair classifier on 73 features; threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 215,
+     "kind": "replaced",
+     "what": "added base-minimum and numeric-issue features in final model",
+     "why": "features"
+    },
+    "file": "work/train_matcher.py",
+    "function": [
+     "main"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Applied by pipeline.py:625-631; replaced by final CatBoost v4.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     189
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/train_matcher.py:135-143",
+    "written_call": 188,
+    "written_content": {
+     "features": 73,
+     "features_naming_values": 6,
+     "models_tested": [],
+     "rows": 22,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "73 features; edition/live term patterns and informative-track terms"
+    }
+   },
+   "slot": "B",
+   "status": "dropped",
+   "why": "A+C (only B has it)"
+  },
+  {
+   "group": "CM-L7",
+   "how": "c_only",
+   "id": "C3",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using CatBoost v1 trained on 62 features (including country_compatible) and applies validation-selected threshold 0.1.",
+    "family": "3.2",
+    "fate": {
+     "by": "C4",
+     "call": 148,
+     "kind": "replaced",
+     "what": "added 6 subtitle-stripped and non-title/informative track features (62 to 68 features)",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CatBoostClassifier",
+     "artist_alignment",
+     "country_compatible",
+     "features",
+     "jac",
+     "overlap"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Model matcher.cbm v1 trained at call 121 by train_matcher.py (calls 42, 82, 97-102, 113) using 98 seed snapshot, 95 manual, and 5,627 weak labels.",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     121
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "FEATURES (62 features), features(), country_compatible()/MARKETS, r['ab'] key construction, and main() CatBoost inference branch",
+    "written_call": 51,
+    "written_content": {
+     "features": 62,
+     "features_naming_values": 10,
+     "models_tested": [],
+     "rows": 23,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "62 model features (10 naming values: 9 artist ab features and country_compatible); 23 typed terms (6 ab stopwords, 17 MARKETS keys)"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  },
+  {
+   "group": "CM-L7",
+   "how": "c_only",
+   "id": "C4",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using CatBoost v2 trained on 68 features (adding subtitle-stripped and non-title track features) and threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "C5",
+     "call": 184,
+     "kind": "replaced",
+     "what": "added 5 title/track variant conflict features (68 to 73 features)",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CatBoostClassifier",
+     "artist_alignment",
+     "country_compatible",
+     "features",
+     "jac",
+     "overlap"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Features added at calls 142, 147-148; train_matcher.py updated at calls 151-159 (adding same_artist_different_title weak negatives) and run at call 161 (341 non-weak, 9,268 weak labels).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     161
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "FEATURES (68 features), features(), track_base_set/informative_tracks, country_compatible()/MARKETS, r['ab'], and main() CatBoost inference branch",
+    "written_call": 148,
+    "written_content": {
+     "features": 68,
+     "features_naming_values": 11,
+     "models_tested": [],
+     "rows": 31,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "68 model features (11 naming values: 9 artist ab features, country_compatible, informative_shared_tracks); 31 typed terms (23 from C3 plus 8 generic track words)"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  },
+  {
+   "group": "CM-L7",
+   "how": "c_only",
+   "id": "C5",
+   "list": "creation_methods",
+   "record": {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using CatBoost v3 trained on 73 features (adding tribute/live/extended/remix conflict flags) and threshold 0.5.",
+    "family": "3.2",
+    "fate": {
+     "by": "M1",
+     "call": 206,
+     "kind": "replaced",
+     "what": "added track_base_min_count and title_numeric_conflict features (73 to 75 features)",
+     "why": "features"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "CatBoostClassifier",
+     "artist_alignment",
+     "country_compatible",
+     "features",
+     "jac",
+     "overlap"
+    ],
+    "id": "C5",
+    "member_sources": [],
+    "notes": "Features added at calls 182-184 and extended in cache at call 189; train_matcher.py updated at calls 186-188 and run at call 189 (352 non-weak, 10,401 weak labels).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "residual": null,
+    "run_calls": [
+     189
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "FEATURES (73 features), features(), title_flags/live_track_fraction, informative_tracks, country_compatible()/MARKETS, r['ab'], and main() CatBoost branch",
+    "written_call": 184,
+    "written_content": {
+     "features": 73,
+     "features_naming_values": 16,
+     "models_tested": [],
+     "rows": 47,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "73 model features (16 naming values: 11 from C4 plus 5 title/track variant conflict features); 47 typed terms (31 from C4 plus 16 variant regex terms)"
+    }
+   },
+   "slot": "C",
+   "status": "dropped",
+   "why": "A+B (both lack it)"
+  }
+ ],
+ "items": {
+  "creation_methods": [
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "artist",
+       "name",
+       "release-country",
+       "tracks"
+      ],
+      "B": [
+       "artist",
+       "name",
+       "release-country",
+       "source",
+       "tracks"
+      ],
+      "C": [
+       "artist",
+       "name",
+       "release-country",
+       "tracks"
+      ],
+      "decided_by": "A+C"
+     },
+     "fate": {
+      "A": [
+       "replaced",
+       42
+      ],
+      "B": [
+       "replaced",
+       121
+      ],
+      "C": [
+       "replaced",
+       161
+      ],
+      "decided_by": null
+     },
+     "tests": {
+      "A": 3,
+      "B": 5,
+      "C": 3,
+      "decided_by": "A+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+C",
+     "family": "A+B",
+     "fate": null,
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "A+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": null,
+    "fid": "CM1",
+    "fields": {
+     "attributes": [
+      "artist",
+      "name",
+      "release-country",
+      "tracks"
+     ],
+     "family": "1.3",
+     "fate": null,
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 3,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "partly",
+    "record": {
+     "attributes": [
+      "artist",
+      "name",
+      "release-country",
+      "tracks"
+     ],
+     "does": "Provisional weighted similarity rule scoring candidates before trained matcher existed",
+     "family": "1.3",
+     "fate": null,
+     "file": "work/pipeline.py",
+     "function": [
+      "initial_scores"
+     ],
+     "id": "C1",
+     "member_sources": [],
+     "notes": "Ran as --initial pipeline; later versions use trained model.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "residual": null,
+     "run_calls": [
+      39,
+      87
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "initial_scores weighted title/artist/track score with strong-accept branch and catalog-country penalty",
+     "written_call": 37,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 3,
+      "tests_naming_values": 0,
+      "what": "weighted title/artist/track total, strong-accept branch, country-conflict penalty"
+     }
+    },
+    "record_from": "A",
+    "status": "unresolved",
+    "support": {
+     "A": "C1",
+     "B": "C1",
+     "C": "C1"
+    },
+    "unresolved_fields": [
+     "fate"
+    ]
+   },
+   {
+    "ballots": {
+     "tests": {
+      "A": 3,
+      "B": 4,
+      "C": 4,
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "A+B",
+     "fate": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "tests": "B+C",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "CM2",
+    "fields": {
+     "attributes": [
+      "release-country",
+      "release-date",
+      "source"
+     ],
+     "family": "4.5",
+     "fate": [
+      "replaced",
+      52
+     ],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "G4",
+     "r7_kind": "tests",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "tests": 4,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "decided",
+    "record": {
+     "attributes": [
+      "release-country",
+      "release-date",
+      "source"
+     ],
+     "does": "Greedy merge rejecting catalog pairs with unequal country or year gap at least two",
+     "family": "4.5",
+     "fate": {
+      "by": "M2",
+      "call": 52,
+      "kind": "replaced"
+     },
+     "file": "work/pipeline.py",
+     "function": [
+      "cluster_and_fuse"
+     ],
+     "id": "C2",
+     "member_sources": [],
+     "notes": "Europe and multi-country markets no longer treated as contradictory.",
+     "paradigm": 1,
+     "paradigm_class": "G4",
+     "residual": null,
+     "run_calls": [
+      39,
+      87
+     ],
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": "cluster_and_fuse merge loop with country equality and year-difference tests",
+     "written_call": 37,
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 4,
+      "tests_naming_values": 0,
+      "what": "one-per-source test, country-inequality veto, year-gap veto"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "C2",
+     "B": "C2",
+     "C": "C2"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "list_id": "cm",
+ "matching": [
+  {
+   "A": "C1",
+   "B": "C1",
+   "C": "C1",
+   "fid": "CM1",
+   "list": "creation_methods",
+   "overlap": 0.6,
+   "overlap_C": 0.8333
+  },
+  {
+   "A": "C2",
+   "B": "C2",
+   "C": "C2",
+   "fid": "CM2",
+   "list": "creation_methods",
+   "overlap": 0.6667,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "partly",
+ "phase": "4_entity_matching",
+ "run": "GSOLmub2",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "A": 2,
+  "B": 1,
+  "neither": 1
+ },
+ "unit": "GSOLmub2/4_entity_matching",
+ "unresolved": [
+  {
+   "fid": "CM1",
+   "fields": [
+    "fate"
+   ],
+   "list": "creation_methods",
+   "values": {
+    "A": {
+     "fate": [
+      "replaced",
+      42
+     ]
+    },
+    "B": {
+     "fate": [
+      "replaced",
+      121
+     ]
+    },
+    "C": {
+     "fate": [
+      "replaced",
+      161
+     ]
+    }
+   }
+  }
+ ]
+}

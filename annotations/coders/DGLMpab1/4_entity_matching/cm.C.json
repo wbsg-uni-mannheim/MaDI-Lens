@@ -1,0 +1,224 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Score candidate pairs on title, authors, and year, then accept pairs matching either of two similarity-threshold branches",
+    "family": "1.2",
+    "fate": {
+     "by": "C2",
+     "call": 21,
+     "kind": "replaced",
+     "what": "Added a third accept branch (ts >= 0.86 and aus >= 0.80 and ys >= 0.5) to decide",
+     "why": "tests"
+    },
+    "file": "work/scripts/step2_match.py",
+    "function": [
+     "decide",
+     "score_pair"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Call 15 clamped names_compat to min(1.0, ...) (comparator bugfix, no new record); call 19 added HTML tag regex stripping in common.py fold (ran with C2 at call 22).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     13,
+     16
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "step2_match.py lines 33-102 (names_compat, author_sim, jaccard, title_sim, year_sim, score_pair, decide) and common.py fold, title_tokens",
+    "written_call": 9,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 5,
+     "tests_naming_values": 0,
+     "what": "3 weighted score terms (title, authors, year) and 2 boolean accept branches on title, author, and year similarities"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Score candidate pairs on title, authors, and year, then accept pairs matching any of three similarity-threshold branches",
+    "family": "1.2",
+    "fate": {
+     "by": "C3",
+     "call": 26,
+     "kind": "replaced",
+     "what": "Rewrote decide to 5 branches adding title-containment and year-drift accept routes and adjusted thresholds",
+     "why": "tests"
+    },
+    "file": "work/scripts/step2_match.py",
+    "function": [
+     "decide",
+     "score_pair"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Ran once at call 22 after call 19 added HTML tag stripping to common.py fold and call 21 added the third accept branch.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     22
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "step2_match.py decide (with score_pair and comparators) and common.py fold (with TAGS), title_tokens",
+    "written_call": 21,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "3 weighted score terms (title, authors, year) and 3 boolean accept branches on title, author, and year similarities"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Score candidate pairs on title, authors, and year with token containment, then accept pairs matching any of five similarity-threshold branches",
+    "family": "1.2",
+    "fate": {
+     "by": "C4",
+     "call": 37,
+     "kind": "replaced",
+     "what": "Added two accept branches (identical title same year; same authors same year near-identical title) and lowered containment author threshold",
+     "why": "tests"
+    },
+    "file": "work/scripts/step2_match.py",
+    "function": [
+     "decide",
+     "score_pair"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Parameter and comparator-form updates without branch changes: call 28 (Cyrillic transliteration, prefix match in names_compat, ys == 1.0 in branch 4), call 33 (CYR fix, aus >= 0.60 in branch 1), call 35 (Nordic/Turkish char folding in common.py fold, aus >= 0.50 in branch 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     26,
+     28,
+     33,
+     35
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "step2_match.py translit, name_key, names_compat, author_sim, title_sim, year_sim, score_pair, decide and common.py fold, title_tokens",
+    "written_call": 26,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 8,
+     "tests_naming_values": 0,
+     "what": "3 weighted score terms (title, authors, year) and 5 boolean accept branches on title, title containment, author, and year similarities"
+    }
+   },
+   {
+    "attributes": [
+     "authors",
+     "publication_year",
+     "title"
+    ],
+    "does": "Score candidate pairs on title, authors, and year with containment, then accept pairs matching any of seven similarity-threshold branches",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 41,
+     "kind": "replaced",
+     "what": "Added an eighth accept branch (ts >= 0.96 and ys == 1.0 and aus >= 0.45) to decide",
+     "why": "tests"
+    },
+    "file": "work/scripts/step2_match.py",
+    "function": [
+     "decide",
+     "score_pair"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Feature-form typed-term edits in common.py title_tokens: 0 terms at call 37, 3 removed leading words ('retracted', 'erratum', 'erratumto') at call 39, reduced to 1 ('retracted') at call 40.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     37,
+     39,
+     40
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "step2_match.py lines 40-160 (comparators, score_pair, decide) and common.py fold, title_tokens",
+    "written_call": 37,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 1,
+     "tests": 10,
+     "tests_naming_values": 0,
+     "what": "1 removed leading token ('retracted') in title_tokens, 3 weighted score terms, and 7 boolean accept branches"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DGLMpab1/4_entity_matching"
+ },
+ "cache_key": "776b1c3c7733925247c79a754400a3ea85d58e6d92c46d07177a2282d6b41e65",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "318dbdfa2cb3680bfe173f74aa82cad42b2bd0b3d70cffbca56fe5b84d8b5e18",
+  "files_block": "99945429bae6c3a84e4bfad50ccceddb964f2f1a85320386ad2d272f661bff93",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "bbd89a2cd099661c860328a0bc6fe4d55162d5b7e0e5eb4aca5b28d7b35a1a41",
+  "request": "b4582b8c42b10515f3ff4aa71164af5fc275b2a3b30df5beb79b0ef4f366502c",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "d7faef6f7b69366b4e4309bf731e7563637bd4738fc292f0b446014550b17858",
+  "view": "4c3855fcd504d5a338d0913ec707fec5cddd856ea1032b4951c00625a55da199"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DGLMpab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

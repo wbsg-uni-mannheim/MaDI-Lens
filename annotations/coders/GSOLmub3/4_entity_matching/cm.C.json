@@ -1,0 +1,181 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "name",
+     "tracks"
+    ],
+    "does": "Score candidate pairs with heuristic title/artist/track branches and weighted fallback, thresholding at 0.9.",
+    "family": "1.2",
+    "fate": {
+     "by": "C3",
+     "call": 107,
+     "kind": "replaced",
+     "what": "Added apply_issue_constraints veto for disjoint release markets or release years >1 year apart.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "compute_features",
+     "features",
+     "initial_score",
+     "match",
+     "overlap"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Written at call 39; call 44 added 2 sys.path lines (+2 line shift) before call 45 ran. Call 70 computed 47 features, unused by initial_score. Weighted fallback is capped at 0.8 (<0.9), so the 2 branches + 1 nested conditional decide matches.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     45,
+     89
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "264-265, 268-312, 318-332, 335-365",
+    "written_call": 39,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 6,
+     "tests_naming_values": 0,
+     "what": "2 accept branches (title/artist >0.94; tracks >0.7 & title >0.65 & artist >0.7), 1 nested conditional (tracks<0 or tracks>0.5), 3 weighted fallback terms (0.35*title, 0.35*artist, 0.3*max(tracks,0))"
+    }
+   },
+   {
+    "attributes": [],
+    "does": "Merge accepted pairs in descending score order via union-find enforcing strict one-record-per-source exclusivity.",
+    "family": "4.5",
+    "fate": {
+     "by": "M3",
+     "call": 85,
+     "kind": "replaced",
+     "what": "Added rich identical Last.fm duplicate exception and strong negative cross-link (<0.15) veto.",
+     "why": "tests"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "cluster_and_fuse"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Written at call 39; call 44 shifted lines by +2 before call 45 ran. Only checks source_sets overlap (no target attributes read).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "residual": null,
+    "run_calls": [
+     45
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "368-399",
+    "written_call": 39,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 merge test enforcing disjoint source_sets between candidate clusters"
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Score candidate pairs with heuristic branches/fallback, veto disjoint markets or years >1 apart at 0.001, and threshold at 0.9.",
+    "family": "1.2",
+    "fate": {
+     "by": "M1",
+     "call": 171,
+     "kind": "replaced",
+     "what": "Switched from initial_score heuristic to trained CatBoost ensemble (M1), keeping apply_issue_constraints as separate veto (M2).",
+     "why": "family"
+    },
+    "file": "work/pipeline.py",
+    "function": [
+     "apply_issue_constraints",
+     "compute_features",
+     "features",
+     "initial_score",
+     "market_members",
+     "match",
+     "overlap"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Call 106 defined apply_issue_constraints and call 107 hooked it into match. Beside non-learning initial_score, the veto stays in the 1.2 step. Helper market_members has 9 region keys (rows); country names/codes are general facts.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     115,
+     138,
+     160
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "187-198, 299-300, 319-371, 377-392, 395-400, 403-407, 410-433",
+    "written_call": 107,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 9,
+     "tests": 7,
+     "tests_naming_values": 0,
+     "what": "9 release-market region labels in market_members; 6 tests from initial_score + 1 conflict veto (country_market_overlap==0 | year_difference>1)"
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "GSOLmub3/4_entity_matching"
+ },
+ "cache_key": "2048e01db52795405027b2bce069cd04c2ebae18404a6351e4891eba3189f4ce",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "4c3f89183e0c9a18b080613e922013ffeae7fae6c65daa7f29803ab58b1fe5ab",
+  "files_block": "000bdd6d52c8d1664a52d100c7d315ad44959d3688ef3ae999fdbf41b75e02ed",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "aaa27a733290952313b82f8317a45acb979db088f9033f1c7aa5e3ab9f683076",
+  "request": "b649bbae45db88f48aa12ec6e77d1887b9aba9bbba581855cb4427521bb9985e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "249ae55d9009a9524d8b4a6bb3063c5ce2481a348992d178c9a67ee195c0af5b",
+  "view": "d896e0a0aac8fab6d604b9443603cec4a724dfd91102f29331d34132b9171454"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GSOLmub3",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

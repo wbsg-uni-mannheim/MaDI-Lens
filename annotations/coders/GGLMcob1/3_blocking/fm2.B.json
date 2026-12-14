@@ -1,0 +1,237 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one key function (two key rules joined by OR are two passes)... Both directions of a top k, all source pairs, and a fallback or a category inside the key stay in the pass.",
+      "kind": "pass",
+      "lines": "work/stage2_block.py:22-52; work/common.py:9-27",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "a cap the author wrote stays part of its step... a test or mask that only keeps cross-source pairs",
+      "kind": "filter",
+      "lines": "work/stage2_block.py:48",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [
+     {
+      "keep": "A pass is one text view or scorer with its own cut (a k, a threshold or both; another cut is another pass).",
+      "kind": "pass",
+      "lines": "work/stage2_block.py:54-73",
+      "other_phase": "",
+      "split": false
+     },
+     {
+      "keep": "a k or a minimum similarity is no cap but the cut of its family",
+      "kind": "similarity_cut",
+      "lines": "work/stage2_block.py:68-70",
+      "other_phase": "",
+      "split": false
+     }
+    ],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [
+   {
+    "case": "stage2_block.py loads work/emb/*.npy; M2 attributes are left empty.",
+    "problem": "The embedding pass reads cached vectors, but the call that created them is omitted, so the attributes embedded are not shown.",
+    "where": "final_methods instructions, attributes it touches; level 4, 3. Blocking, rule 1"
+   },
+   {
+    "case": "Resolved as 1.2 because it is one key function with a few selected keys per record.",
+    "problem": "keys_for emits a full sorted key plus first four token keys; 'few alternatives' versus 'many keys' is borderline.",
+    "where": "level 4, 3. Blocking, family 1.2 vs 1.4"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "name"
+    ],
+    "does": "Cross-source blocks from a few normalized-name keys (full sorted and first four tokens), written cap 30.",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "keys_for",
+     "norm_name"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "One key function with few alternatives; family changed from 1.4 to 1.2 (a few keys per record). norm_name also feeds entity matching.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "written cap 30 (B4), not a test"
+      },
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "cross-source mask len(b)==2, no record (level 4)"
+      },
+      {
+       "line": "work/stage2_block.py:26-31",
+       "why": "key prefixes and first-token selection are key form/parameters (R7)"
+      },
+      {
+       "line": "work/common.py:23-26",
+       "why": "regex punctuation, parentheses, and digit removal name no typed terms"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:9-13",
+       "n": 55,
+       "what": "legal/generic name tokens stripped from names by norm_name"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 22,
+      "to": 52
+     },
+     {
+      "file": "work/common.py",
+      "from": 9,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "55 legal/generic name tokens stripped by norm_name; key rules and cap are parameters"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Cross-source embedding cosine top-12 per record with minimum similarity 0.55.",
+    "family": "2.3",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "main"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Cached pre-trained embeddings; author's numpy top-k. Embedding text columns not shown, so attributes left empty.",
+    "paradigm": 2,
+    "paradigm_class": "P2",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage2_block.py:68",
+       "why": "k=12 is a parameter"
+      },
+      {
+       "line": "work/stage2_block.py:70",
+       "why": "0.55 is a similarity threshold parameter"
+      },
+      {
+       "line": "work/stage2_block.py:62",
+       "why": "source pair names are source names, not typed terms"
+      },
+      {
+       "line": "work/stage2_block.py:59",
+       "why": "id column names are column names, not typed terms"
+      },
+      {
+       "line": "work/stage2_block.py:61",
+       "why": "embedding file names are file names, not typed terms"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 54,
+      "to": 73
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic; top-12 and cosine threshold are parameters"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "GGLMcob1/3_blocking"
+ },
+ "cache_key": "56be5502924c58e507d670b098651b26edb79c4f5bdf1dbbcaf3cda39b983847",
+ "coder": "B",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "287dac57fa5cd8244dcf4f61561ac19b95093a546e35a7d9d41f205fd4ae4053",
+  "files_block": "1dc762b279e07ac9f7b06a0a876c1c9519e18b6d6c1b597987a6eb2114dc6105",
+  "phase_file": "39186b34f3ee3546776baea6617366976e38ba33924e795e72374fc7fb7e9e1f",
+  "prefix": "3b11e5389296fff2c5af9577a94d62cee84185953d2abbd300503fd8d63129d5",
+  "request": "88f0d54fb2740698b4e4fb2559316860185b11005d0358063d089aeab6f526de",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "f95e894b206a6551603b7e330f7f1119b28b576a76af31d991567370bd60592b",
+  "view": "4210edc9806d5c13c822a2f2b1a50d73f2da1f8a471ea81a117c2e2377ca70ad"
+ },
+ "list": "fm2",
+ "model": "qwen/qwen3.8-flash",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Alibaba",
+ "run": "GGLMcob1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,275 @@
+{
+ "answer": {
+  "checks": [
+   {
+    "id": "M1",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M2",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   },
+   {
+    "id": "M3",
+    "merge_into": "",
+    "other_phase": "",
+    "parts": [],
+    "rows_fix": "",
+    "tests_fix": ""
+   }
+  ],
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "product_type"
+    ],
+    "does": "Blocks records by equal composite product_type and brand key",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "integrate"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "One pass of the blocks dict; union with M2 and M3 is no step.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:355",
+       "why": "test or mask that only keeps cross-source pairs is no record (level 4 rule 5); source names are not typed terms (R7)"
+      },
+      {
+       "line": "work/pipeline.py:351",
+       "why": "attribute names outside schema matching are not typed terms (R7); plain equality on normalized attributes reaching output is normalization (B3)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 355
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "brand",
+     "description",
+     "model_number",
+     "title",
+     "url"
+    ],
+    "does": "Blocks records sharing a normalized part-number code extracted from model number, text and URL",
+    "family": "1.4",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "identities",
+     "integrate",
+     "pnkey"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "_pns serves blocking and matcher (B3); key form, not tests. Family 1.4 for shared regex codes over 1.2 single identifier.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:222",
+       "why": "numbers a quantity is compared with are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:254",
+       "why": "length minima for a found code are form parameters (level 4); empty-value guards are no tests"
+      },
+      {
+       "line": "work/identity.py:9",
+       "why": "replacement spelling written by the rule is not counted beside the searched term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:260",
+       "why": "symbol separator is no typed term (R7)"
+      },
+      {
+       "line": "work/pipeline.py:355",
+       "why": "cross-source mask only is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/identity.py:4-11",
+       "n": 9,
+       "what": "pnkey code terms ww, am, eu, mz-, bw, wesn, eesn, ph-gtx1660s-06g, 1.0"
+      },
+      {
+       "lines": "work/pipeline.py:265-266",
+       "n": 6,
+       "what": "regex part-code prefixes ST, WD, WDS, B21, HDW, MG"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 349,
+      "to": 355
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 219,
+      "to": 266
+     },
+     {
+      "file": "work/identity.py",
+      "from": 4,
+      "to": 11
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 15,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "pnkey suffix/prefix code normalizations and regex part-code prefixes ST, WD, WDS, B21, HDW, MG"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "model",
+     "title"
+    ],
+    "does": "Keeps 40 nearest title/model neighbours by char TF-IDF cosine per record",
+    "family": "1.7",
+    "from": [
+     "M3"
+    ],
+    "function": [
+     "integrate"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "numpy argsort over TF-IDF matrix is author's search (level 4 rule 4); both directions stay in pass (B5).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:346",
+       "why": "ngram range, min_df and measure are parameters (R7)"
+      },
+      {
+       "line": "work/pipeline.py:358",
+       "why": "41 is k (self plus 40 neighbours), a parameter not a test (R7, B4)"
+      },
+      {
+       "line": "work/pipeline.py:360",
+       "why": "cross-source mask only is no record (level 4 rule 5)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 345,
+      "to": 360
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm2",
+  "new_steps": [],
+  "pass": 2,
+  "phase": "3. Blocking",
+  "unit": "DSOLprb1/3_blocking"
+ },
+ "cache_key": "b547a0ed5d6826aad5464dfbedc7555db44d3e61bda91de50ce5055bf98afa67",
+ "coder": "A",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "7406f9a5c45e04f040a5d048f5e0baf9462721ea6ca05553c0a9ee476160d248",
+  "files_block": "9c0e70933965991e461614ceb306c4b95455b23894072c15edb3f412c4ae1f8a",
+  "phase_file": "ce227bba5abe9aa96b6bd0633e7479ddca8d03d7994ae7faeebd78d474db7f89",
+  "prefix": "097c71b6e657330ee96e9000eb52a0d500a92da46732a20a7c45a60dcc7e7871",
+  "request": "95d4c2c55fe88b43387d497675b00092a74c0dd96a9d5afa6bbdaf548c8aa660",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "fc2042c4924226f33c0daca55da5a8a3f95f0a4b7e192ca69e870fcfd1ac6b14",
+  "view": "0f2de191db5e942295f868f7b6d69a65bfc4222e73598fd5a1e0adefbb88d96e"
+ },
+ "list": "fm2",
+ "model": "meta/muse-ember",
+ "phase": "3_blocking",
+ "problems": [],
+ "provider": "Google",
+ "run": "DSOLprb1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

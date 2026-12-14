@@ -1,0 +1,412 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 396,
+      "to": 396
+     }
+    ],
+    "attributes": [
+     "criticscore",
+     "developer",
+     "esrb",
+     "genres",
+     "name",
+     "platform",
+     "publisher",
+     "releaseyear",
+     "series",
+     "userscore"
+    ],
+    "does": "Scores candidate pairs with a trained Random Forest classifier on 19 features and applies the saved validation threshold (0.75).",
+    "family": "3.2",
+    "function": [
+     "featurize",
+     "load_matcher",
+     "norm_str",
+     "title_tokens"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Model saved in work/matcher.pkl, trained by work/train_matcher.py (RF vs LR selected on 30% val split of ~4.6k ADL labels). Dead-code fallback decide() and SEQUEL_WORDS (lines 572-606, 642-645) and unused pair_features() (lines 489-510, 638, 660-664) get no record (level 4 rule 5).",
+    "paradigm": 3,
+    "paradigm_class": "P3",
+    "r7_items": {
+     "features": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:519",
+       "names_values": false,
+       "what": "jac: Jaccard similarity of title tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:521",
+       "names_values": false,
+       "what": "seq: SequenceMatcher ratio on normalized raw title"
+      },
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:522",
+       "names_values": false,
+       "what": "plat_eq: normalized platform exact equality indicator"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:524",
+       "names_values": false,
+       "what": "ydiff: absolute difference in release year"
+      },
+      {
+       "attributes": [
+        "releaseyear"
+       ],
+       "line": "work/pipeline.py:525",
+       "names_values": false,
+       "what": "year_missing: indicator for missing release year"
+      },
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:529",
+       "names_values": false,
+       "what": "dev_sim: SequenceMatcher ratio on normalized developer"
+      },
+      {
+       "attributes": [
+        "publisher"
+       ],
+       "line": "work/pipeline.py:531",
+       "names_values": false,
+       "what": "pub_sim: SequenceMatcher ratio on normalized publisher"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:534",
+       "names_values": false,
+       "what": "year_token_conflict: conflicting 4-digit year tokens in title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:535",
+       "names_values": false,
+       "what": "superset: directional subset/superset indicator on title tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:538",
+       "names_values": false,
+       "what": "num_token_diff: differing digit tokens in title"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:541",
+       "names_values": false,
+       "what": "jac_nonnum: Jaccard similarity of non-numeric title tokens"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:539",
+       "names_values": false,
+       "what": "shared_nonnum: count of shared non-numeric title tokens"
+      },
+      {
+       "attributes": [
+        "esrb"
+       ],
+       "line": "work/pipeline.py:542",
+       "names_values": false,
+       "what": "esrb_eq: ESRB rating exact equality indicator"
+      },
+      {
+       "attributes": [
+        "genres"
+       ],
+       "line": "work/pipeline.py:544",
+       "names_values": false,
+       "what": "genre_jac: Jaccard similarity of normalized genres"
+      },
+      {
+       "attributes": [
+        "criticscore"
+       ],
+       "line": "work/pipeline.py:546",
+       "names_values": false,
+       "what": "critic_d: scaled absolute difference in criticScore"
+      },
+      {
+       "attributes": [
+        "userscore"
+       ],
+       "line": "work/pipeline.py:550",
+       "names_values": false,
+       "what": "user_d: scaled absolute difference in userScore"
+      },
+      {
+       "attributes": [
+        "series"
+       ],
+       "line": "work/pipeline.py:554",
+       "names_values": false,
+       "what": "series_eq: substring match indicator on normalized series"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:556",
+       "names_values": false,
+       "what": "n1: title token count of record 1"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/pipeline.py:556",
+       "names_values": false,
+       "what": "n2: title token count of record 2"
+      }
+     ],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:17-21",
+       "why": "R7/level 4: generic character, symbol, case and spacing operations; '&' and '+' are symbols and ' and '/' plus ' are only written"
+      },
+      {
+       "line": "work/pipeline.py:23-26",
+       "why": "R7: ROMAN maps Roman numerals, which are general facts (parameter)"
+      },
+      {
+       "line": "work/pipeline.py:513",
+       "why": "level 4: YEAR_RE is form of a feature and a number pattern (18|19|20)\\d\\d"
+      },
+      {
+       "line": "work/pipeline.py:519-554",
+       "why": "level 4: emptiness guards and scaling/cap numbers (20.0, 5.0, 1.0) are form of the features"
+      },
+      {
+       "line": "work/pipeline.py:632",
+       "why": "level 4: emptiness guard / fallback trigger (if matcher:)"
+      },
+      {
+       "line": "work/pipeline.py:641",
+       "why": "R7: threshold comparison against matcher['threshold'] is a parameter"
+      },
+      {
+       "line": "work/pipeline.py:572-606",
+       "why": "level 4 rule 5: decide() and SEQUEL_WORDS are dead code in the final run because work/matcher.pkl exists"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/pipeline.py:28-29",
+       "n": 11,
+       "what": "STOP word list removed from title tokens (the, a, an, of, and, game, games, videogame, video, edition, new)"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 16,
+      "to": 39
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 513,
+      "to": 569
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 628,
+      "to": 641
+     }
+    ],
+    "written_content": {
+     "features": 19,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 11,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "11 stop words in STOP, 19 model features in featurize"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Vetoes candidate pairs whose two records have differing non-empty normalized platforms, overriding the trained matcher.",
+    "family": "1.2",
+    "function": [],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Enforces the entity definition (one game on one platform) after the trained model's prediction.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [
+        "platform"
+       ],
+       "line": "work/pipeline.py:647",
+       "names_values": false,
+       "what": "veto pairs with differing non-empty platforms"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 646,
+      "to": 648
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test (differing non-empty platforms veto)"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Clusters accepted pairs greedily in descending score order using union-find, enforcing at most one record per source per cluster.",
+    "family": "4.5",
+    "function": [
+     "find"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Cross-source accepted edges are written to submission/correspondences.csv (lines 691-698); all clusters (including singletons) proceed to fusion and submission/membership.csv (lines 701-765).",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/pipeline.py:667",
+       "why": "selects decision==1 accepted pairs and sorts by score descending (parameter)"
+      },
+      {
+       "line": "work/pipeline.py:678",
+       "why": "union-find cycle guard checking whether both records already share a cluster"
+      },
+      {
+       "line": "work/pipeline.py:685",
+       "why": "union-find canonical root ordering"
+      },
+      {
+       "line": "work/pipeline.py:696",
+       "why": "export filter for cross-source correspondences (already enforced by merge test at 683)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/pipeline.py:683",
+       "names_values": false,
+       "what": "refuse merge if two clusters share any source dataset"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 667,
+      "to": 690
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "1 test (one record per source per cluster)"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "GGLMgab1/4_entity_matching"
+ },
+ "cache_key": "b9dc09c1060e432bf137f944f1ec72dbcf240e7711efda6f47d095053d3196f7",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "fbfe5cb98fbbe60345963914eac1b841e796eb78826b4ee65930178842c140de",
+  "phase_file": "21bc1cb39bc9a6f4e7dd8e1c03239ecc0d43a17a7f49d1af854164c9f05d4e2f",
+  "prefix": "c86ca24f114702ab399c205c7d206e567df0695e20d0a93952d8d0f062e9cb1f",
+  "request": "85fe17deaed84bd2e7db38ff6e1e812a028560cfe5ba9d4b7544c8f77ecf7320",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "58a110677ac4e260d1c336df264f0e16daac1f5afa893bde040b91ab602d1498",
+  "view": "ee7e01a9b1ace5ad0ad72f82ed038950dd2c03a14cf963ca86c333929eb9c73e"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "GGLMgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

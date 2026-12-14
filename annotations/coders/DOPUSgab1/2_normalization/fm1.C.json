@@ -1,0 +1,924 @@
+{
+ "answer": {
+  "document_problems": [
+   {
+    "case": "In M6 (work/pipeline.py:65-66), MS-DOS, Arcade Cabinet, Valve Index, and HTC Vive in _P were counted; in M7 (_GRULES), unseen taxonomy rows (such as Horror, Puzzle, Racing, Strategy, Educational) could not be checked for exclusion.",
+    "problem": "The trace cut (call 2) truncated Gaming_Platforms_Taxonomy.csv at line 80 and Video_Game_Genres_Taxonomy.csv at line 30, so cells on unseen lines cannot be verified for exclusion under R7.",
+    "where": "R7 [master 837] (terms from task taxonomies)"
+   },
+   {
+    "case": "M7 (_GRULES at work/normalize.py:160-205) counted each non-excluded regex alternative (169) following the row-of-spellings and regex alternation rules.",
+    "problem": "Level 4 states both that a typed table of rewrites keeps its rows and that a row listing several terms for one value counts each term; for a table of regex patterns like _GRULES, it is slightly ambiguous whether the table counts by rows (39) or by all non-excluded regex alternatives (169).",
+    "where": "level 4 [level 4 7] (typed tables vs regex alternatives)"
+   },
+   {
+    "case": "M8 (work/normalize.py:90) strips parenthetical qualifiers when _P does not match; kept in M8 (1.6) per 1.6's rule on cut words beside mapping rules in one function.",
+    "problem": "A parenthetical cleanup fallback inside a mapping function (running only when the alias table did not match) sits between a 1.1 fallback (R1) and cleanup beside mapping rules in one function (1.6).",
+    "where": "level 4 section 2 rule 1 vs 1.6 [master 141]"
+   }
+  ],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 59,
+      "to": 59
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Strips trailing Wikipedia parenthetical disambiguators such as '(1988 video game)' and trims whitespace from game titles.",
+    "family": "1.1",
+    "function": [
+     "_DISAMB",
+     "clean_title"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "work/pipeline.py:80 also calls key_title (which calls clean_title) to build _key, but _key is dropped before output and read only by blocking and matching (no normalization record per B3 and level 4 rule 1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:94",
+       "why": "R7: 'series' is an entry of dbpedia_metadata.json keywords list; '\\d{4}' is a number in a regex (level 4)"
+      },
+      {
+       "line": "work/normalize.py:99",
+       "why": "level 4: emptiness/NaN guard (if t is None or t != t)"
+      },
+      {
+       "line": "work/normalize.py:103",
+       "why": "level 4: emptiness fallback guard (t2 or t)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:94",
+       "n": 3,
+       "what": "typed terms in _DISAMB pattern: videogame, game, franchise"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 94,
+      "to": 103
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "3 regex disambiguator keywords (videogame, game, franchise)"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 60,
+      "to": 60
+     }
+    ],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Parses leading YYYY or YYYY-MM-DD dates, fills missing month-day with '-01-01', and empties unparsed strings.",
+    "family": "1.2",
+    "function": [
+     "date_str"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Range validation on the parsed year (lines 277-278) is split into M3 per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:270",
+       "why": "level 4: emptiness/NaN guard (if v is None or v != v)"
+      },
+      {
+       "line": "work/normalize.py:273",
+       "why": "level 4: parse form regex with digits only"
+      },
+      {
+       "line": "work/normalize.py:274",
+       "why": "level 4: failed-parse guard (if not m)"
+      },
+      {
+       "line": "work/normalize.py:279",
+       "why": "R7: '-01-01' is a default filler that is only written"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 269,
+      "to": 276
+     },
+     {
+      "file": "work/normalize.py",
+      "from": 279,
+      "to": 279
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 60,
+      "to": 60
+     }
+    ],
+    "attributes": [
+     "releaseyear"
+    ],
+    "does": "Empties parsed release dates whose year falls outside 1960-2024.",
+    "family": "1.9",
+    "function": [
+     "date_str"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Empties values that already parsed in M2 because they break the target schema's date_range consistency rule (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:277",
+       "why": "R7: applies target_schema.json x-pydi-consistency date_range (1960-01-01 to 2024-12-31); 1960 and 2024 are parameters"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 277,
+      "to": 278
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 61,
+      "to": 62
+     }
+    ],
+    "attributes": [
+     "developer"
+    ],
+    "does": "Reformats comma-joined Metacritic developer lists with ', ' spacing while keeping listed corporate suffixes attached.",
+    "family": "1.1",
+    "function": [
+     "mc_dev"
+    ],
+    "id": "M4",
+    "member_sources": [],
+    "notes": "Applied only to metacritic developer values.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:133",
+       "why": "level 4: emptiness/NaN guard (if v is None or v != v)"
+      },
+      {
+       "line": "work/normalize.py:135",
+       "why": "R7: ',' is a split separator"
+      },
+      {
+       "line": "work/normalize.py:144",
+       "why": "R7: ', ' is only written when joining"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:140",
+       "n": 7,
+       "what": "company suffix terms in regex: inc, ltd, llc, coltd, corp, s.a., gmbh"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/normalize.py:140",
+       "names_values": true,
+       "what": "checks whether comma-separated part matches listed corporate suffixes"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 132,
+      "to": 144
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 corporate-suffix branch naming 7 suffix terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 64,
+      "to": 64
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 74,
+      "to": 74
+     }
+    ],
+    "attributes": [
+     "developer",
+     "publisher"
+    ],
+    "does": "Strips trailing Wikipedia parenthetical qualifiers like '(company)' or '(studio)' and trims whitespace.",
+    "family": "1.1",
+    "function": [
+     "clean_company"
+    ],
+    "id": "M5",
+    "member_sources": [],
+    "notes": "Applied to dbpedia/sales developer and sales publisher; counted once across both attributes per level 4 rule 1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:124",
+       "why": "level 4: emptiness/NaN guard (if v is None or v != v)"
+      },
+      {
+       "line": "work/normalize.py:127",
+       "why": "R7: 'developer' is an entry of the source metadata keywords lists"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:127",
+       "n": 6,
+       "what": "parenthetical company qualifiers: company, video game company, studio, publisher, corporation, video game developer"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 123,
+      "to": 129
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "6 parenthetical company qualifier terms"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [
+     "developer"
+    ],
+    "does": "Empties dbpedia developer values that match any key in the platform table _P.",
+    "family": "1.9",
+    "function": [
+     "_P"
+    ],
+    "id": "M6",
+    "member_sources": [],
+    "notes": "Gaming_Platforms_Taxonomy.csv was truncated at line 80 in call 2; MS-DOS, Arcade Cabinet, Valve Index, and HTC Vive were not visible there and are counted among the 118.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:14-75",
+       "why": "R7: 50 distinct keys in _P matching Gaming_Platforms_Taxonomy.csv cells (plus 'wiiu' matching 'Wii U' in lowercase alnum) are parameters"
+      },
+      {
+       "line": "work/pipeline.py:65",
+       "why": "R7: 'dbpedia' is a source name"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:14-75",
+       "n": 118,
+       "what": "distinct non-taxonomy lowercased platform keys in _P tested against dbpedia developer"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "developer"
+       ],
+       "line": "work/pipeline.py:65",
+       "names_values": true,
+       "what": "empties dbpedia developer if lowercased value is in _P"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/pipeline.py",
+      "from": 65,
+      "to": 66
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 118,
+     "tests": 1,
+     "tests_naming_values": 1,
+     "what": "1 membership test against 118 non-taxonomy platform terms in _P"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 68,
+      "to": 73
+     },
+     {
+      "file": "work/pipeline.py",
+      "from": 84,
+      "to": 84
+     }
+    ],
+    "attributes": [
+     "genres"
+    ],
+    "does": "Splits metacritic genre lists and appends taxonomy genres and subgenres matched by regex keyword rules while retaining raw labels.",
+    "family": "1.6",
+    "function": [
+     "_GRULES",
+     "map_genre",
+     "norm_genres"
+    ],
+    "id": "M7",
+    "member_sources": [],
+    "notes": "Video_Game_Genres_Taxonomy.csv was truncated at line 30 in call 2, so later taxonomy rows could not be checked for exclusion. Splitting metacritic genres at work/pipeline.py:70 prepares input for norm_genres (R1).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:171-182",
+       "why": "R7: 12 terms (fighting, wrestling, metroidvania, endless runner, stealth, survival, battle royale, ^action, adventure, point.and.click, visual novel, graphic adventure) whose mapping or spelling is given by visible Video_Game_Genres_Taxonomy.csv rows"
+      },
+      {
+       "line": "work/normalize.py:213",
+       "why": "level 4: deduplication guard (if g not in out)"
+      },
+      {
+       "line": "work/normalize.py:223",
+       "why": "level 4: emptiness and deduplication guard (if x and x not in out)"
+      },
+      {
+       "line": "work/normalize.py:230",
+       "why": "level 4: emptiness guard (if context)"
+      },
+      {
+       "line": "work/normalize.py:236",
+       "why": "level 4: SALES_GENRE is unreferenced dead code"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:160-205",
+       "n": 169,
+       "what": "regex keyword alternatives across 39 rules in _GRULES excluding visible taxonomy mappings"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 160,
+      "to": 233
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 169,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "169 regex genre keyword alternatives across 39 _GRULES rules"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 75,
+      "to": 75
+     }
+    ],
+    "attributes": [
+     "platform"
+    ],
+    "does": "Maps platform aliases via _P (also after stripping trailing parentheses) to canonical names and strips disambiguation parentheses from unmapped values.",
+    "family": "1.6",
+    "function": [
+     "_P",
+     "norm_platform"
+    ],
+    "id": "M8",
+    "member_sources": [],
+    "notes": "Second _P lookup after stripping parentheses (lines 87-89) and parenthetical cleanup beside mapping rules (line 90) stay in this step per 1.6 and level 4 rule 1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:14-75",
+       "why": "R7: target->target entries and case/spacing-only entries (MacOS, Playstation, WiiU, Nintendo Gamecube, Arcade cabinet) only normalize case/spacing of the same term"
+      },
+      {
+       "line": "work/normalize.py:79-88",
+       "why": "level 4: emptiness and lookup-hit guards (if v is None or v != v, if not v, if t)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:14-75",
+       "n": 120,
+       "what": "typed platform alias keys in _add calls mapped to target platform names"
+      },
+      {
+       "lines": "work/normalize.py:90",
+       "n": 6,
+       "what": "parenthetical cleanup terms for unmapped platforms: device, system, console, computer, service, company"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 6,
+      "to": 90
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 126,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "120 platform alias entries in _P and 6 parenthetical cleanup terms"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 76,
+      "to": 76
+     }
+    ],
+    "attributes": [
+     "criticscore"
+    ],
+    "does": "Parses critic scores as floats, rounds to integers as strings, and empties unparseable or NaN values.",
+    "family": "1.2",
+    "function": [
+     "int_str"
+    ],
+    "id": "M9",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:252-255",
+       "why": "level 4: failed-parse exception handler and NaN guard (if f != f)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 249,
+      "to": 256
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 77,
+      "to": 77
+     }
+    ],
+    "attributes": [
+     "userscore"
+    ],
+    "does": "Parses user scores as floats, formats to one decimal place, and empties unparseable or NaN values.",
+    "family": "1.2",
+    "function": [
+     "float_str"
+    ],
+    "id": "M10",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:262-265",
+       "why": "level 4: failed-parse exception handler and NaN guard (if f != f)"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 259,
+      "to": 266
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 78
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Uppercases ESRB strings and maps legacy rating 'K-A' to 'E'.",
+    "family": "1.6",
+    "function": [
+     "esrb"
+    ],
+    "id": "M11",
+    "member_sources": [],
+    "notes": "Allowed-values filtering on line 246 is split into M12 per N3.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:241",
+       "why": "level 4: emptiness/NaN guard (if v is None or v != v)"
+      },
+      {
+       "line": "work/normalize.py:244-245",
+       "why": "R7: mapping 'K-A' -> 'E' is given by target_schema.json x-pydi-taxonomy-aliases; a test that only applies it is no test"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 240,
+      "to": 245
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 78,
+      "to": 78
+     }
+    ],
+    "attributes": [
+     "esrb"
+    ],
+    "does": "Keeps ESRB codes in the taxonomy allowed-values list and empties all other values.",
+    "family": "1.9",
+    "function": [
+     "esrb"
+    ],
+    "id": "M12",
+    "member_sources": [],
+    "notes": "Empties values outside the exhaustive ESRB taxonomy after M11's K-A alias mapping (N3).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:246",
+       "why": "R7: allowed values {'E', 'E10+', 'T', 'M', 'AO', 'RP', 'RP-LM17'} are copied from ESRB_Rating_Taxonomy.csv and the membership test only applies them"
+      }
+     ],
+     "rows": [],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 246,
+      "to": 246
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "generic"
+    }
+   },
+   {
+    "applied_at": [
+     {
+      "file": "work/pipeline.py",
+      "from": 79,
+      "to": 79
+     }
+    ],
+    "attributes": [
+     "series"
+    ],
+    "does": "Strips 'List of ... (video) games' wrappers and trailing parenthetical series/game disambiguators from series names.",
+    "family": "1.1",
+    "function": [
+     "clean_series"
+    ],
+    "id": "M13",
+    "member_sources": [],
+    "notes": "",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/normalize.py:148",
+       "why": "level 4: emptiness/NaN guard (if v is None or v != v)"
+      },
+      {
+       "line": "work/normalize.py:151",
+       "why": "level 4: '(video )?' is under '?' so read as absent"
+      },
+      {
+       "line": "work/normalize.py:152",
+       "why": "level 4: pattern-match guard (if m) for extraction/cut"
+      },
+      {
+       "line": "work/normalize.py:154",
+       "why": "R7: 'series' is an entry of dbpedia_metadata.json keywords list"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/normalize.py:151",
+       "n": 2,
+       "what": "typed terms in wrapper pattern: 'List of', 'games'"
+      },
+      {
+       "lines": "work/normalize.py:154",
+       "n": 4,
+       "what": "disambiguator alternatives: video game series, video game franchise, franchise, video game"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/normalize.py",
+      "from": 147,
+      "to": 155
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 6,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "2 wrapper terms and 4 parenthetical disambiguator terms"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "2. Normalization",
+  "unit": "DOPUSgab1/2_normalization"
+ },
+ "cache_key": "07423f6efe37be5be3590b40c659d0785789e618c3fa142416c56fc211999ebc",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "0a4b079082ed8ec5a1c8475c8233fd384e2cb807b2a7c4f7aa350704c210654f",
+  "phase_file": "80ae24b6108477c5aad67fb674d239ee72d449dc9980aa28cde2ca48638a4089",
+  "prefix": "3bfadddfbadd17c49194826e1134c0ee778caa21d606ae0150609f16687ba7d7",
+  "request": "21f640477a5e14670fdf0cd6e4124859f08966de35793bd3eb3069903e587b1e",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "eca1a98877c95942698371ce0648264c3567454513b129129a136f7df6207c0e",
+  "view": "870602b046cc20bd17353c63590142eb3a6cc38e124416be662fae1fd9baef07"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "2_normalization",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSgab1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": [
+  "final_methods[5] (M6): r7_items lines 'work/normalize.py:14-75' lies outside the record's where/applied_at (a helper it calls?)"
+ ]
+}

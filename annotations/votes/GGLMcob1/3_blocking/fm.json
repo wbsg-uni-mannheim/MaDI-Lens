@@ -1,0 +1,627 @@
+{
+ "a_valid": true,
+ "b_valid": true,
+ "c_asked": true,
+ "c_state": "valid",
+ "counts": {
+  "cuts": 3,
+  "decided_by": {
+   "B+C": 1,
+   "per_element": 1
+  },
+  "dropped": 0,
+  "final": 2,
+  "items": 2,
+  "kept_for_check": 3,
+  "outcomes": {
+   "decided": 1,
+   "per_element": 1
+  },
+  "presence": 0,
+  "unresolved": 0
+ },
+ "dispute": "2 differing items",
+ "document_problems": [
+  {
+   "case": "work/stage2_block.py:30-31 toks[:4] each as T| key; kept pass-1 choice 1.4 as token-sharing logic fits better.",
+   "from": "A",
+   "problem": "First-4 sorted tokens could be 1.2 (a few keys per record / few picked by position) or 1.4 (cut into many token keys, sharing one suffices); phase file gives no single answer.",
+   "where": "3. Blocking 1.2 vs 1.4, level 4 forms"
+  },
+  {
+   "case": "work/stage2_block.py:27-29; split per B5 'two key rules joined by OR are two passes' despite identical blocks.",
+   "from": "A",
+   "problem": "E| and S| keys in keys_for produce identical grouping (space vs pipe join of same sorted tokens); whether they are two passes or one duplicate key function is not single-answer.",
+   "where": "3. Blocking B5 pass definition"
+  },
+  {
+   "case": "stage2_block.py loads work/emb/*.npy; M2 attributes are left empty.",
+   "from": "B",
+   "problem": "The embedding pass reads cached vectors, but the call that created them is omitted, so the attributes embedded are not shown.",
+   "where": "final_methods instructions, attributes it touches; level 4, 3. Blocking, rule 1"
+  },
+  {
+   "case": "Resolved as 1.2 because it is one key function with a few selected keys per record.",
+   "from": "B",
+   "problem": "keys_for emits a full sorted key plus first four token keys; 'few alternatives' versus 'many keys' is borderline.",
+   "where": "level 4, 3. Blocking, family 1.2 vs 1.4"
+  },
+  {
+   "case": "In work/common.py:9-13 (LEGAL), 'de' matches Territory Code 'DE' shown in call 17 line 5 and is excluded, while other 2-letter tokens in LEGAL ('ag', 'bv', 'co', 'kg', 'sa', 'se', 'ug') likely appear in the unseen rows of CLDR_Country_Taxonomy.csv and could not be checked from the trace.",
+   "from": "C",
+   "problem": "CLDR_Country_Taxonomy.csv has 256 rows (call 17 line 1), of which only 31 rows appear in the trace (calls 3, 17, 86, 88), so R7's rule excluding every cell of a taxonomy below its header row cannot be checked against unseen rows.",
+   "where": "R7 (master line 837)"
+  },
+  {
+   "case": "M2 (work/stage2_block.py:54-73) reads cached vectors work/emb/*.npy and only reads ID columns from the source CSVs; attributes is recorded as ['id'] based on the final code and cut trace.",
+   "from": "C",
+   "problem": "Calls 9-10 running scripts/embed_records.py are omitted from the cut trace, so the source columns embedded into work/emb/*.npy are not shown.",
+   "where": "final_methods field 'attributes' (cut of trace)"
+  }
+ ],
+ "dropped": [],
+ "items": {
+  "final_methods": [
+   {
+    "ballots": {
+     "family": {
+      "A": "1.4",
+      "B": "1.2",
+      "C": "1.2",
+      "decided_by": "B+C"
+     }
+    },
+    "decided_by": {
+     "attributes": "A+B",
+     "family": "B+C",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "B+C",
+    "fid": "FM1",
+    "fields": {
+     "attributes": [
+      "name"
+     ],
+     "family": "1.2",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P1",
+     "r7_kind": "rows",
+     "residual_nearest": null,
+     "rows": 55,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "cut B+C",
+    "outcome": "decided",
+    "record": {
+     "applied_at": [],
+     "attributes": [
+      "name"
+     ],
+     "does": "Cross-source blocks from a few normalized-name keys (full sorted and first four tokens), written cap 30.",
+     "family": "1.2",
+     "from": [
+      "M1"
+     ],
+     "function": [
+      "keys_for",
+      "norm_name"
+     ],
+     "id": "M1",
+     "member_sources": [],
+     "notes": "One key function with few alternatives; family changed from 1.4 to 1.2 (a few keys per record). norm_name also feeds entity matching.",
+     "paradigm": 1,
+     "paradigm_class": "P1",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/stage2_block.py:48",
+        "why": "written cap 30 (B4), not a test"
+       },
+       {
+        "line": "work/stage2_block.py:48",
+        "why": "cross-source mask len(b)==2, no record (level 4)"
+       },
+       {
+        "line": "work/stage2_block.py:26-31",
+        "why": "key prefixes and first-token selection are key form/parameters (R7)"
+       },
+       {
+        "line": "work/common.py:23-26",
+        "why": "regex punctuation, parentheses, and digit removal name no typed terms"
+       }
+      ],
+      "rows": [
+       {
+        "lines": "work/common.py:9-13",
+        "n": 55,
+        "what": "legal/generic name tokens stripped from names by norm_name"
+       }
+      ],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/stage2_block.py",
+       "from": 22,
+       "to": 52
+      },
+      {
+       "file": "work/common.py",
+       "from": 9,
+       "to": 27
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 55,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "55 legal/generic name tokens stripped by norm_name; key rules and cap are parameters"
+     }
+    },
+    "record_from": "B",
+    "status": "final",
+    "support": {
+     "A": "M3",
+     "B": "M1",
+     "C": "M1"
+    },
+    "unresolved_fields": []
+   },
+   {
+    "ballots": {
+     "attributes": {
+      "A": [
+       "name"
+      ],
+      "B": [],
+      "C": [
+       "id"
+      ],
+      "decided_by": "per_element"
+     }
+    },
+    "decided_by": {
+     "attributes": "per_element",
+     "family": "A+B",
+     "feature_attributes": "A+B",
+     "features": "A+B",
+     "features_naming_values": "A+B",
+     "member_sources": "A+B",
+     "models_tested": "A+B",
+     "paradigm_class": "A+B",
+     "r7_kind": "A+B",
+     "residual_nearest": "A+B",
+     "rows": "A+B",
+     "source": "A+B",
+     "test_attributes": "A+B",
+     "tests": "A+B",
+     "tests_naming_values": "A+B"
+    },
+    "decided_by_item": "per_element",
+    "fid": "FM2",
+    "fields": {
+     "attributes": [],
+     "family": "2.3",
+     "feature_attributes": [],
+     "features": 0,
+     "features_naming_values": 0,
+     "member_sources": [],
+     "models_tested": [],
+     "paradigm_class": "P2",
+     "r7_kind": "generic",
+     "residual_nearest": null,
+     "rows": 0,
+     "source": [
+      "coding_agent",
+      ""
+     ],
+     "test_attributes": [],
+     "tests": 0,
+     "tests_naming_values": 0
+    },
+    "how": "aligned",
+    "outcome": "per_element",
+    "record": {
+     "applied_at": [],
+     "attributes": [],
+     "does": "Embedding top-12 neighbours with cosine >=0.55 per source pair",
+     "family": "2.3",
+     "from": [
+      "M3"
+     ],
+     "function": [
+      "main"
+     ],
+     "id": "M4",
+     "member_sources": [],
+     "notes": "Author's numpy argpartition over cached embedding matrix, level 4 rule 4 author example for 2.3.",
+     "paradigm": 2,
+     "paradigm_class": "P2",
+     "r7_items": {
+      "features": [],
+      "models_tested": [],
+      "not_counted": [
+       {
+        "line": "work/stage2_block.py:68-70",
+        "why": "k=12 and cosine 0.55 are the cut of family 2.3, parameters R7"
+       },
+       {
+        "line": "work/stage2_block.py:62",
+        "why": "source-pair choice is selection/no record, level 4 rule 5"
+       },
+       {
+        "line": "work/stage2_block.py:61",
+        "why": "cached embeddings are inputs, not stored answers, R3"
+       }
+      ],
+      "rows": [],
+      "tests": []
+     },
+     "residual": null,
+     "source": {
+      "kind": "coding_agent",
+      "name": ""
+     },
+     "where": [
+      {
+       "file": "work/stage2_block.py",
+       "from": 54,
+       "to": 73
+      }
+     ],
+     "written_content": {
+      "features": 0,
+      "features_naming_values": 0,
+      "models_tested": [],
+      "rows": 0,
+      "tests": 0,
+      "tests_naming_values": 0,
+      "what": "generic"
+     }
+    },
+    "record_from": "A",
+    "status": "final",
+    "support": {
+     "A": "M4",
+     "B": "M2",
+     "C": "M2"
+    },
+    "unresolved_fields": []
+   }
+  ]
+ },
+ "kept_for_check": [
+  {
+   "group": "FM-L1",
+   "how": "cut",
+   "id": "M1",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 40,
+      "to": 52
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Exact sorted normalized-name key (space-joined) blocks, cap 30",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "keys_for",
+     "norm_name"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Split from pass-1 M1: E| space-joined sorted-token key is one pass (B5 OR rule).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "written cap 30 is a parameter, B4"
+      },
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "len(b)==2 cross-source mask, level 4 rule 5 no record"
+      },
+      {
+       "line": "work/stage2_block.py:27",
+       "why": "E| prefix is a symbol/separator, R7"
+      },
+      {
+       "line": "work/common.py:22-26",
+       "why": "case, accent, punctuation and digit operations name no token, R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:9-13",
+       "n": 55,
+       "what": "LEGAL legal-form and generic words removed by norm_name"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 9,
+      "to": 27
+     },
+     {
+      "file": "work/stage2_block.py",
+      "from": 22,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "55 LEGAL words stripped in norm_name; no tests or features"
+    }
+   },
+   "slot": "A",
+   "status": "kept_for_check",
+   "why": "B+C (the cut of B and C)"
+  },
+  {
+   "group": "FM-L1",
+   "how": "cut",
+   "id": "M2",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 40,
+      "to": 52
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Sorted normalized-name key (pipe-joined) blocks, cap 30",
+    "family": "1.2",
+    "from": [
+     "M1"
+    ],
+    "function": [
+     "keys_for",
+     "norm_name"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "Split from pass-1 M1: S| pipe-joined sorted-token key is a second pass (B5 OR rule), grouping identical to M1.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "written cap 30 is a parameter, B4"
+      },
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "len(b)==2 cross-source mask, level 4 rule 5 no record"
+      },
+      {
+       "line": "work/stage2_block.py:29",
+       "why": "S| prefix is a symbol/separator, R7"
+      },
+      {
+       "line": "work/common.py:22-26",
+       "why": "case, accent, punctuation and digit operations name no token, R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:9-13",
+       "n": 55,
+       "what": "LEGAL legal-form and generic words removed by norm_name"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 9,
+      "to": 27
+     },
+     {
+      "file": "work/stage2_block.py",
+      "from": 22,
+      "to": 29
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "55 LEGAL words stripped in norm_name; no tests or features"
+    }
+   },
+   "slot": "A",
+   "status": "kept_for_check",
+   "why": "B+C (the cut of B and C)"
+  },
+  {
+   "group": "FM-L1",
+   "how": "cut",
+   "id": "M3",
+   "list": "final_methods",
+   "record": {
+    "applied_at": [
+     {
+      "file": "work/stage2_block.py",
+      "from": 40,
+      "to": 52
+     }
+    ],
+    "attributes": [
+     "name"
+    ],
+    "does": "Per-token keys for first 4 sorted name tokens, cap 30",
+    "family": "1.4",
+    "from": [
+     "M2"
+    ],
+    "function": [
+     "keys_for",
+     "norm_name"
+    ],
+    "id": "M3",
+    "member_sources": [],
+    "notes": "Shared norm_name helper counts in each record per level 4 helper rule; first-4 tokens read as token pass, see document_problems.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "written cap 30 is a parameter, B4"
+      },
+      {
+       "line": "work/stage2_block.py:48",
+       "why": "len(b)==2 cross-source mask, level 4 rule 5 no record"
+      },
+      {
+       "line": "work/stage2_block.py:31",
+       "why": "T| prefix is a symbol/separator, R7"
+      },
+      {
+       "line": "work/common.py:22-26",
+       "why": "case, accent, punctuation and digit operations name no token, R7"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/common.py:9-13",
+       "n": 55,
+       "what": "LEGAL legal-form and generic words removed by norm_name"
+      }
+     ],
+     "tests": []
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 9,
+      "to": 27
+     },
+     {
+      "file": "work/stage2_block.py",
+      "from": 22,
+      "to": 32
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 55,
+     "tests": 0,
+     "tests_naming_values": 0,
+     "what": "55 LEGAL words stripped in norm_name; no tests or features"
+    }
+   },
+   "slot": "A",
+   "status": "kept_for_check",
+   "why": "B+C (the cut of B and C)"
+  }
+ ],
+ "list_id": "fm",
+ "matching": [
+  {
+   "A": "M4",
+   "B": "M2",
+   "C": "M2",
+   "fid": "FM2",
+   "list": "final_methods",
+   "overlap": 1.0,
+   "overlap_C": 1.0
+  }
+ ],
+ "models": {
+  "A": "meta/muse-ember",
+  "B": "qwen/qwen3.8-flash",
+  "C": "google/gemini-4-hydrogen"
+ },
+ "outcome": "decided",
+ "phase": "3_blocking",
+ "run": "GGLMcob1",
+ "schema": "madilens-method-vote",
+ "sided": {
+  "B": 1,
+  "neither": 1
+ },
+ "unit": "GGLMcob1/3_blocking",
+ "unresolved": []
+}

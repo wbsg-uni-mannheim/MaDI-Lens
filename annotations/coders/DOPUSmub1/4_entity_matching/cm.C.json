@@ -1,0 +1,258 @@
+{
+ "answer": {
+  "creation_methods": [
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs using weighted title, artist, and track similarities with date, country, duration, and track-count adjustments.",
+    "family": "1.3",
+    "fate": {
+     "by": "C2",
+     "call": 18,
+     "kind": "replaced",
+     "what": "added artist disagreement and disjoint tracklist penalties, and removed-word/noise rules in artist_sim",
+     "why": "tests"
+    },
+    "file": "work/scoring.py",
+    "function": [
+     "artist_sim",
+     "key",
+     "num",
+     "pair_features",
+     "score",
+     "strip_acc",
+     "title_core",
+     "track_keys",
+     "track_sim"
+    ],
+    "id": "C1",
+    "member_sources": [],
+    "notes": "Ran via inline python at call 16 printing score histograms and sampled pairs (0.68-0.82). Unused STOP set in features.py:8 not counted.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     16
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scoring.py:5-15; work/features.py:11-79; work/common.py:169-177",
+    "written_call": 16,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 9,
+     "tests_naming_values": 0,
+     "what": "3 weighted terms (title, artist, tracks) and 6 adjustment conditions (date_eq, year_diff, cty_eq, dur_rel < 0.01, dur_rel > 0.3, tr_cnt < 0.5)."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs with weighted similarities plus artist-disagreement and disjoint-tracklist penalties, using unidecode and noise/stopword stripping in artist_sim.",
+    "family": "1.3",
+    "fate": {
+     "by": "C3",
+     "call": 19,
+     "kind": "replaced",
+     "what": "added title disagreement penalty (t2 < 0.75) in scoring.py and 't.'/'the' handling in artist_sim",
+     "why": "tests"
+    },
+    "file": "work/scoring.py",
+    "function": [
+     "artist_sim",
+     "key",
+     "num",
+     "pair_features",
+     "score",
+     "strip_acc",
+     "title_core",
+     "track_keys",
+     "track_sim"
+    ],
+    "id": "C2",
+    "member_sources": [],
+    "notes": "Call 17 updated features.py (unidecode, '(and others)' and 'and'/'the' removal); call 18 updated scoring.py and ran s3_features.py and score(F).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     18
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scoring.py:5-20; work/features.py:12-82; work/common.py:169-177",
+    "written_call": 18,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 3,
+     "tests": 11,
+     "tests_naming_values": 0,
+     "what": "3 typed terms in artist_sim ('and others', 'and', 'the'); 3 weighted terms and 8 penalty/bonus conditions in score."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs as in C2, adding a title-disagreement penalty (t2 < 0.75) and stripping 't.' when the partner artist contains 'the'.",
+    "family": "1.3",
+    "fate": {
+     "by": "C4",
+     "call": 21,
+     "kind": "replaced",
+     "what": "added Last.fm containment branch and ~lfm conditions on track-count and duration penalties",
+     "why": "tests"
+    },
+    "file": "work/scoring.py",
+    "function": [
+     "artist_sim",
+     "key",
+     "num",
+     "pair_features",
+     "score",
+     "strip_acc",
+     "title_core",
+     "track_keys",
+     "track_sim"
+    ],
+    "id": "C3",
+    "member_sources": [],
+    "notes": "Ran s3_features.py and score(F) at call 19, printing histograms and sampled pairs (0.65-0.85).",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     19
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scoring.py:5-22; work/features.py:12-87; work/common.py:169-177",
+    "written_call": 19,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 12,
+     "tests_naming_values": 0,
+     "what": "7 typed terms in artist_sim ('and others', 'and', 3x 'the', 2x 't.'); 3 weighted terms and 9 penalty/bonus conditions in score."
+    }
+   },
+   {
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs with Last.fm-specific track containment and skipped track-count and high-duration penalties.",
+    "family": "1.3",
+    "fate": {
+     "by": "M1",
+     "call": 24,
+     "kind": "replaced",
+     "what": "added third-source transitive support bonus (+0.05) and 0.80 decision threshold in s4_match.py",
+     "why": "tests"
+    },
+    "file": "work/scoring.py",
+    "function": [
+     "artist_sim",
+     "key",
+     "num",
+     "pair_features",
+     "score",
+     "strip_acc",
+     "title_core",
+     "track_keys",
+     "track_sim"
+    ],
+    "id": "C4",
+    "member_sources": [],
+    "notes": "Call 23 updated artist_sim (requiring full-token match) and scoring.py parameters (t2 threshold 0.8, t_tset factor 0.85) without running score(F); call 24 added s4_match.py (M1). Call 31 later updated track_sim form.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "residual": null,
+    "run_calls": [
+     21
+    ],
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": "work/scoring.py:5-24; work/features.py:12-89; work/common.py:169-177",
+    "written_call": 21,
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 12,
+     "tests_naming_values": 0,
+     "what": "7 typed terms in artist_sim; 3 weighted terms and 9 penalty/bonus conditions with Last.fm source branches."
+    }
+   }
+  ],
+  "document_problems": [],
+  "list": "creation_methods",
+  "list_id": "cm",
+  "phase": "4. Entity matching",
+  "unit": "DOPUSmub1/4_entity_matching"
+ },
+ "cache_key": "635cf1f219d98092903165f7acaf9d1efeaac057ec9e55f7d768130b8f411789",
+ "coder": "C",
+ "context": {
+  "kind": "own",
+  "pass": 2
+ },
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "f45a6e2601d97624a85437341b3bc93c4673f3da45eb7188276052b1c4f8b208",
+  "files_block": "ff2b3a120d92f21f1a05aafe04a899b43dabc4332c63dcf5dc2e253cf6d579cc",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "574b974d74cd86e9af7e211358ea1e455c2650a1aa45f20dd6e94a146b488977",
+  "request": "5a709415dee55e7a1877a0c92e0e6db2ed6baf5039e2265d5f0a806711d23c77",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "559276779f28470597ad6cda8e5ec790dee953cc0e5f160bd3472af59309f4c8",
+  "view": "a960de9e00c23860111943b7b2aea6651d2f1df6caef36478a060904e201ed2b"
+ },
+ "list": "cm",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}

@@ -1,0 +1,360 @@
+{
+ "answer": {
+  "document_problems": [],
+  "final_methods": [
+   {
+    "applied_at": [
+     {
+      "file": "work/s3_features.py",
+      "from": 7,
+      "to": 13
+     }
+    ],
+    "attributes": [
+     "artist",
+     "duration",
+     "name",
+     "release-country",
+     "release-date",
+     "tracks"
+    ],
+    "does": "Scores candidate pairs with a weighted sum of title, artist and track similarities plus penalties, bonuses and third-source support, deciding at threshold 0.8.",
+    "family": "1.3",
+    "function": [
+     "artist_sim",
+     "key",
+     "num",
+     "pair_features",
+     "score",
+     "strip_acc",
+     "title_core",
+     "track_keys",
+     "track_sim"
+    ],
+    "id": "M1",
+    "member_sources": [],
+    "notes": "Includes transitive third-source support (+0.05 when sup >= 0.8) in s4_match.py before threshold decision. key() in common.py is shared with blocking (B3). STOP in features.py:9 and t_eq in features.py:80 are unused.",
+    "paradigm": 1,
+    "paradigm_class": "P1",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/common.py:175",
+       "why": "'&' is a symbol and ' and ' is only written; form of key() (R7)"
+      },
+      {
+       "line": "work/features.py:9",
+       "why": "STOP is dead code, never read anywhere in the pipeline (level 4 rule 5)"
+      },
+      {
+       "line": "work/features.py:13",
+       "why": "bracket-stripping regex names only symbols; form of title_core (R7, level 4)"
+      },
+      {
+       "line": "work/features.py:20",
+       "why": "'&' is a symbol and ' and ' is only written; form of artist_sim (R7)"
+      },
+      {
+       "line": "work/features.py:21",
+       "why": "pattern '\\(\\d+\\)' names no term, only digits (level 4)"
+      },
+      {
+       "line": "work/features.py:25-28",
+       "why": "conditions building artist_sim are form of the feature, not separate tests (level 4)"
+      },
+      {
+       "line": "work/features.py:29",
+       "why": "guard for empty token lists (level 4)"
+      },
+      {
+       "line": "work/features.py:39",
+       "why": "token similarity threshold 85 is a parameter of artist_sim (R7)"
+      },
+      {
+       "line": "work/features.py:47-48",
+       "why": "initial-only scaling (0.3) is form of artist_sim (level 4)"
+      },
+      {
+       "line": "work/features.py:57",
+       "why": "guard for empty track lists (level 4)"
+      },
+      {
+       "line": "work/features.py:64",
+       "why": "track similarity thresholds 85 and 95 are parameters of track_sim (R7)"
+      },
+      {
+       "line": "work/features.py:80",
+       "why": "t_eq is computed in pair_features but never read by scoring or matching"
+      },
+      {
+       "line": "work/scoring.py:6",
+       "why": "'lastFM' identifies the lastfm source via its record id prefix (names of sources are not typed terms, R7)"
+      },
+      {
+       "line": "work/scoring.py:8",
+       "why": "combines a_sim and a_ratio into one artist comparison a before weighting (E2)"
+      },
+      {
+       "line": "work/scoring.py:11",
+       "why": "selects tr_cont vs tr_sim by source for track comparison tr before weighting"
+      },
+      {
+       "line": "work/s4_match.py:8",
+       "why": "TH = 0.8 is the score threshold parameter of family 1.3 (R7, level 4)"
+      },
+      {
+       "line": "work/s4_match.py:25",
+       "why": "F.score >= TH is the threshold cut parameter of family 1.3, not a separate test (R7, level 4)"
+      }
+     ],
+     "rows": [
+      {
+       "lines": "work/features.py:21",
+       "n": 1,
+       "what": "regex alternative 'and others' stripped from artist in artist_sim"
+      },
+      {
+       "lines": "work/features.py:22",
+       "n": 2,
+       "what": "stop words 'and', 'the' removed from artist tokens in artist_sim"
+      },
+      {
+       "lines": "work/features.py:25-26",
+       "n": 2,
+       "what": "terms 'the', 't.' checked for initial-the handling in artist_sim"
+      },
+      {
+       "lines": "work/features.py:27-28",
+       "n": 2,
+       "what": "terms 'the', 't.' checked for initial-the handling in artist_sim"
+      }
+     ],
+     "tests": [
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scoring.py:13",
+       "names_values": false,
+       "what": "weighted term for title similarity t (0.4 with tracks, 0.5 without)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scoring.py:13",
+       "names_values": false,
+       "what": "weighted term for artist similarity a (0.35 with tracks, 0.5 without)"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scoring.py:13",
+       "names_values": false,
+       "what": "weighted term for tracklist similarity tr (0.25 when tracks present)"
+      },
+      {
+       "attributes": [
+        "artist"
+       ],
+       "line": "work/scoring.py:15",
+       "names_values": false,
+       "what": "penalty when artist similarity a < 0.6"
+      },
+      {
+       "attributes": [
+        "name"
+       ],
+       "line": "work/scoring.py:17",
+       "names_values": false,
+       "what": "penalty when title similarity t2 < 0.8"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scoring.py:19",
+       "names_values": false,
+       "what": "penalty for disjoint tracklists (tr < 0.2 and min track count >= 2)"
+      },
+      {
+       "attributes": [
+        "tracks"
+       ],
+       "line": "work/scoring.py:20",
+       "names_values": false,
+       "what": "penalty for non-lastfm pair when track count ratio tr_cnt < 0.5"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scoring.py:21",
+       "names_values": false,
+       "what": "bonus (+0.05) when release-date matches (date_eq == 1)"
+      },
+      {
+       "attributes": [
+        "release-date"
+       ],
+       "line": "work/scoring.py:21",
+       "names_values": false,
+       "what": "penalty (-0.1) when release-date years differ by > 2"
+      },
+      {
+       "attributes": [
+        "release-country"
+       ],
+       "line": "work/scoring.py:22",
+       "names_values": false,
+       "what": "bonus (+0.03) when release-country matches (cty_eq == 1)"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scoring.py:23",
+       "names_values": false,
+       "what": "bonus (+0.05) when relative duration difference dur_rel < 0.01"
+      },
+      {
+       "attributes": [
+        "duration"
+       ],
+       "line": "work/scoring.py:23",
+       "names_values": false,
+       "what": "penalty (-0.05) for non-lastfm pair when dur_rel > 0.3"
+      },
+      {
+       "attributes": [],
+       "line": "work/s4_match.py:24",
+       "names_values": false,
+       "what": "bonus (+0.05) for transitive third-source support (sup >= TH)"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/common.py",
+      "from": 169,
+      "to": 177
+     },
+     {
+      "file": "work/features.py",
+      "from": 12,
+      "to": 92
+     },
+     {
+      "file": "work/scoring.py",
+      "from": 5,
+      "to": 24
+     },
+     {
+      "file": "work/s4_match.py",
+      "from": 8,
+      "to": 27
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 7,
+     "tests": 13,
+     "tests_naming_values": 0,
+     "what": "7 typed terms in artist_sim ('and others', 'and', 'the', and 'the'/'t.' twice); 13 weighted/bonus/penalty terms in score() and s4_match.py across name, artist, tracks, release-date, release-country, duration, and third-source support"
+    }
+   },
+   {
+    "applied_at": [],
+    "attributes": [],
+    "does": "Sorts accepted pairs by descending score and greedily merges clusters only if they share no source (at most one record per source).",
+    "family": "4.5",
+    "function": [
+     "find"
+    ],
+    "id": "M2",
+    "member_sources": [],
+    "notes": "s5_fuse.py:11-28 reconstructs these exact clusters (plus unmatched singletons) from corr.pkl using union-find; per level 4, listing clusters built by a 4.5 merge gets no separate 4.4 record.",
+    "paradigm": 1,
+    "paradigm_class": "G4",
+    "r7_items": {
+     "features": [],
+     "models_tested": [],
+     "not_counted": [
+      {
+       "line": "work/s4_match.py:47",
+       "why": "union-find check whether records are already in the same cluster (ra == rb)"
+      }
+     ],
+     "rows": [],
+     "tests": [
+      {
+       "attributes": [],
+       "line": "work/s4_match.py:50",
+       "names_values": false,
+       "what": "one-record-per-source merge constraint (members[ra] & members[rb])"
+      }
+     ]
+    },
+    "residual": null,
+    "source": {
+     "kind": "coding_agent",
+     "name": ""
+    },
+    "where": [
+     {
+      "file": "work/s4_match.py",
+      "from": 29,
+      "to": 57
+     }
+    ],
+    "written_content": {
+     "features": 0,
+     "features_naming_values": 0,
+     "models_tested": [],
+     "rows": 0,
+     "tests": 1,
+     "tests_naming_values": 0,
+     "what": "one-record-per-source merge constraint"
+    }
+   }
+  ],
+  "list": "final_methods",
+  "list_id": "fm1",
+  "pass": 1,
+  "phase": "4. Entity matching",
+  "unit": "DOPUSmub1/4_entity_matching"
+ },
+ "cache_key": "3f851be775f4129974999fba87e43450738acbd570dca86b417e79a695fbb5ab",
+ "coder": "C",
+ "finish_reason": "stop",
+ "inputs": {
+  "context": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files_block": "ff2b3a120d92f21f1a05aafe04a899b43dabc4332c63dcf5dc2e253cf6d579cc",
+  "phase_file": "e5a7ec68305736667fba3403894b37de533890ce1049c2718aba0f73502dcf54",
+  "prefix": "b119432d17aa5f6c96b7a351806a9a9cf1319b84b344c78ade3b8b3bd8384461",
+  "request": "bdcec1791889f4a5f5ab6b3f7b1220b02e67e8f6bfd526d2a5944cdc5e206c1a",
+  "system": "4878ae25ba6e784dee8eef60e67ad4fabad98525c90b921f99485c7baa45c5af",
+  "trace": "2fe941799f05dc9e2e12ba093e21ab7ba66238f7d473410f8f5ea90a77c2ac29",
+  "view": "a960de9e00c23860111943b7b2aea6651d2f1df6caef36478a060904e201ed2b"
+ },
+ "list": "fm1",
+ "model": "google/gemini-4-hydrogen",
+ "phase": "4_entity_matching",
+ "problems": [],
+ "provider": "Google AI Studio",
+ "run": "DOPUSmub1",
+ "schema": "madilens-coder-answer",
+ "turn": "first",
+ "valid": true,
+ "warnings": []
+}
