@@ -6,7 +6,7 @@
         the coders' answers (P1-P3, C1-C3) and their vote; calls OpenRouter with OPENROUTER_API_KEY
     python -m madilens vote [--annotations annotations] [--out annotations/votes]
         the vote of the coders' answers
-    python -m madilens phase-files [--schema annotation_schema] [--out annotation_schema/phase_files]
+    python -m madilens phase-files [--schema annotation_schema/coders] [--out annotation_schema/coders/phase_files]
         the five phase files the coders receive, from the schema's schema.md and level4.md
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ from .texts import Prompts
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPTS = ROOT / "prompts" / "coders"
-SCHEMA = ROOT / "annotation_schema"
+SCHEMA = ROOT / "annotation_schema" / "coders"     # the schema texts as the coders receive them
 PHASE_FILES = SCHEMA / "phase_files"
 
 

@@ -16,7 +16,7 @@ human_check/evaluation.json              the counts of the check
 ```
 
 The task folders are `1_schema_matching`, `2_normalization` (value normalization), `3_blocking`, `4_entity_matching`
-and `5_data_fusion`. Post-clustering is part of `4_entity_matching`: its functional units carry a technique of group 4.
+and `5_data_fusion`. Post-clustering is part of `4_entity_matching`: its techniques are numbered 4.1 to 4.9.
 Run tags are explained in [`../runs/README.md`](../runs/README.md).
 
 There are 1,679 coder answers and 9 answers of the second annotation. A `C` file exists only where coder C was
@@ -33,8 +33,9 @@ for byte.
 A task of a run without replaced or dropped versions has no `creation_methods`. Each item has:
 
 - `fid`: the functional unit's id within the task of the run.
-- `fields.family`: the technique, as its number in section N.1 of the task's file in `annotation_schema/phase_files/`.
-  For example, `1.1` in `2_normalization` is "Text normalization".
+- `fields.family`: the technique, as its number in
+  [`../annotation_schema/annotation_schema.md`](../annotation_schema/annotation_schema.md). For example, `1.1` in
+  `2_normalization` is "Text normalization".
 - `fields.paradigm_class`: the group of the technique (`P1` non-learning, `P2` unsupervised, `P3` supervised, `G4`
   the post-clustering techniques of entity matching, which work on accepted pairs).
 - `fields.source`: whether the agent implemented the technique itself or a library call makes the decision.

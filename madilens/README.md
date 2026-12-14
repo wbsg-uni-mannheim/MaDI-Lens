@@ -4,7 +4,7 @@
 python -m madilens inputs RUN_FOLDER... --out runs     # the coder input of each run
 python -m madilens code --runs TAG...                  # the coders' answers and their combination
 python -m madilens vote                                # the combination alone, from annotations/coders/
-python -m madilens phase-files                         # the five files of annotation_schema/phase_files/
+python -m madilens phase-files                         # the five files of annotation_schema/coders/phase_files/
 ```
 
 Python 3.12, standard library only. `code` calls OpenRouter with `OPENROUTER_API_KEY`.
@@ -44,7 +44,7 @@ sha256 of its model, messages and parameters, so a repeated run makes no call tw
 paid calls, and `--cached-only` makes none.
 
 The requests (`requests.py`) are built from the prompts of the coders (`prompts/coders/`), the file of the task
-(`annotation_schema/phase_files/`) and the run's coder input.
+(`annotation_schema/coders/phase_files/`) and the run's coder input.
 
 ## Combination (`vote`)
 
@@ -62,4 +62,4 @@ in `annotations/votes/` byte for byte.
 | `coders.py`, `validate.py` | the calls and the check of an answer |
 | `pipeline.py` | the requests for each task of a run |
 | `vote.py` | the combination of the answers |
-| `phase_files.py` | the five files of `annotation_schema/phase_files/`, from the other two files of the schema |
+| `phase_files.py` | the five files of `annotation_schema/coders/phase_files/`, from the other two files in `annotation_schema/coders/` |

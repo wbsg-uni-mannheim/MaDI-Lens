@@ -5,8 +5,8 @@ ends the first stage, and the creation process. Each request is a system message
 (`madilens/requests.py`). The system message is `system_prompt.md`. The user message is `user_message.md` filled in:
 the run's trace view (for the final pipeline a cut that shows what the use case gives and which skill files the agent
 read, for the creation process the whole view), the run's final files, the file of the task from
-`annotation_schema/phase_files/`, the coder's own earlier answer where the request builds on one, and the text of the
-request.
+`annotation_schema/coders/phase_files/`, the coder's own earlier answer where the request builds on one, and the text
+of the request.
 
 | File | Content |
 |---|---|
@@ -31,4 +31,4 @@ The two subfolders hold the parts that these texts include:
 | `parts/settings.json` | The cut of the trace view and, for each task, the kinds of parts that the self-review asks about. |
 
 Placeholders are written `{{name}}`. A file split into `@@ key` blocks holds one text per key. A reference such as
-`[master @R1]` becomes the line of rule R1 in `annotation_schema/schema.md` when a request is built.
+`[master @R1]` becomes the line of rule R1 in `annotation_schema/coders/schema.md` when a request is built.
