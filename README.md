@@ -2,7 +2,9 @@
 
 This repository accompanies the paper
 
-> Ralph Peeters, Aaron Steiner, Christian Bizer: **Agentic Data Integration: Towards Understanding Agent-generated Code**
+> Ralph Peeters, Aaron Steiner, Christian Bizer:
+> **[Agentic Data Integration: Towards Understanding Agent-generated Code](https://arxiv.org/abs/2612.28639)**.
+> arXiv:2612.28639, 2026.
 
 It holds what is needed to repeat the paper's experiments: the harness that ran the coding agents, the 42 agent runs,
 MaDI-Lens (the annotation schema, the coders' prompts and the code that annotates a run) and the annotations of the
@@ -39,3 +41,20 @@ python -m madilens vote
 To annotate the 42 runs again, start at step 3 with the coder inputs in `runs/<tag>/coder_input/`.
 MaDI-Lens needs Python 3.12 and nothing beyond the standard library. The harness's requirements are listed in
 [`agent/README.md`](agent/README.md).
+
+## Citation
+
+If you use this repository, please cite the paper:
+
+```bibtex
+@misc{peeters2026agentic,
+  title         = {Agentic Data Integration: Towards Understanding Agent-generated Code},
+  author        = {Peeters, Ralph and Steiner, Aaron and Bizer, Christian},
+  year          = {2026},
+  eprint        = {2612.28639},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  doi           = {10.48550/arXiv.2612.28639},
+  url           = {https://arxiv.org/abs/2612.28639}
+}
+```
